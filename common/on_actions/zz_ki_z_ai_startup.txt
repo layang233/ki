@@ -1,0 +1,13 @@
+# 问题01 同源：BICE _BI_on_startup.txt:535-543 在 is_ai = yes 分支调用 ai_startup_effect，
+# ki 移植时漏了这处入口，__ai_UPDATE_scripted_effects.txt 的 354 行只有定义没有调用点。
+# 与 BICE 一致：只对 AI 调用；玩家分支由 zz_ki_bice_research_init / topbar 等各自负责。
+on_actions = {
+	on_startup = {
+		effect = {
+			every_country = {
+				limit = { is_ai = yes }
+				ai_startup_effect = yes
+			}
+		}
+	}
+}

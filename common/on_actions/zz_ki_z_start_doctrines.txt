@@ -1,0 +1,29 @@
+# 问题01：zz_ki_bice_start_doctrines.txt 里的 113 国开局 set_technology 从来没有调用点，
+# 导致 ww1_doctrine_level 全为 0，陆战学说十个根里九个要求 >= 67 全部不可点。
+# BICE 侧等价内容写在 history/countries/*.txt 的 set_technology 里，on_startup 无需调用，
+# 移植成 scripted_effect 后必须显式调用。zz_ki_z_ 前缀保证排在 zz_ki_bice_arrays_load 之后。
+on_actions = {
+	on_startup = {
+		effect = {
+			every_country = {
+				ki_bice_start_doctrines = yes
+				# update_ww1_doctrines 只在 zz_ki_bice_research_init.txt 的 on_weekly 里调用，
+				# 而它按 ww1_doctrine_level > 66 移除 pre_ww1_doctrine。不在这里补一次，
+				# 德国开局那 67 级要等最多 7 天才把 -15% 空战、-20% 侦察这类开局惩罚摘掉。
+				if = {
+					limit = { has_tech = ww1_infantry }
+					clr_country_flag = ww1_modifier_removed
+					update_ww1_doctrines = yes
+				}
+			}
+		}
+	}
+	# 老存档不重跑 on_startup，补一次；effect 内部有 ki_bice_start_doctrines_done 幂等。
+	on_daily = {
+		effect = {
+			every_country = {
+				ki_bice_start_doctrines = yes
+			}
+		}
+	}
+}
