@@ -18,11 +18,16 @@ on_actions = {
 			}
 		}
 	}
-	# 老存档不重跑 on_startup，补一次；effect 内部有 ki_bice_start_doctrines_done 幂等。
+	# on_daily already runs in country scope. Migrate each country once.
 	on_daily = {
 		effect = {
-			every_country = {
+			if = {
+				limit = { NOT = { has_country_flag = ki_bice_start_doctrines_done } }
 				ki_bice_start_doctrines = yes
+				if = {
+					limit = { has_tech = ww1_infantry }
+					update_ww1_doctrines = yes
+				}
 			}
 		}
 	}
