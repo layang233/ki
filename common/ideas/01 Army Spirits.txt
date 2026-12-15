@@ -1,0 +1,29 @@
+# Overrides KR 01 Army Spirits.txt: BICE uses hidden_ideas + BI_officer_window_land.
+# Preserves KR-referenced spirit IDs (KR_whampoa_academy_spirit, ideological_loyalty_spirit_KR).
+ideas = {
+	hidden_ideas = {
+		KR_whampoa_academy_spirit = {
+			allowed = { always = no }
+			on_add = { log = "[GetLogRoot]: add idea KR_whampoa_academy_spirit" }
+			modifier = {
+				military_leader_cost_factor = 1
+				party_popularity_stability_factor = 0.25
+				trait_commando_xp_gain_factor = 0.15
+				trait_trickster_xp_gain_factor = 0.15
+				trait_infantry_leader_xp_gain_factor = 0.15
+				custom_modifier_tooltip = KR_whampoa_academy_spirit_tt
+			}
+			ai_will_do = { factor = 2 }
+		}
+		ideological_loyalty_spirit_KR = {
+			allowed = { always = no }
+			name = ideological_loyalty_spirit
+			on_add = { log = "[GetLogRoot]: add idea ideological_loyalty_spirit_KR" }
+			modifier = {
+				pocket_penalty = -0.2
+				weekly_manpower = 500
+			}
+			ai_will_do = { factor = 2 }
+		}
+	}
+}

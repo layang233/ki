@@ -1,0 +1,14 @@
+# Overrides KR 01 Navy Spirits.txt: BICE uses hidden_ideas + BI_officer_window_land.
+# Preserves KR-referenced spirit ID (bureau_of_ordnance_spirit).
+ideas = {
+	hidden_ideas = {
+		bureau_of_ordnance_spirit = {
+			allowed = { always = no }
+			on_add = { log = "[GetLogRoot]: add idea bureau_of_ordnance_spirit" }
+			modifier = {
+				naval_torpedo_hit_chance_factor = -0.1
+			}
+			ai_will_do = { factor = 0 }
+		}
+	}
+}

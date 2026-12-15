@@ -31,7 +31,7 @@ technologies = {
 			default_morale = 0.02
 		}
 		category_motmech = {
-			max_organisation = 5
+			max_organisation = 3
 		}
 				
 		enable_tactic = tactic_breakthrough
@@ -550,11 +550,11 @@ technologies = {
 		    soft_attack = 0.06
 		}
 		category_semimot  = {
-			max_organisation = 4
+			max_organisation = 3
 			default_morale = 0.1
 		}
 		category_motmech = {
-			max_organisation = 8
+			max_organisation = 5
 			default_morale = 0.15
 		}
 		# faster planning
@@ -810,7 +810,7 @@ technologies = {
 			default_morale = 0.02
 		}
 		category_support_battalions = {
-			max_organisation = 5
+			max_organisation = 3
 			default_morale = 0.02
 			soft_attack = 0.05
 			hard_attack = 0.05
@@ -1259,7 +1259,7 @@ technologies = {
 		xp_research_bonus = 0.5
 		
 		category_all_infantry = {
-			max_organisation = 3
+			max_organisation = 2
 			default_morale = 0.05
 		}
 		org_loss_when_moving = -0.2
@@ -1374,7 +1374,7 @@ technologies = {
 		xp_research_bonus = 0.5
 
 		category_all_infantry = {
-			max_organisation = 6
+			max_organisation = 3
 		}
 		category_tanks = {
 			max_organisation = 1
@@ -1832,7 +1832,7 @@ technologies = {
 		coordination_bonus = 0.01
 		land_reinforce_rate = 0.02
 		category_all_infantry = {
-			max_organisation = 4
+			max_organisation = 3
 		}
 
 		#doctrine = yes	
@@ -2006,10 +2006,10 @@ technologies = {
 		xp_research_bonus = 0.5
 
 		category_light_infantry = {
-			max_organisation = 5
+			max_organisation = 3
 			breakthrough = 0.1
 		}
-		enable_tactic = relentless_as
+		enable_tactic = tactic_relentless_assault
 		
 		
 		path = {
@@ -3475,7 +3475,7 @@ technologies = {
 		max_dig_in = 5
 
 		category_light_infantry = {
-			max_organisation = 5
+			max_organisation = 2
 		}
 		xp_research_type = army
 		xp_boost_cost = 100
@@ -4354,7 +4354,7 @@ technologies = {
 		xp_research_bonus = 0.5
 		
 		category_all_infantry = {
-			max_organisation = 4
+			max_organisation = 2
 		}
 		army_strength_factor = -0.04
 
@@ -5019,10 +5019,6 @@ technologies = {
 			land_doctrine
 			cat_command
 		}
-		path = {
-			#leads_to_tech = army_hq
-			#research_cost_coeff = 1
-		}
 		
 		folder = {
 			name = land_doctrine_folder
@@ -5111,6 +5107,8 @@ technologies = {
 		
 		license_production_speed = 0.10
 		license_purchase_cost = -0.15
+		license_research_speed_factor = 0.05
+		
 		xp_research_type = army
 		xp_boost_cost = 100
 		xp_research_bonus = 0.5
@@ -6534,14 +6532,17 @@ technologies = {
 			modifier = {
 				factor = age_offset
 				
-				set_temp_variable = { age = global.year }
-				subtract_from_temp_variable = { age = 1936 }
-				multiply_temp_variable = { age = 0.1 }
-				add_to_temp_variable = { age = 1 }
-				
-				set_temp_variable = { age_offset = 1 }
-				divide_temp_variable = { age_offset = age }
-				
+				set_temp_variable = {
+					age_offset = {
+						value = 1
+						divide = {
+							value = global.year
+							subtract = 1936
+							multiply = 0.1
+							add = 1
+						}
+					}
+				}
 			}
 		}
 		
@@ -6600,14 +6601,17 @@ technologies = {
 			modifier = {
 				factor = age_offset
 				
-				set_temp_variable = { age = global.year }
-				subtract_from_temp_variable = { age = 1936 }
-				multiply_temp_variable = { age = 0.1 }
-				add_to_temp_variable = { age = 1 }
-				
-				set_temp_variable = { age_offset = 1 }
-				divide_temp_variable = { age_offset = age }
-				
+				set_temp_variable = {
+					age_offset = {
+						value = 1
+						divide = {
+							value = global.year
+							subtract = 1936
+							multiply = 0.1
+							add = 1
+						}
+					}
+				}
 			}
 		}
 		
@@ -6662,14 +6666,17 @@ technologies = {
 			modifier = {
 				factor = age_offset
 				
-				set_temp_variable = { age = global.year }
-				subtract_from_temp_variable = { age = 1936 }
-				multiply_temp_variable = { age = 0.1 }
-				add_to_temp_variable = { age = 1 }
-				
-				set_temp_variable = { age_offset = 1 }
-				divide_temp_variable = { age_offset = age }
-				
+				set_temp_variable = {
+					age_offset = {
+						value = 1
+						divide = {
+							value = global.year
+							subtract = 1936
+							multiply = 0.1
+							add = 1
+						}
+					}
+				}
 			}
 		}
 		
@@ -6722,14 +6729,17 @@ technologies = {
 			modifier = {
 				factor = age_offset
 				
-				set_temp_variable = { age = global.year }
-				subtract_from_temp_variable = { age = 1936 }
-				multiply_temp_variable = { age = 0.1 }
-				add_to_temp_variable = { age = 1 }
-				
-				set_temp_variable = { age_offset = 1 }
-				divide_temp_variable = { age_offset = age }
-				
+				set_temp_variable = {
+					age_offset = {
+						value = 1
+						divide = {
+							value = global.year
+							subtract = 1936
+							multiply = 0.1
+							add = 1
+						}
+					}
+				}
 			}
 		}
 		
@@ -6780,14 +6790,17 @@ technologies = {
 			modifier = {
 				factor = age_offset
 				
-				set_temp_variable = { age = global.year }
-				subtract_from_temp_variable = { age = 1936 }
-				multiply_temp_variable = { age = 0.1 }
-				add_to_temp_variable = { age = 1 }
-				
-				set_temp_variable = { age_offset = 1 }
-				divide_temp_variable = { age_offset = age }
-				
+				set_temp_variable = {
+					age_offset = {
+						value = 1
+						divide = {
+							value = global.year
+							subtract = 1936
+							multiply = 0.1
+							add = 1
+						}
+					}
+				}
 			}
 		}
 		
@@ -6846,14 +6859,17 @@ technologies = {
 			modifier = {
 				factor = age_offset
 				
-				set_temp_variable = { age = global.year }
-				subtract_from_temp_variable = { age = 1936 }
-				multiply_temp_variable = { age = 0.1 }
-				add_to_temp_variable = { age = 1 }
-				
-				set_temp_variable = { age_offset = 1 }
-				divide_temp_variable = { age_offset = age }
-				
+				set_temp_variable = {
+					age_offset = {
+						value = 1
+						divide = {
+							value = global.year
+							subtract = 1936
+							multiply = 0.1
+							add = 1
+						}
+					}
+				}
 			}
 		}
 		
@@ -6962,14 +6978,17 @@ technologies = {
 			modifier = {
 				factor = age_offset
 				
-				set_temp_variable = { age = global.year }
-				subtract_from_temp_variable = { age = 1936 }
-				multiply_temp_variable = { age = 0.1 }
-				add_to_temp_variable = { age = 1 }
-				
-				set_temp_variable = { age_offset = 1 }
-				divide_temp_variable = { age_offset = age }
-				
+				set_temp_variable = {
+					age_offset = {
+						value = 1
+						divide = {
+							value = global.year
+							subtract = 1936
+							multiply = 0.1
+							add = 1
+						}
+					}
+				}
 			}
 		}
 		
@@ -7014,14 +7033,17 @@ technologies = {
 			modifier = {
 				factor = age_offset
 				
-				set_temp_variable = { age = global.year }
-				subtract_from_temp_variable = { age = 1936 }
-				multiply_temp_variable = { age = 0.1 }
-				add_to_temp_variable = { age = 1 }
-				
-				set_temp_variable = { age_offset = 1 }
-				divide_temp_variable = { age_offset = age }
-				
+				set_temp_variable = {
+					age_offset = {
+						value = 1
+						divide = {
+							value = global.year
+							subtract = 1936
+							multiply = 0.1
+							add = 1
+						}
+					}
+				}
 			}
 		}
 		
@@ -7071,14 +7093,17 @@ technologies = {
 			modifier = {
 				factor = age_offset
 				
-				set_temp_variable = { age = global.year }
-				subtract_from_temp_variable = { age = 1936 }
-				multiply_temp_variable = { age = 0.1 }
-				add_to_temp_variable = { age = 1 }
-				
-				set_temp_variable = { age_offset = 1 }
-				divide_temp_variable = { age_offset = age }
-				
+				set_temp_variable = {
+					age_offset = {
+						value = 1
+						divide = {
+							value = global.year
+							subtract = 1936
+							multiply = 0.1
+							add = 1
+						}
+					}
+				}
 			}
 		}
 		
@@ -7123,14 +7148,17 @@ technologies = {
 			modifier = {
 				factor = age_offset
 				
-				set_temp_variable = { age = global.year }
-				subtract_from_temp_variable = { age = 1936 }
-				multiply_temp_variable = { age = 0.1 }
-				add_to_temp_variable = { age = 1 }
-				
-				set_temp_variable = { age_offset = 1 }
-				divide_temp_variable = { age_offset = age }
-				
+				set_temp_variable = {
+					age_offset = {
+						value = 1
+						divide = {
+							value = global.year
+							subtract = 1936
+							multiply = 0.1
+							add = 1
+						}
+					}
+				}
 			}
 		}
 		
