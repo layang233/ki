@@ -2211,60 +2211,101 @@ template_bypass = {
 
 ################ 来自 common\scripted_triggers\dedicated_research_triggers.txt ################
 ui_research_bonus = {
-	OR = {
-		has_variable = research_best_speed_bonus@var:v
-		has_variable = research_best_aot_bonus@var:v
-	}
+    OR = {
+        has_variable = research_locked_speed_bonus@var:v
+        has_variable = research_locked_aot_bonus@var:v
+        has_variable = research_best_speed_bonus@var:v
+        has_variable = research_best_aot_bonus@var:v
+    }
 
-	set_temp_variable = { bonus = 0 }
-	set_temp_variable = { aot = 0 }
-
-	if = {
-		limit = {
-			has_variable = research_best_speed_bonus@var:v
-		}
-		set_temp_variable = { bonus = research_bonus_amount@var:research_best_speed_bonus@var:v }
-		
-		set_temp_variable = { bf = 2 }
-	}
-
-	if = {
-		limit = {
-			has_variable = research_best_aot_bonus@var:v
-		}
-		set_temp_variable = { aot = research_bonus_aot@var:research_best_aot_bonus@var:v }
-		
-		if = {
-			limit = {
-				check_variable = { global.tech_date@var:v < global.year }
-				has_variable = research_best_speed_bonus@var:v
-			}
-			set_temp_variable = { bf = 2 }
-		}
-		else = {
-			set_temp_variable = { bf = 3 }
-		}
-	}
-	if = {
-		limit = {
-			has_variable = global.tech_unlocks@var:v^num
-		}
-		set_temp_variable = {
-			by = {
-				value = global.tech_y@var:v
-				add = -100
-			}
-		}
-	}
-	else = {
-		set_temp_variable = {
-			by = {
-				value = global.tech_y@var:v
-				add = -88
-			}
-		}
-	}
+    set_temp_variable = { bonus = 0 }
+    set_temp_variable = { aot = 0 }
+    set_temp_variable = { bf = 0 }
 	
+
+	set_temp_variable = { bonus_name = token:no_research_bonus }
+	set_temp_variable = { aot_bonus_name = token:no_aot_bonus }
+	
+    if = {
+        limit = {
+            has_variable = research_bonus_locked@var:v
+        }
+        if = {
+            limit = {
+                has_variable = research_locked_speed_bonus@var:v
+            }
+			set_temp_variable = { bonus_name = research_bonus_name@var:research_locked_speed_bonus@var:v }
+            set_temp_variable = { bonus = research_bonus_amount@var:research_locked_speed_bonus@var:v }
+            set_temp_variable = { bf = 2 }
+        }
+
+        if = {
+            limit = {
+                has_variable = research_locked_aot_bonus@var:v
+            }
+			set_temp_variable = { aot_bonus_name = research_bonus_name@var:research_locked_aot_bonus@var:v }
+            set_temp_variable = { aot = research_bonus_aot@var:research_locked_aot_bonus@var:v }
+            if = {
+                limit = {
+                    check_variable = { var = global.tech_date@var:v value = global.year compare = less_than }
+                    has_variable = research_locked_speed_bonus@var:v
+                }
+                set_temp_variable = { bf = 2 }
+            }
+            else = {
+                set_temp_variable = { bf = 3 }
+            }
+        }
+    }
+    else = {
+        if = {
+            limit = {
+                has_variable = research_best_speed_bonus@var:v
+            }
+			set_temp_variable = { bonus_name = research_bonus_name@var:research_best_speed_bonus@var:v }
+            set_temp_variable = { bonus = research_bonus_amount@var:research_best_speed_bonus@var:v }
+            set_temp_variable = { bf = 2 }
+        }
+
+        if = {
+            limit = {
+                has_variable = research_best_aot_bonus@var:v
+            }
+			set_temp_variable = { aot_bonus_name = research_bonus_name@var:research_best_aot_bonus@var:v }
+            set_temp_variable = { aot = research_bonus_aot@var:research_best_aot_bonus@var:v }
+
+            if = {
+                limit = {
+                    check_variable = { var = global.tech_date@var:v value = global.year compare = less_than }
+                    has_variable = research_best_speed_bonus@var:v
+                }
+                set_temp_variable = { bf = 2 }
+            }
+            else = {
+                set_temp_variable = { bf = 3 }
+            }
+        }
+    }
+
+    if = {
+        limit = {
+            has_variable = global.tech_unlocks@var:v^num
+        }
+        set_temp_variable = {
+            by = {
+                value = global.tech_y@var:v
+                add = -100
+            }
+        }
+    }
+    else = {
+        set_temp_variable = {
+            by = {
+                value = global.tech_y@var:v
+                add = -88
+            }
+        }
+    }
 }
 
 ui_xp_research_bonus = {
@@ -2318,7 +2359,6 @@ ui_xp_research_bonus = {
 			}
 		}
 	}
-				
 }
 
 ################ 来自 common\scripted_triggers\diplomacy_scripted_triggers.txt ################
@@ -4048,6 +4088,175 @@ JAP_has_idea_JAP_intervene_in_china = {
 					}		
 				}
 			}		
+		}
+	}
+}
+
+
+ui_research_bonus_naval = {
+    OR = {
+        has_variable = research_locked_speed_bonus@var:v
+        has_variable = research_locked_aot_bonus@var:v
+        has_variable = research_best_speed_bonus@var:v
+        has_variable = research_best_aot_bonus@var:v
+    }
+
+    set_temp_variable = { bonus = 0 }
+    set_temp_variable = { aot = 0 }
+    set_temp_variable = { bf = 0 }
+	
+
+	set_temp_variable = { bonus_name = token:no_research_bonus }
+	set_temp_variable = { aot_bonus_name = token:no_aot_bonus }
+	
+    if = {
+        limit = {
+            has_variable = research_bonus_locked@var:v
+        }
+        if = {
+            limit = {
+                has_variable = research_locked_speed_bonus@var:v
+            }
+			set_temp_variable = { bonus_name = research_bonus_name@var:research_locked_speed_bonus@var:v }
+            set_temp_variable = { bonus = research_bonus_amount@var:research_locked_speed_bonus@var:v }
+            set_temp_variable = { bf = 2 }
+        }
+
+        if = {
+            limit = {
+                has_variable = research_locked_aot_bonus@var:v
+            }
+			set_temp_variable = { aot_bonus_name = research_bonus_name@var:research_locked_aot_bonus@var:v }
+            set_temp_variable = { aot = research_bonus_aot@var:research_locked_aot_bonus@var:v }
+            if = {
+                limit = {
+                    check_variable = { var = global.tech_date@var:v value = global.year compare = less_than }
+                    has_variable = research_locked_speed_bonus@var:v
+                }
+                set_temp_variable = { bf = 2 }
+            }
+            else = {
+                set_temp_variable = { bf = 3 }
+            }
+        }
+    }
+    else = {
+        if = {
+            limit = {
+                has_variable = research_best_speed_bonus@var:v
+            }
+			set_temp_variable = { bonus_name = research_bonus_name@var:research_best_speed_bonus@var:v }
+            set_temp_variable = { bonus = research_bonus_amount@var:research_best_speed_bonus@var:v }
+            set_temp_variable = { bf = 2 }
+        }
+
+        if = {
+            limit = {
+                has_variable = research_best_aot_bonus@var:v
+            }
+			set_temp_variable = { aot_bonus_name = research_bonus_name@var:research_best_aot_bonus@var:v }
+            set_temp_variable = { aot = research_bonus_aot@var:research_best_aot_bonus@var:v }
+
+            if = {
+                limit = {
+                    check_variable = { var = global.tech_date@var:v value = global.year compare = less_than }
+                    has_variable = research_best_speed_bonus@var:v
+                }
+                set_temp_variable = { bf = 2 }
+            }
+            else = {
+                set_temp_variable = { bf = 3 }
+            }
+        }
+    }
+
+    if = {
+        limit = {
+            has_variable = global.tech_unlocks@var:v^num
+        }
+        set_temp_variable = {
+            by = {
+                value = global.tech_y@var:v
+                add = -87
+            }
+        }
+    }
+    else = {
+        set_temp_variable = {
+            by = {
+                value = global.tech_y@var:v
+                add = -88
+            }
+        }
+    }
+}
+
+
+ui_research_time_estimate = {
+	if = {
+		limit = {
+			check_variable = { global.tech_unlocks@var:v^num > 0 }
+		}
+		set_temp_variable = {
+			dx = {
+				value = global.tech_x@var:v
+				subtract = 170
+			}
+		}
+		set_temp_variable = {
+			dy = {
+				value = global.tech_y@var:v
+				add = 4
+			}
+		}
+	}
+	else = {
+		set_temp_variable = {
+			dx = {
+				value = global.tech_x@var:v
+				subtract = 40
+			}
+		}
+		set_temp_variable = {
+			dy = {
+				value = global.tech_y@var:v
+				add = 4
+			}
+		}
+	}
+}
+
+
+ui_research_time_estimate_naval = {
+	if = {
+		limit = {
+			check_variable = { global.tech_unlocks@var:v^num > 0 }
+		}
+		set_temp_variable = {
+			dx = {
+				value = global.tech_x@var:v
+				subtract = 297
+			}
+		}
+		set_temp_variable = {
+			dy = {
+				value = global.tech_y@var:v
+				add = 4
+			}
+		}
+	}
+	else = {
+		set_temp_variable = {
+			dx = {
+				value = global.tech_x@var:v
+				subtract = 40
+			}
+		}
+		set_temp_variable = {
+			dy = {
+				value = global.tech_y@var:v
+				add = 4
+			}
 		}
 	}
 }

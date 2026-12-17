@@ -1,0 +1,181 @@
+add_namespace = EAI_M
+
+# BICE 12.10.1 events/_EAI_misc.txt:42-220 (Research Centre placement)
+country_event = {
+	id = EAI_M.8000
+	hidden = yes  #timeout
+	timeout_days = 1
+
+	trigger = {
+		NOT = { has_country_flag = placed_research_centre }
+		has_civil_war = no #otherwise it 1. spawns centres out of thin air 2. gives the slot full rights lol
+	}
+
+	is_triggered_only = yes
+
+	immediate = {
+		set_country_flag = placed_research_centre
+		set_temp_variable = { research_amount = amount_research_slots }
+		subtract_from_temp_variable = { research_amount = 2 } #BASE
+		BI_get_research_centre_slot_scores = yes
+
+		every_owned_state = {
+			limit = {
+				is_fully_controlled_by = ROOT
+				if = {
+					limit = {
+						ROOT = {
+							any_owned_state = {
+								has_state_flag = preset_research_centre_state
+								is_fully_controlled_by = ROOT
+								research_centre < 1
+							}
+						}
+					}
+					has_state_flag = preset_research_centre_state
+					research_centre < 1
+				}
+			}
+
+			if = {
+				limit = {
+					check_variable = { research_amount > 0 }
+				}
+				subtract_from_temp_variable = { research_amount = 1 }
+				add_building_construction = {
+					type = research_centre
+					level = 1
+					instant_build = yes
+				}
+				set_state_flag = research_centre
+				add_to_variable = { Root.research_centre = 1 }
+
+				set_research_centre = yes
+			}
+		}
+
+		if = {
+			limit = {
+				check_variable = { amount_research_slots > 2 }
+			}
+			set_temp_variable = { target_slot = 3 }
+			SLOT:infantry_folder = yes
+			SLOT:support_folder = yes
+			SLOT:artillery_folder = yes
+			SLOT:tank_techs_folder = yes
+			SLOT:armor_folder = yes
+			SLOT:air_techs_folder = yes
+			#SLOT:air_techs_folder_army = yes
+			#SLOT:air_techs_folder_navy = yes
+			SLOT:naval_folder = yes
+			SLOT:naval_techs_folder = yes
+			SLOT:industry_folder = yes
+			SLOT:raw_materials_folder = yes
+			SLOT:ww1_land_doctrine_folder = yes
+			SLOT:land_doctrine_folder = yes
+			SLOT:naval_doctrine_folder = yes
+			SLOT:air_doctrine_folder = yes
+			SLOT:electronics_folder = yes
+			SLOT:nuclear_folder = yes
+		}
+		if = {
+			limit = {
+				check_variable = { amount_research_slots > 3 }
+			}
+			set_temp_variable = { target_slot = 4 }
+			SLOT:infantry_folder = yes
+			SLOT:support_folder = yes
+			SLOT:artillery_folder = yes
+			SLOT:tank_techs_folder = yes
+			SLOT:armor_folder = yes
+			SLOT:air_techs_folder = yes
+			#SLOT:air_techs_folder_army = yes
+			#SLOT:air_techs_folder_navy = yes
+			SLOT:naval_folder = yes
+			SLOT:naval_techs_folder = yes
+			SLOT:industry_folder = yes
+			SLOT:raw_materials_folder = yes
+			SLOT:ww1_land_doctrine_folder = yes
+			SLOT:land_doctrine_folder = yes
+			SLOT:naval_doctrine_folder = yes
+			SLOT:air_doctrine_folder = yes
+			SLOT:electronics_folder = yes
+			SLOT:nuclear_folder = yes
+		}
+		if = {
+			limit = {
+				check_variable = { amount_research_slots > 4 }
+			}
+			set_temp_variable = { target_slot = 5 }
+			SLOT:infantry_folder = yes
+			SLOT:support_folder = yes
+			SLOT:artillery_folder = yes
+			SLOT:tank_techs_folder = yes
+			SLOT:armor_folder = yes
+			SLOT:air_techs_folder = yes
+			#SLOT:air_techs_folder_army = yes
+			#SLOT:air_techs_folder_navy = yes
+			SLOT:naval_folder = yes
+			SLOT:naval_techs_folder = yes
+			SLOT:industry_folder = yes
+			SLOT:raw_materials_folder = yes
+			SLOT:ww1_land_doctrine_folder = yes
+			SLOT:land_doctrine_folder = yes
+			SLOT:naval_doctrine_folder = yes
+			SLOT:air_doctrine_folder = yes
+			SLOT:electronics_folder = yes
+			SLOT:nuclear_folder = yes
+		}
+		if = {
+			limit = {
+				check_variable = { amount_research_slots > 5 }
+			}
+			set_temp_variable = { target_slot = 6 }
+			SLOT:infantry_folder = yes
+			SLOT:support_folder = yes
+			SLOT:artillery_folder = yes
+			SLOT:tank_techs_folder = yes
+			SLOT:armor_folder = yes
+			SLOT:air_techs_folder = yes
+			#SLOT:air_techs_folder_army = yes
+			#SLOT:air_techs_folder_navy = yes
+			SLOT:naval_folder = yes
+			SLOT:naval_techs_folder = yes
+			SLOT:industry_folder = yes
+			SLOT:raw_materials_folder = yes
+			SLOT:ww1_land_doctrine_folder = yes
+			SLOT:land_doctrine_folder = yes
+			SLOT:naval_doctrine_folder = yes
+			SLOT:air_doctrine_folder = yes
+			SLOT:electronics_folder = yes
+			SLOT:nuclear_folder = yes
+		}
+		if = {
+			limit = {
+				check_variable = { amount_research_slots > 6 }
+			}
+			set_temp_variable = { target_slot = 7 }
+			SLOT:infantry_folder = yes
+			SLOT:support_folder = yes
+			SLOT:artillery_folder = yes
+			SLOT:tank_techs_folder = yes
+			SLOT:armor_folder = yes
+			SLOT:air_techs_folder = yes
+			#SLOT:air_techs_folder_army = yes
+			#SLOT:air_techs_folder_navy = yes
+			SLOT:naval_folder = yes
+			SLOT:naval_techs_folder = yes
+			SLOT:industry_folder = yes
+			SLOT:raw_materials_folder = yes
+			SLOT:ww1_land_doctrine_folder = yes
+			SLOT:land_doctrine_folder = yes
+			SLOT:naval_doctrine_folder = yes
+			SLOT:air_doctrine_folder = yes
+			SLOT:electronics_folder = yes
+			SLOT:nuclear_folder = yes
+		}
+	}
+
+	option = { }
+
+}

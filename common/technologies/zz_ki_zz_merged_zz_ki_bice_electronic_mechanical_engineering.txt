@@ -171,6 +171,7 @@ technologies = {
 		research_speed_factor = 0.03
 		special_project_speed_factor = 0.045
 		
+		research_speed_per_year = 0.015
 		path = {
 			leads_to_tech = advanced_computing_machine 
 			research_cost_coeff = 1
@@ -354,6 +355,7 @@ technologies = {
 		research_speed_factor = 0.02
 		special_project_speed_factor = 0.03
 		
+		research_speed_per_year = 0.01
 		path = {
 			leads_to_tech = electronic_computing_machine 
 			research_cost_coeff = 1

@@ -1325,3 +1325,25 @@ sp_breakthrough_gain = {
 	category = country
 }
 
+
+research_breakthrough_gain = {
+	color_type = good 
+	value_type = percentage
+	precision = 0
+	category = country
+}
+
+research_starting_days = {
+	color_type = good 
+	value_type = number
+	precision = 0
+	category = country
+	postfix = days
+}
+
+research_speed_per_year = { #for every X years behind current year gain this much research speed, capped at 5 years or 50% speed
+	color_type = good 
+	value_type = percentage
+	precision = 2
+	category = country
+}

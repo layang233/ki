@@ -18,6 +18,14 @@ on_actions = {
 			GER = {
 				zz_ki_bice_law_arrays = yes
 			}
+			# [ki 453] BICE _BI_on_startup.txt:111：研发数组 OOB（科研进度/队列依赖）
+			if = {
+				limit = { NOT = { has_global_flag = ki_bice_research_arrays_loaded } }
+				set_global_flag = ki_bice_research_arrays_loaded
+				GER = {
+					load_oob = zz_ki_bice_research_array_generation
+				}
+			}
 		}
 	}
 	# on_startup does not fire when a save is loaded, so existing saves get the
@@ -33,6 +41,14 @@ on_actions = {
 			}
 			GER = {
 				zz_ki_bice_law_arrays = yes
+			}
+			# [ki 453] BICE _BI_on_startup.txt:111：研发数组 OOB（科研进度/队列依赖）
+			if = {
+				limit = { NOT = { has_global_flag = ki_bice_research_arrays_loaded } }
+				set_global_flag = ki_bice_research_arrays_loaded
+				GER = {
+					load_oob = zz_ki_bice_research_array_generation
+				}
 			}
 		}
 	}

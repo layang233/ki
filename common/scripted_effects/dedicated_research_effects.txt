@@ -765,7 +765,7 @@ BI_get_research_centre_slot_scores = {
 			for_each_loop = {
 				array = BI_research_centre_slot_scores
 				
-				add_to_array = { Root.BI_research_centre_list = v }
+				add_to_array = { BI_research_centre_list = v }
 				add_to_temp_variable = { count = 1 }
 				if = {
 					limit = {
@@ -793,12 +793,12 @@ BI_get_research_centre_slot_scores = {
 			clear_variable = BI_research_centre_slot_score
 		}
 
-		clear_array = Root.BI_research_centre_list
+		clear_array = BI_research_centre_list
 		
 		# target was found
 		if = { limit = { check_variable = { ai_research_best_target_score > 0 } }
 
-			add_to_array = { Root.BI_research_centre_list = ai_research_best_target }
+			add_to_array = { BI_research_centre_list = ai_research_best_target }
 		}
 	}
 	
@@ -842,11 +842,11 @@ BI_get_research_centre_slot_score = {
 			}
 		}
 
-		if = { limit = { is_core_of = ROOT } multiply_variable = { BI_research_centre_slot_score = 4 } }
+		if = { limit = { is_core_of = PREV } multiply_variable = { BI_research_centre_slot_score = 4 } }
 
 		if = { limit = { is_in_home_area = yes } multiply_variable = { BI_research_centre_slot_score = 4 } }
 
-		if = { limit = { is_owned_by = ROOT } multiply_variable = { BI_research_centre_slot_score = 4 } }
+		if = { limit = { is_owned_by = PREV } multiply_variable = { BI_research_centre_slot_score = 4 } }
 
 		if = { limit = { is_border_state = yes } multiply_variable = { BI_research_centre_slot_score = 0.5 } }
 
@@ -862,10 +862,10 @@ BI_get_research_centre_slot_score = {
 }
 
 BI_special_research_centre_slot_scores = {
-	if = { limit = { ROOT = { tag = SOV } OR = { state = 195 state = 845 state = 219 state = 877 } }
+	if = { limit = { PREV = { tag = RUS } OR = { state = 195 state = 219 state = 202 } }
 		multiply_variable = { BI_research_centre_slot_score = 2 }
 	}
-	if = { limit = { state = 841 } multiply_variable = { BI_research_centre_slot_score = 0 } }
+	if = { limit = { state = 64 } multiply_variable = { BI_research_centre_slot_score = 0 } }
 }
 
 research_on_startup = {
@@ -873,7 +873,9 @@ research_on_startup = {
 		limit = {
 			NOT = { has_country_flag = initialized_research }
 		}
+		initialize_research_gfx_country = yes
 		set_country_flag = initialized_research
+		set_research_slots = 2
 		create_starting_research_bonuses = yes
 		create_researchable_array = yes
 		for_each_loop = {
@@ -964,19 +966,14 @@ research_on_startup = {
 				}
 			}
 			set_variable = { PREV.research_slot_selected = THIS }
-
-			set_variable = { 
-				PREV.research_slot_selected_speed = { 
-					value = PREV.modifier@research_speed_factor 
-					add = research_slot_speed@PREV
-					add = 1 
-				} 
-			}	
 		}
 		set_variable = {
 			ahead_of_time_penalty = {
 				value = 5
-				add = ROOT.modifier@ahead_of_time_penalty
+				multiply = {
+					value = modifier@ahead_of_time_penalty
+					add = 1
+				}
 				clamp = { min = 0.001 max = 999999 }
 			}
 		}
@@ -988,9 +985,10 @@ research_on_startup = {
 		}
 		var:research_slot_selected = {
 			set_variable = { 
-				ROOT.research_slot_selected_speed = { 
-					value = modifier@research_speed_factor 
-					add = research_slot_speed@ROOT
+				PREV.research_slot_selected_speed = { 
+					value = PREV.modifier@research_speed_factor 
+					add = research_slot_speed@PREV
+					add = research_slot_lost_speed@PREV
 					add = 1 
 				} 
 			}
@@ -1152,11 +1150,13 @@ register_research_bonus = {
 }
 
 remove_completed_research_bonuses = {
-    # Remove this technology from all research bonuses.
+    clear_temp_array = research_bonuses_to_delete
+
     for_each_loop = {
         array = research_bonuses
         value = b
 
+        # Remove the completed technology from eligible technologies.
         if = {
             limit = {
                 is_in_array = { research_bonus_technologies@var:b = tech }
@@ -1164,11 +1164,48 @@ remove_completed_research_bonuses = {
 
             remove_from_array = { research_bonus_technologies@var:b = tech }
         }
+
+        # Remove the completed technology from active bonus users.
+        if = {
+            limit = {
+                is_in_array = { research_bonus_active_technologies@var:b = tech }
+            }
+
+            remove_from_array = { research_bonus_active_technologies@var:b = tech }
+        }
+
+        # Mark exhausted and unused bonuses for deletion.
+        if = {
+            limit = {
+                check_variable = {
+                    var = research_bonus_uses@var:b
+                    value = 0
+                    compare = less_than_or_equals
+                }
+
+                check_variable = { research_bonus_active_technologies@var:b^num = 0 }
+            }
+
+            add_to_temp_array = { research_bonuses_to_delete = b }
+        }
     }
 
-    # Clear both cached bonuses for the completed technology.
+    # Clear all bonus references belonging to the completed technology.
     clear_variable = research_best_speed_bonus@var:tech
     clear_variable = research_best_aot_bonus@var:tech
+    clear_variable = research_locked_speed_bonus@var:tech
+    clear_variable = research_locked_aot_bonus@var:tech
+    clear_variable = research_bonus_locked@var:tech
+
+    # Delete bonuses outside the original loop.
+    for_each_loop = {
+        array = research_bonuses_to_delete
+        value = b
+
+        delete_research_bonus = yes
+    }
+
+    clear_temp_array = research_bonuses_to_delete
 }
 
 create_researchable_array = {
@@ -1210,19 +1247,21 @@ on_research_completed = {
 
 	if = {
 		limit = {
-			is_in_array = { check_research_daily = v }
+			is_in_array = { check_research_daily = tech }
 		}
-		remove_from_array = { check_research_daily = v }
+		remove_from_array = { check_research_daily = tech }
 	}
 }
 
 update_research_restriction = {
-	add_to_variable = { check_research_next_id = 20 }
-	
 	set_temp_variable = { start = check_research_next_id }
-	set_temp_variable = { end = start }
-	add_to_temp_variable = { end = 20 }
-	clamp_temp_variable = { var = end max = researchable_technologies^num }
+	add_to_variable = { check_research_next_id = 20 }
+	set_temp_variable = { 
+		end = {
+			value = check_research_next_id
+			clamp = { min = 0 max = researchable_technologies^num }
+		}
+	}
 	for_loop_effect = {
 		start = start
 		end = end
@@ -1288,12 +1327,13 @@ update_best_research_bonus = {
             }
 
             if = {
-                limit = {
-                    check_variable = { research_bonus_aot@var:candidate > best_aot }
-                }
-                set_temp_variable = { best_aot = research_bonus_aot@var:candidate }
-                set_variable = { research_best_aot_bonus@var:v = candidate }
-            }
+				limit = {
+					check_variable = { global.tech_date@var:v > global.year_and_ratio }
+					check_variable = { research_bonus_aot@var:candidate > best_aot }
+				}
+				set_temp_variable = { best_aot = research_bonus_aot@var:candidate }
+				set_variable = { research_best_aot_bonus@var:v = candidate }
+			}
         }
     }
 }
@@ -1317,13 +1357,23 @@ update_mio_research_availability = {
 
 ui_select_technology_click = {
 	var:research_slot_selected = {
-		add_to_array = { research_queue@ROOT = v }
+		if = {
+			limit = {
+				NOT = { is_in_array = { research_queue@ROOT = v } }
+			}
+			add_to_array = { research_queue@ROOT = v }
+		}
 	}
 	ui_select_technology = yes
 }
 ui_select_technology_shift_click = {
 	var:research_slot_selected = {
-		add_to_array = { array = research_queue@ROOT value = v index = 0 }
+		if = {
+			limit = {
+				NOT = { is_in_array = { research_queue@ROOT = v } }
+			}
+			add_to_array = { array = research_queue@ROOT value = v index = 0 }
+		}
 	}
 	ui_select_technology = yes
 }
@@ -1348,6 +1398,8 @@ ui_select_technology = {
 				}
 				
 				var:research_linked_slot@var:v = {
+					unlock_unused_research_bonus = yes
+					
 					set_variable = { ROOT.research_saved_progress@var:current_research@ROOT = current_research_progress@ROOT }
 					clear_variable = ROOT.research_linked_slot@var:current_research@ROOT
 					set_temp_variable = { folder = ROOT.research_folder@var:current_research@ROOT }
@@ -1385,7 +1437,12 @@ ui_select_technology = {
 
 ui_select_technology_MIO_click = {
 	var:research_slot_selected = {
-		add_to_array = { research_queue@ROOT = v }
+		if = {
+			limit = {
+				NOT = { is_in_array = { research_queue@ROOT = v } }
+			}
+			add_to_array = { research_queue@ROOT = v }
+		}
 	}
 	if = {
 		limit = {
@@ -1400,7 +1457,12 @@ ui_select_technology_MIO_click = {
 }
 ui_select_technology_MIO_shift_click = {
 	var:research_slot_selected = {
-		add_to_array = { array = research_queue@ROOT value = v index = 0 }
+		if = {
+			limit = {
+				NOT = { is_in_array = { research_queue@ROOT = v } }
+			}
+			add_to_array = { array = research_queue@ROOT value = v index = 0 }
+		}
 	}
 	if = {
 		limit = {
@@ -1633,7 +1695,12 @@ update_technology_sharing_bonus = {
 						}
 					}
 				}
-				add_to_variable = { license_bonus@var:tech = 0.1 }
+				add_to_variable = { 
+					license_bonus@var:tech = {
+						value = 0.1
+						add = ROOT.modifier@license_research_speed_factor
+					}
+				}
 			}
 		}
 	}
@@ -1654,6 +1721,19 @@ update_technology_research_speed_modifiers = {
 		
 		set_temp_variable = { tech = current_research@ROOT }
 		
+		# Folder Specific Speed
+		set_temp_variable = { speed_folder = ROOT.research_folder@var:tech }
+		set_temp_variable = { folder_speed = 0 }
+		if = {
+			limit = {
+				check_variable = { research_slot_folder_speed@ROOT^num > 0 }
+				has_variable = global.research_folder_index@var:speed_folder
+			}
+
+			set_temp_variable = { folder_index = global.research_folder_index@var:speed_folder }
+			set_temp_variable = { folder_speed = research_slot_folder_speed@ROOT^folder_index }
+		}
+		
 		# Research Modifier, Sharing & License
 		set_variable = { 
 			current_research_speed_factor@ROOT = {
@@ -1662,6 +1742,14 @@ update_technology_research_speed_modifiers = {
 				add = ROOT.license_bonus@var:tech
 				add = ROOT.tech_xp_bonus@var:tech
 				add = research_slot_speed@ROOT
+				add = folder_speed
+				add = { #research speed for outdated
+					value = global.year_and_ratio
+					subtract = global.tech_date@var:tech
+					clamp = { min = 0 max = 5 }
+					multiply = ROOT.modifier@research_speed_per_year
+					clamp = { min = 0 max = 0.5 }
+				}
 			}
 		}
 		
@@ -1707,7 +1795,10 @@ update_technology_research = {
 	set_variable = {
 		ahead_of_time_penalty = {
 			value = 5
-			add = ROOT.modifier@ahead_of_time_penalty
+			multiply = {
+				value = ROOT.modifier@ahead_of_time_penalty
+				add = 1
+			}
 			clamp = { min = 0.001 max = 999999 }
 		}
 	}
@@ -1722,10 +1813,16 @@ update_technology_research = {
 			ROOT.research_slot_selected_speed = { 
 				value = ROOT.modifier@research_speed_factor 
 				add = research_slot_speed@ROOT
+				add = research_slot_lost_speed@ROOT
 				add = 1 
 			} 
 		}
 	}
+	clear_variable = tech_sp_gain@specialization_electronics
+	clear_variable = tech_sp_gain@specialization_naval
+	clear_variable = tech_sp_gain@specialization_air
+	clear_variable = tech_sp_gain@specialization_land
+	clear_variable = tech_sp_gain@specialization_nuclear
 	for_each_scope_loop = {
 		array = research_slots
 		break = none
@@ -1743,15 +1840,26 @@ update_technology_research = {
 					has_variable = global.tech_specialization@var:tech
 				}
 				set_temp_variable = { sp = global.tech_specialization@var:tech }
+				set_temp_variable = {
+					sp_gain = {
+						value = 0.0007
+						multiply = {
+							value = ROOT.modifier@research_breakthrough_gain
+							add = 1
+						}
+					}
+				}
+				add_to_variable = { ROOT.tech_sp_gain@var:sp = sp_gain }
 				ROOT = {
 					meta_effect = {
 						text = {
 							add_breakthrough_progress = {
 								specialization = [X]
-								value = 0.0007
+								value = [Y]
 							}
 						}
 						X = "[?sp.GetTokenKey]"
+						Y = "[?sp_gain]"
 					}
 				}
 			}
@@ -1760,7 +1868,7 @@ update_technology_research = {
 				current_research_progress@ROOT = {
 					value = current_research_speed@ROOT
 					add = current_research_speed_factor@ROOT
-					clamp = { min = 0 max = 99999 }
+					clamp = { min = 0.01 max = 99999 }
 					divide = { 
 						value = global.tech_date@var:current_research@ROOT
 						subtract = global.year_and_ratio
@@ -1812,8 +1920,7 @@ update_technology_research = {
 					set_temp_variable = { 
 						mio_funds = {
 							value = global.tech_cost@var:current_research@ROOT
-							divide = 90
-							multiply = 450
+							multiply = 5
 						}
 					}
 					
@@ -1866,6 +1973,7 @@ update_technology_research = {
 				clear_variable = ROOT.research_locked_aot_bonus@var:tech
 				clear_variable = ROOT.research_MIO_locked@var:tech 
 				clear_variable = current_research@ROOT
+				clear_variable = current_research_icon@ROOT
 				clear_variable = current_research_speed@ROOT
 				clear_variable = current_research_speed_factor@ROOT
 				clear_variable = current_research_progress@ROOT
@@ -1908,6 +2016,7 @@ update_technology_research = {
 		}
 		else = { # build up progress
 			add_to_variable = { research_days_saved@ROOT = 1 }
+			clamp_variable = { var = research_days_saved@ROOT max = 30 }
 			set_temp_variable = { research_alert = 1 }
 		}
 	}
@@ -2008,6 +2117,8 @@ add_tech_from_queue_to_slot = {
 		set_temp_variable = { break_queue = 1 }
 		set_temp_variable = { folder = ROOT.research_folder@var:v }
 
+		set_current_research_icon = yes
+
 		set_variable = { current_research@ROOT = v }
 		set_variable = { current_research_speed@ROOT = 1 }
 		if = {
@@ -2041,6 +2152,35 @@ add_tech_from_queue_to_slot = {
 		update_technology_research_speed_modifiers = yes
 		if = {
 			limit = {
+				ROOT = { check_variable = { ROOT.modifier@research_starting_days > 0 } }
+				NOT = { has_variable = ROOT.research_saved_progress@var:v }
+			}
+
+			add_to_variable = {
+				current_research_progress@ROOT = {
+					value = current_research_speed@ROOT
+					add = current_research_speed_factor@ROOT
+					clamp = { min = 0.01 max = 99999 }
+					divide = {
+						value = global.tech_date@var:current_research@ROOT
+						subtract = global.year_and_ratio
+						subtract = current_research_aot@ROOT
+						clamp = { min = 0 max = 100 }
+						multiply = ROOT.ahead_of_time_penalty
+						add = 1
+					}
+					multiply = ROOT.modifier@research_starting_days
+				}
+			}
+			
+			clamp_variable = {
+				var = current_research_progress@ROOT
+				min = 0
+				max = global.tech_cost@var:current_research@ROOT
+			}
+		}
+		if = {
+			limit = {
 				check_variable = { research_saved_days  > 0 }
 				NOT = { has_variable = ROOT.research_saved_progress@var:v }
 			}
@@ -2049,7 +2189,7 @@ add_tech_from_queue_to_slot = {
 				research_effective_speed = {
 					value = current_research_speed@ROOT
 					add = current_research_speed_factor@ROOT
-					clamp = { min = 0 max = 99999 }
+					clamp = { min = 0.01 max = 99999 }
 				}
 			}
 
@@ -2125,30 +2265,36 @@ lock_research_bonus = {
             NOT = { has_variable = research_bonus_locked@var:v }
         }
 
+        set_temp_variable = { locked_tech = v }
         set_temp_variable = { speed_bonus_id = 0 }
         set_temp_variable = { aot_bonus_id = 0 }
 
         if = {
             limit = {
-                has_variable = research_best_speed_bonus@var:v
+                has_variable = research_best_speed_bonus@var:locked_tech
             }
-            set_temp_variable = { speed_bonus_id = research_best_speed_bonus@var:v }
-            set_variable = { research_locked_speed_bonus@var:v = speed_bonus_id }
+            set_temp_variable = { speed_bonus_id = research_best_speed_bonus@var:locked_tech }
+            set_variable = { research_locked_speed_bonus@var:locked_tech = speed_bonus_id }
         }
 
         if = {
             limit = {
-                has_variable = research_best_aot_bonus@var:v
+                has_variable = research_best_aot_bonus@var:locked_tech
+                check_variable = { global.tech_date@var:locked_tech > global.year_and_ratio }
             }
-            set_temp_variable = { aot_bonus_id = research_best_aot_bonus@var:v }
-            set_variable = { research_locked_aot_bonus@var:v = aot_bonus_id }
+            set_temp_variable = { aot_bonus_id = research_best_aot_bonus@var:locked_tech }
+            set_variable = { research_locked_aot_bonus@var:locked_tech = aot_bonus_id }
         }
 
-        set_variable = { research_bonus_locked@var:v = 1 }
+        set_variable = { research_bonus_locked@var:locked_tech = 1 }
 
         if = {
             limit = {
                 check_variable = { speed_bonus_id > 0 }
+            }
+
+            add_to_array = {
+                research_bonus_active_technologies@var:speed_bonus_id = locked_tech
             }
 
             subtract_from_variable = { research_bonus_uses@var:speed_bonus_id = 1 }
@@ -2163,11 +2309,17 @@ lock_research_bonus = {
                 NOT = { check_variable = { aot_bonus_id = speed_bonus_id } }
             }
 
+            add_to_array = {
+                research_bonus_active_technologies@var:aot_bonus_id = locked_tech
+            }
+
             subtract_from_variable = { research_bonus_uses@var:aot_bonus_id = 1 }
 
             set_temp_variable = { consumed_bonus = aot_bonus_id }
             refresh_consumed_research_bonus = yes
         }
+
+        set_temp_variable = { v = locked_tech }
     }
 }
 
@@ -2278,8 +2430,9 @@ ui_select_research_slot = {
 
 	set_variable = { 
 		ROOT.research_slot_selected_speed = { 
-			value = modifier@research_speed_factor 
+			value = ROOT.modifier@research_speed_factor 
 			add = research_slot_speed@ROOT
+			add = research_slot_lost_speed@ROOT
 			add = 1 
 		} 
 	}	
@@ -2359,6 +2512,20 @@ ui_display_research_speed = {
 			}
 			custom_effect_tooltip = TECH_SLOT_RESEARCH_SPEED_SPECIFIC
 		}
+
+		if = {
+			limit = {
+				set_temp_variable = { speed_folder = ROOT.research_folder@var:tech }
+				has_variable = global.research_folder_index@var:speed_folder
+
+				set_temp_variable = { folder_index = global.research_folder_index@var:speed_folder }
+				check_variable = { research_slot_folder_speed@ROOT^num > folder_index }
+
+				set_temp_variable = { folder_speed = research_slot_folder_speed@ROOT^folder_index }
+				NOT = { check_variable = { folder_speed = 0 } }
+			}
+			custom_effect_tooltip = TECH_SLOT_RESEARCH_SPEED_FOLDER
+		}
 		if = {
 			limit = {
 				NOT = { check_variable = { research_slot_lost_speed@ROOT = 0 } }
@@ -2413,5 +2580,149 @@ ui_display_research_speed = {
 			}
 			custom_effect_tooltip = TECH_SLOT_RESEARCH_SPEED_MODIFIER
 		}
+		if = {
+			limit = {
+				check_variable = { ROOT.modifier@research_speed_per_year > 0 }
+				check_variable = { global.year_and_ratio > global.tech_date@var:tech }
+			}
+
+			set_temp_variable = {
+				research_year_bonus = {
+					value = global.year_and_ratio
+					subtract = global.tech_date@var:tech
+					clamp = { min = 0 max = 5 }
+					multiply = ROOT.modifier@research_speed_per_year
+					clamp = { min = 0 max = 0.5 }
+				}
+			}
+			set_temp_variable = {
+				max_bonus = {
+					value = 5
+					multiply = ROOT.modifier@research_speed_per_year
+					clamp = { min = 0 max = 0.5 }
+				}
+			}
+			custom_effect_tooltip = TECH_SLOT_RESEARCH_SPEED_YEAR
+		}
 	}
+}
+
+
+set_current_research_icon = {
+	set_variable = { current_research_icon@ROOT = v }
+	set_temp_variable = { gfx_country_index = ROOT.research_gfx_country_index }
+
+	if = {
+		limit = {
+			check_variable = { gfx_country_index > 0 }
+			check_variable = { global.custom_gfx@var:v^num > gfx_country_index }
+			NOT = {
+				check_variable = { global.custom_gfx@var:v^gfx_country_index = 0 }
+			}
+		}
+
+		set_variable = { current_research_icon@ROOT = global.custom_gfx@var:v^gfx_country_index }
+	}
+}
+
+
+unlock_unused_research_bonus = {
+	# THIS = research slot state
+	# ROOT = country
+
+	if = {
+		limit = {
+			has_variable = current_research@ROOT
+			NOT = {
+				has_variable = ROOT.research_locked_speed_bonus@var:current_research@ROOT
+			}
+			NOT = {
+				has_variable = ROOT.research_locked_aot_bonus@var:current_research@ROOT
+			}
+		}
+
+		clear_variable = ROOT.research_bonus_locked@var:current_research@ROOT
+	}
+}
+
+
+delete_research_bonus = {
+    # Requires b = bonus ID.
+
+    remove_from_array = { research_bonuses = b }
+
+    clear_variable = research_bonus_name@var:b
+    clear_variable = research_bonus_amount@var:b
+    clear_variable = research_bonus_uses@var:b
+    clear_variable = research_bonus_aot@var:b
+
+    clear_array = research_bonus_categories@var:b
+    clear_array = research_bonus_technologies@var:b
+    clear_array = research_bonus_active_technologies@var:b
+}
+
+
+add_research_slot_progress_percent = {
+	# set this before the effect and inside research slot state: 
+	# set_temp_variable = { add_research_progress_percent = 0.25 }
+	custom_override_tooltip = {
+		tooltip = add_research_slot_progress_percent
+		if = {
+			limit = { has_variable = current_research@ROOT }
+
+			add_to_variable = { 
+				current_research_progress@ROOT = {
+					value = global.tech_cost@var:current_research@ROOT
+					multiply = add_research_progress_percent
+					divide = 100
+				}
+			}
+
+			clamp_variable = {
+				var = current_research_progress@ROOT
+				min = 0
+				max = global.tech_cost@var:current_research@ROOT
+			}
+
+			set_variable = {
+				ROOT.research_progress@var:current_research@ROOT = {
+					value = current_research_progress@ROOT
+					divide = global.tech_cost@var:current_research@ROOT
+					multiply = 100
+				}
+			}
+		}
+	}
+}
+
+
+add_research_slot_folder_speed = {
+    # THIS = research slot state
+    # ROOT = country
+    # folder = folder token
+    # speed = modifier amount
+
+    if = {
+        limit = {
+            has_variable = global.research_folder_index@var:folder
+        }
+
+        set_temp_variable = { folder_index = global.research_folder_index@var:folder }
+
+        if = {
+            limit = {
+                check_variable = { research_slot_folder_speed@ROOT^num < 18 }
+            }
+
+            resize_array = {
+                array = research_slot_folder_speed@ROOT
+                size = 18
+                value = 0
+            }
+        }
+
+        add_to_variable = { research_slot_folder_speed@ROOT^folder_index = speed }
+
+        update_technology_research_speed_modifiers = yes
+    }
 }

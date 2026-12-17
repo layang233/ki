@@ -1,0 +1,15 @@
+spriteTypes = {
+	spriteType = {
+		name = "GFX_research_old_icon"
+		textureFile = "gfx/interface/research_old_icon.dds"
+	}
+	spriteType = {
+		name = "GFX_research_line_lost_bg"
+		texturefile = "gfx/interface/research_line_lost_bg.dds"
+	}
+	spriteType = {
+		name = "GFX_research_old_texticon"
+		texturefile = "gfx/texticons/research_old_texticon.dds"
+		legacy_lazy_load = no
+	}
+}

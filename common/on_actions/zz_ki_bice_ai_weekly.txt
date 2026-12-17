@@ -5,9 +5,19 @@
 on_actions = {
 	on_weekly = {
 		effect = {
+			# BICE _BI_on_actions.txt:529 (player branch): refresh research speed
+			# modifiers, including the -0.75 lost-state penalty.
+			if = {
+				limit = { is_ai = no }
+				update_technology_research_speed_modifiers_weekly = yes
+				# [ki 453] BICE _BI_on_actions.txt:527：玩家周更科技分享组加成
+				update_technology_sharing_group = yes
+			}
 			if = {
 				limit = { is_ai = yes }
 				ai_update_check = yes
+				update_research_centre_construction = yes
+				update_research_centre_placement = yes
 				if = {
 					limit = {
 						NOT = { has_country_flag = ai_is_useless_country }

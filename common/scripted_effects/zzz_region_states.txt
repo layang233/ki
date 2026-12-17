@@ -2279,7 +2279,7 @@ create_country_state_group_flags = {
 			name = none
 		}
 		
-		add_to_array = { SOV.soviet_evac_site = THIS }
+		add_to_array = { RUS.soviet_evac_site = THIS }
 	}
 	
 	every_collection_element = {

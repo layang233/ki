@@ -1,0 +1,10 @@
+# BICE on_monthly COUNTRY EFFECTS (_BI_on_actions.txt:1184):
+# recompute research-centre candidate scores for the current country.
+# HOI4 runs on_monthly once per country (ROOT = that country).
+on_actions = {
+	on_monthly = {
+		effect = {
+			BI_get_research_centre_slot_scores = yes
+		}
+	}
+}

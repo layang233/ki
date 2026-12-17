@@ -32,3 +32,54 @@ defined_text = {
 		localization_key = threshold07905
 	}
 }
+
+defined_text = {
+    name = GetResearchSlotBG
+
+    text = {
+        trigger = {
+			has_variable = current_research@ROOT
+        }
+        localization_key = GFX_research_line_active_bg
+    }
+    text = {
+        localization_key = GFX_research_line_inactive_bg
+    }
+}
+
+defined_text = {
+    name = GetResearchSlotName
+
+    text = {
+        trigger = {
+			state = 273
+        }
+        localization_key = "1. Research Slot"
+    }
+    text = {
+        trigger = {
+			state = 514
+        }
+        localization_key = "2. Research Slot"
+    }
+    text = {
+        localization_key = "Research Slot: [This.GetName]"
+    }
+}
+
+defined_text = {
+	name = GetQueuedResearchIcon
+	text = {
+		trigger = {
+			check_variable = { research_gfx_country_index > 0 }
+			check_variable = { global.custom_gfx@var:v^num > research_gfx_country_index }
+			NOT = {
+				check_variable = { global.custom_gfx@var:v^research_gfx_country_index = 0 }
+			}
+		}
+		localization_key = "GFX_[?global.custom_gfx@var:v^research_gfx_country_index.GetTokenKey]_medium"
+	}
+	text = {
+		localization_key = "GFX_[?v.GetTokenKey]_medium"
+	}
+}
