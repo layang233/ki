@@ -1,0 +1,2 @@
+# Overrides KR 01 Air Spirits.txt: BICE uses hidden_ideas + BI_officer_window_land.
+ideas = {}
