@@ -1709,7 +1709,7 @@ guiTypes = {
 			name = "num_factories"
 			position = { x = 163 y = 50 }
 			font = "hoi_18mbs"
-			text = "[?cost]"
+			text = "[?global.intel_upgrade_cost@var:v]"
 			maxWidth = 40
 			maxHeight = 20
 			#format = center

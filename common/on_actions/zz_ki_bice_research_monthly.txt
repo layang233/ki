@@ -4,7 +4,21 @@
 on_actions = {
 	on_monthly = {
 		effect = {
+			# [ki 457] BICE _BI_on_actions.txt:1164-1170：每月把建局国家收进 global.agency_countries
+			if = {
+				limit = {
+					has_intelligence_agency = yes
+					NOT = { is_in_array = { global.agency_countries = THIS } }
+				}
+				add_to_array = { global.agency_countries = THIS }
+			}
 			BI_get_research_centre_slot_scores = yes
+			# [ki 462] BICE _BI_on_actions.txt:1194-1224：AI 月度更新；ai_update_30 内对 AI 有机构国家
+			# 调用 update_intel_networks 与 update_operation_ai（BICE __ai_UPDATE_scripted_effects.txt:304-311）
+			if = {
+				limit = { is_ai = yes }
+				ai_update_30 = yes
+			}
 		}
 	}
 }

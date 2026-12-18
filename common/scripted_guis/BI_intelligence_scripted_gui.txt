@@ -49,8 +49,8 @@ scripted_gui = {
 			}
 			upgrade_button = {
 				image = "[GetAgencyUpgradeButton]"
-				x = upgrade_x
-				y = upgrade_y
+				x = global.intel_upgrade_x@var:v
+				y = global.intel_upgrade_y@var:v
 			}
 			continuous_glow = {
 				x = continuous_glow_x
@@ -92,7 +92,7 @@ scripted_gui = {
 			}
 			
 			branch = {
-				image = GFX_[?upgrade_overview_branch^i.GetTokenKey]
+				image = GFX_[?branch.GetTokenKey]
 			}
 			
 			progressbar_content = {
@@ -102,7 +102,6 @@ scripted_gui = {
 		
 		effects = { 
 			close_button_click = {
-				log = "[KI-SPY] BI_intelligence_scripted_gui.txt|BI_agency_tab|close_button_click"
 				clr_country_flag = ui_show_agency
 				for_each_loop = {
 					array = global.agency_upgrades
@@ -114,13 +113,11 @@ scripted_gui = {
 				clear_array = upgrade_overview_branch
 				add_to_variable = { ui_agency = 1 }
 			}
-			upgrade_button_click = {
-				log = "[KI-SPY] BI_intelligence_scripted_gui.txt|BI_agency_tab|upgrade_button_click"	
+			upgrade_button_click = {	
 				start_agency_upgrade = yes
 				add_to_variable = { ui_agency = 1 }
 			}
 			cancel_upgrade_click = {
-				log = "[KI-SPY] BI_intelligence_scripted_gui.txt|BI_agency_tab|cancel_upgrade_click"
 				subtract_from_variable = { agency_upgrade_cost = agency_cost@var:v }
 				remove_from_array = { current_upgrade_array = v }
 				clear_variable = agency_progress@var:v
@@ -130,7 +127,6 @@ scripted_gui = {
 				add_to_variable = { ui_agency = 1 }
 			}
 			abort_upgrade_click = {
-				log = "[KI-SPY] BI_intelligence_scripted_gui.txt|BI_agency_tab|abort_upgrade_click"
 				subtract_from_variable = { agency_upgrade_cost = agency_cost@var:v }
 				remove_from_array = { current_upgrade_array = v }
 				clear_variable = agency_progress@var:v
@@ -141,7 +137,6 @@ scripted_gui = {
 			}
 			
 			upgrade_queue_click = {
-				log = "[KI-SPY] BI_intelligence_scripted_gui.txt|BI_agency_tab|upgrade_queue_click"
 				set_country_flag = ui_show_upgrade_queue
 				add_to_variable = { ui_agency = 1 }
 			}
@@ -149,39 +144,46 @@ scripted_gui = {
 		
 		triggers = {
 			upgrade_queue_click_enabled = {
-				ai_agency_upgrade_type_score = yes
+				if = {
+					limit = { is_debug = yes }
+					ai_agency_upgrade_type_score = yes
+				}
 			}
 			ai_score_visible = {
 				is_debug = yes
+
+				NOT = { is_in_array = { current_upgrade_array = v } }
+
+				meta_trigger = {
+					text = {
+						NOT = { has_done_agency_upgrade = [V] }
+						[V] = yes
+					}
+					V = "[?v.GetTokenKey]"
+				}
+
+				ai_agency_upgrade_score = yes
 				check_variable = { ai_score > 0 }
 			}
+			branch_click_enabled = {
+				set_temp_variable = { branch = global.intel_upgrade_branch@var:v }
+			}
 			continuous_glow_visible = {
-				set_temp_variable = { ai_score = 0 }
-				set_temp_variable = { ai_type = 0 }
 				if = {
 					limit = {
-						meta_trigger = {
-							text = {
-								NOT = { has_done_agency_upgrade = [V] }
-								[V] = yes 
+						NOT = {
+							meta_trigger = {
+								text = {
+									has_done_agency_upgrade = [V]
+								}
+								V = "[?v.GetTokenKey]"
 							}
-							V = "[?v.GetTokenKey]"
 						}
-						
-						if = {
-							limit = {
-								check_variable = { ai_score > 0 }
-							}
-							add_to_temp_variable = { ai_score = ai_type_weight@var:ai_type }
-						}
-						
-						set_temp_variable = { cost_weight = cost }
-						multiply_temp_variable = { cost_weight = 0.5 }
-						
-						set_temp_variable = { score_cost_mult = 1 }
-						subtract_from_temp_variable = { score_cost_mult = cost_weight }
-						divide_temp_variable = { ai_score = cost_weight }
 					}
+					set_temp_variable = { can_be_selected = 1 }
+				}
+				else = {
+					set_temp_variable = { can_be_selected = 0 }
 				}
 				is_in_array = { current_upgrade_array = v }
 			}
@@ -189,456 +191,38 @@ scripted_gui = {
 				is_in_array = { current_upgrade_array = v }
 			}
 			level_visible = {
-				check_variable = { level > 1 }
-				NOT = {
-					meta_trigger = {
-						text = {
-							has_done_agency_upgrade = [V]
-						}
-						V = "[?v.GetTokenKey]"
-					}
-				}
+				check_variable = { global.intel_upgrade_level@var:v > 1 }
+				
+				check_variable = { can_be_selected = 1 }
 			}
 			level_progress_visible = {
-				check_variable = { level > 1 }
+				check_variable = { global.intel_upgrade_level@var:v > 1 }
 				meta_trigger = {
 					text = {
 						has_country_flag = [X]
 					}
 					X = "[?v.GetTokenKey]"
 				}
-				NOT = {
-					meta_trigger = {
-						text = {
-							has_done_agency_upgrade = [V]
-						}
-						V = "[?v.GetTokenKey]"
-					}
-				}
+				check_variable = { can_be_selected = 1 }
 			}
 			upgrade_icon_frame_visible = {
-				check_variable = { is_major_upgrade = 1 }
+				check_variable = { global.intel_upgrade_major@var:v = 1 }
 			}
 			upgrade_icon_visible = {
-				check_variable = { is_major_upgrade = 1 }
+				check_variable = { global.intel_upgrade_major@var:v = 1 }
 			}
 			
 			cost_background_visible = {
-				NOT = {
-					meta_trigger = {
-						text = {
-							has_done_agency_upgrade = [V]
-						}
-						V = "[?v.GetTokenKey]"
-					}
-				}
+				check_variable = { can_be_selected = 1 }
 			}
 			civilian_factory_icon_visible = {
-				NOT = {
-					meta_trigger = {
-						text = {
-							has_done_agency_upgrade = [V]
-						}
-						V = "[?v.GetTokenKey]"
-					}
-				}
+				check_variable = { can_be_selected = 1 }
 			}
 			num_factories_visible = {
-				NOT = {
-					meta_trigger = {
-						text = {
-							has_done_agency_upgrade = [V]
-						}
-						V = "[?v.GetTokenKey]"
-					}
-				}
+				check_variable = { can_be_selected = 1 }
 			}
 			upgrade_button_click_enabled = {
 				set_temp_variable = { is_major_upgrade = 0 }
-				ui_agency_position = yes
-				
-				if = {
-					limit = { check_variable = { v = token:upgrade_agency_second_upgrade } }
-					set_temp_variable = { upgrade_x = -100 }
-					set_temp_variable = { upgrade_y = y0 }
-					#set_temp_variable = { is_major_upgrade = 1 }
-				}
-				else_if = {
-					limit = { check_variable = { v = token:upgrade_agency_third_upgrade } }
-					set_temp_variable = { upgrade_x = -100 }
-					set_temp_variable = { upgrade_y = y1 }
-					#set_temp_variable = { is_major_upgrade = 1 }
-				}
-			#### ARMY BRANCH DEPARTMENT ####
-				else_if = {
-					limit = { check_variable = { v = token:upgrade_army_department } }
-					set_temp_variable = { upgrade_x = x3 }
-					set_temp_variable = { upgrade_y = 0 }
-					set_temp_variable = { is_major_upgrade = 1 }
-				}
-				else_if = {
-					limit = { check_variable = { v = token:upgrade_army_no_token_use } }
-					set_temp_variable = { upgrade_x = x2 }
-					set_temp_variable = { upgrade_y = y1 }
-				}
-				else_if = {
-					limit = { check_variable = { v = token:upgrade_army_stackable } }
-					set_temp_variable = { upgrade_x = x4 }
-					set_temp_variable = { upgrade_y = y1 }
-				}
-				else_if = {
-					limit = { check_variable = { v = token:upgrade_army_enemy_intel_reduction } }
-					set_temp_variable = { upgrade_x = x3 }
-					set_temp_variable = { upgrade_y = y2 }
-				}
-				else_if = {
-					limit = { check_variable = { v = token:upgrade_army_defense_sweep } }
-					set_temp_variable = { upgrade_x = x2 }
-					set_temp_variable = { upgrade_y = y3 }
-				}
-				else_if = {
-					limit = { check_variable = { v = token:upgrade_army_enemy_counter_intel } }
-					set_temp_variable = { upgrade_x = x4 }
-					set_temp_variable = { upgrade_y = y3 }
-				}
-				
-			#### NAVY BRANCH DEPARTMENT ####
-				if = {
-					limit = { check_variable = { v = token:upgrade_naval_department } }
-					set_temp_variable = { upgrade_x = x8 }
-					set_temp_variable = { upgrade_y = 0 }
-					set_temp_variable = { is_major_upgrade = 1 }
-					set_temp_variable = { levels = 3 }
-				}
-				else_if = {
-					limit = { check_variable = { v = token:upgrade_navy_no_token_use } }
-					set_temp_variable = { upgrade_x = x7 }
-					set_temp_variable = { upgrade_y = y1 }
-					set_temp_variable = { levels = 3 }
-				}
-				else_if = {
-					limit = { check_variable = { v = token:upgrade_navy_stackable } }
-					set_temp_variable = { upgrade_x = x9 }
-					set_temp_variable = { upgrade_y = y1 }
-					set_temp_variable = { levels = 3 }
-				}
-				else_if = {
-					limit = { check_variable = { v = token:upgrade_navy_enemy_intel_reduction } }
-					set_temp_variable = { upgrade_x = x8 }
-					set_temp_variable = { upgrade_y = y2 }
-				}
-				else_if = {
-					limit = { check_variable = { v = token:upgrade_navy_defense_sweep } }
-					set_temp_variable = { upgrade_x = x7 }
-					set_temp_variable = { upgrade_y = y3 }
-				}
-				else_if = {
-					limit = { check_variable = { v = token:upgrade_navy_enemy_counter_intel } }
-					set_temp_variable = { upgrade_x = x9 }
-					set_temp_variable = { upgrade_y = y3 }
-				}
-				
-			#### AIR BRANCH DEPARTMENT ####
-				if = {
-					limit = { check_variable = { v = token:upgrade_airforce_department } }
-					set_temp_variable = { upgrade_x = x13 }
-					set_temp_variable = { upgrade_y = 0 }
-					set_temp_variable = { is_major_upgrade = 1 }
-					set_temp_variable = { levels = 3 }
-				}
-				else_if = {
-					limit = { check_variable = { v = token:upgrade_air_no_token_use } }
-					set_temp_variable = { upgrade_x = x12 }
-					set_temp_variable = { upgrade_y = y1 }
-					set_temp_variable = { levels = 3 }
-				}
-				else_if = {
-					limit = { check_variable = { v = token:upgrade_air_stackable } }
-					set_temp_variable = { upgrade_x = x14 }
-					set_temp_variable = { upgrade_y = y1 }
-					set_temp_variable = { levels = 3 }
-				}
-				else_if = {
-					limit = { check_variable = { v = token:upgrade_air_enemy_intel_reduction } }
-					set_temp_variable = { upgrade_x = x13 }
-					set_temp_variable = { upgrade_y = y2 }
-				}
-				else_if = {
-					limit = { check_variable = { v = token:upgrade_air_defense_sweep } }
-					set_temp_variable = { upgrade_x = x12 }
-					set_temp_variable = { upgrade_y = y3 }
-				}
-				else_if = {
-					limit = { check_variable = { v = token:upgrade_air_enemy_counter_intel } }
-					set_temp_variable = { upgrade_x = x14 }
-					set_temp_variable = { upgrade_y = y3 }
-				}
-				
-			#### ECONOMY BRANCH DEPARTMENT ####
-				if = {
-					limit = { check_variable = { v = token:upgrade_economy_civilian } }
-					set_temp_variable = { upgrade_x = x18 }
-					set_temp_variable = { upgrade_y = 0 }
-					set_temp_variable = { is_major_upgrade = 1 }
-					set_temp_variable = { levels = 3 }
-				}
-				else_if = {
-					limit = { check_variable = { v = token:upgrade_economy_no_token_use } }
-					set_temp_variable = { upgrade_x = x17 }
-					set_temp_variable = { upgrade_y = y1 }
-					set_temp_variable = { levels = 3 }
-				}
-				else_if = {
-					limit = { check_variable = { v = token:upgrade_economy_stackable } }
-					set_temp_variable = { upgrade_x = x19 }
-					set_temp_variable = { upgrade_y = y1 }
-					set_temp_variable = { levels = 3 }
-				}
-				else_if = {
-					limit = { check_variable = { v = token:upgrade_economy_enemy_intel_reduction } }
-					set_temp_variable = { upgrade_x = x18 }
-					set_temp_variable = { upgrade_y = y2 }
-				}
-				else_if = {
-					limit = { check_variable = { v = token:upgrade_civilian_defense_sweep } }
-					set_temp_variable = { upgrade_x = x17 }
-					set_temp_variable = { upgrade_y = y3 }
-				}
-				else_if = {
-					limit = { check_variable = { v = token:upgrade_economy_enemy_counter_intel } }
-					set_temp_variable = { upgrade_x = x19 }
-					set_temp_variable = { upgrade_y = y3 }
-				}
-				
-				else_if = {
-					limit = { check_variable = { v = token:upgrade_passive_defense } }
-					set_temp_variable = { upgrade_x = 0 }
-					set_temp_variable = { upgrade_y = y4 }
-					set_temp_variable = { is_major_upgrade = 1 }
-				}
-				else_if = {
-					limit = { check_variable = { v = token:upgrade_defense_harmed } }
-					set_temp_variable = { upgrade_x = 550 }
-					set_temp_variable = { upgrade_y = y5 }
-				}
-				else_if = {
-					limit = { check_variable = { v = token:upgrade_defense_intel_extraction } }
-					set_temp_variable = { upgrade_x = 1050 }
-					set_temp_variable = { upgrade_y = y5 }
-				}
-				else_if = {
-					limit = { check_variable = { v = token:upgrade_defense_critical_success } }
-					set_temp_variable = { upgrade_x = 1550 }
-					set_temp_variable = { upgrade_y = y5 }
-				}
-				else_if = {
-					limit = { check_variable = { v = token:upgrade_security_department } }
-					set_temp_variable = { upgrade_x = x22 }
-					set_temp_variable = { upgrade_y = y4 }
-					set_temp_variable = { is_major_upgrade = 1 }
-				}
-				
-			#### OPERATIONS BRANCH ####
-				else_if = {
-					limit = { check_variable = { v = token:upgrade_form_operations } }
-					set_temp_variable = { upgrade_x = 0 }
-					set_temp_variable = { upgrade_y = y7 }
-					set_temp_variable = { is_major_upgrade = 1 }
-				}
-				
-				else_if = {
-					limit = { check_variable = { v = token:upgrade_operation_infiltrate } }
-					set_temp_variable = { upgrade_x = x2 }
-					set_temp_variable = { upgrade_y = y8 }
-					set_temp_variable = { is_major_upgrade = 1 }
-				}
-				else_if = {
-					limit = { check_variable = { v = token:upgrade_operation_infiltrate_critical_success } }
-					set_temp_variable = { upgrade_x = x1 }
-					set_temp_variable = { upgrade_y = y9 }
-				}
-				else_if = {
-					limit = { check_variable = { v = token:upgrade_operation_infiltrate_risk } }
-					set_temp_variable = { upgrade_x = x3 }
-					set_temp_variable = { upgrade_y = y9 }
-				}
-				else_if = {
-					limit = { check_variable = { v = token:upgrade_operation_infiltrate_cost } }
-					set_temp_variable = { upgrade_x = x2 }
-					set_temp_variable = { upgrade_y = y10 }
-				}
-				
-				else_if = {
-					limit = { check_variable = { v = token:upgrade_operation_steal_tech } }
-					set_temp_variable = { upgrade_x = x7 }
-					set_temp_variable = { upgrade_y = y8 }
-					set_temp_variable = { is_major_upgrade = 1 }
-				}
-				else_if = {
-					limit = { check_variable = { v = token:upgrade_steal_tech_effect } }
-					set_temp_variable = { upgrade_x = x6 }
-					set_temp_variable = { upgrade_y = y9 }
-				}
-				else_if = {
-					limit = { check_variable = { v = token:upgrade_steal_tech_uses } }
-					set_temp_variable = { upgrade_x = x8 }
-					set_temp_variable = { upgrade_y = y9 }
-				}
-				else_if = {
-					limit = { check_variable = { v = token:upgrade_steal_tech_aot } }
-					set_temp_variable = { upgrade_x = x7 }
-					set_temp_variable = { upgrade_y = y10 }
-				}
-				
-				else_if = {
-					limit = { check_variable = { v = token:upgrade_operation_target_unit_leader } }
-					set_temp_variable = { upgrade_x = x2 }
-					set_temp_variable = { upgrade_y = y12 }
-					set_temp_variable = { is_major_upgrade = 1 }
-				}
-				else_if = {
-					limit = { check_variable = { v = token:upgrade_operation_target_army_leader_sick } }
-					set_temp_variable = { upgrade_x = x1 }
-					set_temp_variable = { upgrade_y = y13 }
-				}
-				else_if = {
-					limit = { check_variable = { v = token:upgrade_operation_target_army_leader_meeting } }
-					set_temp_variable = { upgrade_x = x3 }
-					set_temp_variable = { upgrade_y = y13 }
-				}
-				else_if = {
-					limit = { check_variable = { v = token:upgrade_operation_target_attache } }
-					set_temp_variable = { upgrade_x = x2 }
-					set_temp_variable = { upgrade_y = y14 }
-				}
-				
-				else_if = {
-					limit = { check_variable = { v = token:upgrade_operation_sabotage } }
-					set_temp_variable = { upgrade_x = x7 }
-					set_temp_variable = { upgrade_y = y12 }
-					set_temp_variable = { is_major_upgrade = 1 }
-				}
-				else_if = {
-					limit = { check_variable = { v = token:upgrade_operation_sabotage_damage } }
-					set_temp_variable = { upgrade_x = x6 }
-					set_temp_variable = { upgrade_y = y13 }
-				}
-				else_if = {
-					limit = { check_variable = { v = token:upgrade_operation_sabotage_uses } }
-					set_temp_variable = { upgrade_x = x8 }
-					set_temp_variable = { upgrade_y = y13 }
-				}
-				else_if = {
-					limit = { check_variable = { v = token:upgrade_operation_sabotage_repair } }
-					set_temp_variable = { upgrade_x = x7 }
-					set_temp_variable = { upgrade_y = y14 }
-				}
-				
-				else_if = {
-					limit = { check_variable = { v = token:upgrade_operation_strengthen_resistance } }
-					set_temp_variable = { upgrade_x = x2 }
-					set_temp_variable = { upgrade_y = y16 }
-					set_temp_variable = { is_major_upgrade = 1 }
-				}
-				else_if = {
-					limit = { check_variable = { v = token:upgrade_operation_strengthen_resistance_effect } }
-					set_temp_variable = { upgrade_x = x1 }
-					set_temp_variable = { upgrade_y = y17 }
-				}
-				else_if = {
-					limit = { check_variable = { v = token:upgrade_operation_strengthen_resistance_uses } }
-					set_temp_variable = { upgrade_x = x3 }
-					set_temp_variable = { upgrade_y = y17 }
-				}
-				
-				else_if = {
-					limit = { check_variable = { v = token:upgrade_operation_strengthen_society } }
-					set_temp_variable = { upgrade_x = x7 }
-					set_temp_variable = { upgrade_y = y16 }
-					set_temp_variable = { is_major_upgrade = 1 }
-				}
-				else_if = {
-					limit = { check_variable = { v = token:upgrade_operation_strengthen_society_effect } }
-					set_temp_variable = { upgrade_x = x6 }
-					set_temp_variable = { upgrade_y = y17 }
-				}
-				else_if = {
-					limit = { check_variable = { v = token:upgrade_operation_strengthen_society_uses } }
-					set_temp_variable = { upgrade_x = x8 }
-					set_temp_variable = { upgrade_y = y17 }
-				}
-				
-			## OPERATIVES
-				else_if = {
-					limit = { check_variable = { v = token:upgrade_expand_operations } }
-					set_temp_variable = { upgrade_x = x14 }
-					set_temp_variable = { upgrade_y = y7 }
-					set_temp_variable = { is_major_upgrade = 1 }
-				}
-				else_if = {
-					limit = { check_variable = { v = token:upgrade_underground_contacts } }
-					set_temp_variable = { upgrade_x = x13 }
-					set_temp_variable = { upgrade_y = y8 }
-				}
-				else_if = {
-					limit = { check_variable = { v = token:upgrade_training_centers } }
-					set_temp_variable = { upgrade_x = x15 }
-					set_temp_variable = { upgrade_y = y8 }
-				}
-				else_if = {
-					limit = { check_variable = { v = token:upgrade_commando_training } }
-					set_temp_variable = { upgrade_x = x12 }
-					set_temp_variable = { upgrade_y = y9 }
-				}
-				else_if = {
-					limit = { check_variable = { v = token:upgrade_diplo_training } }
-					set_temp_variable = { upgrade_x = x14 }
-					set_temp_variable = { upgrade_y = y9 }
-				}
-				else_if = {
-					limit = { check_variable = { v = token:upgrade_psycho_warfare } }
-					set_temp_variable = { upgrade_x = x16 }
-					set_temp_variable = { upgrade_y = y9 }
-				}
-				else_if = {
-					limit = { check_variable = { v = token:upgrade_invisible_ink } }
-					set_temp_variable = { upgrade_x = x13 }
-					set_temp_variable = { upgrade_y = y10 }
-				}
-				else_if = {
-					limit = { check_variable = { v = token:upgrade_suicide_pills } }
-					set_temp_variable = { upgrade_x = x15 }
-					set_temp_variable = { upgrade_y = y10 }
-				}
-				
-			#### CRYPTOLOGY BRANCH ####
-			
-				else_if = {
-					limit = { check_variable = { v = token:upgrade_form_department } }
-					set_temp_variable = { upgrade_x = x14 }
-					set_temp_variable = { upgrade_y = y12 }
-					set_temp_variable = { is_major_upgrade = 1 }
-				}
-				else_if = {
-					limit = { check_variable = { v = token:upgrade_decryption_boost } }
-					set_temp_variable = { upgrade_x = x15 }
-					set_temp_variable = { upgrade_y = y13 }
-				}
-				else_if = {
-					limit = { check_variable = { v = token:upgrade_decryption_boost_2 } }
-					set_temp_variable = { upgrade_x = x15 }
-					set_temp_variable = { upgrade_y = y14 }
-				}
-				else_if = {
-					limit = { check_variable = { v = token:upgrade_crypto_strength } }
-					set_temp_variable = { upgrade_x = x13 }
-					set_temp_variable = { upgrade_y = y13 }
-				}
-				else_if = {
-					limit = { check_variable = { v = token:upgrade_crypto_strength_2 } }
-					set_temp_variable = { upgrade_x = x13 }
-					set_temp_variable = { upgrade_y = y14 }
-				}
 				
 				ui_agency_position_adjust = yes
 				
@@ -736,12 +320,10 @@ scripted_gui = {
 		
 		effects = {
 			close_button_click = {
-				log = "[KI-SPY] BI_intelligence_scripted_gui.txt|BI_agency_upgrade_queue|close_button_click"
 				clr_country_flag = ui_show_upgrade_queue
 				add_to_variable = { ui_agency = 1 }
 			}
 			skip_unavailable_click = {
-				log = "[KI-SPY] BI_intelligence_scripted_gui.txt|BI_agency_upgrade_queue|skip_unavailable_click"
 				if = {
 					limit = {
 						has_country_flag = agency_skip_unavailable
@@ -754,13 +336,11 @@ scripted_gui = {
 				add_to_variable = { ui_agency = 1 }
 			}
 			remove_from_queue_button_click = {
-				log = "[KI-SPY] BI_intelligence_scripted_gui.txt|BI_agency_upgrade_queue|remove_from_queue_button_click"
 				remove_from_array = { agency_queue = v }
 				
 			}
 			
 			queue_up_click = {
-				log = "[KI-SPY] BI_intelligence_scripted_gui.txt|BI_agency_upgrade_queue|queue_up_click"
 				set_temp_variable = { index_up = i }
 				add_to_temp_variable = { index_up = -1 }
 				
@@ -774,7 +354,6 @@ scripted_gui = {
 				remove_from_array = { array = agency_queue value = v }
 			}
 			queue_down_click = {
-				log = "[KI-SPY] BI_intelligence_scripted_gui.txt|BI_agency_upgrade_queue|queue_down_click"
 				set_temp_variable = { index_down = i }
 				add_to_temp_variable = { index_down = 2 }
 				
@@ -806,7 +385,6 @@ scripted_gui = {
 		effects = {
 			
 			cancel_upgrade_click = {
-				log = "[KI-SPY] BI_intelligence_scripted_gui.txt|BI_intel_tab_window|cancel_upgrade_click"
 				set_temp_variable = { upgrade = current_upgrade_array^0 }
 				subtract_from_variable = { agency_upgrade_cost = agency_cost@var:upgrade }
 				remove_from_array = { current_upgrade_array = upgrade }
@@ -816,15 +394,12 @@ scripted_gui = {
 			
 			}
 			expand_button_click = {
-				log = "[KI-SPY] BI_intelligence_scripted_gui.txt|BI_intel_tab_window|expand_button_click"
 				clr_country_flag = ui_hide_foreign_assets
 			}
 			minimize_button_click = {
-				log = "[KI-SPY] BI_intelligence_scripted_gui.txt|BI_intel_tab_window|minimize_button_click"
 				set_country_flag = ui_hide_foreign_assets
 			}
 			progressbar_content_click = {
-				log = "[KI-SPY] BI_intelligence_scripted_gui.txt|BI_intel_tab_window|progressbar_content_click"
 				clear_array = modifier_title
 				clear_array = modifier_token
 				clear_array = modifier_value
@@ -843,7 +418,6 @@ scripted_gui = {
 				
 			}
 			open_agency_click = {
-				log = "[KI-SPY] BI_intelligence_scripted_gui.txt|BI_intel_tab_window|open_agency_click"
 				clear_array = modifier_title
 				clear_array = modifier_token
 				clear_array = modifier_value
@@ -1006,11 +580,9 @@ scripted_gui = {
 
 		effects = { 
 			close_button_click = {
-				log = "[KI-SPY] BI_intelligence_scripted_gui.txt|BI_intel_assets_window|close_button_click"
 				set_country_flag = ui_hide_foreign_assets
 			}
 			checkbox_click = {
-				log = "[KI-SPY] BI_intelligence_scripted_gui.txt|BI_intel_assets_window|checkbox_click"
 				ROOT = {
 					if = {
 						limit = {
@@ -1036,7 +608,6 @@ scripted_gui = {
 				}
 			}
 			expand_click = {
-				log = "[KI-SPY] BI_intelligence_scripted_gui.txt|BI_intel_assets_window|expand_click"
 				ROOT = {
 					if = {
 						limit = {
@@ -1050,7 +621,6 @@ scripted_gui = {
 				}
 			}
 			civilian_checkbox_click = {
-				log = "[KI-SPY] BI_intelligence_scripted_gui.txt|BI_intel_assets_window|civilian_checkbox_click"
 				ROOT = {
 					if = {
 						limit = {
@@ -1064,7 +634,6 @@ scripted_gui = {
 				}
 			}
 			army_checkbox_click = {
-				log = "[KI-SPY] BI_intelligence_scripted_gui.txt|BI_intel_assets_window|army_checkbox_click"
 				ROOT = {
 					if = {
 						limit = {
@@ -1078,7 +647,6 @@ scripted_gui = {
 				}
 			}
 			air_checkbox_click = {
-				log = "[KI-SPY] BI_intelligence_scripted_gui.txt|BI_intel_assets_window|air_checkbox_click"
 				ROOT = {
 					if = {
 						limit = {
@@ -1092,7 +660,6 @@ scripted_gui = {
 				}
 			}
 			navy_checkbox_click = {
-				log = "[KI-SPY] BI_intelligence_scripted_gui.txt|BI_intel_assets_window|navy_checkbox_click"
 				ROOT = {
 					if = {
 						limit = {
@@ -1106,7 +673,6 @@ scripted_gui = {
 				}
 			}
 			resistance_checkbox_click = {
-				log = "[KI-SPY] BI_intelligence_scripted_gui.txt|BI_intel_assets_window|resistance_checkbox_click"
 				ROOT = {
 					if = {
 						limit = {
@@ -1120,7 +686,6 @@ scripted_gui = {
 				}
 			}
 			captive_click = {
-				log = "[KI-SPY] BI_intelligence_scripted_gui.txt|BI_intel_assets_window|captive_click"
 				var:v = {
 					every_operative = {
 						display_individual_scopes = yes
@@ -1135,7 +700,6 @@ scripted_gui = {
 				}
 			}
 			operatives_icon_click = {
-				log = "[KI-SPY] BI_intelligence_scripted_gui.txt|BI_intel_assets_window|operatives_icon_click"
 				ROOT = {
 					every_operative = {
 						limit = {
@@ -1151,7 +715,6 @@ scripted_gui = {
 			}
 			
 			asset_action_button_click = {
-				log = "[KI-SPY] BI_intelligence_scripted_gui.txt|BI_intel_assets_window|asset_action_button_click"
 				set_temp_variable = { cp_cost = 0 }
 				meta_effect = {
 					text = {
@@ -1230,11 +793,9 @@ scripted_gui = {
 			}
 			
 			resistance_area_button_click = {
-				log = "[KI-SPY] BI_intelligence_scripted_gui.txt|BI_intel_assets_window|resistance_area_button_click"
 				set_variable = { ROOT.selected_resistance_area@var:v = resistance_area }
 			}
 			resistance_area_button_right_click = {
-				log = "[KI-SPY] BI_intelligence_scripted_gui.txt|BI_intel_assets_window|resistance_area_button_right_click"
 				ROOT = {
 					meta_effect = {
 						text = {
@@ -1246,7 +807,6 @@ scripted_gui = {
 			}
 			
 			asset_setting_resistance_sabotage_industry_click = {
-				log = "[KI-SPY] BI_intelligence_scripted_gui.txt|BI_intel_assets_window|asset_setting_resistance_sabotage_industry_click"
 				if = {
 					limit = {
 						always = no
@@ -1297,7 +857,6 @@ scripted_gui = {
 				}
 			}
 			asset_setting_resistance_sabotage_resources_click = {
-				log = "[KI-SPY] BI_intelligence_scripted_gui.txt|BI_intel_assets_window|asset_setting_resistance_sabotage_resources_click"
 				if = {
 					limit = {
 						always = no
@@ -1348,7 +907,6 @@ scripted_gui = {
 				}
 			}
 			clear_resistance_area_click = {
-				log = "[KI-SPY] BI_intelligence_scripted_gui.txt|BI_intel_assets_window|clear_resistance_area_click"
 				var:resistance_area = { clear_variable = resistance_leader }
 				remove_from_array = { ROOT.intel_resistance_asset_area@var:v = resistance_area }
 			}

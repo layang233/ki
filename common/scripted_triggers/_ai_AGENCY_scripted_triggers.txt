@@ -1,0 +1,330 @@
+
+ai_agency_upgrade_type_score = {
+	# ai_type: army air navy civilian security operation operative cryptology
+	
+	set_temp_variable = { 
+		ai_type_weight@army = {
+			value = army_strength
+			multiply = 0.005
+			clamp = { min = 0 max = 1 }
+		}
+	}
+	
+	set_temp_variable = { 
+		ai_type_weight@air = {
+			value = air_strength
+			multiply = 0.001
+			clamp = { min = 0 max = 1 }
+		}
+	}
+	
+	set_temp_variable = { 
+		ai_type_weight@navy = {
+			value = navy_strength
+			multiply = 0.003
+			clamp = { min = 0 max = 1 }
+		}
+	}
+	
+	set_temp_variable = { 
+		ai_type_weight@civilian = {
+			value = num_of_factories
+			multiply = 0.005
+			clamp = { min = 0 max = 1 }
+		}
+	}
+
+	set_temp_variable = { 
+		t =  {
+			value = modifier@operative_slot
+			multiply = 0.2
+			clamp = { min = 0 max = 1 }
+		}
+	}
+	set_temp_variable = { ai_type_weight@operation = t }
+	set_temp_variable = { ai_type_weight@operative = t }
+
+	# Reset country-dependent totals for each scoring pass.
+	set_temp_variable = { ai_type_weight@security = 0 }
+	set_temp_variable = { ai_agency_enemy_operations@army = 0 }
+	set_temp_variable = { ai_agency_enemy_operations@air = 0 }
+	set_temp_variable = { ai_agency_enemy_operations@navy = 0 }
+	set_temp_variable = { ai_agency_enemy_operations@civilian = 0 }
+	set_temp_variable = { ai_agency_enemy_assets@army = 0 }
+	set_temp_variable = { ai_agency_enemy_assets@air = 0 }
+	set_temp_variable = { ai_agency_enemy_assets@navy = 0 }
+	set_temp_variable = { ai_agency_enemy_assets@civilian = 0 }
+
+	# Collect all defensive scoring data in a single country scan.
+	all_of_scopes = {
+		array = global.agency_countries
+
+		add_to_temp_variable = { ai_agency_enemy_assets@army = intel_army_asset_level@PREV }
+		add_to_temp_variable = { ai_agency_enemy_assets@air = intel_air_asset_level@PREV }
+		add_to_temp_variable = { ai_agency_enemy_assets@navy = intel_navy_asset_level@PREV }
+		add_to_temp_variable = { ai_agency_enemy_assets@civilian = intel_civilian_asset_level@PREV }
+
+		if = {
+			limit = {
+				is_running_operation = { target = PREV }
+			}
+			add_to_temp_variable = { ai_type_weight@security = 1 }
+
+			if = {
+				limit = { is_running_any_army_operation_against_PREV = yes }
+				add_to_temp_variable = { ai_agency_enemy_operations@army = 1 }
+			}
+
+			if = {
+				limit = { is_running_any_air_operation_against_PREV = yes }
+				add_to_temp_variable = { ai_agency_enemy_operations@air = 1 }
+			}
+
+			if = {
+				limit = { is_running_any_navy_operation_against_PREV = yes }
+				add_to_temp_variable = { ai_agency_enemy_operations@navy = 1 }
+			}
+
+			if = {
+				limit = { is_running_any_civilian_operation_against_PREV = yes }
+				add_to_temp_variable = { ai_agency_enemy_operations@civilian = 1 }
+			}
+		}
+	}
+}
+
+ai_agency_upgrade_score = {
+	set_temp_variable = { ai_score = global.intel_upgrade_ai@var:v }
+
+	if = {
+		limit = {
+			check_variable = { global.intel_upgrade_ai_dynamic@var:v = 1 }
+		}
+		meta_trigger = {
+			text = { ai_score_[V] = yes }
+			V = "[?v.GetTokenKey]"
+		}
+	}
+
+	if = {
+		limit = {
+			check_variable = { ai_score > 0 }
+		}
+		set_temp_variable = { ai_type = global.intel_upgrade_ai_type@var:v }
+		add_to_temp_variable = { ai_score = ai_type_weight@var:ai_type }
+		set_temp_variable = { ai_type = global.intel_upgrade_ai_type_2@var:v }
+		add_to_temp_variable = { ai_score = ai_type_weight@var:ai_type }
+	}
+
+	multiply_temp_variable = {
+		ai_score = {
+			value = 1
+			subtract = {
+				value = global.intel_upgrade_cost@var:v
+				multiply = 0.01
+			}
+		}
+	}
+}
+
+ai_score_upgrade_army_enemy_intel_reduction = {
+	add_to_temp_variable = { ai_score = { value = ai_agency_enemy_operations@army add = ai_agency_enemy_assets@army } }
+}
+
+ai_score_upgrade_army_enemy_counter_intel = {
+	add_to_temp_variable = { ai_score = ai_agency_enemy_operations@army }
+}
+
+ai_score_upgrade_army_defense_sweep = {
+	add_to_temp_variable = { ai_score = ai_agency_enemy_assets@army }
+}
+
+ai_score_upgrade_navy_enemy_intel_reduction = {
+	add_to_temp_variable = { ai_score = { value = ai_agency_enemy_operations@navy add = ai_agency_enemy_assets@navy } }
+}
+
+ai_score_upgrade_navy_enemy_counter_intel = {
+	add_to_temp_variable = { ai_score = ai_agency_enemy_operations@navy }
+}
+
+ai_score_upgrade_navy_defense_sweep = {
+	add_to_temp_variable = { ai_score = ai_agency_enemy_assets@navy }
+}
+
+ai_score_upgrade_air_enemy_intel_reduction = {
+	add_to_temp_variable = { ai_score = { value = ai_agency_enemy_operations@air add = ai_agency_enemy_assets@air } }
+}
+
+ai_score_upgrade_air_enemy_counter_intel = {
+	add_to_temp_variable = { ai_score = ai_agency_enemy_operations@air }
+}
+
+ai_score_upgrade_air_defense_sweep = {
+	add_to_temp_variable = { ai_score = ai_agency_enemy_assets@air }
+}
+
+ai_score_upgrade_economy_civilian = {
+	if = {
+		limit = {
+			OR = {
+				is_in_array = { ai_operations = token:operation_sabotage_fuel }
+				is_in_array = { ai_operations = token:operation_steal_tech_civilian }
+				is_in_array = { ai_operations = token:operation_sabotage_oil }
+			}
+		}
+		add_to_temp_variable = { ai_score = 1 }
+	}
+}
+
+ai_score_upgrade_economy_stackable = {
+	if = {
+		limit = {
+			OR = {
+				is_in_array = { ai_operations = token:operation_sabotage_fuel }
+				is_in_array = { ai_operations = token:operation_steal_tech_civilian }
+				is_in_array = { ai_operations = token:operation_sabotage_oil }
+			}
+		}
+		add_to_temp_variable = { ai_score = 1 }
+	}
+}
+
+ai_score_upgrade_economy_enemy_intel_reduction = {
+	add_to_temp_variable = { ai_score = { value = ai_agency_enemy_operations@civilian add = ai_agency_enemy_assets@civilian } }
+}
+
+ai_score_upgrade_economy_enemy_counter_intel = {
+	add_to_temp_variable = { ai_score = ai_agency_enemy_operations@civilian }
+}
+
+ai_score_upgrade_civilian_defense_sweep = {
+	add_to_temp_variable = { ai_score = ai_agency_enemy_assets@civilian }
+}
+
+ai_score_upgrade_passive_defense = {
+	add_to_temp_variable = {
+		ai_score = {
+			value = ai_agency_enemy_assets@civilian
+			add = ai_agency_enemy_assets@army
+			add = ai_agency_enemy_assets@air
+			add = ai_agency_enemy_assets@navy
+		}
+	}
+}
+
+ai_score_upgrade_operation_sabotage = {
+	if = {
+		limit = {
+			OR = {
+				is_in_array = { ai_operations = token:operation_sabotage_oil }
+				is_in_array = { ai_operations = token:operation_sabotage_radar }
+				is_in_array = { ai_operations = token:operation_sabotage_fuel }
+			}
+		}
+		add_to_temp_variable = { ai_score = 1 }
+	}
+}
+
+ai_score_upgrade_operation_sabotage_damage = {
+	if = {
+		limit = {
+			OR = {
+				is_in_array = { ai_operations = token:operation_sabotage_oil }
+				is_in_array = { ai_operations = token:operation_sabotage_radar }
+				is_in_array = { ai_operations = token:operation_sabotage_fuel }
+			}
+		}
+		add_to_temp_variable = { ai_score = 1 }
+	}
+}
+
+ai_score_upgrade_operation_sabotage_uses = {
+	if = {
+		limit = {
+			OR = {
+				is_in_array = { ai_operations = token:operation_sabotage_oil }
+				is_in_array = { ai_operations = token:operation_sabotage_radar }
+				is_in_array = { ai_operations = token:operation_sabotage_fuel }
+			}
+		}
+		add_to_temp_variable = { ai_score = 1 }
+	}
+}
+
+ai_score_upgrade_operation_sabotage_repair = {
+	if = {
+		limit = {
+			OR = {
+				is_in_array = { ai_operations = token:operation_sabotage_oil }
+				is_in_array = { ai_operations = token:operation_sabotage_radar }
+				is_in_array = { ai_operations = token:operation_sabotage_fuel }
+			}
+		}
+		add_to_temp_variable = { ai_score = 1 }
+	}
+}
+
+ai_score_upgrade_operation_strengthen_resistance = {
+	if = {
+		limit = {
+			is_in_array = { ai_operations = token:operation_strengthen_resistance }
+		}
+		add_to_temp_variable = { ai_score = 1 }
+	}
+}
+
+ai_score_upgrade_operation_strengthen_resistance_effect = {
+	if = {
+		limit = {
+			is_in_array = { ai_operations = token:operation_strengthen_resistance }
+		}
+		add_to_temp_variable = { ai_score = 1 }
+	}
+}
+
+ai_score_upgrade_operation_strengthen_resistance_uses = {
+	if = {
+		limit = {
+			is_in_array = { ai_operations = token:operation_strengthen_resistance }
+		}
+		add_to_temp_variable = { ai_score = 1 }
+	}
+}
+
+ai_score_upgrade_operation_strengthen_society = {
+	if = {
+		limit = {
+			is_in_array = { ai_operations = token:operation_strengthen_society }
+		}
+		add_to_temp_variable = { ai_score = 1 }
+	}
+}
+
+ai_score_upgrade_operation_strengthen_society_effect = {
+	if = {
+		limit = {
+			is_in_array = { ai_operations = token:operation_strengthen_society }
+		}
+		add_to_temp_variable = { ai_score = 1 }
+	}
+}
+
+ai_score_upgrade_operation_strengthen_society_uses = {
+	if = {
+		limit = {
+			is_in_array = { ai_operations = token:operation_strengthen_society }
+		}
+		add_to_temp_variable = { ai_score = 1 }
+	}
+}
+
+ai_score_upgrade_crypto_strength = {
+	add_to_temp_variable = { ai_score = enemy_full_decryption }
+	add_to_temp_variable = { ai_score = enemy_activated_decryption }
+}
+
+ai_score_upgrade_crypto_strength_2 = {
+	add_to_temp_variable = { ai_score = enemy_full_decryption }
+	add_to_temp_variable = { ai_score = enemy_activated_decryption }
+}
+

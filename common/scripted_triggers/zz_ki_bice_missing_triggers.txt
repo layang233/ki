@@ -3617,58 +3617,6 @@ ui_can_send_volunteers = {
 }
 
 ################ 来自 common\scripted_triggers\intel_agency_scripted_triggers.txt ################
-ai_agency_upgrade_type_score = {
-	# ai_type: army air navy civilian security operation operative cryptology
-	
-	set_temp_variable = { t = army_strength }
-	multiply_temp_variable = { t = 0.005 }
-	clamp_temp_variable = { var = t max = 1 }
-	add_to_temp_variable = { ai_type_weight@army = t }
-	
-	set_temp_variable = { t = air_strength }
-	multiply_temp_variable = { t = 0.001 }
-	clamp_temp_variable = { var = t max = 1 }
-	add_to_temp_variable = { ai_type_weight@air = t }
-	
-	set_temp_variable = { t = navy_strength }
-	multiply_temp_variable = { t = 0.03 }
-	clamp_temp_variable = { var = t max = 1 }
-	add_to_temp_variable = { ai_type_weight@navy = t }
-	
-	set_temp_variable = { t = num_of_factories }
-	multiply_temp_variable = { t = 0.005 }
-	clamp_temp_variable = { var = t max = 1 }
-	add_to_temp_variable = { ai_type_weight@civilian = t }
-
-	set_temp_variable = { t = modifier@operative_slot }
-	multiply_temp_variable = { t = 0.2 }
-	clamp_temp_variable = { var = t max = 1 }
-	add_to_temp_variable = { ai_type_weight@operation = t }
-	add_to_temp_variable = { ai_type_weight@operative = t }
-
-	if = {
-		limit = {		
-			all_of_scopes = {
-				array = global.agency_countries
-				
-				if = {
-					limit = {
-						OR = {
-							is_running_operation = {
-								target = PREV
-							}
-							#any_operative_leader = {
-							#	check_variable = { operation_country = PREV.PREV }
-							#}
-						}
-					}
-					add_to_temp_variable = { ai_type_weight@security = 1 }
-				}
-			}
-		}
-	}
-	
-}
 
 ui_agency_position = {
 
@@ -3720,64 +3668,6 @@ ui_agency_position = {
 	set_temp_variable = { y21 = 2100 }
 	set_temp_variable = { y22 = 2200 }
 				
-}
-
-ui_agency_position_adjust = {
-
-	set_temp_variable = { continuous_glow_x = upgrade_x }
-	add_to_temp_variable = { continuous_glow_x = 13 }
-	set_temp_variable = { continuous_glow_y = upgrade_y }
-	add_to_temp_variable = { continuous_glow_y = -58 }
-	if = {
-		limit = {
-			check_variable = { is_major_upgrade = 0 }
-		}
-		add_to_temp_variable = { continuous_glow_y = 22 }
-	}
-	
-	set_temp_variable = { upgrade_icon_frame_x = upgrade_x }
-	add_to_temp_variable = { upgrade_icon_frame_x = 13 }
-	set_temp_variable = { upgrade_icon_frame_y = upgrade_y }
-	add_to_temp_variable = { upgrade_icon_frame_y = -46 }
-	
-	set_temp_variable = { upgrade_icon_x = upgrade_x }
-	add_to_temp_variable = { upgrade_icon_x = 48 }
-	set_temp_variable = { upgrade_icon_y = upgrade_y }
-	add_to_temp_variable = { upgrade_icon_y = -42 }
-	
-	set_temp_variable = { cancel_upgrade_x = upgrade_x }
-	add_to_temp_variable = { cancel_upgrade_x = 147 }
-	set_temp_variable = { cancel_upgrade_y = upgrade_y }
-	add_to_temp_variable = { cancel_upgrade_y = 15 }
-	
-	set_temp_variable = { upgrade_name_x = upgrade_x }
-	add_to_temp_variable = { upgrade_name_x = 11 }
-	set_temp_variable = { upgrade_name_y = upgrade_y }
-	add_to_temp_variable = { upgrade_name_y = 11 }
-	
-	set_temp_variable = { upgrade_level_x = upgrade_x }
-	add_to_temp_variable = { upgrade_level_x = 57 }
-	set_temp_variable = { upgrade_level_y = upgrade_y }
-	add_to_temp_variable = { upgrade_level_y = 42 }
-	
-	set_temp_variable = { num_factories_x = upgrade_x }
-	add_to_temp_variable = { num_factories_x = 157 }
-	set_temp_variable = { num_factories_y = upgrade_y }
-	add_to_temp_variable = { num_factories_y = 26 }
-	
-	set_temp_variable = { civilian_factory_icon_x = upgrade_x }
-	add_to_temp_variable = { civilian_factory_icon_x = 166 }
-	set_temp_variable = { civilian_factory_icon_y = upgrade_y }
-	add_to_temp_variable = { civilian_factory_icon_y = 11 }
-	
-	set_temp_variable = { cost_background_x = upgrade_x }
-	add_to_temp_variable = { cost_background_x = 157 }
-	set_temp_variable = { cost_background_y = upgrade_y }
-	add_to_temp_variable = { cost_background_y = 3 }
-	
-	set_temp_variable = { ai_score_x = upgrade_x }
-	set_temp_variable = { ai_score_y = upgrade_y }
-	add_to_temp_variable = { ai_score_y = 44 }
 }
 
 ################ 来自 common\scripted_triggers\laws_war_support.txt ################
@@ -3945,7 +3835,6 @@ sidebar_trigger = { #this controls which icon gets displayed
 	}
 }
 
-
 is_burma_road_available = {
 	custom_trigger_tooltip = {
 		tooltip = CHI_burma_road_available
@@ -4092,7 +3981,6 @@ JAP_has_idea_JAP_intervene_in_china = {
 	}
 }
 
-
 ui_research_bonus_naval = {
     OR = {
         has_variable = research_locked_speed_bonus@var:v
@@ -4191,7 +4079,6 @@ ui_research_bonus_naval = {
     }
 }
 
-
 ui_research_time_estimate = {
 	if = {
 		limit = {
@@ -4225,7 +4112,6 @@ ui_research_time_estimate = {
 		}
 	}
 }
-
 
 ui_research_time_estimate_naval = {
 	if = {

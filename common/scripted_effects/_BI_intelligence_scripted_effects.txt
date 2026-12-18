@@ -45,7 +45,7 @@ update_intel_networks = {
 				check_variable = { ROOT.intel_army_asset_level@THIS = 0 }
 				check_variable = { ROOT.intel_air_asset_level@THIS = 0 }
 				check_variable = { ROOT.intel_navy_asset_level@THIS = 0 }
-				check_variable = { ROOT.intel_resistance_asset_area@THIS = 0 }
+				check_variable = { ROOT.intel_resistance_asset_area@THIS^num = 0 }
 				ROOT = { 
 					NOT = {
 						network_strength = {
@@ -180,6 +180,9 @@ update_intel_networks_weekly = {
 }
 
 agency_upgrade_tooltip = {
+	set_temp_variable = { cost = global.intel_upgrade_cost@var:v }
+	set_temp_variable = { best_discount = 0 }
+	set_temp_variable = { num_intel_sharing = 0 }
 	if = {
 		limit = {
 			NOT = {
@@ -200,14 +203,13 @@ agency_upgrade_tooltip = {
 		}
 		if = {
 			limit = {
-				check_variable = { duration > 0 }
+				check_variable = { global.intel_upgrade_duration@var:v > 0 }
 			}
 			set_temp_variable = { factor = 1 }
 			if = {
 				limit = {
 					check_variable = { agency_cost_share^num > 0 }
 						
-					set_temp_variable = { best_discount = 0 }
 					all_of_scopes = {
 						array = agency_cost_share
 						
@@ -274,7 +276,7 @@ agency_upgrade_tooltip = {
 					is_in_faction = yes
 					
 					# Get total intel sharing bonus
-					set_temp_variable = { num_intel_sharing = 0 }
+					clear_temp_array = faction_member_with_agency
 					all_of_scopes = {
 						array = faction_members
 						
@@ -283,9 +285,12 @@ agency_upgrade_tooltip = {
 								has_intelligence_agency = yes
 								check_variable = { modifier@is_assigned_as_faction > 1 }
 							}
-							set_temp_variable = { t = modifier@is_assigned_as_faction }
-							multiply_temp_variable = { t = -0.05 }
-							add_to_temp_variable = { num_intel_sharing = t }
+							add_to_temp_variable = { 
+								num_intel_sharing = {
+									value = modifier@is_assigned_as_faction
+									multiply = -0.05
+								}
+							}
 							clamp_temp_variable = { var = num_intel_sharing min = -0.2 }
 							add_to_temp_array = { faction_member_with_agency = THIS }
 						}
@@ -341,14 +346,22 @@ agency_upgrade_tooltip = {
 				}
 				add_to_temp_variable = { factor = num_intel_sharing }
 			}
+			else = {
+				set_temp_variable = { num_intel_sharing = 0 }
+			}
 			
-			set_temp_variable = { base = duration }
-			set_temp_variable = { modifiers = modifier@agency_upgrade_time }
-		
 			add_to_temp_variable = { factor = modifier@agency_upgrade_time }
-			multiply_temp_variable = { duration = factor }
-			round_temp_variable = duration
-			clamp_temp_variable = { var = duration min = 1 }
+			set_temp_variable = { base = global.intel_upgrade_duration@var:v }
+			set_temp_variable = { modifiers = modifier@agency_upgrade_time }
+			set_temp_variable = { 
+				duration = {
+					value = global.intel_upgrade_duration@var:v
+					multiply = factor
+					round = yes 
+					clamp = { min = 1 max = 999999 }
+				}
+			}
+		
 			custom_effect_tooltip = AGENCY_UPGRADE_DURATION
 			
 			if = {
@@ -389,7 +402,11 @@ update_current_agency_upgrades = {
 		add_to_variable = { agency_progress@var:v = iteration_progress }
 		if = {
 			limit = {
-				check_variable = { agency_target_progress@var:v < agency_progress@var:v }
+				check_variable = { 
+					var = agency_progress@var:v
+					value = agency_target_progress@var:v
+					compare = greater_than_or_equals
+				}
 			}
 			subtract_from_variable = { agency_upgrade_cost = agency_cost@var:v }
 			meta_effect = {
@@ -483,18 +500,7 @@ start_agency_upgrade = {
 			has_country_flag = ui_show_upgrade_queue
 		}
 		
-		if = {
-			limit = {
-				meta_trigger = {
-					text = {
-						[X] = yes
-					}
-					X = "[?v.GetTokenKey]"
-				}
-			}
-		}
-		
-		set_temp_variable = { max_queue = level }
+		set_temp_variable = { max_queue = global.intel_upgrade_level@var:v }
 		
 		for_each_loop = {
 			array = agency_queue
@@ -589,30 +595,114 @@ start_agency_upgrade = {
 }
 
 add_agency_upgrade_to_queue = {
-
 	if = {
 		limit = {
 			meta_trigger = {
 				text = {
-					[V] = yes 
+					[V] = yes
 				}
 				V = "[?v.GetTokenKey]"
 			}
 		}
-	}
-	
-	set_temp_variable = { factor = 1 }
-	if = {
-		limit = {
-			check_variable = { agency_cost_share^num > 0 }
+		set_temp_variable = { factor = 1 }
+		if = {
+			limit = {
+				check_variable = { agency_cost_share^num > 0 }
+			}
+			
+			set_temp_variable = { best_discount = 0 }
+			for_each_scope_loop = {
+				array = agency_cost_share
+				
+				if = {
+					limit = {
+						OR = {
+							meta_trigger = {
+								text = {
+									has_done_agency_upgrade = [V]
+								}
+								V = "[?v.GetTokenKey]"
+							}
+							AND = {
+								meta_trigger = {
+									text = {
+										has_country_flag = [X]
+										ROOT = { NOT = { has_country_flag = [X] } }
+									}
+									X = "[?v.GetTokenKey]"
+								}
+							}
+							AND = {
+								meta_trigger = {
+									text = {
+										has_country_flag = { flag = [X] value = 2 }
+										ROOT = { has_country_flag = { flag = [X] value < 2 } }
+									}
+									X = "[?v.GetTokenKey]"
+								}
+							}
+							AND = {
+								meta_trigger = {
+									text = {
+										has_country_flag = { flag = [X] value = 3 }
+										ROOT = { has_country_flag = { flag = [X] value < 3 } }
+									}
+									X = "[?v.GetTokenKey]"
+								}
+							}
+							AND = {
+								meta_trigger = {
+									text = {
+										has_country_flag = { flag = [X] value = 4 }
+										ROOT = { has_country_flag = { flag = [X] value < 4 } }
+									}
+									X = "[?v.GetTokenKey]"
+								}
+							}
+						}
+						#log = "[This.GetTag] [?agency_cost_share_value^i] "
+						
+						set_temp_variable = { compare_to = ROOT.agency_cost_share_value@THIS }
+						#multiply_temp_variable = { compare_to = -1 }
+						check_variable = { compare_to < best_discount }
+					}
+					set_temp_variable = { best_discount = ROOT.agency_cost_share_value@THIS }
+				}
+			}
+			#log = "[?best_discount] best_discount"
+			add_to_temp_variable = { factor = best_discount }
+		
 		}
 		
-		set_temp_variable = { best_discount = 0 }
-		for_each_scope_loop = {
-			array = agency_cost_share
-			
-			if = {
-				limit = {
+		if = {
+			limit = {
+				has_dlc = "No Compromise, No Surrender"
+				is_in_faction = yes
+				
+				# Get total intel sharing bonus
+				set_temp_variable = { num_intel_sharing = 0 }
+				clear_temp_array = faction_member_with_agency
+				all_of_scopes = {
+					array = faction_members
+					
+					if = {
+						limit = {
+							has_intelligence_agency = yes
+							check_variable = { modifier@is_assigned_as_faction > 1 }
+						}
+						add_to_temp_variable = { 
+							num_intel_sharing = {
+								value = modifier@is_assigned_as_faction
+								multiply = -0.05
+							}
+						}
+						clamp_temp_variable = { var = num_intel_sharing min = -0.2 }
+						add_to_temp_array = { faction_member_with_agency = THIS }
+					}
+				}
+				
+				any_of_scopes = {
+					array = faction_member_with_agency
 					OR = {
 						meta_trigger = {
 							text = {
@@ -657,127 +747,50 @@ add_agency_upgrade_to_queue = {
 							}
 						}
 					}
-					#log = "[This.GetTag] [?agency_cost_share_value^i] "
-					
-					set_temp_variable = { compare_to = ROOT.agency_cost_share_value@THIS }
-					#multiply_temp_variable = { compare_to = -1 }
-					check_variable = { compare_to < best_discount }
 				}
-				set_temp_variable = { best_discount = ROOT.agency_cost_share_value@THIS }
+			}
+			add_to_temp_variable = { factor = num_intel_sharing }
+		}
+				
+		add_to_temp_variable = { factor = modifier@agency_upgrade_time }
+		set_temp_variable = { 
+			duration = {
+				value = global.intel_upgrade_duration@var:v
+				multiply = factor
+				round = yes 
+				clamp = { min = 1 max = 999999 }
 			}
 		}
-		log = "[?best_discount] best_discount"
-		add_to_temp_variable = { factor = best_discount }
-	
-	}
-	
-	if = {
-		limit = {
-			has_dlc = "No Compromise, No Surrender"
-			is_in_faction = yes
-			
-			# Get total intel sharing bonus
-			set_temp_variable = { num_intel_sharing = 0 }
-			all_of_scopes = {
-				array = faction_members
-				
-				if = {
-					limit = {
-						has_intelligence_agency = yes
-						check_variable = { modifier@is_assigned_as_faction > 1 }
-					}
-					set_temp_variable = { t = modifier@is_assigned_as_faction }
-					multiply_temp_variable = { t = -0.05 }
-					add_to_temp_variable = { num_intel_sharing = t }
-					clamp_temp_variable = { var = num_intel_sharing min = -0.2 }
-					add_to_temp_array = { faction_member_with_agency = THIS }
-				}
-			}
-			
-			any_of_scopes = {
-				array = faction_member_with_agency
-				OR = {
+		
+		if = {
+			limit = {	
+				NOT = {
 					meta_trigger = {
 						text = {
 							has_done_agency_upgrade = [V]
 						}
 						V = "[?v.GetTokenKey]"
 					}
-					AND = {
-						meta_trigger = {
-							text = {
-								has_country_flag = [X]
-								ROOT = { NOT = { has_country_flag = [X] } }
-							}
-							X = "[?v.GetTokenKey]"
-						}
-					}
-					AND = {
-						meta_trigger = {
-							text = {
-								has_country_flag = { flag = [X] value = 2 }
-								ROOT = { has_country_flag = { flag = [X] value < 2 } }
-							}
-							X = "[?v.GetTokenKey]"
-						}
-					}
-					AND = {
-						meta_trigger = {
-							text = {
-								has_country_flag = { flag = [X] value = 3 }
-								ROOT = { has_country_flag = { flag = [X] value < 3 } }
-							}
-							X = "[?v.GetTokenKey]"
-						}
-					}
-					AND = {
-						meta_trigger = {
-							text = {
-								has_country_flag = { flag = [X] value = 4 }
-								ROOT = { has_country_flag = { flag = [X] value < 4 } }
-							}
-							X = "[?v.GetTokenKey]"
+				}
+			}
+			add_to_array = { current_upgrade_array = v }
+			set_variable = { agency_progress@var:v = 0 }
+			set_variable = { agency_target_progress@var:v = duration }
+			set_variable = { agency_cost@var:v = global.intel_upgrade_cost@var:v }
+
+			add_to_variable = { agency_upgrade_cost = global.intel_upgrade_cost@var:v }
+			if = {
+				limit = {
+					NOT = {
+						has_dynamic_modifier = {
+							modifier = agency_upgrade_cost
 						}
 					}
 				}
-			}
-		}
-		add_to_temp_variable = { factor = num_intel_sharing }
-	}
-			
-	add_to_temp_variable = { factor = modifier@agency_upgrade_time }
-	multiply_temp_variable = { duration = factor }
-	round_temp_variable = duration
-	clamp_temp_variable = { var = duration min = 1 }
-	
-	if = {
-		limit = {	
-			NOT = {
-				meta_trigger = {
-					text = {
-						has_done_agency_upgrade = [V]
-					}
-					V = "[?v.GetTokenKey]"
-				}
-			}
-		}
-		add_to_array = { current_upgrade_array = v }
-		set_variable = { agency_progress@var:v = 0 }
-		set_variable = { agency_target_progress@var:v = duration }
-		set_variable = { agency_cost@var:v = cost }
-		
-		add_to_variable = { agency_upgrade_cost = cost }
-		if = {
-			limit = {
-				NOT = {
-					has_dynamic_modifier = {
+				hidden_effect = {
+					add_dynamic_modifier = {
 						modifier = agency_upgrade_cost
 					}
-				}
-			}
-			hidden_effect = {
-				add_dynamic_modifier = {
-					modifier = agency_upgrade_cost
 				}
 			}
 		}
@@ -794,12 +807,12 @@ update_asset_discovery = {
 	if = {
 		limit = {
 			check_variable = { modifier@enemy_army_asset_discover_chance > 0 }
-			NOT = { 
-				any_operative_leader = { 
-					has_trait = operative_discover_army_asset
-					check_variable = { operation_country = ROOT }
-				} 
-			}
+			#NOT = { 
+			#	any_operative_leader = { 
+			#		has_trait = operative_discover_army_asset
+			#		check_variable = { operation_country = ROOT }
+			#	} 
+			#}
 		}
 		random_operative = {
 			limit = {
@@ -812,12 +825,12 @@ update_asset_discovery = {
 	if = {
 		limit = {
 			check_variable = { modifier@enemy_air_asset_discover_chance > 0 }
-			NOT = { 
-				any_operative_leader = { 
-					has_trait = operative_discover_air_asset
-					check_variable = { operation_country = ROOT }
-				} 
-			}
+			#NOT = { 
+			#	any_operative_leader = { 
+			#		has_trait = operative_discover_air_asset
+			#		check_variable = { operation_country = ROOT }
+			#	} 
+			#}
 		}
 		random_operative = {
 			limit = {
@@ -830,12 +843,12 @@ update_asset_discovery = {
 	if = {
 		limit = {
 			check_variable = { modifier@enemy_navy_asset_discover_chance > 0 }
-			NOT = { 
-				any_operative_leader = { 
-					has_trait = operative_discover_navy_asset
-					check_variable = { operation_country = ROOT }
-				} 
-			}
+			#NOT = { 
+			#	any_operative_leader = { 
+			#		has_trait = operative_discover_navy_asset
+			#		check_variable = { operation_country = ROOT }
+			#	} 
+			#}
 		}
 		random_operative = {
 			limit = {
@@ -848,12 +861,12 @@ update_asset_discovery = {
 	if = {
 		limit = {
 			check_variable = { modifier@enemy_economy_asset_discover_chance > 0 }
-			NOT = { 
-				any_operative_leader = { 
-					has_trait = operative_discover_civilian_asset
-					check_variable = { operation_country = ROOT }
-				} 
-			}
+			#NOT = { 
+			#	any_operative_leader = { 
+			#		has_trait = operative_discover_civilian_asset
+			#		check_variable = { operation_country = ROOT }
+			#	} 
+			#}
 		}
 		random_operative = {
 			limit = {
@@ -868,6 +881,7 @@ update_asset_discovery = {
 operation_add_civilian_asset = {
 
 	add_to_variable = { intel_civilian_asset_level@FROM = 1 }
+	clamp_variable = { var = intel_civilian_asset_level@FROM max = 4 }
 
 	hidden_effect = {
 		if = { limit = { has_operation_token = { tag = FROM token = token_civilian_1 } } remove_operation_token = { tag = FROM token = token_civilian_1 } }
@@ -930,6 +944,7 @@ operation_remove_civilian_asset = {
 operation_add_army_asset = {
 
 	add_to_variable = { intel_army_asset_level@FROM = 1 }
+	clamp_variable = { var = intel_army_asset_level@FROM max = 4 }
 
 	hidden_effect = {
 		if = { limit = { has_operation_token = { tag = FROM token = token_army_1 } } remove_operation_token = { tag = FROM token = token_army_1 } }
@@ -992,6 +1007,7 @@ operation_remove_army_asset = {
 operation_add_air_asset = {
 
 	add_to_variable = { intel_air_asset_level@FROM = 1 }
+	clamp_variable = { var = intel_air_asset_level@FROM max = 4 }
 
 	hidden_effect = {
 		if = { limit = { has_operation_token = { tag = FROM token = token_airforce_1 } } remove_operation_token = { tag = FROM token = token_airforce_1 } }
@@ -1054,6 +1070,7 @@ operation_remove_air_asset = {
 operation_add_navy_asset = {
 
 	add_to_variable = { intel_navy_asset_level@FROM = 1 }
+	clamp_variable = { var = intel_navy_asset_level@FROM max = 4 }
 
 	hidden_effect = {
 		if = { limit = { has_operation_token = { tag = FROM token = token_navy_1 } } remove_operation_token = { tag = FROM token = token_navy_1 } }
@@ -1117,6 +1134,7 @@ operation_remove_navy_asset = {
 THIS_operation_add_civilian_asset_to_PREV = {
 
 	add_to_variable = { intel_civilian_asset_level@PREV = 1 }
+	clamp_variable = { var = intel_civilian_asset_level@PREV max = 4 }
 
 	hidden_effect = {
 		if = { limit = { has_operation_token = { tag = PREV token = token_civilian_1 } } remove_operation_token = { tag = PREV token = token_civilian_1 } }
@@ -1150,6 +1168,7 @@ THIS_operation_add_civilian_asset_to_PREV = {
 THIS_operation_add_army_asset_to_PREV = {
 
 	add_to_variable = { intel_army_asset_level@PREV = 1 }
+	clamp_variable = { var = intel_army_asset_level@PREV max = 4 }
 
 	hidden_effect = {
 		if = { limit = { has_operation_token = { tag = PREV token = token_army_1 } } remove_operation_token = { tag = PREV token = token_army_1 } }
@@ -1183,6 +1202,7 @@ THIS_operation_add_army_asset_to_PREV = {
 THIS_operation_add_air_asset_to_PREV = {
 
 	add_to_variable = { intel_air_asset_level@PREV = 1 }
+	clamp_variable = { var = intel_air_asset_level@PREV max = 4 }
 
 	hidden_effect = {
 		if = { limit = { has_operation_token = { tag = PREV token = token_airforce_1 } } remove_operation_token = { tag = PREV token = token_airforce_1 } }
@@ -1216,6 +1236,7 @@ THIS_operation_add_air_asset_to_PREV = {
 THIS_operation_add_navy_asset_to_PREV = {
 
 	add_to_variable = { intel_navy_asset_level@PREV = 1 }
+	clamp_variable = { var = intel_navy_asset_level@PREV max = 4 }
 
 	hidden_effect = {
 		if = { limit = { has_operation_token = { tag = PREV token = token_navy_1 } } remove_operation_token = { tag = PREV token = token_navy_1 } }
@@ -1328,6 +1349,7 @@ asset_civilian_request_most_built_area = {
 		#PREV = target country
 		
 		PREV = {
+			set_temp_variable = { target_country = THIS }
 			every_controlled_state = {
 				limit = {
 					NOT = { is_in_array = { region_checked = region } }
@@ -1338,19 +1360,28 @@ asset_civilian_request_most_built_area = {
 				for_each_scope_loop = {
 					array = global.region_states@var:region
 					
-					add_to_temp_variable = { num_buildings = building_level@industrial_complex }
-					add_to_temp_variable = { num_buildings = non_damaged_building_level@arms_factory }
-					add_to_temp_variable = { num_buildings = non_damaged_building_level@artillery_assembly }
-					add_to_temp_variable = { num_buildings = non_damaged_building_level@engine_assembly }
-					add_to_temp_variable = { num_buildings = non_damaged_building_level@tank_assembly }
-					add_to_temp_variable = { num_buildings = non_damaged_building_level@air_assembly }
-					add_to_temp_variable = { num_buildings = non_damaged_building_level@steel_refinery }
-					add_to_temp_variable = { num_buildings = non_damaged_building_level@aluminium_refinery }
-					add_to_temp_variable = { num_buildings = non_damaged_building_level@synthetic_refinery }
-					add_to_temp_variable = { num_buildings = non_damaged_building_level@synthetic_rubber_refinery }
-					add_to_temp_variable = { num_buildings = non_damaged_building_level@power_plant }
-					add_to_temp_variable = { num_buildings = non_damaged_building_level@hydro_power }
-					add_to_temp_variable = { num_buildings = non_damaged_building_level@fuel_silo }
+					if = {
+						limit = {
+							is_controlled_by = var:target_country
+						}
+						add_to_temp_variable = { 
+							num_buildings = {
+								value = non_damaged_building_level@industrial_complex
+								add = non_damaged_building_level@arms_factory
+								add = non_damaged_building_level@artillery_assembly
+								add = non_damaged_building_level@engine_assembly
+								add = non_damaged_building_level@tank_assembly
+								add = non_damaged_building_level@air_assembly
+								add = non_damaged_building_level@steel_refinery
+								add = non_damaged_building_level@aluminium_refinery
+								add = non_damaged_building_level@synthetic_refinery
+								add = non_damaged_building_level@synthetic_rubber_refinery
+								add = non_damaged_building_level@power_plant
+								add = non_damaged_building_level@hydro_power
+								add = non_damaged_building_level@fuel_silo
+							}
+						}
+					}
 				}
 				
 				#log = "[?region] region | [?num_buildings] num_buildings"
@@ -2228,12 +2259,22 @@ roll_navy_asset_dice = {
 			}
 		
 			set_temp_variable = { target_source = THIS }
-			set_temp_variable = { USE_ASSET_CHANCE = 1 }
-			subtract_from_temp_variable = { USE_ASSET_CHANCE = modifier@operation_navy_keep_asset_chance }
-			multiply_temp_variable = { USE_ASSET_CHANCE = 100 }
-			set_temp_variable = { KEEP_ASSET_CHANCE = 100 }
-			subtract_from_temp_variable = { KEEP_ASSET_CHANCE = USE_ASSET_CHANCE }
 			
+			set_temp_variable = {
+				USE_ASSET_CHANCE = {
+					value = 1
+					subtract = modifier@operation_navy_keep_asset_chance
+					multiply = 100
+					clamp = { min = 0 max = 100 }
+				}
+			}
+
+			set_temp_variable = {
+				KEEP_ASSET_CHANCE = {
+					value = 100
+					subtract = USE_ASSET_CHANCE
+				}
+			}
 			random_list = {
 				var:USE_ASSET_CHANCE = {
 					PREV = {
@@ -2328,12 +2369,22 @@ roll_air_asset_dice = {
 			}
 		
 			set_temp_variable = { target_source = THIS }
-			set_temp_variable = { USE_ASSET_CHANCE = 1 }
-			subtract_from_temp_variable = { USE_ASSET_CHANCE = modifier@operation_air_keep_asset_chance }
-			multiply_temp_variable = { USE_ASSET_CHANCE = 100 }
-			set_temp_variable = { KEEP_ASSET_CHANCE = 100 }
-			subtract_from_temp_variable = { KEEP_ASSET_CHANCE = USE_ASSET_CHANCE }
 			
+			set_temp_variable = {
+				USE_ASSET_CHANCE = {
+					value = 1
+					subtract = modifier@operation_air_keep_asset_chance
+					multiply = 100
+					clamp = { min = 0 max = 100 }
+				}
+			}
+
+			set_temp_variable = {
+				KEEP_ASSET_CHANCE = {
+					value = 100
+					subtract = USE_ASSET_CHANCE
+				}
+			}
 			random_list = {
 				var:USE_ASSET_CHANCE = {
 					PREV = {
@@ -2429,12 +2480,21 @@ roll_army_asset_dice = {
 			}
 		
 			set_temp_variable = { target_source = THIS }
-			set_temp_variable = { USE_ASSET_CHANCE = 1 }
-			subtract_from_temp_variable = { USE_ASSET_CHANCE = modifier@operation_army_keep_asset_chance }
-			multiply_temp_variable = { USE_ASSET_CHANCE = 100 }
-			set_temp_variable = { KEEP_ASSET_CHANCE = 100 }
-			subtract_from_temp_variable = { KEEP_ASSET_CHANCE = USE_ASSET_CHANCE }
-			
+			set_temp_variable = {
+				USE_ASSET_CHANCE = {
+					value = 1
+					subtract = modifier@operation_army_keep_asset_chance
+					multiply = 100
+					clamp = { min = 0 max = 100 }
+				}
+			}
+
+			set_temp_variable = {
+				KEEP_ASSET_CHANCE = {
+					value = 100
+					subtract = USE_ASSET_CHANCE
+				}
+			}
 			random_list = {
 				var:USE_ASSET_CHANCE = {
 					PREV = {
@@ -2530,12 +2590,21 @@ roll_civilian_asset_dice = {
 			}
 		
 			set_temp_variable = { target_source = THIS }
-			set_temp_variable = { USE_ASSET_CHANCE = 1 }
-			subtract_from_temp_variable = { USE_ASSET_CHANCE = modifier@operation_economy_keep_asset_chance }
-			multiply_temp_variable = { USE_ASSET_CHANCE = 100 }
-			set_temp_variable = { KEEP_ASSET_CHANCE = 100 }
-			subtract_from_temp_variable = { KEEP_ASSET_CHANCE = USE_ASSET_CHANCE }
-			
+			set_temp_variable = {
+				USE_ASSET_CHANCE = {
+					value = 1
+					subtract = modifier@operation_economy_keep_asset_chance
+					multiply = 100
+					clamp = { min = 0 max = 100 }
+				}
+			}
+
+			set_temp_variable = {
+				KEEP_ASSET_CHANCE = {
+					value = 100
+					subtract = USE_ASSET_CHANCE
+				}
+			}
 			random_list = {
 				var:USE_ASSET_CHANCE = {
 					PREV = {
@@ -2644,7 +2713,7 @@ update_research_steal_army = {
 				subtract_from_variable = { research_steal_uses_army@var:research_stealer = 1 }
 				
 				set_temp_variable = { bonus = research_steal_bonus_army@var:research_stealer }
-				set_temp_variable = { aot = research_steal_bonus_army@var:research_stealer }
+				set_temp_variable = { aot = research_steal_ahead_of_time_army@var:research_stealer }
 				
 				var:research_stealer = {
 					meta_effect = {
@@ -2708,7 +2777,7 @@ update_research_steal_air = {
 				subtract_from_variable = { research_steal_uses_air@var:research_stealer = 1 }
 				
 				set_temp_variable = { bonus = research_steal_bonus_air@var:research_stealer }
-				set_temp_variable = { aot = research_steal_bonus_air@var:research_stealer }
+				set_temp_variable = { aot = research_steal_ahead_of_time_air@var:research_stealer }
 				
 				var:research_stealer = {
 					meta_effect = {
@@ -2782,7 +2851,7 @@ update_research_steal_navy = {
 				subtract_from_variable = { research_steal_uses_navy@var:research_stealer = 1 }
 				
 				set_temp_variable = { bonus = research_steal_bonus_navy@var:research_stealer }
-				set_temp_variable = { aot = research_steal_bonus_navy@var:research_stealer }
+				set_temp_variable = { aot = research_steal_ahead_of_time_navy@var:research_stealer }
 				
 				var:research_stealer = {
 					meta_effect = {
@@ -2856,7 +2925,7 @@ update_research_steal_civilian = {
 				subtract_from_variable = { research_steal_uses_civilian@var:research_stealer = 1 }
 				
 				set_temp_variable = { bonus = research_steal_bonus_civilian@var:research_stealer }
-				set_temp_variable = { aot = research_steal_bonus_civilian@var:research_stealer }
+				set_temp_variable = { aot = research_steal_ahead_of_time_civilian@var:research_stealer }
 				
 				var:research_stealer = {
 					meta_effect = {

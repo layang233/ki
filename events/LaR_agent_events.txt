@@ -1,0 +1,2211 @@
+add_namespace = lar_operative_event
+add_namespace = asset_action
+
+#operative event - operative captured
+operative_leader_event = {
+	id = lar_operative_event.1
+	title = lar_operative_event.1.t
+	desc = lar_operative_event.1.desc
+
+	is_triggered_only = yes
+
+	major = no
+
+	option = {
+		name = lar_operative_event.1.a
+		
+	}
+}
+
+#operative event - operative forced into hiding
+operative_leader_event = {
+	id = lar_operative_event.2
+	title = lar_operative_event.2.t
+	desc = lar_operative_event.2.desc
+
+	is_triggered_only = yes
+
+	major = no
+
+	option = {
+		name = lar_operative_event.2.a
+		
+	}
+}
+
+#operative event - operative killed
+operative_leader_event = {
+	id = lar_operative_event.3
+	title = lar_operative_event.3.t
+	desc = lar_operative_event.3.desc
+
+	is_triggered_only = yes
+
+	major = no
+
+	option = {
+		name = lar_operative_event.3.a
+		
+	}
+}
+
+#operative event - operative harmed
+operative_leader_event = {
+	id = lar_operative_event.4
+	title = lar_operative_event.4.t
+	desc = lar_operative_event.4.desc
+
+	is_triggered_only = yes
+
+	major = no
+
+	option = {
+		name = lar_operative_event.4.a
+		
+	}
+}
+
+#operative event - operative turned
+operative_leader_event = {
+	id = lar_operative_event.5
+	title = lar_operative_event.5.t
+	desc = lar_operative_event.5.desc
+
+	is_triggered_only = yes
+
+	major = no
+
+	option = {
+		name = lar_operative_event.5.a
+		add_unit_leader_trait = operative_double_agent
+	}
+}
+
+#operative event - nation is informed they captured an agent
+operative_leader_event = {
+	id = lar_operative_event.6
+	title = lar_operative_event.6.t
+	desc = lar_operative_event.6.desc
+
+	is_triggered_only = yes
+
+	major = no
+
+	option = {
+		name = lar_operative_event.6.a
+	}
+}
+
+#we have found a foreign asset
+operative_leader_event = {
+	id = lar_operative_event.7
+	title = lar_operative_event.7.t
+	desc = lar_operative_event.7.desc
+
+	is_triggered_only = yes
+
+	major = no
+	
+	option = {
+		name = lar_operative_event.7.a
+	}
+}
+#we have lost an asset
+operative_leader_event = {
+	id = lar_operative_event.8
+	title = lar_operative_event.8.t
+	desc = lar_operative_event.8.desc
+
+	is_triggered_only = yes
+
+	major = no
+
+	option = {
+		name = lar_operative_event.8.a
+		
+		custom_effect_tooltip = SUBTRACT_NAVY_ASSET
+	}
+}
+#our asset was detected, but we won the dice roll and kept it
+operative_leader_event = {
+	id = lar_operative_event.9
+	title = lar_operative_event.9.t
+	desc = lar_operative_event.9.desc
+
+	is_triggered_only = yes
+
+	major = no
+
+	option = {
+		name = lar_operative_event.9.a
+	}
+}
+
+#we have found a foreign asset
+operative_leader_event = {
+	id = lar_operative_event.10
+	title = lar_operative_event.10.t
+	desc = lar_operative_event.10.desc
+
+	is_triggered_only = yes
+
+	major = no
+	
+	option = {
+		name = lar_operative_event.7.a
+	}
+}
+#we have lost an asset
+operative_leader_event = {
+	id = lar_operative_event.11
+	title = lar_operative_event.11.t
+	desc = lar_operative_event.11.desc
+
+	is_triggered_only = yes
+
+	major = no
+
+	option = {
+		name = lar_operative_event.8.a
+		
+		custom_effect_tooltip = SUBTRACT_AIR_ASSET
+	}
+}
+#our asset was detected, but we won the dice roll and kept it
+operative_leader_event = {
+	id = lar_operative_event.12
+	title = lar_operative_event.12.t
+	desc = lar_operative_event.12.desc
+
+	is_triggered_only = yes
+
+	major = no
+
+	option = {
+		name = lar_operative_event.9.a
+	}
+}
+
+#we have found a foreign asset
+operative_leader_event = {
+	id = lar_operative_event.13
+	title = lar_operative_event.13.t
+	desc = lar_operative_event.13.desc
+
+	is_triggered_only = yes
+
+	major = no
+	
+	option = {
+		name = lar_operative_event.7.a
+	}
+}
+#we have lost an asset
+operative_leader_event = {
+	id = lar_operative_event.14
+	title = lar_operative_event.14.t
+	desc = lar_operative_event.14.desc
+
+	is_triggered_only = yes
+
+	major = no
+
+	option = {
+		name = lar_operative_event.8.a
+		
+		custom_effect_tooltip = SUBTRACT_ARMY_ASSET
+	}
+}
+#our asset was detected, but we won the dice roll and kept it
+operative_leader_event = {
+	id = lar_operative_event.15
+	title = lar_operative_event.15.t
+	desc = lar_operative_event.15.desc
+
+	is_triggered_only = yes
+
+	major = no
+
+	option = {
+		name = lar_operative_event.9.a
+	}
+}
+
+#we have found a foreign asset
+operative_leader_event = {
+	id = lar_operative_event.16
+	title = lar_operative_event.16.t
+	desc = lar_operative_event.16.desc
+
+	is_triggered_only = yes
+
+	major = no
+	
+	option = {
+		name = lar_operative_event.7.a
+	}
+}
+#we have lost an asset
+operative_leader_event = {
+	id = lar_operative_event.17
+	title = lar_operative_event.17.t
+	desc = lar_operative_event.17.desc
+
+	is_triggered_only = yes
+
+	major = no
+
+	option = {
+		name = lar_operative_event.8.a
+		
+		custom_effect_tooltip = SUBTRACT_CIVILIAN_ASSET
+	}
+}
+#our asset was detected, but we won the dice roll and kept it
+operative_leader_event = {
+	id = lar_operative_event.18
+	title = lar_operative_event.18.t
+	desc = lar_operative_event.18.desc
+
+	is_triggered_only = yes
+
+	major = no
+
+	option = {
+		name = lar_operative_event.9.a
+	}
+}
+# Select which country to target for attache
+operative_leader_event = {
+	id = lar_operative_event.19
+	title = lar_operative_event.19.t
+	desc = lar_operative_event.19.desc
+
+	is_triggered_only = yes
+	
+	option = {
+		trigger = {
+			check_variable = { FROM.attache_targets@FROM.FROM^num > 0 }
+		}
+		name = lar_operative_event.19.a
+
+		hidden_effect = {
+			set_variable = { FROM.FROM.attache_target@FROM = FROM.attache_targets@FROM.FROM^0 }
+			clear_array = FROM.attache_targets@FROM.FROM
+		}
+	}
+	option = {
+		trigger = {
+			check_variable = { FROM.attache_targets@FROM.FROM^num > 1 }
+		}
+		name = lar_operative_event.19.b
+
+		hidden_effect = {
+			set_variable = { FROM.FROM.attache_target@FROM = FROM.attache_targets@FROM.FROM^1 }
+			clear_array = FROM.attache_targets@FROM.FROM
+		}
+	}
+	option = {
+		trigger = {
+			check_variable = { FROM.attache_targets@FROM.FROM^num > 2 }
+		}
+		name = lar_operative_event.19.c
+
+		hidden_effect = {
+			set_variable = { FROM.FROM.attache_target@FROM = FROM.attache_targets@FROM.FROM^2 }
+			clear_array = FROM.attache_targets@FROM.FROM
+		}
+	}
+	option = {
+		trigger = {
+			check_variable = { FROM.attache_targets@FROM.FROM^num > 3 }
+		}
+		name = lar_operative_event.19.d
+
+		hidden_effect = {
+			set_variable = { FROM.FROM.attache_target@FROM = FROM.attache_targets@FROM.FROM^3 }
+			clear_array = FROM.attache_targets@FROM.FROM
+		}
+	}
+	option = {
+		trigger = {
+			check_variable = { FROM.attache_targets@FROM.FROM^num > 4 }
+		}
+		name = lar_operative_event.19.e
+
+		hidden_effect = {
+			set_variable = { FROM.FROM.attache_target@FROM = FROM.attache_targets@FROM.FROM^4 }
+			clear_array = FROM.attache_targets@FROM.FROM
+		}
+	}
+	option = {
+		trigger = {
+			check_variable = { FROM.attache_targets@FROM.FROM^num > 5 }
+		}
+		name = lar_operative_event.19.f
+
+		hidden_effect = {
+			set_variable = { FROM.FROM.attache_target@FROM = FROM.attache_targets@FROM.FROM^5 }
+			clear_array = FROM.attache_targets@FROM.FROM
+		}
+	}
+}
+
+#Operative died due to unknown cause
+operative_leader_event = {
+	id = lar_operative_event.21
+	title = lar_operative_event.21.t
+	desc = lar_operative_event.21.desc
+
+	is_triggered_only = yes
+	
+	major = no
+	
+	option = {
+		name = lar_operative_event.3.a
+	}
+}
+
+country_event = { #operation_sabotage_fuel
+	id = lar_operative_event.100
+	title = lar_operative_event.100.t
+	desc = lar_operative_event.100.desc
+	picture = GFX_report_event_ipc_oil_gfxaddon
+
+	is_triggered_only = yes
+	
+	option = {
+		name = Understood
+		
+		effect_tooltip = {
+		
+			var:operation_target_state = {
+				meta_effect = {
+					text = {
+						damage_building = {
+							type = fuel_silo
+							damage = [D]
+							repair_speed_modifier = [R]
+						}
+					}
+					D = "[?FROM.operation_sabotage_fuel_damage@ROOT]"
+					R = "[?FROM.operation_sabotage_fuel_repair@ROOT]"
+				}
+				if = {
+					limit = {
+						FROM = { has_country_flag = operation_sabotage_fuel_critical@ROOT }
+					}
+					damage_building = {
+						type = infrastructure
+						damage = 2
+						repair_speed_modifier = -0.2
+					}
+				}
+			}
+			
+			if = {
+				limit = {
+					check_variable = { operation_spread_target_state > 0 }
+				}
+				
+				var:operation_spread_target_state = {
+					meta_effect = {
+						text = {
+							damage_building = {
+								type = fuel_silo
+								damage = [D]
+								repair_speed_modifier = [R]
+							}
+						}
+						D = "[?FROM.operation_sabotage_fuel_damage_spread@ROOT]"
+						R = "[?FROM.operation_sabotage_fuel_repair_spread@ROOT]"
+					}
+				}
+			}
+		}
+		
+		clear_variable = operation_target_state
+		clear_variable = operation_spread_target_state
+		
+		FROM = {
+			clear_variable = operation_sabotage_fuel_damage@ROOT
+			clear_variable = operation_sabotage_fuel_repair@ROOT
+			clear_variable = operation_sabotage_fuel_damage_spread@ROOT
+			clear_variable = operation_sabotage_fuel_repair_spread@ROOT
+			
+			clr_country_flag = operation_sabotage_fuel_critical@ROOT
+		}
+	}
+}
+
+country_event = { #operation_sabotage_oil
+	id = lar_operative_event.101
+	title = lar_operative_event.101.t
+	desc = lar_operative_event.101.desc
+	picture = GFX_report_event_oil_field
+
+	is_triggered_only = yes
+	
+	option = {
+		name = Understood
+		
+		effect_tooltip = {
+		
+			var:operation_target_state = {
+				set_temp_variable = { effect = FROM.operation_sabotage_oil_damage@ROOT }
+				set_temp_variable = { repair = FROM.operation_sabotage_oil_repair@ROOT }
+				set_temp_variable = { critical = FROM.operation_sabotage_oil_output@ROOT }
+			
+				custom_effect_tooltip = SABOTAGE_OIL_TOOLTIP_EVENT
+				if = {
+					limit = {
+						FROM = { has_country_flag = operation_sabotage_oil_critical@ROOT }
+					}
+					effect_tooltip = {
+						add_fuel = -50000
+					}
+				}
+			}
+			
+			if = {
+				limit = {
+					NOT = { check_variable = { operation_spread_target_state = 0 } }
+				}
+				var:operation_spread_target_state = {
+					set_temp_variable = { effect = FROM.operation_sabotage_oil_damage_spread@ROOT }
+					set_temp_variable = { repair = FROM.operation_sabotage_oil_repair_spread@ROOT }
+					set_temp_variable = { critical = FROM.operation_sabotage_oil_output_spread@ROOT }
+				
+					custom_effect_tooltip = SABOTAGE_OIL_TOOLTIP_EVENT
+				}
+			}
+		}
+		
+		clear_variable = operation_target_state
+		clear_variable = operation_spread_target_state
+		
+		FROM = {
+			clear_variable = operation_sabotage_oil_damage@ROOT
+			clear_variable = operation_sabotage_oil_output@ROOT
+			clear_variable = operation_sabotage_oil_repair@ROOT
+			clear_variable = operation_sabotage_oil_damage_spread@ROOT
+			clear_variable = operation_sabotage_oil_output_spread@ROOT
+			clear_variable = operation_sabotage_oil_repair_spread@ROOT
+			
+			clr_country_flag = operation_sabotage_oil_critical@ROOT
+		}
+	}
+}
+
+country_event = { #operation_sabotage_infra
+	id = lar_operative_event.102
+	title = lar_operative_event.102.t
+	desc = lar_operative_event.102.desc
+	picture = GFX_report_event_bridge_destroyed_gfxaddon
+
+	is_triggered_only = yes
+	
+	option = {
+		name = Understood
+		
+		effect_tooltip = {
+		
+			var:operation_target_state = {
+				set_temp_variable = { effect = FROM.operation_sabotage_infra_damage@ROOT }
+				set_temp_variable = { repair = FROM.operation_sabotage_infra_repair@ROOT }
+				custom_effect_tooltip = SABOTAGE_INFRA_TOOLTIP_EVENT
+				
+				if = {
+					limit = {
+						FROM = { check_variable = { operation_sabotage_infra_damage_spread@ROOT > 0 } }
+					}
+					every_neighbor_state = {
+						limit = {
+							is_controlled_by = ROOT
+							infrastructure > 0
+						}
+						set_temp_variable = { effect = FROM.operation_sabotage_infra_damage_spread@ROOT }
+						set_temp_variable = { repair = FROM.operation_sabotage_infra_repair_spread@ROOT }
+						custom_effect_tooltip = SABOTAGE_INFRA_TOOLTIP_EVENT
+					}
+				}
+				
+				if = {
+					limit = {
+						FROM = { has_country_flag = operation_sabotage_infra_critical@ROOT }
+					}
+					custom_effect_tooltip = SABOTAGE_INFRA_TOOLTIP_CRITICAL_EVENT
+				}
+			}
+		}
+		
+		clear_variable = operation_target_state
+		
+		FROM = {
+			clear_variable = operation_sabotage_infra_damage@ROOT
+			clear_variable = operation_sabotage_infra_repair@ROOT
+			clear_variable = operation_sabotage_infra_damage_spread@ROOT
+			clear_variable = operation_sabotage_infra_repair_spread@ROOT
+			
+			clr_country_flag = operation_sabotage_infra_critical@ROOT
+		}
+	}
+}
+
+country_event = { #operation_sabotage_radar
+	id = lar_operative_event.103
+	title = lar_operative_event.103.t
+	desc = lar_operative_event.103.desc
+	picture = GFX_report_event_generic_air_swarm_gfxaddon
+
+	is_triggered_only = yes
+	
+	option = {
+		name = Understood
+		
+		effect_tooltip = {
+		
+			var:operation_target_state = {
+				set_temp_variable = { effect = FROM.operation_sabotage_radar_damage@ROOT }
+				set_temp_variable = { repair = FROM.operation_sabotage_radar_repair@ROOT }
+				custom_effect_tooltip = SABOTAGE_RADAR_TOOLTIP
+				
+				if = {
+					limit = {
+						FROM = { has_country_flag = operation_sabotage_radar_critical@ROOT }
+					}
+					custom_effect_tooltip = SABOTAGE_RADAR_TOOLTIP_CRITICAL_EVENT
+				}
+			}
+		
+			if = {
+				limit = {
+					check_variable = { operation_spread_target_state > 0 }
+				}
+				var:operation_spread_target_state = {
+					set_temp_variable = { effect = FROM.operation_sabotage_radar_damage_spread@ROOT }
+					set_temp_variable = { repair = FROM.operation_sabotage_radar_repair_spread@ROOT }
+					custom_effect_tooltip = SABOTAGE_RADAR_TOOLTIP
+				}
+			}
+			
+		}
+		
+		clear_variable = operation_target_state
+		clear_variable = operation_spread_target_state
+		
+		FROM = {
+			clear_variable = operation_sabotage_radar_damage@ROOT
+			clear_variable = operation_sabotage_radar_repair@ROOT
+			clear_variable = operation_sabotage_radar_damage_spread@ROOT
+			clear_variable = operation_sabotage_radar_repair_spread@ROOT
+			
+			clr_country_flag = operation_sabotage_radar_critical@ROOT
+		}
+	}
+}
+
+country_event = { #operation_sabotage_port
+	id = lar_operative_event.104
+	title = lar_operative_event.104.t
+	desc = lar_operative_event.104.desc
+	picture = GFX_report_event_portnavy_mutiny10
+
+	is_triggered_only = yes
+	
+	option = {
+		name = Understood
+		
+		effect_tooltip = {
+		
+			var:operation_target_state = {
+				set_temp_variable = { effect = FROM.operation_sabotage_port_damage@ROOT }
+				set_temp_variable = { repair = FROM.operation_sabotage_port_repair@ROOT }
+				custom_effect_tooltip = SABOTAGE_PORT_TOOLTIP
+				
+				if = {
+					limit = {
+						FROM = { has_country_flag = operation_sabotage_port_critical@ROOT }
+					}
+					custom_effect_tooltip = SABOTAGE_PORT_CRITICAL_TOOLTIP
+				}
+				
+				if = {
+					limit = {
+						FROM = { check_variable = { operation_sabotage_port_damage_spread@ROOT > 0 } }
+					}
+					set_temp_variable = { effect = FROM.operation_sabotage_port_damage_spread@ROOT }
+					set_temp_variable = { repair = FROM.operation_sabotage_port_repair_spread@ROOT }
+					custom_effect_tooltip = SABOTAGE_PORT_SPREAD_TOOLTIP_EVENT
+				
+				}
+			}
+		
+		}
+		
+		clear_variable = operation_target_state
+		
+		FROM = {
+			clear_variable = operation_sabotage_port_damage@ROOT
+			clear_variable = operation_sabotage_port_repair@ROOT
+			clear_variable = operation_sabotage_port_damage_spread@ROOT
+			clear_variable = operation_sabotage_port_repair_spread@ROOT
+			
+			clr_country_flag = operation_sabotage_port_critical@ROOT
+		}
+	}
+}
+
+country_event = { #operation_target_attache - attache will recover
+	id = lar_operative_event.105
+	title = lar_operative_event.105.t
+	desc = lar_operative_event.105.desc
+	picture = GFX_report_event_assassination_attempt_car_gfxaddon
+
+	is_triggered_only = yes
+	
+		# FROM = country doing the ops
+		# ROOT = country targeted for the ops
+		# FROM.attache_target@ROOT = country that had the attache of ROOT
+		
+	option = {
+		name = Understood
+		
+		effect_tooltip = {
+			var:FROM.attache_target@ROOT = {
+				PREV = {
+					diplomatic_relation = {
+						country = PREV
+						relation = send_attache
+						active = no
+					}
+				}
+			}
+		}
+		custom_effect_tooltip = lar_operative_event.105.tt
+		FROM = {
+			clear_variable = operation_target_attache_damage@ROOT
+			clear_variable = attache_target@ROOT
+		}
+	}
+}
+
+country_event = { #operation_target_attache - attache will not recover
+	id = lar_operative_event.106
+	title = lar_operative_event.106.t
+	desc = lar_operative_event.106.desc
+	picture = GFX_report_event_assassination_attempt_car_gfxaddon
+
+	is_triggered_only = yes
+	
+		# FROM = country doing the ops
+		# ROOT = country targeted for the ops
+		# FROM.attache_target@ROOT = country that had the attache of ROOT
+		
+	option = {
+		name = Understood
+		
+		effect_tooltip = {
+			var:FROM.attache_target@ROOT = {
+				PREV = {
+					diplomatic_relation = {
+						country = PREV
+						relation = send_attache
+						active = no
+					}
+				}
+			}
+		}
+		FROM = {
+			clear_variable = operation_target_attache_damage@ROOT
+			clear_variable = attache_target@ROOT
+		}
+	}
+}
+
+# FROM = country doing the action
+# ROOT = country the action is targeted towards
+country_event = {
+	id = asset_action.1
+	hidden = yes 
+	
+	is_triggered_only = yes
+	
+	immediate = {
+		FROM = {
+		
+			set_temp_variable = { asset_action_complete = 1 }
+			meta_effect = {
+				text = {
+					asset_[X] = yes
+				}
+				X = "[?civilian_current_asset_action@ROOT.GetTokenKey]"
+			}
+			clear_asset_on_complete = yes
+			
+			random_operative = {
+				limit = {
+					check_variable = {
+						operation_country = PREV.PREV
+					}
+				}
+				operative_leader_event = {
+					id = asset_action.2
+					set_from_from = ROOT
+				}
+			}
+		}
+	}
+}
+operative_leader_event = {
+	id = asset_action.2
+	title = asset_action.2.t
+	desc = asset_action.2.desc
+
+	is_triggered_only = yes
+	
+	immediate = {
+		#custom_effect_tooltip = "[THIS.GetName] THIS"
+		#custom_effect_tooltip = "[ROOT.GetName] ROOT"
+		#custom_effect_tooltip = "[FROM.GetName] FROM"
+		#custom_effect_tooltip = "[FROM.FROM.GetName] FROM.FROM"
+		
+		FROM.FROM = {
+			custom_effect_tooltip = asset_civilian_request_most_built_area_result
+		}
+	}
+
+	option = {
+		name = "Move to location"
+		
+		FROM.FROM = {
+			random_scope_in_array = {
+				array = global.region_states@var:highest_region_id
+				
+				PREV.PREV.FROM = {
+					meta_effect = {
+						text = {
+							goto_state = [X]
+						}
+						#debug = yes
+						X = "[Prev.GetID]"
+					}
+				}
+			}
+			clear_variable = highest_region_id
+		}
+	}
+	option = {
+		name = "Acknowledged"
+		FROM.FROM = {
+			clear_variable = highest_region_id
+		}
+	}
+}
+
+
+# FROM = country doing the action
+# ROOT = country the action is targeted towards
+country_event = {
+	id = asset_action.3
+	hidden = yes 
+	
+	is_triggered_only = yes
+	
+	immediate = {
+		FROM = {
+		
+			set_temp_variable = { asset_action_complete = 1 }
+			meta_effect = {
+				text = {
+					asset_[X] = yes
+				}
+				X = "[?civilian_current_asset_action@ROOT.GetTokenKey]"
+			}
+			clear_asset_on_complete = yes
+			
+			random_operative = {
+				limit = {
+					check_variable = {
+						operation_country = PREV.PREV
+					}
+				}
+				operative_leader_event = {
+					id = asset_action.4
+					set_from_from = ROOT
+				}
+			}
+		}
+	}
+}
+operative_leader_event = {
+	id = asset_action.4
+	title = asset_action.2.t
+	desc = asset_action.4.desc
+
+	is_triggered_only = yes
+	
+	immediate = {
+		#custom_effect_tooltip = "[THIS.GetName] THIS"
+		#custom_effect_tooltip = "[ROOT.GetName] ROOT"
+		#custom_effect_tooltip = "[FROM.GetName] FROM"
+		#custom_effect_tooltip = "[FROM.FROM.GetName] FROM.FROM"
+		
+		if = {
+			limit = {
+				check_variable = { current_research^num > 0 }
+			}
+			custom_effect_tooltip = "[?current_research^0.GetTokenLocalizedKey]"
+		}
+		if = {
+			limit = {
+				check_variable = { current_research^num > 1 }
+			}
+			custom_effect_tooltip = "[?current_research^1.GetTokenLocalizedKey]"
+		}
+		if = {
+			limit = {
+				check_variable = { current_research^num > 2 }
+			}
+			custom_effect_tooltip = "[?current_research^2.GetTokenLocalizedKey]"
+		}
+		if = {
+			limit = {
+				check_variable = { current_research^num > 3 }
+			}
+			custom_effect_tooltip = "[?current_research^3.GetTokenLocalizedKey]"
+		}
+		if = {
+			limit = {
+				check_variable = { current_research^num > 4 }
+			}
+			custom_effect_tooltip = "[?current_research^4.GetTokenLocalizedKey]"
+		}
+		if = {
+			limit = {
+				check_variable = { current_research^num > 5 }
+			}
+			custom_effect_tooltip = "[?current_research^5.GetTokenLocalizedKey]"
+		}
+		if = {
+			limit = {
+				check_variable = { current_research^num > 6 }
+			}
+			custom_effect_tooltip = "[?current_research^6.GetTokenLocalizedKey]"
+		}
+		if = {
+			limit = {
+				check_variable = { current_research^num > 7 }
+			}
+			custom_effect_tooltip = "[?current_research^7.GetTokenLocalizedKey]"
+		}
+		if = {
+			limit = {
+				check_variable = { current_research^num > 8 }
+			}
+			custom_effect_tooltip = "[?current_research^8.GetTokenLocalizedKey]"
+		}
+		if = {
+			limit = {
+				check_variable = { current_research^num > 9 }
+			}
+			custom_effect_tooltip = "[?current_research^9.GetTokenLocalizedKey]"
+		}
+		if = {
+			limit = {
+				check_variable = { current_research^num > 10 }
+			}
+			custom_effect_tooltip = "[?current_research^10.GetTokenLocalizedKey]"
+		}
+	}
+
+	option = {
+		name = "Acknowledged"
+	}
+}
+
+# FROM = country doing the action
+# ROOT = country the action is targeted towards
+country_event = {
+	id = asset_action.5
+	hidden = yes 
+	
+	is_triggered_only = yes
+	
+	immediate = {
+		FROM = {
+		
+			set_temp_variable = { asset_action_complete = 1 }
+			meta_effect = {
+				text = {
+					asset_[X] = yes
+				}
+				X = "[?army_current_asset_action@ROOT.GetTokenKey]"
+			}
+			clear_asset_on_complete = yes
+			
+			random_operative = {
+				limit = {
+					check_variable = {
+						operation_country = PREV.PREV
+					}
+				}
+				operative_leader_event = {
+					id = asset_action.6
+					set_from_from = ROOT
+				}
+			}
+		}
+	}
+}
+
+operative_leader_event = {
+	id = asset_action.6
+	title = asset_action.2.t
+	desc = asset_action_generic_desc
+
+	is_triggered_only = yes
+	
+	immediate = {
+		#custom_effect_tooltip = "[THIS.GetName] THIS"
+		#custom_effect_tooltip = "[ROOT.GetName] ROOT"
+		#custom_effect_tooltip = "[FROM.GetName] FROM"
+		#custom_effect_tooltip = "[FROM.FROM.GetName] FROM.FROM"
+		
+	
+		custom_effect_tooltip = army_request_doctrine_title
+		if = {
+			limit = { FROM.FROM = { has_tech = blitzkrieg } }
+			
+			custom_effect_tooltip = {
+				localization_key = army_request_doctrine_result
+				TYPE = "Offensive Doctrine"
+				DOCTRINE = blitzkrieg
+			}
+		}
+		else_if = {
+			limit = { FROM.FROM = { has_tech = superior_firepower } }
+			
+			custom_effect_tooltip = {
+				localization_key = army_request_doctrine_result
+				TYPE = "Offensive Doctrine"
+				DOCTRINE = superior_firepower
+			}
+		}
+		else_if = {
+			limit = { FROM.FROM = { has_tech = mass_assault } }
+			
+			custom_effect_tooltip = {
+				localization_key = army_request_doctrine_result
+				TYPE = "Offensive Doctrine"
+				DOCTRINE = mass_assault
+			}
+		}
+		else_if = {
+			limit = { FROM.FROM = { has_tech = methodical_battle } }
+			
+			custom_effect_tooltip = {
+				localization_key = army_request_doctrine_result
+				TYPE = "Offensive Doctrine"
+				DOCTRINE = methodical_battle
+			}
+		}
+		else_if = {
+			limit = { FROM.FROM = { has_tech = assault_operations } }
+			
+			custom_effect_tooltip = {
+				localization_key = army_request_doctrine_result
+				TYPE = "Offensive Doctrine"
+				DOCTRINE = assault_operations
+			}
+		}
+		else_if = {
+			limit = { FROM.FROM = { has_tech = guerilla_warfare } }
+			
+			custom_effect_tooltip = {
+				localization_key = army_request_doctrine_result
+				TYPE = "Offensive Doctrine"
+				DOCTRINE = guerilla_warfare
+			}
+		}
+		else = { 
+			custom_effect_tooltip = {
+				localization_key = army_request_doctrine_none
+				TYPE = "Offensive Doctrines"
+			}
+		}
+		
+		if = {
+			limit = { FROM.FROM = { has_tech = defence_in_depth } }
+			
+			custom_effect_tooltip = {
+				localization_key = army_request_doctrine_result
+				TYPE = "Defensive Doctrine"
+				DOCTRINE = defence_in_depth
+			}
+		}
+		else_if = {
+			limit = { FROM.FROM = { has_tech = prepared_defense } }
+			
+			custom_effect_tooltip = {
+				localization_key = army_request_doctrine_result
+				TYPE = "Defensive Doctrine"
+				DOCTRINE = prepared_defense
+			}
+		}
+		else_if = {
+			limit = { FROM.FROM = { has_tech = elastic_defence } }
+			
+			custom_effect_tooltip = {
+				localization_key = army_request_doctrine_result
+				TYPE = "Defensive Doctrine"
+				DOCTRINE = elastic_defence
+			}
+		}
+		else_if = {
+			limit = { FROM.FROM = { has_tech = attritional_containment } }
+			
+			custom_effect_tooltip = {
+				localization_key = army_request_doctrine_result
+				TYPE = "Defensive Doctrine"
+				DOCTRINE = attritional_containment
+			}
+		}
+		else = { 
+			custom_effect_tooltip = {
+				localization_key = army_request_doctrine_none
+				TYPE = "Defensive Doctrines"
+			}
+		}
+		
+		
+		custom_effect_tooltip = army_request_doctrine_ww2
+		custom_effect_tooltip = army_request_doctrine_ww1
+	}
+
+	option = {
+		name = "Acknowledged"
+	}
+}
+
+# FROM = country doing the action
+# ROOT = country the action is targeted towards
+country_event = {
+	id = asset_action.7
+	hidden = yes 
+	
+	is_triggered_only = yes
+	
+	immediate = {
+		FROM = {
+		
+			set_temp_variable = { asset_action_complete = 1 }
+			meta_effect = {
+				text = {
+					asset_[X] = yes
+				}
+				X = "[?army_current_asset_action@ROOT.GetTokenKey]"
+			}
+			clear_asset_on_complete = yes
+			
+			random_operative = {
+				limit = {
+					check_variable = {
+						operation_country = PREV.PREV
+					}
+				}
+				operative_leader_event = {
+					id = asset_action.8
+					set_from_from = ROOT
+				}
+			}
+		}
+	}
+}
+
+operative_leader_event = {
+	id = asset_action.8
+	title = asset_action.2.t
+	desc = asset_action_generic_desc
+
+	is_triggered_only = yes
+	
+	immediate = {
+		#custom_effect_tooltip = "[THIS.GetName] THIS"
+		#custom_effect_tooltip = "[ROOT.GetName] ROOT"
+		#custom_effect_tooltip = "[FROM.GetName] FROM"
+		#custom_effect_tooltip = "[FROM.FROM.GetName] FROM.FROM"
+		
+		hidden_effect = {
+			FROM.FROM = {
+								
+				set_temp_variable = { max_armor = 0 }
+
+				set_temp_variable = { temp = 64 }
+				add_to_temp_variable = { temp = max_armor }
+				if = { 
+					limit = { 
+						meta_trigger = {
+							text = {
+								estimated_intel_max_armor = { tag = THIS value > [x] }
+							}
+							x = "[?temp|.0]"
+						}
+					}
+					add_to_temp_variable = { max_armor = 64 }
+				} 
+				
+				set_temp_variable = { temp = 32 }
+				add_to_temp_variable = { temp = max_armor }
+				if = { 
+					limit = { 
+						meta_trigger = {
+							text = {
+								estimated_intel_max_armor = { tag = THIS value > [x] }
+							}
+							x = "[?temp|.0]"
+						}
+					}
+					add_to_temp_variable = { max_armor = 32 }
+				} 
+				
+				set_temp_variable = { temp = 16 }
+				add_to_temp_variable = { temp = max_armor }
+				if = { 
+					limit = { 
+						meta_trigger = {
+							text = {
+								estimated_intel_max_armor = { tag = THIS value > [x] }
+							}
+							x = "[?temp|.0]"
+						}
+					}
+					add_to_temp_variable = { max_armor = 16 }
+				} 
+				
+				set_temp_variable = { temp = 8 }
+				add_to_temp_variable = { temp = max_armor }
+				if = { 
+					limit = { 
+						meta_trigger = {
+							text = {
+								estimated_intel_max_armor = { tag = THIS value > [x] }
+							}
+							x = "[?temp|.0]"
+						}
+					}
+					add_to_temp_variable = { max_armor = 8 }
+				} 
+				
+				set_temp_variable = { temp = 4 }
+				add_to_temp_variable = { temp = max_armor }
+				if = { 
+					limit = { 
+						meta_trigger = {
+							text = {
+								estimated_intel_max_armor = { tag = THIS value > [x] }
+							}
+							x = "[?temp|.0]"
+						}
+					}
+					add_to_temp_variable = { max_armor = 4 }
+				} 
+				
+				set_temp_variable = { temp = 2 }
+				add_to_temp_variable = { temp = max_armor }
+				if = { 
+					limit = { 
+						meta_trigger = {
+							text = {
+								estimated_intel_max_armor = { tag = THIS value > [x] }
+							}
+							x = "[?temp|.0]"
+						}
+					}
+					add_to_temp_variable = { max_armor = 2 }
+				} 
+				
+				set_temp_variable = { temp = 1 }
+				add_to_temp_variable = { temp = max_armor }
+				if = { 
+					limit = { 
+						meta_trigger = {
+							text = {
+								estimated_intel_max_armor = { tag = THIS value > [x] }
+							}
+							x = "[?temp|.0]"
+						}
+					}
+					add_to_temp_variable = { max_armor = 1 }
+				} 
+				
+			}
+		}
+		
+		custom_effect_tooltip = asset_army_request_highest_armor_result
+	}
+
+	option = {
+		name = "Acknowledged"
+	}
+}
+
+# FROM = country doing the action
+# ROOT = country the action is targeted towards
+country_event = {
+	id = asset_action.9
+	hidden = yes 
+	
+	is_triggered_only = yes
+	
+	immediate = {
+		FROM = {
+		
+			set_temp_variable = { asset_action_complete = 1 }
+			meta_effect = {
+				text = {
+					asset_[X] = yes
+				}
+				X = "[?army_current_asset_action@ROOT.GetTokenKey]"
+			}
+			clear_asset_on_complete = yes
+			
+			random_operative = {
+				limit = {
+					check_variable = {
+						operation_country = PREV.PREV
+					}
+				}
+				operative_leader_event = {
+					id = asset_action.10
+					set_from_from = ROOT
+				}
+			}
+		}
+	}
+}
+
+operative_leader_event = {
+	id = asset_action.10
+	title = asset_action.2.t
+	desc = asset_action_generic_desc
+
+	is_triggered_only = yes
+	
+	immediate = {
+		#custom_effect_tooltip = "[THIS.GetName] THIS"
+		#custom_effect_tooltip = "[ROOT.GetName] ROOT"
+		#custom_effect_tooltip = "[FROM.GetName] FROM"
+		#custom_effect_tooltip = "[FROM.FROM.GetName] FROM.FROM"
+		
+		hidden_effect = {
+			FROM.FROM = {
+								
+				set_temp_variable = { max_piercing = 0 }
+
+				set_temp_variable = { temp = 64 }
+				add_to_temp_variable = { temp = max_piercing }
+				if = { 
+					limit = { 
+						meta_trigger = {
+							text = {
+								estimated_intel_max_piercing = { tag = THIS value > [x] }
+							}
+							x = "[?temp|.0]"
+						}
+					}
+					add_to_temp_variable = { max_piercing = 64 }
+				} 
+				
+				set_temp_variable = { temp = 32 }
+				add_to_temp_variable = { temp = max_piercing }
+				if = { 
+					limit = { 
+						meta_trigger = {
+							text = {
+								estimated_intel_max_piercing = { tag = THIS value > [x] }
+							}
+							x = "[?temp|.0]"
+						}
+					}
+					add_to_temp_variable = { max_piercing = 32 }
+				} 
+				
+				set_temp_variable = { temp = 16 }
+				add_to_temp_variable = { temp = max_piercing }
+				if = { 
+					limit = { 
+						meta_trigger = {
+							text = {
+								estimated_intel_max_piercing = { tag = THIS value > [x] }
+							}
+							x = "[?temp|.0]"
+						}
+					}
+					add_to_temp_variable = { max_piercing = 16 }
+				} 
+				
+				set_temp_variable = { temp = 8 }
+				add_to_temp_variable = { temp = max_piercing }
+				if = { 
+					limit = { 
+						meta_trigger = {
+							text = {
+								estimated_intel_max_piercing = { tag = THIS value > [x] }
+							}
+							x = "[?temp|.0]"
+						}
+					}
+					add_to_temp_variable = { max_piercing = 8 }
+				} 
+				
+				set_temp_variable = { temp = 4 }
+				add_to_temp_variable = { temp = max_piercing }
+				if = { 
+					limit = { 
+						meta_trigger = {
+							text = {
+								estimated_intel_max_piercing = { tag = THIS value > [x] }
+							}
+							x = "[?temp|.0]"
+						}
+					}
+					add_to_temp_variable = { max_piercing = 4 }
+				} 
+				
+				set_temp_variable = { temp = 2 }
+				add_to_temp_variable = { temp = max_piercing }
+				if = { 
+					limit = { 
+						meta_trigger = {
+							text = {
+								estimated_intel_max_piercing = { tag = THIS value > [x] }
+							}
+							x = "[?temp|.0]"
+						}
+					}
+					add_to_temp_variable = { max_piercing = 2 }
+				} 
+				
+				set_temp_variable = { temp = 1 }
+				add_to_temp_variable = { temp = max_piercing }
+				if = { 
+					limit = { 
+						meta_trigger = {
+							text = {
+								estimated_intel_max_piercing = { tag = THIS value > [x] }
+							}
+							x = "[?temp|.0]"
+						}
+					}
+					add_to_temp_variable = { max_piercing = 1 }
+				} 
+				
+			}
+		}
+		
+		custom_effect_tooltip = asset_army_request_highest_pierce_result
+	}
+
+	option = {
+		name = "Acknowledged"
+	}
+}
+
+# FROM = country doing the action
+# ROOT = country the action is targeted towards
+country_event = {
+	id = asset_action.11
+	hidden = yes 
+	
+	is_triggered_only = yes
+	
+	immediate = {
+		FROM = {
+		
+			set_temp_variable = { asset_action_complete = 1 }
+			meta_effect = {
+				text = {
+					asset_[X] = yes
+				}
+				X = "[?army_current_asset_action@ROOT.GetTokenKey]"
+			}
+			clear_asset_on_complete = yes
+			
+			random_operative = {
+				limit = {
+					check_variable = {
+						operation_country = PREV.PREV
+					}
+				}
+				operative_leader_event = {
+					id = asset_action.12
+					set_from_from = ROOT
+				}
+			}
+		}
+	}
+}
+
+operative_leader_event = {
+	id = asset_action.12
+	title = asset_action.2.t
+	desc = asset_action_generic_desc
+
+	is_triggered_only = yes
+	
+	immediate = {
+		#custom_effect_tooltip = "[THIS.GetName] THIS"
+		#custom_effect_tooltip = "[ROOT.GetName] ROOT"
+		#custom_effect_tooltip = "[FROM.GetName] FROM"
+		#custom_effect_tooltip = "[FROM.FROM.GetName] FROM.FROM"
+		
+		custom_effect_tooltip = {
+			localization_key = asset_army_request_earned_traits
+			TRAIT = infantry_leader
+			VAL = "[?FROM.FROM.infantry_leader]"
+		}
+		custom_effect_tooltip = {
+			localization_key = asset_army_request_earned_traits
+			TRAIT = cavalry_leader
+			VAL = "[?FROM.FROM.cavalry_leader]"
+		}
+		custom_effect_tooltip = {
+			localization_key = asset_army_request_earned_traits
+			TRAIT = motorized_leader
+			VAL = "[?FROM.FROM.motorized_leader]"
+		}
+		custom_effect_tooltip = {
+			localization_key = asset_army_request_earned_traits
+			TRAIT = panzer_leader
+			VAL = "[?FROM.FROM.panzer_leader]"
+		}
+		custom_effect_tooltip = {
+			localization_key = asset_army_request_earned_traits
+			TRAIT = offensive_doctrine_CC
+			VAL = "[?FROM.FROM.offensive_doctrine_CC]"
+		}
+		custom_effect_tooltip = {
+			localization_key = asset_army_request_earned_traits
+			TRAIT = defensive_doctrine_CC
+			VAL = "[?FROM.FROM.defensive_doctrine_CC]"
+		}
+		custom_effect_tooltip = {
+			localization_key = asset_army_request_earned_traits
+			TRAIT = trickster_CC
+			VAL = "[?FROM.FROM.trickster_CC]"
+		}
+		custom_effect_tooltip = {
+			localization_key = asset_army_request_earned_traits
+			TRAIT = trait_engineer
+			VAL = "[?FROM.FROM.trait_engineer]"
+		}
+		custom_effect_tooltip = {
+			localization_key = asset_army_request_earned_traits
+			TRAIT = naval_invader
+			VAL = "[?FROM.FROM.naval_invader]"
+		}
+		custom_effect_tooltip = {
+			localization_key = asset_army_request_earned_traits
+			TRAIT = commando_trait
+			VAL = "[?FROM.FROM.commando_trait]"
+		}
+		custom_effect_tooltip = {
+			localization_key = asset_army_request_earned_traits
+			TRAIT = skilled_staffer
+			VAL = "[?FROM.FROM.skilled_staffer]"
+		}
+	}
+
+	option = {
+		name = "Acknowledged"
+	}
+}
+
+# FROM = country doing the action
+# ROOT = country the action is targeted towards
+country_event = {
+	id = asset_action.13
+	hidden = yes 
+	
+	is_triggered_only = yes
+	
+	immediate = {
+		FROM = {
+		
+			set_temp_variable = { asset_action_complete = 1 }
+			meta_effect = {
+				text = {
+					asset_[X] = yes
+				}
+				X = "[?air_current_asset_action@ROOT.GetTokenKey]"
+			}
+			clear_asset_on_complete = yes
+			
+			random_operative = {
+				limit = {
+					check_variable = {
+						operation_country = PREV.PREV
+					}
+				}
+				operative_leader_event = {
+					id = asset_action.14
+					set_from_from = ROOT
+				}
+			}
+		}
+	}
+}
+
+operative_leader_event = {
+	id = asset_action.14
+	title = asset_action.2.t
+	desc = asset_action_generic_desc
+
+	is_triggered_only = yes
+	
+	immediate = {
+		#custom_effect_tooltip = "[THIS.GetName] THIS"
+		#custom_effect_tooltip = "[ROOT.GetName] ROOT"
+		#custom_effect_tooltip = "[FROM.GetName] FROM"
+		#custom_effect_tooltip = "[FROM.FROM.GetName] FROM.FROM"
+		
+		if = {
+			limit = { FROM.FROM = { has_tech = air_superiority } }
+			
+			custom_effect_tooltip = {
+				localization_key = air_request_doctrine_result
+				DOCTRINE = air_superiority
+			}
+		}
+		else_if = {
+			limit = { FROM.FROM = { has_tech = force_rotation } }
+			
+			custom_effect_tooltip = {
+				localization_key = air_request_doctrine_result
+				DOCTRINE = force_rotation
+			}
+		}
+		else_if = {
+			limit = { FROM.FROM = { has_tech = formation_flying } }
+			
+			custom_effect_tooltip = {
+				localization_key = air_request_doctrine_result
+				DOCTRINE = formation_flying
+			}
+		}
+		else = {
+			custom_effect_tooltip = air_request_doctrine_none
+		}
+		custom_effect_tooltip = air_request_doctrine_ww2
+	}
+
+	option = {
+		name = "Acknowledged"
+	}
+}
+
+# FROM = country doing the action
+# ROOT = country the action is targeted towards
+country_event = {
+	id = asset_action.15
+	hidden = yes 
+	
+	is_triggered_only = yes
+	
+	immediate = {
+		FROM = {
+		
+			set_temp_variable = { asset_action_complete = 1 }
+			meta_effect = {
+				text = {
+					asset_[X] = yes
+				}
+				X = "[?air_current_asset_action@ROOT.GetTokenKey]"
+			}
+			clear_asset_on_complete = yes
+			
+			random_operative = {
+				limit = {
+					check_variable = {
+						operation_country = PREV.PREV
+					}
+				}
+				operative_leader_event = {
+					id = asset_action.16
+					set_from_from = ROOT
+				}
+			}
+		}
+	}
+}
+
+operative_leader_event = {
+	id = asset_action.16
+	title = asset_action.2.t
+	desc = asset_action_generic_desc
+
+	is_triggered_only = yes
+	
+	immediate = {
+		#custom_effect_tooltip = "[THIS.GetName] THIS"
+		#custom_effect_tooltip = "[ROOT.GetName] ROOT"
+		#custom_effect_tooltip = "[FROM.GetName] FROM"
+		#custom_effect_tooltip = "[FROM.FROM.GetName] FROM.FROM"
+		set_temp_variable = { unused = FROM.FROM.num_air_assembly }
+		multiply_temp_variable = { unused = FROM.FROM.modifier@air_production_capacity }
+		
+		set_temp_variable = { t2 = FROM.FROM.resource_consumed@air_production }
+		multiply_temp_variable = { t2 = -1 }
+		if = {
+			limit = {
+				check_variable = { FROM.FROM.resource@air_production < 0 }
+			}
+			add_to_temp_variable = { t2 = FROM.FROM.resource@air_production }
+		}
+		multiply_temp_variable = { t2 = -1 }
+		subtract_from_temp_variable = { unused = t2 }
+	
+		custom_effect_tooltip = asset_air_request_air_capacity_production
+		custom_effect_tooltip = asset_air_request_air_capacity_consumed
+		custom_effect_tooltip = asset_air_request_air_capacity_uses
+		custom_effect_tooltip = asset_air_request_air_assembly
+		custom_effect_tooltip = asset_air_request_air_assembly_modifier
+	}
+
+	option = {
+		name = "Acknowledged"
+	}
+}
+
+# FROM = country doing the action
+# ROOT = country the action is targeted towards
+country_event = {
+	id = asset_action.17
+	hidden = yes 
+	
+	is_triggered_only = yes
+	
+	immediate = {
+		FROM = {
+		
+			set_temp_variable = { asset_action_complete = 1 }
+			meta_effect = {
+				text = {
+					asset_[X] = yes
+				}
+				X = "[?navy_current_asset_action@ROOT.GetTokenKey]"
+			}
+			clear_asset_on_complete = yes
+			
+			random_operative = {
+				limit = {
+					check_variable = {
+						operation_country = PREV.PREV
+					}
+				}
+				operative_leader_event = {
+					id = asset_action.18
+					set_from_from = ROOT
+				}
+			}
+		}
+	}
+}
+
+operative_leader_event = {
+	id = asset_action.18
+	title = asset_action.2.t
+	desc = asset_action_generic_desc
+
+	is_triggered_only = yes
+	
+	immediate = {
+		#custom_effect_tooltip = "[THIS.GetName] THIS"
+		#custom_effect_tooltip = "[ROOT.GetName] ROOT"
+		#custom_effect_tooltip = "[FROM.GetName] FROM"
+		#custom_effect_tooltip = "[FROM.FROM.GetName] FROM.FROM"
+		
+		custom_effect_tooltip = navy_request_doctrine_ww2
+	}
+
+	option = {
+		name = "Acknowledged"
+	}
+}
+
+# FROM = country doing the action
+# ROOT = country the action is targeted towards
+country_event = {
+	id = asset_action.19
+	hidden = yes 
+	
+	is_triggered_only = yes
+	
+	immediate = {
+		FROM = {
+		
+			set_temp_variable = { asset_action_complete = 1 }
+			meta_effect = {
+				text = {
+					asset_[X] = yes
+				}
+				X = "[?navy_current_asset_action@ROOT.GetTokenKey]"
+			}
+			clear_asset_on_complete = yes
+			
+			random_operative = {
+				limit = {
+					check_variable = {
+						operation_country = PREV.PREV
+					}
+				}
+				operative_leader_event = {
+					id = asset_action.20
+					set_from_from = ROOT
+				}
+			}
+		}
+	}
+}
+
+operative_leader_event = {
+	id = asset_action.20
+	title = asset_action.2.t
+	desc = asset_action_generic_desc
+
+	is_triggered_only = yes
+	
+	immediate = {
+		#custom_effect_tooltip = "[THIS.GetName] THIS"
+		#custom_effect_tooltip = "[ROOT.GetName] ROOT"
+		#custom_effect_tooltip = "[FROM.GetName] FROM"
+		#custom_effect_tooltip = "[FROM.FROM.GetName] FROM.FROM"
+		set_temp_variable = { unused = FROM.FROM.num_capital_shipyard }
+		multiply_temp_variable = { unused = FROM.FROM.modifier@shipyard_capital_capacity }
+		
+		set_temp_variable = { t2 = FROM.FROM.resource_consumed@shipyard_capital }
+		multiply_temp_variable = { t2 = -1 }
+		if = {
+			limit = {
+				check_variable = { FROM.FROM.resource@shipyard_capital < 0 }
+			}
+			add_to_temp_variable = { t2 = FROM.FROM.resource@shipyard_capital }
+		}
+		multiply_temp_variable = { t2 = -1 }
+		subtract_from_temp_variable = { unused = t2 }
+	
+		custom_effect_tooltip = asset_navy_request_navy_capacity_production
+		custom_effect_tooltip = asset_navy_request_navy_capacity_consumed
+		custom_effect_tooltip = asset_navy_request_navy_capacity_uses
+		custom_effect_tooltip = asset_navy_request_navy_assembly
+		custom_effect_tooltip = asset_navy_request_navy_assembly_modifier
+	}
+
+	option = {
+		name = "Acknowledged"
+	}
+}
+
+# FROM = country doing the action
+# ROOT = country the action is targeted towards
+country_event = {
+	id = asset_action.21
+	hidden = yes 
+	
+	is_triggered_only = yes
+	
+	immediate = {
+		FROM = {
+		
+			set_temp_variable = { asset_action_complete = 1 }
+			meta_effect = {
+				text = {
+					asset_[X] = yes
+				}
+				X = "[?resistance_current_asset_action@ROOT.GetTokenKey]"
+			}
+			clear_asset_on_complete = yes
+			
+			random_operative = { #TODO
+				limit = {
+					check_variable = {
+						operation_country = PREV.PREV
+					}
+				}
+				operative_leader_event = {
+					id = asset_action.22
+					set_from_from = ROOT
+				}
+			}
+		}
+	}
+}
+country_event = {
+	id = asset_action.23
+	hidden = yes 
+	
+	is_triggered_only = yes
+	
+	immediate = {
+		FROM = {
+		
+			set_temp_variable = { asset_action_complete = 1 }
+			meta_effect = {
+				text = {
+					asset_[X] = yes
+				}
+				X = "[?resistance_current_asset_action@ROOT.GetTokenKey]"
+			}
+			clear_asset_on_complete = yes
+			
+			
+		}
+	}
+}
+
+# FROM = country doing the action
+# ROOT = country the action is targeted towards
+country_event = {
+	id = asset_action.24
+	hidden = yes 
+	
+	is_triggered_only = yes
+	
+	immediate = {
+		FROM = {
+		
+			set_temp_variable = { asset_action_complete = 1 }
+			meta_effect = {
+				text = {
+					asset_[X] = yes
+				}
+				X = "[?air_current_asset_action@ROOT.GetTokenKey]"
+			}
+			clear_asset_on_complete = yes
+			
+			random_operative = {
+				limit = {
+					check_variable = {
+						operation_country = PREV.PREV
+					}
+				}
+				operative_leader_event = {
+					id = asset_action.25
+					set_from_from = ROOT
+				}
+			}
+		}
+	}
+}
+operative_leader_event = {
+	id = asset_action.25
+	title = asset_action.2.t
+	desc = asset_action.25.desc
+
+	is_triggered_only = yes
+	
+	immediate = {
+		#custom_effect_tooltip = "[THIS.GetName] THIS"
+		#custom_effect_tooltip = "[ROOT.GetName] ROOT"
+		#custom_effect_tooltip = "[FROM.GetName] FROM"
+		#custom_effect_tooltip = "[FROM.FROM.GetName] FROM.FROM"
+		
+		FROM.FROM = {
+			custom_effect_tooltip = asset_air_request_air_location_result
+		}
+	}
+
+	option = {
+		name = "Move to location"
+		
+		FROM.FROM = {
+			random_scope_in_array = {
+				array = global.region_states@var:highest_air_region_id
+				
+				PREV.PREV.FROM = {
+					meta_effect = {
+						text = {
+							goto_state = [X]
+						}
+						#debug = yes
+						X = "[Prev.GetID]"
+					}
+				}
+			}
+			clear_variable = highest_air_region_id
+		}
+	}
+	option = {
+		name = "Acknowledged"
+		FROM.FROM = {
+			clear_variable = highest_air_region_id
+		}
+	}
+}
+
+country_event = {
+	id = asset_action.26
+	hidden = yes 
+	
+	is_triggered_only = yes
+	
+	immediate = {
+		FROM = {
+		
+			set_temp_variable = { asset_action_complete = 1 }
+			meta_effect = {
+				text = {
+					asset_[X] = yes
+				}
+				X = "[?navy_current_asset_action@ROOT.GetTokenKey]"
+			}
+			clear_asset_on_complete = yes
+			
+			random_operative = {
+				limit = {
+					check_variable = {
+						operation_country = PREV.PREV
+					}
+				}
+				operative_leader_event = {
+					id = asset_action.27
+					set_from_from = ROOT
+				}
+			}
+		}
+	}
+}
+operative_leader_event = {
+	id = asset_action.27
+	title = asset_action.2.t
+	desc = asset_action.27.desc
+
+	is_triggered_only = yes
+	
+	immediate = {
+		#custom_effect_tooltip = "[THIS.GetName] THIS"
+		#custom_effect_tooltip = "[ROOT.GetName] ROOT"
+		#custom_effect_tooltip = "[FROM.GetName] FROM"
+		#custom_effect_tooltip = "[FROM.FROM.GetName] FROM.FROM"
+		
+		FROM.FROM = {
+			custom_effect_tooltip = asset_navy_request_navy_location_result
+		}
+	}
+
+	option = {
+		name = "Move to location"
+		
+		FROM = {
+			meta_effect = {
+				text = {
+					goto_state = [X]
+				}
+				#debug = yes
+				X = "[?FROM.FROM.highest_navy_region_id.GetID]"
+			}
+		}
+		FROM.FROM = {
+			clear_variable = highest_navy_region_id
+		}
+	}
+	option = {
+		name = "Acknowledged"
+		FROM.FROM = {
+			clear_variable = highest_navy_region_id
+		}
+	}
+}
+
+country_event = {
+	id = asset_action.28
+	hidden = yes 
+	
+	is_triggered_only = yes
+	
+	immediate = {
+		FROM = {
+		
+			set_temp_variable = { asset_action_complete = 1 }
+			meta_effect = {
+				text = {
+					asset_[X] = yes
+				}
+				X = "[?army_current_asset_action@ROOT.GetTokenKey]"
+			}
+			clear_asset_on_complete = yes
+			
+			random_operative = {
+				limit = {
+					check_variable = {
+						operation_country = PREV.PREV
+					}
+				}
+				operative_leader_event = {
+					id = asset_action.29
+					set_from_from = ROOT
+				}
+			}
+		}
+	}
+}
+operative_leader_event = {
+	id = asset_action.29
+	title = asset_action.2.t
+	desc = asset_action_generic_desc
+
+	is_triggered_only = yes
+	
+	immediate = {
+		#custom_effect_tooltip = "[THIS.GetName] THIS"
+		#custom_effect_tooltip = "[ROOT.GetName] ROOT"
+		#custom_effect_tooltip = "[FROM.GetName] FROM"
+		#custom_effect_tooltip = "[FROM.FROM.GetName] FROM.FROM"
+		
+		FROM.FROM = {
+			every_military_industrial_organization = {
+				limit = {
+					has_mio_policy = mio_policy_land_casting_specialists
+				}
+				
+				display_individual_scopes = yes
+				
+				custom_effect_tooltip = asset_mio_overview_result
+				
+			}
+		}
+	}
+
+	option = {
+		name = "Acknowledged"
+	}
+}
+
+country_event = {
+	id = asset_action.30
+	hidden = yes 
+	
+	is_triggered_only = yes
+	
+	immediate = {
+		FROM = {
+		
+			set_temp_variable = { asset_action_complete = 1 }
+			meta_effect = {
+				text = {
+					asset_[X] = yes
+				}
+				X = "[?air_current_asset_action@ROOT.GetTokenKey]"
+			}
+			clear_asset_on_complete = yes
+			
+			random_operative = {
+				limit = {
+					check_variable = {
+						operation_country = PREV.PREV
+					}
+				}
+				operative_leader_event = {
+					id = asset_action.31
+					set_from_from = ROOT
+				}
+			}
+		}
+	}
+}
+operative_leader_event = {
+	id = asset_action.31
+	title = asset_action.2.t
+	desc = asset_action_generic_desc
+
+	is_triggered_only = yes
+	
+	immediate = {
+		#custom_effect_tooltip = "[THIS.GetName] THIS"
+		#custom_effect_tooltip = "[ROOT.GetName] ROOT"
+		#custom_effect_tooltip = "[FROM.GetName] FROM"
+		#custom_effect_tooltip = "[FROM.FROM.GetName] FROM.FROM"
+		
+		FROM.FROM = {
+			every_military_industrial_organization = {
+				limit = {
+					has_mio_policy = mio_policy_air_perfect_finish
+				}
+				
+				display_individual_scopes = yes
+				
+				custom_effect_tooltip = asset_mio_overview_result
+				
+			}
+		}
+	}
+
+	option = {
+		name = "Acknowledged"
+	}
+}
+
+country_event = {
+	id = asset_action.32
+	hidden = yes 
+	
+	is_triggered_only = yes
+	
+	immediate = {
+		FROM = {
+		
+			set_temp_variable = { asset_action_complete = 1 }
+			meta_effect = {
+				text = {
+					asset_[X] = yes
+				}
+				X = "[?navy_current_asset_action@ROOT.GetTokenKey]"
+			}
+			clear_asset_on_complete = yes
+			
+			random_operative = {
+				limit = {
+					check_variable = {
+						operation_country = PREV.PREV
+					}
+				}
+				operative_leader_event = {
+					id = asset_action.33
+					set_from_from = ROOT
+				}
+			}
+		}
+	}
+}
+operative_leader_event = {
+	id = asset_action.33
+	title = asset_action.2.t
+	desc = asset_action_generic_desc
+
+	is_triggered_only = yes
+	
+	immediate = {
+		#custom_effect_tooltip = "[THIS.GetName] THIS"
+		#custom_effect_tooltip = "[ROOT.GetName] ROOT"
+		#custom_effect_tooltip = "[FROM.GetName] FROM"
+		#custom_effect_tooltip = "[FROM.FROM.GetName] FROM.FROM"
+		
+		FROM.FROM = {
+			every_military_industrial_organization = {
+				limit = {
+					has_mio_policy = mio_policy_navy_welding_specialists
+				}
+				
+				display_individual_scopes = yes
+				
+				custom_effect_tooltip = asset_mio_overview_result
+				
+			}
+		}
+	}
+
+	option = {
+		name = "Acknowledged"
+	}
+}
