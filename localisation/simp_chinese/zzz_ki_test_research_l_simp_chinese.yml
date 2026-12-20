@@ -1,0 +1,5 @@
+﻿l_simp_chinese:
+ TECH_RESEARCH_SPEED_PER_YEAR:0 "[?modifier@research_speed_per_year|=+%2]"
+ TECH_RESEARCH_SPEED_PER_YEAR_TOOLTIP:0 "§Y£research_old_texticon 追赶科研进度§!\n科技每落后一年获得的研究速度加成，最多计算5年。"
+ TECH_SLOT_ASSIGN_MIO:0 "§G点击§!为此科技指定军工机构。指定后无法更换。"
+ TECH_SLOT_RIGHT_TOOLTIP:0 "§Y[?v.GetTokenLocalizedKey]§!\n该类别的研究速度：[?speed|%+=]"

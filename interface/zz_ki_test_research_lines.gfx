@@ -1,0 +1,10 @@
+spriteTypes = {
+	spriteType = {
+		name = "GFX_research_line_active_bg"
+		texturefile = "gfx/interface/ki_test_research_line_active_bg.dds"
+	}
+	spriteType = {
+		name = "GFX_research_line_inactive_bg"
+		textureFile = "gfx/interface/ki_test_research_line_inactive_bg.dds"
+	}
+}

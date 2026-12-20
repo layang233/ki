@@ -5,7 +5,7 @@ scripted_gui = {
 		context_type = player_context
 		
 		window_name = "research_tab_container"
-		parent_window_name = "countrytechtreeview"
+		parent_window_token = technology_tab
 	}
 	BI_request_armor_tab = {
 		context_type = player_context

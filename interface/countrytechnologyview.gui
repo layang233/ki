@@ -302,6 +302,7 @@ guiTypes = {
 			position = { x = 0 y = 0 }
 			maxWidth = 569
 			maxHeight = 141
+			font = hoi_18mbs
 			format = left
 			pdx_tooltip = RESEARCH_TECH_UNUSED
 		}

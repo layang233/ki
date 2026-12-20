@@ -605,7 +605,7 @@
  infantry_command_doc:0 "改进步兵指挥"
  infantry_group:0 "Infantry Battalions"
  infantry_tank_artillery_coordination:0 "Inf-Tank-Arty Coordination "
- infantry_tank_coordination:0 "Infantry and Armor Coordination "
+ infantry_tank_coordination:0 "步坦协同"
  infantry_uniforms:0 "Field Uniforms"
  infantrygun_equipment:0 "Infantry Guns"
  infiltration_attacks:0 "Infiltration Assaults "
