@@ -403,12 +403,7 @@ shared_focus = {
 	search_filters = { FOCUS_FILTER_RESEARCH }
 	completion_reward = {
 		log = "[GetLogRoot]: Focus Completed BAT_shared_doctrine_development"
-		add_mastery_bonus = {
-			name = BAT_shared_doctrine_development
-			bonus = 0.2
-			days = 240
-			folder = land
-		}
+		add_timed_idea = { idea = ki_study_20_BAT_shared_doctrine_development_land days = 240 }
 	}
 }
 
@@ -649,12 +644,7 @@ shared_focus = {
 	search_filters = { FOCUS_FILTER_RESEARCH }
 	completion_reward = {
 		log = "[GetLogRoot]: Focus Completed BAT_german_language_courses"
-		add_mastery_bonus = {
-			name = BAT_german_language_courses
-			bonus = 0.1
-			days = 365
-			folder = land
-		}
+		add_timed_idea = { idea = ki_study_10_BAT_german_language_courses_land days = 365 }
 	}
 }
 
@@ -706,12 +696,7 @@ shared_focus = {
 	search_filters = { FOCUS_FILTER_RESEARCH }
 	completion_reward = {
 		log = "[GetLogRoot]: Focus Completed BAT_military_innovation_institute"
-		add_mastery_bonus = {
-			name = BAT_western_naval_doctrine
-			bonus = 0.1
-			days = 365
-			folder = land
-		}
+		add_timed_idea = { idea = ki_study_10_BAT_western_naval_doctrine_land days = 365 }
 	}
 }
 
@@ -1057,12 +1042,7 @@ shared_focus = {
 	search_filters = { FOCUS_FILTER_AIRFORCE_BONUS }
 	completion_reward = {
 		log = "[GetLogRoot]: Focus Completed BAT_western_air_doctrine"
-		add_mastery_bonus = {
-			name = BAT_western_air_doctrine
-			bonus = 0.2
-			days = 240
-			folder = air
-		}
+		add_timed_idea = { idea = ki_study_20_BAT_western_air_doctrine_air days = 240 }
 	}
 }
 
@@ -1177,12 +1157,7 @@ shared_focus = {
 	search_filters = { FOCUS_FILTER_NAVY_BONUS }
 	completion_reward = {
 		log = "[GetLogRoot]: Focus Completed BAT_western_naval_doctrine"
-		add_mastery_bonus = {
-			name = BAT_western_naval_doctrine
-			bonus = 0.2
-			days = 240
-			folder = naval
-		}
+		add_timed_idea = { idea = ki_study_20_BAT_western_naval_doctrine_naval days = 240 }
 	}
 }
 

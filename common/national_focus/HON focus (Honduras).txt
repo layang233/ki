@@ -2897,12 +2897,7 @@ focus_tree = {
 			log = "[GetLogRoot]: Focus Completed HON_mil_research"
 			add_research_slot_until_five = yes
 			custom_effect_tooltip = tooltip_white_line
-			add_mastery_bonus = {
-				name = HON_mil_research
-				bonus = 0.1
-				days = 365
-				folder = land
-			}
+			add_timed_idea = { idea = ki_study_10_HON_mil_research_land days = 365 }
 		}
 		search_filters = { FOCUS_FILTER_RESEARCH }
 	}

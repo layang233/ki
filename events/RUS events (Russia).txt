@@ -46414,22 +46414,12 @@ country_event = { #Mountain Rifles
 			if = {
 				limit = {
 					OR = {
-						has_doctrine = mountaineers_1
-						has_doctrine = mountaineers_2
+						has_tech = alphine_battles
+						has_tech = extreme_environment_training
 					}
 				}
-				add_mastery_bonus = {
-					name = russia_flavour_events.165.t
-					bonus = 0.1
-					days = 365
-					sub_doctrine = mountaineers_1
-				}
-				add_mastery_bonus = {
-					name = russia_flavour_events.165.t
-					bonus = 0.1
-					days = 365
-					sub_doctrine = mountaineers_2
-				}
+				add_timed_idea = { idea = ki_study_10_russia_flavour_events_165_t_mountaineers_1 days = 365 }
+				add_timed_idea = { idea = ki_study_10_russia_flavour_events_165_t_mountaineers_2 days = 365 }
 			}
 			else = {
 				add_doctrine_cost_reduction = {

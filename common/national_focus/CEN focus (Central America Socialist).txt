@@ -2291,12 +2291,7 @@ focus_tree = {
 					add_idea = CEN_professional_army_3
 				}
 			}
-			add_mastery_bonus = {
-				name = CEN_military_academy
-				bonus = 0.1
-				days = 365
-				folder = land
-			}
+			add_timed_idea = { idea = ki_study_10_CEN_military_academy_land days = 365 }
 		}
 		search_filters = { FOCUS_FILTER_ARMY_BONUS FOCUS_FILTER_RESEARCH }
 	}
@@ -3448,12 +3443,7 @@ focus_tree = {
 			else = {
 				custom_effect_tooltip = CEN_air_soc_airforce_tooltip
 			}
-			add_mastery_bonus = {
-				name = CEN_air_soc_airforce
-				bonus = 0.15
-				days = 365
-				folder = air
-			}
+			add_timed_idea = { idea = ki_study_15_CEN_air_soc_airforce_air days = 365 }
 		}
 		search_filters = { FOCUS_FILTER_AIRFORCE_BONUS }
 	}
@@ -3826,12 +3816,7 @@ focus_tree = {
 				remove_idea = CEN_heavy_prod_idea
 				add_idea = CEN_heavy_prod_idea2
 			}
-			add_mastery_bonus = {
-				name = CEN_naval_heavy_production_focus
-				bonus = 0.15
-				days = 365
-				folder = naval
-			}
+			add_timed_idea = { idea = ki_study_15_CEN_naval_heavy_production_focus_naval days = 365 }
 			custom_effect_tooltip = tooltip_white_line
 			country_event = central_america_socialist_events.030
 			custom_effect_tooltip = tooltip_white_line
@@ -4009,12 +3994,7 @@ focus_tree = {
 				remove_idea = CEN_light_prod_idea
 				add_idea = CEN_light_prod_idea2
 			}
-			add_mastery_bonus = {
-				name = CEN_naval_light_production
-				bonus = 0.1
-				days = 365
-				folder = naval
-			}
+			add_timed_idea = { idea = ki_study_10_CEN_naval_light_production_naval days = 365 }
 		}
 		search_filters = { FOCUS_FILTER_INDUSTRY }
 	}

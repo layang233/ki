@@ -1,0 +1,60 @@
+ki_new_mobile_warfare_research_speed = {
+	color_type = good
+	value_type = percentage
+	precision = 1
+	category = country
+}
+ki_superior_firepower_research_speed = {
+	color_type = good
+	value_type = percentage
+	precision = 1
+	category = country
+}
+ki_mass_assault_research_speed = {
+	color_type = good
+	value_type = percentage
+	precision = 1
+	category = country
+}
+ki_grand_battleplan_research_speed = {
+	color_type = good
+	value_type = percentage
+	precision = 1
+	category = country
+}
+ki_new_strategic_destruction_research_speed = {
+	color_type = good
+	value_type = percentage
+	precision = 1
+	category = country
+}
+ki_new_operational_integrity_research_speed = {
+	color_type = good
+	value_type = percentage
+	precision = 1
+	category = country
+}
+ki_new_battlefield_support_research_speed = {
+	color_type = good
+	value_type = percentage
+	precision = 1
+	category = country
+}
+ki_new_convoy_raiding_research_speed = {
+	color_type = good
+	value_type = percentage
+	precision = 1
+	category = country
+}
+ki_new_fleet_in_being_research_speed = {
+	color_type = good
+	value_type = percentage
+	precision = 1
+	category = country
+}
+ki_new_base_strike_research_speed = {
+	color_type = good
+	value_type = percentage
+	precision = 1
+	category = country
+}

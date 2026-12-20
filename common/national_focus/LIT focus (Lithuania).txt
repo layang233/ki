@@ -5956,12 +5956,7 @@ shared_focus = {
 		custom_effect_tooltip = tooltip_white_line
 		enable_tech_improved_recon_units = yes
 		custom_effect_tooltip = tooltip_white_line
-		add_mastery_bonus = {
-			name = LIT_study_infiltration_tactics
-			bonus = 0.1
-			days = 365
-			folder = land
-		}
+		add_timed_idea = { idea = ki_study_10_LIT_study_infiltration_tactics_land days = 365 }
 	}
 }
 

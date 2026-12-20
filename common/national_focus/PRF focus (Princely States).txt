@@ -982,12 +982,7 @@ focus_tree = {
 				add_ideas = PRF_princes_of_the_air_idea
 			}
 			custom_effect_tooltip = tooltip_white_line
-			add_mastery_bonus = {
-				name = PRF_princes_of_the_air
-				bonus = 0.1
-				days = 365
-				folder = air
-			}
+			add_timed_idea = { idea = ki_study_10_PRF_princes_of_the_air_air days = 365 }
 		}
 		search_filters = { FOCUS_FILTER_AIRFORCE_BONUS }
 	}
@@ -1282,22 +1277,12 @@ focus_tree = {
 				if = {
 					limit = {
 						OR = {
-							has_doctrine = marines_1
-							has_doctrine = marines_2
+							has_tech = amphibious_operations
+							has_tech = beachhead_consolidation
 						}
 					}
-					add_mastery_bonus = {
-						name = PRF_conquest_of_the_beaches
-						bonus = 0.1
-						days = 365
-						sub_doctrine = marines_1
-					}
-					add_mastery_bonus = {
-						name = PRF_conquest_of_the_beaches
-						bonus = 0.1
-						days = 365
-						sub_doctrine = marines_2
-					}
+					add_timed_idea = { idea = ki_study_10_PRF_conquest_of_the_beaches_marines_1 days = 365 }
+					add_timed_idea = { idea = ki_study_10_PRF_conquest_of_the_beaches_marines_2 days = 365 }
 				}
 				else = {
 					add_doctrine_cost_reduction = {

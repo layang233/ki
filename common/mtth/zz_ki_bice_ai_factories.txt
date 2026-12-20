@@ -1,0 +1,32 @@
+# BlackICE TEST: common/mtth/_ai_MTTH_variables.txt
+ai_num_of_military_factories = {
+	base = 0
+
+	modifier = {
+		add = mtth
+
+		set_temp_variable = {
+			mtth = {
+				value = num_of_military_factories
+				multiply = {
+					value = 2
+					add = modifier@industrial_capacity_factory
+					multiply = 0.5
+				}
+				multiply = {
+					value = 2
+					add = modifier@production_factory_max_efficiency_factor
+					multiply = 0.5
+				}
+				clamp = {
+					min = 0
+					max = {
+						value = num_of_military_factories
+						multiply = 2.5
+					}
+				}
+			}
+		}
+
+	}
+}

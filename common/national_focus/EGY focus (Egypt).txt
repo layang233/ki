@@ -3304,12 +3304,7 @@ focus_tree = {
 		completion_reward = {
 			log = "[GetLogRoot]: Focus Completed EGY_Joint_Defence_Council"
 			add_political_power = 100
-			add_mastery_bonus = {
-				name = EGY_Joint_Defence_Council
-				bonus = 0.2
-				days = 240
-				folder = land
-			}
+			add_timed_idea = { idea = ki_study_20_EGY_Joint_Defence_Council_land days = 240 }
 			custom_effect_tooltip = tooltip_white_line
 			every_other_country = {
 				limit = {
@@ -3319,12 +3314,7 @@ focus_tree = {
 					}
 				}
 				add_political_power = 100
-				add_mastery_bonus = {
-					name = EGY_Joint_Defence_Council
-					bonus = 0.2
-					days = 240
-					folder = land
-				}
+				add_timed_idea = { idea = ki_study_20_EGY_Joint_Defence_Council_land days = 240 }
 			}
 		}
 	}
@@ -4402,22 +4392,12 @@ focus_tree = {
 				if = {
 					limit = {
 						OR = {
-							has_doctrine = marines_1
-							has_doctrine = marines_2
+							has_tech = amphibious_operations
+							has_tech = beachhead_consolidation
 						}
 					}
-					add_mastery_bonus = {
-						name = EGY_marine_focus
-						bonus = 0.1
-						days = 365
-						sub_doctrine = marines_1
-					}
-					add_mastery_bonus = {
-						name = EGY_marine_focus
-						bonus = 0.1
-						days = 365
-						sub_doctrine = marines_2
-					}
+					add_timed_idea = { idea = ki_study_10_EGY_marine_focus_marines_1 days = 365 }
+					add_timed_idea = { idea = ki_study_10_EGY_marine_focus_marines_2 days = 365 }
 				}
 				else = {
 					add_doctrine_cost_reduction = {
@@ -5178,22 +5158,12 @@ focus_tree = {
 				if = {
 					limit = {
 						OR = {
-							has_doctrine = paratroopers_1
-							has_doctrine = paratroopers_2
+							has_tech = airhead_doc
+							has_tech = vertical_envelopment
 						}
 					}
-					add_mastery_bonus = {
-						name = EGY_egyptian_paratroopers
-						bonus = 0.1
-						days = 365
-						sub_doctrine = paratroopers_1
-					}
-					add_mastery_bonus = {
-						name = EGY_egyptian_paratroopers
-						bonus = 0.1
-						days = 365
-						sub_doctrine = paratroopers_2
-					}
+					add_timed_idea = { idea = ki_study_10_EGY_egyptian_paratroopers_paratroopers_1 days = 365 }
+					add_timed_idea = { idea = ki_study_10_EGY_egyptian_paratroopers_paratroopers_2 days = 365 }
 				}
 				else = {
 					add_doctrine_cost_reduction = {

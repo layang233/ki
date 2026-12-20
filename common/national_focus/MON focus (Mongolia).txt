@@ -441,12 +441,7 @@ shared_focus = {
 	prerequisite = { focus = MON_reconstituting_the_russian_model }
 	completion_reward = {
 		log = "[GetLogRoot]: Focus Completed MON_modernisation_of_doctrine"
-		add_mastery_bonus = {
-			name = MON_modernisation_of_doctrine
-			bonus = 0.10
-			days = 365
-			folder = land
-		}
+		add_timed_idea = { idea = ki_study_10_MON_modernisation_of_doctrine_land days = 365 }
 	}
 	search_filters = { FOCUS_FILTER_RESEARCH }
 }

@@ -4378,22 +4378,12 @@ shared_focus = {
 			if = {
 				limit = {
 					OR = {
-						has_doctrine = marines_1
-						has_doctrine = marines_2
+						has_tech = amphibious_operations
+						has_tech = beachhead_consolidation
 					}
 				}
-				add_mastery_bonus = {
-					name = CUB_marine_expand
-					bonus = 0.1
-					days = 365
-					sub_doctrine = marines_1
-				}
-				add_mastery_bonus = {
-					name = CUB_marine_expand
-					bonus = 0.1
-					days = 365
-					sub_doctrine = marines_2
-				}
+				add_timed_idea = { idea = ki_study_10_CUB_marine_expand_marines_1 days = 365 }
+				add_timed_idea = { idea = ki_study_10_CUB_marine_expand_marines_2 days = 365 }
 			}
 			else = {
 				add_doctrine_cost_reduction = {
@@ -4448,22 +4438,12 @@ shared_focus = {
 			if = {
 				limit = {
 					OR = {
-						has_doctrine = marines_1
-						has_doctrine = marines_2
+						has_tech = amphibious_operations
+						has_tech = beachhead_consolidation
 					}
 				}
-				add_mastery_bonus = {
-					name = CUB_new_landing_craft
-					bonus = 0.1
-					days = 365
-					sub_doctrine = marines_1
-				}
-				add_mastery_bonus = {
-					name = CUB_new_landing_craft
-					bonus = 0.1
-					days = 365
-					sub_doctrine = marines_2
-				}
+				add_timed_idea = { idea = ki_study_10_CUB_new_landing_craft_marines_1 days = 365 }
+				add_timed_idea = { idea = ki_study_10_CUB_new_landing_craft_marines_2 days = 365 }
 			}
 			else = {
 				add_doctrine_cost_reduction = {

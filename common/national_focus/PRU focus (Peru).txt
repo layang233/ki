@@ -1797,12 +1797,7 @@ focus_tree = {
 		completion_reward = {
 			log = "[GetLogRoot]: Focus Completed PRU_pacific_armada"
 			navy_experience = 50
-			add_mastery_bonus = {
-				name = PRU_pacific_armada
-				bonus = 0.1
-				days = 365
-				folder = naval
-			}
+			add_timed_idea = { idea = ki_study_10_PRU_pacific_armada_naval days = 365 }
 		}
 		search_filters = { FOCUS_FILTER_RESEARCH }
 	}
@@ -2052,12 +2047,7 @@ focus_tree = {
 		completion_reward = {
 			log = "[GetLogRoot]: Focus Completed PRU_air_drills"
 			air_experience = 50
-			add_mastery_bonus = {
-				name = PRU_air_drills
-				bonus = 0.1
-				days = 365
-				folder = air
-			}
+			add_timed_idea = { idea = ki_study_10_PRU_air_drills_air days = 365 }
 		}
 		search_filters = { FOCUS_FILTER_RESEARCH }
 	}

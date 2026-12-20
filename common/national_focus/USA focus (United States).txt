@@ -2735,12 +2735,7 @@ focus_tree = {
 		completion_reward = {
 			log = "[GetLogRoot]: Focus Completed USA_take_the_fight_abroad"
 			add_war_support = 0.05
-			add_mastery_bonus = {
-				name = USA_take_the_fight_abroad
-				bonus = 0.1
-				days = 240
-				folder = land
-			}
+			add_timed_idea = { idea = ki_study_10_USA_take_the_fight_abroad_land days = 240 }
 			hidden_effect = {
 				country_event = { id = united_states_events.627 days = 70 } #Pentagon Construction
 				country_event = { id = united_states_events.651 days = 35 } #AUS Trials

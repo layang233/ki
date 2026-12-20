@@ -1561,11 +1561,6 @@ initialize_idea_research_modifiers = {
         add_to_variable = { research_modifier@industry = 0.10 }
     }
     if = {
-        limit = { has_idea = ARG_chade_cade_idea }
-        set_country_flag = has_research_idea_ARG_chade_cade_idea
-        add_to_variable = { research_modifier@electronics = 0.10 }
-    }
-    if = {
         limit = { has_idea = AST_cut_defence_spending }
         set_country_flag = has_research_idea_AST_cut_defence_spending
         add_to_variable = { research_modifier@land_doctrine = -0.25 }
@@ -1653,21 +1648,6 @@ initialize_idea_research_modifiers = {
         add_to_variable = { research_modifier@medical_tech = 0.14 }
     }
     if = {
-        limit = { has_idea = AST_jack_piddington }
-        set_country_flag = has_research_idea_AST_jack_piddington
-        add_to_variable = { research_modifier@electronics = 0.075 }
-    }
-    if = {
-        limit = { has_idea = AST_radio }
-        set_country_flag = has_research_idea_AST_radio
-        add_to_variable = { research_modifier@radar_tech = 0.15 }
-    }
-    if = {
-        limit = { has_idea = awa_electronics_concern }
-        set_country_flag = has_research_idea_awa_electronics_concern
-        add_to_variable = { research_modifier@electronics = 0.10 }
-    }
-    if = {
         limit = { has_idea = steyr_daimler_puch }
         set_country_flag = has_research_idea_steyr_daimler_puch
         add_to_variable = { research_modifier@armor_tech = 0.05 }
@@ -1752,11 +1732,6 @@ initialize_idea_research_modifiers = {
         set_country_flag = has_research_idea_solvay
         add_to_variable = { research_modifier@industry = 0.05 }
         add_to_variable = { research_modifier@synth_resources = 0.1 }
-    }
-    if = {
-        limit = { has_idea = srb_bel }
-        set_country_flag = has_research_idea_srb_bel
-        add_to_variable = { research_modifier@electronics = 0.10 }
     }
     if = {
         limit = { has_idea = Bletchley_Park }
@@ -2020,26 +1995,6 @@ initialize_idea_research_modifiers = {
         add_to_variable = { research_modifier@electronics = 0.10 }
     }
     if = {
-        limit = { has_idea = ENG_harco }
-        set_country_flag = has_research_idea_ENG_harco
-        add_to_variable = { research_modifier@rocketry = 0.15 }
-    }
-    if = {
-        limit = { has_idea = ENG_gloster }
-        set_country_flag = has_research_idea_ENG_gloster
-        add_to_variable = { research_modifier@jet_technology = 0.15 }
-    }
-    if = {
-        limit = { has_idea = ENG_tubes }
-        set_country_flag = has_research_idea_ENG_tubes
-        add_to_variable = { research_modifier@nuclear = 0.15 }
-    }
-    if = {
-        limit = { has_idea = ENG_code }
-        set_country_flag = has_research_idea_ENG_code
-        add_to_variable = { research_modifier@computing_tech = 0.15 }
-    }
-    if = {
         limit = { has_idea = vickers_armstrong_eng }
         set_country_flag = has_research_idea_vickers_armstrong_eng
         add_to_variable = { research_modifier@armor_tech = 0.10 }
@@ -2082,11 +2037,6 @@ initialize_idea_research_modifiers = {
         add_to_variable = { research_modifier@industry = 0.08 }
     }
     if = {
-        limit = { has_idea = BMP_palestine_electric_company }
-        set_country_flag = has_research_idea_BMP_palestine_electric_company
-        add_to_variable = { research_modifier@electronics = 0.10 }
-    }
-    if = {
         limit = { has_idea = mazagon_dock_limited }
         set_country_flag = has_research_idea_mazagon_dock_limited
         add_to_variable = { research_modifier@naval_equipment = 0.10 }
@@ -2127,17 +2077,6 @@ initialize_idea_research_modifiers = {
         add_to_variable = { research_modifier@medical_tech = 0.15 }
     }
     if = {
-        limit = { has_idea = RAJ_tifr }
-        set_country_flag = has_research_idea_RAJ_tifr
-        add_to_variable = { research_modifier@radio_tech = 0.15 }
-    }
-    if = {
-        limit = { has_idea = RAJ_engineer }
-        set_country_flag = has_research_idea_RAJ_engineer
-        add_to_variable = { research_modifier@electronics = 0.07 }
-        add_to_variable = { research_modifier@industry = 0.02 }
-    }
-    if = {
         limit = { has_idea = BUL_krupp }
         set_country_flag = has_research_idea_BUL_krupp
         add_to_variable = { research_modifier@industry = 0.15 }
@@ -2162,16 +2101,6 @@ initialize_idea_research_modifiers = {
         limit = { has_idea = BUL_pirin_improved }
         set_country_flag = has_research_idea_BUL_pirin_improved
         add_to_variable = { research_modifier@industry = 0.1 }
-    }
-    if = {
-        limit = { has_idea = prosveta_publishing_house }
-        set_country_flag = has_research_idea_prosveta_publishing_house
-        add_to_variable = { research_modifier@electronics = 0.1 }
-    }
-    if = {
-        limit = { has_idea = BUL_ira }
-        set_country_flag = has_research_idea_BUL_ira
-        add_to_variable = { research_modifier@electronics = 0.1 }
     }
     if = {
         limit = { has_idea = dar }
@@ -2357,26 +2286,6 @@ initialize_idea_research_modifiers = {
         limit = { has_idea = CAN_tridel }
         set_country_flag = has_research_idea_CAN_tridel
         add_to_variable = { research_modifier@industry = 0.10 }
-    }
-    if = {
-        limit = { has_idea = national_research_council }
-        set_country_flag = has_research_idea_national_research_council
-        add_to_variable = { research_modifier@radar_tech = 0.15 }
-    }
-    if = {
-        limit = { has_idea = montreal_lab }
-        set_country_flag = has_research_idea_montreal_lab
-        add_to_variable = { research_modifier@electronics = 0.10 }
-    }
-    if = {
-        limit = { has_idea = CAN_broadcast }
-        set_country_flag = has_research_idea_CAN_broadcast
-        add_to_variable = { research_modifier@radio_tech = 0.14 }
-    }
-    if = {
-        limit = { has_idea = CAN_george_volkoff }
-        set_country_flag = has_research_idea_CAN_george_volkoff
-        add_to_variable = { research_modifier@nuclear = 0.07 }
     }
     if = {
         limit = { has_idea = KMT_chennault }
@@ -2568,11 +2477,6 @@ initialize_idea_research_modifiers = {
         add_to_variable = { research_modifier@industry = 0.10 }
     }
     if = {
-        limit = { has_idea = CHI_wireless }
-        set_country_flag = has_research_idea_CHI_wireless
-        add_to_variable = { research_modifier@radio_tech = 0.15 }
-    }
-    if = {
         limit = { has_idea = KMT_rheinmetall }
         set_country_flag = has_research_idea_KMT_rheinmetall
         add_to_variable = { research_modifier@artillery = 0.10 }
@@ -2693,11 +2597,6 @@ initialize_idea_research_modifiers = {
         limit = { has_idea = CHI_rail }
         set_country_flag = has_research_idea_CHI_rail
         add_to_variable = { research_modifier@construction_tech = 0.15 }
-    }
-    if = {
-        limit = { has_idea = shanghai_electronics }
-        set_country_flag = has_research_idea_shanghai_electronics
-        add_to_variable = { research_modifier@electronics = 0.10 }
     }
     if = {
         limit = { has_idea = PRC_lack_skilled_personnel }
@@ -3094,17 +2993,6 @@ initialize_idea_research_modifiers = {
         add_to_variable = { research_modifier@industry = 0.10 }
     }
     if = {
-        limit = { has_idea = CRO_elektra }
-        set_country_flag = has_research_idea_CRO_elektra
-        add_to_variable = { research_modifier@electronics = 0.10 }
-    }
-    if = {
-        limit = { has_idea = CRO_koncar_elektroindustrija }
-        set_country_flag = has_research_idea_CRO_koncar_elektroindustrija
-        add_to_variable = { research_modifier@electronics = 0.10 }
-        add_to_variable = { research_modifier@motorized_equipment = 0.01 }
-    }
-    if = {
         limit = { has_idea = CZE_german_millitary_cooperation_focus }
         set_country_flag = has_research_idea_CZE_german_millitary_cooperation_focus
         add_to_variable = { research_modifier@land_doctrine = 0.05 }
@@ -3174,11 +3062,6 @@ initialize_idea_research_modifiers = {
         limit = { has_idea = CZE_skoda_works_2 }
         set_country_flag = has_research_idea_CZE_skoda_works_2
         add_to_variable = { research_modifier@industry = 0.10 }
-    }
-    if = {
-        limit = { has_idea = CZE_elektra }
-        set_country_flag = has_research_idea_CZE_elektra
-        add_to_variable = { research_modifier@electronics = 0.10 }
     }
     if = {
         limit = { has_idea = htk_orlogsvaerftet }
@@ -3498,25 +3381,9 @@ initialize_idea_research_modifiers = {
         add_to_variable = { research_modifier@tool_tech = 0.15 }
     }
     if = {
-        limit = { has_idea = bull }
-        set_country_flag = has_research_idea_bull
-        add_to_variable = { research_modifier@radar_tech = 0.12 }
-        add_to_variable = { research_modifier@nuclear = 0.05 }
-    }
-    if = {
         limit = { has_idea = radiola }
         set_country_flag = has_research_idea_radiola
         add_to_variable = { research_modifier@radio_tech = 0.15 }
-    }
-    if = {
-        limit = { has_idea = csf }
-        set_country_flag = has_research_idea_csf
-        add_to_variable = { research_modifier@electronics = 0.10 }
-    }
-    if = {
-        limit = { has_idea = frederic_irene_joliot_curie }
-        set_country_flag = has_research_idea_frederic_irene_joliot_curie
-        add_to_variable = { research_modifier@nuclear = 0.13 }
     }
     if = {
         limit = { has_idea = GER_sitzkrieg }
@@ -3679,31 +3546,6 @@ initialize_idea_research_modifiers = {
         limit = { has_idea = schuchardt_schutte }
         set_country_flag = has_research_idea_schuchardt_schutte
         add_to_variable = { research_modifier@tool_tech = 0.15 }
-    }
-    if = {
-        limit = { has_idea = siemens }
-        set_country_flag = has_research_idea_siemens
-        add_to_variable = { research_modifier@electronics = 0.10 }
-    }
-    if = {
-        limit = { has_idea = mittelwerk_company }
-        set_country_flag = has_research_idea_mittelwerk_company
-        add_to_variable = { research_modifier@rocketry = 0.15 }
-    }
-    if = {
-        limit = { has_idea = auergesellschaft }
-        set_country_flag = has_research_idea_auergesellschaft
-        add_to_variable = { research_modifier@nuclear = 0.15 }
-    }
-    if = {
-        limit = { has_idea = C_AG }
-        set_country_flag = has_research_idea_C_AG
-        add_to_variable = { research_modifier@radio_tech = 0.15 }
-    }
-    if = {
-        limit = { has_idea = dehomag }
-        set_country_flag = has_research_idea_dehomag
-        add_to_variable = { research_modifier@computing_tech = 0.15 }
     }
     if = {
         limit = { has_idea = rheinmetall }
@@ -3901,23 +3743,6 @@ initialize_idea_research_modifiers = {
         limit = { has_idea = mw_metalworks }
         set_country_flag = has_research_idea_mw_metalworks
         add_to_variable = { research_modifier@tool_tech = 0.15 }
-    }
-    if = {
-        limit = { has_idea = HUN_transelektro }
-        set_country_flag = has_research_idea_HUN_transelektro
-        add_to_variable = { research_modifier@electronics = 0.10 }
-    }
-    if = {
-        limit = { has_idea = ganz_villamossagi_gyar }
-        set_country_flag = has_research_idea_ganz_villamossagi_gyar
-        add_to_variable = { research_modifier@electronics = 0.07 }
-        add_to_variable = { research_modifier@construction_tech = 0.05 }
-    }
-    if = {
-        limit = { has_idea = HUN_izzo }
-        set_country_flag = has_research_idea_HUN_izzo
-        add_to_variable = { research_modifier@radio_tech = 0.13 }
-        add_to_variable = { research_modifier@radar_tech = 0.02 }
     }
     if = {
         limit = { has_idea = IRQ_treaty }
@@ -4125,37 +3950,6 @@ initialize_idea_research_modifiers = {
         add_to_variable = { research_modifier@synth_resources = 0.12 }
     }
     if = {
-        limit = { has_idea = gaetano_crocco }
-        set_country_flag = has_research_idea_gaetano_crocco
-        add_to_variable = { research_modifier@rocketry = 0.12 }
-        add_to_variable = { research_modifier@jet_technology = 0.03 }
-    }
-    if = {
-        limit = { has_idea = enrico_fermi }
-        set_country_flag = has_research_idea_enrico_fermi
-        add_to_variable = { research_modifier@nuclear = 0.15 }
-    }
-    if = {
-        limit = { has_idea = ITA_accademia }
-        set_country_flag = has_research_idea_ITA_accademia
-        add_to_variable = { research_modifier@radar_tech = 0.15 }
-    }
-    if = {
-        limit = { has_idea = ITA_radiofonica }
-        set_country_flag = has_research_idea_ITA_radiofonica
-        add_to_variable = { research_modifier@radio_tech = 0.15 }
-    }
-    if = {
-        limit = { has_idea = ITA_ducati }
-        set_country_flag = has_research_idea_ITA_ducati
-        add_to_variable = { research_modifier@electronics = 0.10 }
-    }
-    if = {
-        limit = { has_idea = ITA_olivetti }
-        set_country_flag = has_research_idea_ITA_olivetti
-        add_to_variable = { research_modifier@computing_tech = 0.15 }
-    }
-    if = {
         limit = { has_idea = JAP_resource_war_2 }
         set_country_flag = has_research_idea_JAP_resource_war_2
         add_to_variable = { research_modifier@synth_resources = -0.1 }
@@ -4319,17 +4113,6 @@ initialize_idea_research_modifiers = {
         add_to_variable = { research_modifier@electronics = 0.10 }
     }
     if = {
-        limit = { has_idea = JAP_tama }
-        set_country_flag = has_research_idea_JAP_tama
-        add_to_variable = { research_modifier@radar_tech = 0.15 }
-    }
-    if = {
-        limit = { has_idea = JAP_domei }
-        set_country_flag = has_research_idea_JAP_domei
-        add_to_variable = { research_modifier@radio_tech = 0.14 }
-        add_to_variable = { research_modifier@encryption_tech = 0.01 }
-    }
-    if = {
         limit = { has_idea = tokyo_arsenal }
         set_country_flag = has_research_idea_tokyo_arsenal
         add_to_variable = { research_modifier@infantry_weapons = 0.10 }
@@ -4481,11 +4264,6 @@ initialize_idea_research_modifiers = {
         add_to_variable = { research_modifier@industry = 0.10 }
     }
     if = {
-        limit = { has_idea = MEX_escuela_de_ingeneria_electrica }
-        set_country_flag = has_research_idea_MEX_escuela_de_ingeneria_electrica
-        add_to_variable = { research_modifier@electronics = 0.10 }
-    }
-    if = {
         limit = { has_idea = fabrica_nacional_armas }
         set_country_flag = has_research_idea_fabrica_nacional_armas
         add_to_variable = { research_modifier@infantry_weapons = 0.10 }
@@ -4539,11 +4317,6 @@ initialize_idea_research_modifiers = {
         limit = { has_idea = HOL_royal_dutch_shell }
         set_country_flag = has_research_idea_HOL_royal_dutch_shell
         add_to_variable = { research_modifier@industry = 0.10 }
-    }
-    if = {
-        limit = { has_idea = HOL_philips }
-        set_country_flag = has_research_idea_HOL_philips
-        add_to_variable = { research_modifier@electronics = 0.10 }
     }
     if = {
         limit = { has_idea = NZL_GM_tank_manufacturer }
@@ -4618,20 +4391,6 @@ initialize_idea_research_modifiers = {
         add_to_variable = { research_modifier@hospital_tech = 0.03 }
     }
     if = {
-        limit = { has_idea = NZL_DSIR_electronics_concern }
-        set_country_flag = has_research_idea_NZL_DSIR_electronics_concern
-        add_to_variable = { research_modifier@electronics = 0.10 }
-    }
-    if = {
-        limit = { has_idea = NZL_ernest }
-        set_country_flag = has_research_idea_NZL_ernest
-        add_to_variable = { research_modifier@industry = 0.02 }
-        add_to_variable = { research_modifier@electronics = 0.07 }
-        add_to_variable = { research_modifier@rocketry = 0.03 }
-        add_to_variable = { research_modifier@nuclear = 0.05 }
-        add_to_variable = { research_modifier@radar_tech = 0.03 }
-    }
-    if = {
         limit = { has_idea = NZL_dehavilland_aircraft_manufacturer }
         set_country_flag = has_research_idea_NZL_dehavilland_aircraft_manufacturer
         add_to_variable = { research_modifier@air_equipment = 0.05 }
@@ -4683,11 +4442,6 @@ initialize_idea_research_modifiers = {
         add_to_variable = { research_modifier@synth_resources = 0.1 }
     }
     if = {
-        limit = { has_idea = NOR_radio_industi }
-        set_country_flag = has_research_idea_NOR_radio_industi
-        add_to_variable = { research_modifier@radio_tech = 0.15 }
-    }
-    if = {
         limit = { has_idea = PER_medicine }
         set_country_flag = has_research_idea_PER_medicine
         add_to_variable = { research_modifier@medical_tech = 0.03 }
@@ -4734,17 +4488,6 @@ initialize_idea_research_modifiers = {
         limit = { has_idea = PER_ats_fuel }
         set_country_flag = has_research_idea_PER_ats_fuel
         add_to_variable = { research_modifier@fuel_tech = 0.16 }
-    }
-    if = {
-        limit = { has_idea = PER_reza_radmanesh }
-        set_country_flag = has_research_idea_PER_reza_radmanesh
-        add_to_variable = { research_modifier@electronics = 0.05 }
-        add_to_variable = { research_modifier@rocketry = 0.05 }
-    }
-    if = {
-        limit = { has_idea = PER_radio_iran }
-        set_country_flag = has_research_idea_PER_radio_iran
-        add_to_variable = { research_modifier@radio_tech = 0.15 }
     }
     if = {
         limit = { has_idea = POL_polish_leadership_10 }
@@ -4840,11 +4583,6 @@ initialize_idea_research_modifiers = {
         set_country_flag = has_research_idea_POR_companhia_uniao_fabril
         add_to_variable = { research_modifier@industry = 0.09 }
         add_to_variable = { research_modifier@synth_resources = 0.03 }
-    }
-    if = {
-        limit = { has_idea = eca }
-        set_country_flag = has_research_idea_eca
-        add_to_variable = { research_modifier@electronics = 0.10 }
     }
     if = {
         limit = { has_idea = ROM_superior_school_of_war }
@@ -5104,11 +4842,6 @@ initialize_idea_research_modifiers = {
         add_to_variable = { research_modifier@industry = 0.08 }
     }
     if = {
-        limit = { has_idea = ROM_british_industrial_concern }
-        set_country_flag = has_research_idea_ROM_british_industrial_concern
-        add_to_variable = { research_modifier@electronics = 0.08 }
-    }
-    if = {
         limit = { has_idea = SIA_legacy }
         set_country_flag = has_research_idea_SIA_legacy
         add_to_variable = { research_modifier@ww1_doctrine = 0.05 }
@@ -5148,18 +4881,6 @@ initialize_idea_research_modifiers = {
         limit = { has_idea = SAF_univesity }
         set_country_flag = has_research_idea_SAF_univesity
         add_to_variable = { research_modifier@medical_tech = 0.15 }
-    }
-    if = {
-        limit = { has_idea = SAF_broadcasting }
-        set_country_flag = has_research_idea_SAF_broadcasting
-        add_to_variable = { research_modifier@radio_tech = 0.14 }
-    }
-    if = {
-        limit = { has_idea = SAF_basil }
-        set_country_flag = has_research_idea_SAF_basil
-        add_to_variable = { research_modifier@electronics = 0.09 }
-        add_to_variable = { research_modifier@radar_tech = 0.02 }
-        add_to_variable = { research_modifier@nuclear = 0.02 }
     }
     if = {
         limit = { has_idea = red_army_doctrines }
@@ -5611,27 +5332,6 @@ initialize_idea_research_modifiers = {
         add_to_variable = { research_modifier@medical_tech = 0.15 }
     }
     if = {
-        limit = { has_idea = leningrad_polytechnical_institute }
-        set_country_flag = has_research_idea_leningrad_polytechnical_institute
-        add_to_variable = { research_modifier@electronics = 0.10 }
-    }
-    if = {
-        limit = { has_idea = SOV_radio }
-        set_country_flag = has_research_idea_SOV_radio
-        add_to_variable = { research_modifier@radio_tech = 0.14 }
-    }
-    if = {
-        limit = { has_idea = SOV_rnii }
-        set_country_flag = has_research_idea_SOV_rnii
-        add_to_variable = { research_modifier@rocketry = 0.14 }
-        add_to_variable = { research_modifier@jet_technology = 0.14 }
-    }
-    if = {
-        limit = { has_idea = SOV_labs }
-        set_country_flag = has_research_idea_SOV_labs
-        add_to_variable = { research_modifier@nuclear = 0.14 }
-    }
-    if = {
         limit = { has_idea = SPA_secn }
         set_country_flag = has_research_idea_SPA_secn
         add_to_variable = { research_modifier@naval_equipment = 0.10 }
@@ -5726,11 +5426,6 @@ initialize_idea_research_modifiers = {
         set_country_flag = has_research_idea_trelleborg
         add_to_variable = { research_modifier@industry = 0.05 }
         add_to_variable = { research_modifier@synth_resources = 0.1 }
-    }
-    if = {
-        limit = { has_idea = ericsson }
-        set_country_flag = has_research_idea_ericsson
-        add_to_variable = { research_modifier@electronics = 0.10 }
     }
     if = {
         limit = { has_idea = bofors }
@@ -5938,11 +5633,6 @@ initialize_idea_research_modifiers = {
         add_to_variable = { research_modifier@support_tech = 0.05 }
         add_to_variable = { research_modifier@air_equipment = 0.05 }
         add_to_variable = { research_modifier@land_doctrine = 0.05 }
-    }
-    if = {
-        limit = { has_idea = TUR_istanbul_radio }
-        set_country_flag = has_research_idea_TUR_istanbul_radio
-        add_to_variable = { research_modifier@electronics = 0.10 }
     }
     if = {
         limit = { has_idea = thk }
@@ -6184,32 +5874,6 @@ initialize_idea_research_modifiers = {
         add_to_variable = { research_modifier@medical_tech = 0.13 }
     }
     if = {
-        limit = { has_idea = general_electric }
-        set_country_flag = has_research_idea_general_electric
-        add_to_variable = { research_modifier@electronics = 0.10 }
-    }
-    if = {
-        limit = { has_idea = bell_aircraft }
-        set_country_flag = has_research_idea_bell_aircraft
-        add_to_variable = { research_modifier@jet_aircraft = 0.15 }
-    }
-    if = {
-        limit = { has_idea = los_alamos }
-        set_country_flag = has_research_idea_los_alamos
-        add_to_variable = { research_modifier@nuclear = 0.16 }
-    }
-    if = {
-        limit = { has_idea = massachusetts_institute }
-        set_country_flag = has_research_idea_massachusetts_institute
-        add_to_variable = { research_modifier@radio_tech = 0.13 }
-        add_to_variable = { research_modifier@radar_tech = 0.13 }
-    }
-    if = {
-        limit = { has_idea = international_machines }
-        set_country_flag = has_research_idea_international_machines
-        add_to_variable = { research_modifier@computing_tech = 0.15 }
-    }
-    if = {
         limit = { has_idea = YUG_fighter_production_diverted }
         set_country_flag = has_research_idea_YUG_fighter_production_diverted
         add_to_variable = { research_modifier@air_equipment = -0.05 }
@@ -6443,21 +6107,6 @@ initialize_idea_research_modifiers = {
         add_to_variable = { research_modifier@synth_resources = 0.10 }
     }
     if = {
-        limit = { has_idea = generic_computing_concern }
-        set_country_flag = has_research_idea_generic_computing_concern
-        add_to_variable = { research_modifier@computing_tech = 0.15 }
-    }
-    if = {
-        limit = { has_idea = generic_radar_concern }
-        set_country_flag = has_research_idea_generic_radar_concern
-        add_to_variable = { research_modifier@radar_tech = 0.15 }
-    }
-    if = {
-        limit = { has_idea = generic_radio_developer }
-        set_country_flag = has_research_idea_generic_radio_developer
-        add_to_variable = { research_modifier@radio_tech = 0.15 }
-    }
-    if = {
         limit = { has_idea = generic_motorized_equipment_manufacturer }
         set_country_flag = has_research_idea_generic_motorized_equipment_manufacturer
         add_to_variable = { research_modifier@motorized_equipment = 0.10 }
@@ -6520,146 +6169,9 @@ initialize_idea_research_modifiers = {
         add_to_variable = { research_modifier@naval_shell_design = 0.05 }
     }
     if = {
-        limit = { has_idea = AFG_muhammad_amin_bughra_theorist }
-        set_country_flag = has_research_idea_AFG_muhammad_amin_bughra_theorist
-        add_to_variable = { research_modifier@land_doctrine = 0.07 }
-    }
-    if = {
-        limit = { has_idea = AFG_renato_bardolucci_theorist }
-        set_country_flag = has_research_idea_AFG_renato_bardolucci_theorist
-        add_to_variable = { research_modifier@air_doctrine = 0.07 }
-    }
-    if = {
-        limit = { has_idea = ALB_qemal_komani_theorist }
-        set_country_flag = has_research_idea_ALB_qemal_komani_theorist
-        add_to_variable = { research_modifier@land_doctrine = 0.07 }
-    }
-    if = {
-        limit = { has_idea = ALB_xhelal_mitrovica_theorist }
-        set_country_flag = has_research_idea_ALB_xhelal_mitrovica_theorist
-        add_to_variable = { research_modifier@air_doctrine = 0.07 }
-    }
-    if = {
-        limit = { has_idea = ALB_hajre_fetahu_theorist }
-        set_country_flag = has_research_idea_ALB_hajre_fetahu_theorist
-        add_to_variable = { research_modifier@naval_doctrine = 0.07 }
-    }
-    if = {
-        limit = { has_idea = ARG_agustin_pedro_justo_theorist }
-        set_country_flag = has_research_idea_ARG_agustin_pedro_justo_theorist
-        add_to_variable = { research_modifier@land_doctrine = 0.070 }
-    }
-    if = {
-        limit = { has_idea = ARG_edelmiro_farrell_theorist }
-        set_country_flag = has_research_idea_ARG_edelmiro_farrell_theorist
-        add_to_variable = { research_modifier@naval_doctrine = 0.070 }
-    }
-    if = {
-        limit = { has_idea = ARG_hortensio_quijano_theorist }
-        set_country_flag = has_research_idea_ARG_hortensio_quijano_theorist
-        add_to_variable = { research_modifier@air_doctrine = 0.070 }
-    }
-    if = {
-        limit = { has_idea = AST_bert_lazzarini_economic_minister }
-        set_country_flag = has_research_idea_AST_bert_lazzarini_economic_minister
-        add_to_variable = { research_modifier@tool_tech = 0.05 }
-    }
-    if = {
-        limit = { has_idea = AST_macfarlane_burnet_political_minister }
-        set_country_flag = has_research_idea_AST_macfarlane_burnet_political_minister
-        add_to_variable = { research_modifier@medical_tech = 0.01 }
-    }
-    if = {
-        limit = { has_idea = AST_norman_makin_theorist }
-        set_country_flag = has_research_idea_AST_norman_makin_theorist
-        add_to_variable = { research_modifier@naval_doctrine = 0.07 }
-    }
-    if = {
-        limit = { has_idea = AST_james_fairbairn_theorist }
-        set_country_flag = has_research_idea_AST_james_fairbairn_theorist
-        add_to_variable = { research_modifier@air_doctrine = 0.07 }
-    }
-    if = {
-        limit = { has_idea = AUS_otto_meixner_von_zweienstamm_theorist }
-        set_country_flag = has_research_idea_AUS_otto_meixner_von_zweienstamm_theorist
-        add_to_variable = { research_modifier@land_doctrine = 0.07 }
-    }
-    if = {
-        limit = { has_idea = AUS_julius_yllam_theorist }
-        set_country_flag = has_research_idea_AUS_julius_yllam_theorist
-        add_to_variable = { research_modifier@air_doctrine = 0.07 }
-    }
-    if = {
-        limit = { has_idea = BEL_georges_deffontaine_theorist }
-        set_country_flag = has_research_idea_BEL_georges_deffontaine_theorist
-        add_to_variable = { research_modifier@naval_doctrine = 0.070 }
-    }
-    if = {
-        limit = { has_idea = BEL_raoul_overstraeten_theorist }
-        set_country_flag = has_research_idea_BEL_raoul_overstraeten_theorist
-        add_to_variable = { research_modifier@cat_mobile_warfare = 0.090 }
-        add_to_variable = { research_modifier@cat_elastic_defence = 0.020 }
-    }
-    if = {
-        limit = { has_idea = BEL_jules_pire_theorist }
-        set_country_flag = has_research_idea_BEL_jules_pire_theorist
-        add_to_variable = { research_modifier@land_doctrine = 0.070 }
-    }
-    if = {
-        limit = { has_idea = BEL_paul_van_waesberghe_theorist }
-        set_country_flag = has_research_idea_BEL_paul_van_waesberghe_theorist
-        add_to_variable = { research_modifier@naval_doctrine = 0.070 }
-    }
-    if = {
-        limit = { has_idea = BEL_jean_de_lannoy_theorist }
-        set_country_flag = has_research_idea_BEL_jean_de_lannoy_theorist
-        add_to_variable = { research_modifier@cat_mobile_warfare = 0.100 }
-    }
-    if = {
-        limit = { has_idea = BEL_fritz_lob_theorist }
-        set_country_flag = has_research_idea_BEL_fritz_lob_theorist
-        add_to_variable = { research_modifier@air_doctrine = 0.070 }
-    }
-    if = {
         limit = { has_idea = BEL_robert_desmet_theorist }
         set_country_flag = has_research_idea_BEL_robert_desmet_theorist
         add_to_variable = { research_modifier@air_doctrine = 0.070 }
-    }
-    if = {
-        limit = { has_idea = BHU_tsepon_shatra_theorist }
-        set_country_flag = has_research_idea_BHU_tsepon_shatra_theorist
-        add_to_variable = { research_modifier@land_doctrine = 0.07 }
-    }
-    if = {
-        limit = { has_idea = BHU_chamba_wangyal_theorist }
-        set_country_flag = has_research_idea_BHU_chamba_wangyal_theorist
-        add_to_variable = { research_modifier@air_doctrine = 0.07 }
-    }
-    if = {
-        limit = { has_idea = BMP_wingate_orde_theorist }
-        set_country_flag = has_research_idea_BMP_wingate_orde_theorist
-        add_to_variable = { research_modifier@cat_attack_docs = 0.10 }
-        add_to_variable = { research_modifier@ww1_doctrine = 0.03 }
-    }
-    if = {
-        limit = { has_idea = BOL_enrique_baldivieso_aparicio_theorist }
-        set_country_flag = has_research_idea_BOL_enrique_baldivieso_aparicio_theorist
-        add_to_variable = { research_modifier@land_doctrine = 0.070 }
-    }
-    if = {
-        limit = { has_idea = BOL_hector_bilbao_roja_theorist }
-        set_country_flag = has_research_idea_BOL_hector_bilbao_roja_theorist
-        add_to_variable = { research_modifier@air_doctrine = 0.070 }
-    }
-    if = {
-        limit = { has_idea = BOL_alberto_ostria_gutierrez_theorist }
-        set_country_flag = has_research_idea_BOL_alberto_ostria_gutierrez_theorist
-        add_to_variable = { research_modifier@naval_doctrine = 0.070 }
-    }
-    if = {
-        limit = { has_idea = BRA_newton_cavalcanti_theorist }
-        set_country_flag = has_research_idea_BRA_newton_cavalcanti_theorist
-        add_to_variable = { research_modifier@land_doctrine = 0.070 }
     }
     if = {
         limit = { has_idea = BRA_eduardo_gomes_theorist }
@@ -6667,180 +6179,9 @@ initialize_idea_research_modifiers = {
         add_to_variable = { research_modifier@air_doctrine = 0.070 }
     }
     if = {
-        limit = { has_idea = BRA_jose_fernandes_leite_de_castro_theorist }
-        set_country_flag = has_research_idea_BRA_jose_fernandes_leite_de_castro_theorist
-        add_to_variable = { research_modifier@cat_mobile_warfare = 0.050 }
-        add_to_variable = { research_modifier@motorized_equipment = 0.050 }
-    }
-    if = {
-        limit = { has_idea = BRA_pedro_aurelio_de_gois_monteiro_theorist }
-        set_country_flag = has_research_idea_BRA_pedro_aurelio_de_gois_monteiro_theorist
-        add_to_variable = { research_modifier@cat_grand_battle_plan = 0.100 }
-    }
-    if = {
-        limit = { has_idea = BUL_nikola_dimitrov_nedev_political_advisor }
-        set_country_flag = has_research_idea_BUL_nikola_dimitrov_nedev_political_advisor
-        add_to_variable = { research_modifier@land_doctrine = 0.02 }
-    }
-    if = {
-        limit = { has_idea = BUL_spas_ganev_economic_minister }
-        set_country_flag = has_research_idea_BUL_spas_ganev_economic_minister
-        add_to_variable = { research_modifier@tool_tech = 0.05 }
-    }
-    if = {
-        limit = { has_idea = BUL_georgi_drenikov_theorist }
-        set_country_flag = has_research_idea_BUL_georgi_drenikov_theorist
-        add_to_variable = { research_modifier@air_doctrine = 0.07 }
-    }
-    if = {
-        limit = { has_idea = BUL_kiril_stanchev_theorist }
-        set_country_flag = has_research_idea_BUL_kiril_stanchev_theorist
-        add_to_variable = { research_modifier@land_doctrine = 0.07 }
-    }
-    if = {
-        limit = { has_idea = BUL_ivan_gaidimitriv_theorist }
-        set_country_flag = has_research_idea_BUL_ivan_gaidimitriv_theorist
-        add_to_variable = { research_modifier@air_doctrine = 0.07 }
-    }
-    if = {
-        limit = { has_idea = CAN_thomas_crerar_economic_minister }
-        set_country_flag = has_research_idea_CAN_thomas_crerar_economic_minister
-        add_to_variable = { research_modifier@material_tech = 0.03 }
-    }
-    if = {
-        limit = { has_idea = CAN_otto_maass_political_minister }
-        set_country_flag = has_research_idea_CAN_otto_maass_political_minister
-        add_to_variable = { research_modifier@synth_resources = 0.02 }
-    }
-    if = {
-        limit = { has_idea = CAN_norman_rogers_theorist }
-        set_country_flag = has_research_idea_CAN_norman_rogers_theorist
-        add_to_variable = { research_modifier@land_doctrine = 0.07 }
-    }
-    if = {
-        limit = { has_idea = CAN_tasker_cook_theorist }
-        set_country_flag = has_research_idea_CAN_tasker_cook_theorist
-        add_to_variable = { research_modifier@air_doctrine = 0.07 }
-    }
-    if = {
         limit = { has_idea = CAN_robert_leckie_theorist }
         set_country_flag = has_research_idea_CAN_robert_leckie_theorist
         add_to_variable = { research_modifier@air_doctrine = 0.07 }
-    }
-    if = {
-        limit = { has_idea = CAN_sydney_radley_walters_theorist }
-        set_country_flag = has_research_idea_CAN_sydney_radley_walters_theorist
-        add_to_variable = { research_modifier@air_doctrine = 0.07 }
-    }
-    if = {
-        limit = { has_idea = CHI_sun_li_jen_theorist }
-        set_country_flag = has_research_idea_CHI_sun_li_jen_theorist
-        add_to_variable = { research_modifier@cat_superior_firepower = 0.1 }
-    }
-    if = {
-        limit = { has_idea = CHI_bo_yibo_theorist }
-        set_country_flag = has_research_idea_CHI_bo_yibo_theorist
-        add_to_variable = { research_modifier@cat_guerilla_warfare = 0.10 }
-    }
-    if = {
-        limit = { has_idea = CHI_fang_zeyi_theorist }
-        set_country_flag = has_research_idea_CHI_fang_zeyi_theorist
-        add_to_variable = { research_modifier@air_doctrine = 0.07 }
-    }
-    if = {
-        limit = { has_idea = CHI_huang_shen_theorist }
-        set_country_flag = has_research_idea_CHI_huang_shen_theorist
-        add_to_variable = { research_modifier@naval_doctrine = 0.07 }
-    }
-    if = {
-        limit = { has_idea = CHI_wai_chingkuo_theorist }
-        set_country_flag = has_research_idea_CHI_wai_chingkuo_theorist
-        add_to_variable = { research_modifier@cat_mobile_warfare = 0.1 }
-    }
-    if = {
-        limit = { has_idea = CHI_hsueh_yueh_theorist }
-        set_country_flag = has_research_idea_CHI_hsueh_yueh_theorist
-        add_to_variable = { research_modifier@land_doctrine = 0.07 }
-    }
-    if = {
-        limit = { has_idea = CHI_li_xiangyang_theorist }
-        set_country_flag = has_research_idea_CHI_li_xiangyang_theorist
-        add_to_variable = { research_modifier@air_doctrine = 0.07 }
-    }
-    if = {
-        limit = { has_idea = CHI_falkenhausen_theorist }
-        set_country_flag = has_research_idea_CHI_falkenhausen_theorist
-        add_to_variable = { research_modifier@land_doctrine = 0.07 }
-    }
-    if = {
-        limit = { has_idea = CHI_weng_wenhao_economic_minister }
-        set_country_flag = has_research_idea_CHI_weng_wenhao_economic_minister
-        add_to_variable = { research_modifier@excavation_tech = 0.06 }
-    }
-    if = {
-        limit = { has_idea = CHI_claire_lee_chennault_theorist }
-        set_country_flag = has_research_idea_CHI_claire_lee_chennault_theorist
-        add_to_variable = { research_modifier@air_doctrine = 0.15 }
-    }
-    if = {
-        limit = { has_idea = CHL_carlos_fuentes_rabe_theorist }
-        set_country_flag = has_research_idea_CHL_carlos_fuentes_rabe_theorist
-        add_to_variable = { research_modifier@land_doctrine = 0.070 }
-    }
-    if = {
-        limit = { has_idea = CHL_dario_cellejas_rojas_theorist }
-        set_country_flag = has_research_idea_CHL_dario_cellejas_rojas_theorist
-        add_to_variable = { research_modifier@naval_doctrine = 0.070 }
-    }
-    if = {
-        limit = { has_idea = CHL_ariosto_herrera_theorist }
-        set_country_flag = has_research_idea_CHL_ariosto_herrera_theorist
-        add_to_variable = { research_modifier@air_doctrine = 0.070 }
-    }
-    if = {
-        limit = { has_idea = COL_mauricio_soto_gomez_theorist }
-        set_country_flag = has_research_idea_COL_mauricio_soto_gomez_theorist
-        add_to_variable = { research_modifier@naval_doctrine = 0.070 }
-    }
-    if = {
-        limit = { has_idea = COL_camilo_daza_alvarez_theorist }
-        set_country_flag = has_research_idea_COL_camilo_daza_alvarez_theorist
-        add_to_variable = { research_modifier@air_doctrine = 0.070 }
-    }
-    if = {
-        limit = { has_idea = CRO_sismundo_pejacevic_theorist }
-        set_country_flag = has_research_idea_CRO_sismundo_pejacevic_theorist
-        add_to_variable = { research_modifier@land_doctrine = 0.07 }
-    }
-    if = {
-        limit = { has_idea = CRO_ivan_crnkovic_theorist }
-        set_country_flag = has_research_idea_CRO_ivan_crnkovic_theorist
-        add_to_variable = { research_modifier@naval_doctrine = 0.07 }
-    }
-    if = {
-        limit = { has_idea = CRO_mihajlo_tomasic_theorist }
-        set_country_flag = has_research_idea_CRO_mihajlo_tomasic_theorist
-        add_to_variable = { research_modifier@air_doctrine = 0.07 }
-    }
-    if = {
-        limit = { has_idea = CUB_julio_sanguily_theorist }
-        set_country_flag = has_research_idea_CUB_julio_sanguily_theorist
-        add_to_variable = { research_modifier@naval_doctrine = 0.070 }
-    }
-    if = {
-        limit = { has_idea = CUB_eduardo_chibas_theorist }
-        set_country_flag = has_research_idea_CUB_eduardo_chibas_theorist
-        add_to_variable = { research_modifier@land_doctrine = 0.070 }
-    }
-    if = {
-        limit = { has_idea = CUB_sergio_carbo_theorist }
-        set_country_flag = has_research_idea_CUB_sergio_carbo_theorist
-        add_to_variable = { research_modifier@air_doctrine = 0.070 }
-    }
-    if = {
-        limit = { has_idea = CZE_karel_vaclav_petrik_theorist }
-        set_country_flag = has_research_idea_CZE_karel_vaclav_petrik_theorist
-        add_to_variable = { research_modifier@land_doctrine = 0.07 }
     }
     if = {
         limit = { has_idea = CZE_alois_vicherek_theorist }
@@ -6848,315 +6189,9 @@ initialize_idea_research_modifiers = {
         add_to_variable = { research_modifier@air_doctrine = 0.07 }
     }
     if = {
-        limit = { has_idea = DEN_hans_lunding_theorist }
-        set_country_flag = has_research_idea_DEN_hans_lunding_theorist
-        add_to_variable = { research_modifier@naval_doctrine = 0.070 }
-    }
-    if = {
-        limit = { has_idea = DEN_william_wain_prior_theorist }
-        set_country_flag = has_research_idea_DEN_william_wain_prior_theorist
-        add_to_variable = { research_modifier@land_doctrine = 0.070 }
-    }
-    if = {
-        limit = { has_idea = DOM_jose_miguel_moncada_theorist }
-        set_country_flag = has_research_idea_DOM_jose_miguel_moncada_theorist
-        add_to_variable = { research_modifier@air_doctrine = 0.070 }
-    }
-    if = {
-        limit = { has_idea = DOM_gerardo_espaillat_theorist }
-        set_country_flag = has_research_idea_DOM_gerardo_espaillat_theorist
-        add_to_variable = { research_modifier@naval_doctrine = 0.070 }
-    }
-    if = {
-        limit = { has_idea = DOM_manuel_pena_battle_theorist }
-        set_country_flag = has_research_idea_DOM_manuel_pena_battle_theorist
-        add_to_variable = { research_modifier@land_doctrine = 0.070 }
-    }
-    if = {
-        limit = { has_idea = ECU_federico_paez_chiriboaga_theorist }
-        set_country_flag = has_research_idea_ECU_federico_paez_chiriboaga_theorist
-        add_to_variable = { research_modifier@air_doctrine = 0.070 }
-    }
-    if = {
-        limit = { has_idea = ECU_juan_pablo_martinez_iguarte_theorist }
-        set_country_flag = has_research_idea_ECU_juan_pablo_martinez_iguarte_theorist
-        add_to_variable = { research_modifier@land_doctrine = 0.070 }
-    }
-    if = {
-        limit = { has_idea = ECU_hugo_endara_penaherrera_theorist }
-        set_country_flag = has_research_idea_ECU_hugo_endara_penaherrera_theorist
-        add_to_variable = { research_modifier@naval_doctrine = 0.070 }
-    }
-    if = {
-        limit = { has_idea = ELS_reinaldo_galindo_pohl_theorist }
-        set_country_flag = has_research_idea_ELS_reinaldo_galindo_pohl_theorist
-        add_to_variable = { research_modifier@naval_doctrine = 0.070 }
-    }
-    if = {
-        limit = { has_idea = ELS_jose_angel_castillo_theorist }
-        set_country_flag = has_research_idea_ELS_jose_angel_castillo_theorist
-        add_to_variable = { research_modifier@air_doctrine = 0.070 }
-    }
-    if = {
-        limit = { has_idea = ELS_manuel_jose_maria_lemus_lopez_theorist }
-        set_country_flag = has_research_idea_ELS_manuel_jose_maria_lemus_lopez_theorist
-        add_to_variable = { research_modifier@land_doctrine = 0.070 }
-    }
-    if = {
-        limit = { has_idea = ENG_alan_turing_political_advisor }
-        set_country_flag = has_research_idea_ENG_alan_turing_political_advisor
-        add_to_variable = { research_modifier@computing_tech = 0.04 }
-        add_to_variable = { research_modifier@decryption_tech = 0.06 }
-    }
-    if = {
-        limit = { has_idea = ENG_bernard_montgomery_theorist }
-        set_country_flag = has_research_idea_ENG_bernard_montgomery_theorist
-        add_to_variable = { research_modifier@cat_assault_operations = 0.10 }
-    }
-    if = {
-        limit = { has_idea = ENG_alexander_harold_theorist }
-        set_country_flag = has_research_idea_ENG_alexander_harold_theorist
-        add_to_variable = { research_modifier@land_doctrine = 0.05 }
-    }
-    if = {
-        limit = { has_idea = ENG_claude_auchinleck_theorist }
-        set_country_flag = has_research_idea_ENG_claude_auchinleck_theorist
-        add_to_variable = { research_modifier@cat_brigade_doctrine = 0.10 }
-    }
-    if = {
-        limit = { has_idea = ENG_somerville_james_fownes_theorist }
-        set_country_flag = has_research_idea_ENG_somerville_james_fownes_theorist
-        add_to_variable = { research_modifier@naval_doctrine_fleet_in_being = 0.10 }
-        add_to_variable = { research_modifier@naval_doctrine = 0.05 }
-    }
-    if = {
-        limit = { has_idea = ENG_jfc_fuller_theorist }
-        set_country_flag = has_research_idea_ENG_jfc_fuller_theorist
-        add_to_variable = { research_modifier@land_doctrine = 0.025 }
-    }
-    if = {
-        limit = { has_idea = ENG_william_slim_theorist }
-        set_country_flag = has_research_idea_ENG_william_slim_theorist
-        add_to_variable = { research_modifier@cat_operational_support = 0.1 }
-        add_to_variable = { research_modifier@medical_tech = 0.01 }
-    }
-    if = {
-        limit = { has_idea = ENG_browning_frederick_theorist }
-        set_country_flag = has_research_idea_ENG_browning_frederick_theorist
-        add_to_variable = { research_modifier@cat_command = 0.1 }
-    }
-    if = {
-        limit = { has_idea = ENG_harding_john_theorist }
-        set_country_flag = has_research_idea_ENG_harding_john_theorist
-        add_to_variable = { research_modifier@cat_depth = 0.1 }
-    }
-    if = {
-        limit = { has_idea = ENG_arthur_harris_theorist }
-        set_country_flag = has_research_idea_ENG_arthur_harris_theorist
-        add_to_variable = { research_modifier@cat_strategic_destruction = 0.10 }
-    }
-    if = {
         limit = { has_idea = ENG_hugh_dowding_theorist }
         set_country_flag = has_research_idea_ENG_hugh_dowding_theorist
         add_to_variable = { research_modifier@air_doctrine = 0.07 }
-    }
-    if = {
-        limit = { has_idea = ENG_tom_phillips_theorist }
-        set_country_flag = has_research_idea_ENG_tom_phillips_theorist
-        add_to_variable = { research_modifier@naval_doctrine = 0.07 }
-    }
-    if = {
-        limit = { has_idea = EST_alex_nirk_theorist }
-        set_country_flag = has_research_idea_EST_alex_nirk_theorist
-        add_to_variable = { research_modifier@naval_doctrine = 0.070 }
-    }
-    if = {
-        limit = { has_idea = EST_juhan_tuuling_theorist }
-        set_country_flag = has_research_idea_EST_juhan_tuuling_theorist
-        add_to_variable = { research_modifier@land_doctrine = 0.070 }
-    }
-    if = {
-        limit = { has_idea = FIN_jaakko_keto_economic_minister }
-        set_country_flag = has_research_idea_FIN_jaakko_keto_economic_minister
-        add_to_variable = { research_modifier@tool_tech = 0.05 }
-    }
-    if = {
-        limit = { has_idea = FIN_akseli_anttila_theorist }
-        set_country_flag = has_research_idea_FIN_akseli_anttila_theorist
-        add_to_variable = { research_modifier@land_doctrine = 0.07 }
-    }
-    if = {
-        limit = { has_idea = FIN_vaino_valve_theorist }
-        set_country_flag = has_research_idea_FIN_vaino_valve_theorist
-        add_to_variable = { research_modifier@naval_doctrine = 0.07 }
-    }
-    if = {
-        limit = { has_idea = FRA_charles_de_gaulle_theorist }
-        set_country_flag = has_research_idea_FRA_charles_de_gaulle_theorist
-        add_to_variable = { research_modifier@cat_grand_battle_plan = 0.10 }
-    }
-    if = {
-        limit = { has_idea = FRA_philippe_petain_theorist }
-        set_country_flag = has_research_idea_FRA_philippe_petain_theorist
-        add_to_variable = { research_modifier@cat_depth = 0.10 }
-    }
-    if = {
-        limit = { has_idea = FRA_de_boissieu_alain_theorist }
-        set_country_flag = has_research_idea_FRA_de_boissieu_alain_theorist
-        add_to_variable = { research_modifier@cat_brigade_doctrine = 0.10 }
-    }
-    if = {
-        limit = { has_idea = FRA_giraud_henri_theorist }
-        set_country_flag = has_research_idea_FRA_giraud_henri_theorist
-        add_to_variable = { research_modifier@land_doctrine = 0.05 }
-    }
-    if = {
-        limit = { has_idea = FRA_martin_henri_theorist }
-        set_country_flag = has_research_idea_FRA_martin_henri_theorist
-        add_to_variable = { research_modifier@cat_operational_support = 0.10 }
-    }
-    if = {
-        limit = { has_idea = FRA_decoux_jean_theorist }
-        set_country_flag = has_research_idea_FRA_decoux_jean_theorist
-        add_to_variable = { research_modifier@naval_doctrine = 0.07 }
-    }
-    if = {
-        limit = { has_idea = FRA_charles_huntziger_theorist }
-        set_country_flag = has_research_idea_FRA_charles_huntziger_theorist
-        add_to_variable = { research_modifier@land_doctrine = 0.070 }
-    }
-    if = {
-        limit = { has_idea = FRA_louis_kahn_theorist }
-        set_country_flag = has_research_idea_FRA_louis_kahn_theorist
-        add_to_variable = { research_modifier@naval_doctrine_fleet_in_being = 0.07 }
-        add_to_variable = { research_modifier@naval_doctrine = 0.05 }
-    }
-    if = {
-        limit = { has_idea = FRA_victor_denain_theorist }
-        set_country_flag = has_research_idea_FRA_victor_denain_theorist
-        add_to_variable = { research_modifier@cat_operational_integrity = 0.10 }
-    }
-    if = {
-        limit = { has_idea = FRA_jean_marie_bergeret_theorist }
-        set_country_flag = has_research_idea_FRA_jean_marie_bergeret_theorist
-        add_to_variable = { research_modifier@air_doctrine = 0.07 }
-    }
-    if = {
-        limit = { has_idea = FRI_jean_decoux_theorist }
-        set_country_flag = has_research_idea_FRI_jean_decoux_theorist
-        add_to_variable = { research_modifier@naval_doctrine = 0.070 }
-    }
-    if = {
-        limit = { has_idea = FRI_jean_tassigny_theorist }
-        set_country_flag = has_research_idea_FRI_jean_tassigny_theorist
-        add_to_variable = { research_modifier@land_doctrine = 0.070 }
-    }
-    if = {
-        limit = { has_idea = FRI_georges_catroux_theorist }
-        set_country_flag = has_research_idea_FRI_georges_catroux_theorist
-        add_to_variable = { research_modifier@air_doctrine = 0.070 }
-    }
-    if = {
-        limit = { has_idea = GER_joseph_goebbels_influence_minister }
-        set_country_flag = has_research_idea_GER_joseph_goebbels_influence_minister
-        add_to_variable = { research_modifier@radio_tech = 0.05 }
-    }
-    if = {
-        limit = { has_idea = GER_walther_wever_theorist }
-        set_country_flag = has_research_idea_GER_walther_wever_theorist
-        add_to_variable = { research_modifier@air_doctrine = 0.07 }
-    }
-    if = {
-        limit = { has_idea = GER_ernst_udet_theorist }
-        set_country_flag = has_research_idea_GER_ernst_udet_theorist
-        add_to_variable = { research_modifier@air_doctrine = 0.07 }
-    }
-    if = {
-        limit = { has_idea = GER_otto_ciliax_theorist }
-        set_country_flag = has_research_idea_GER_otto_ciliax_theorist
-        add_to_variable = { research_modifier@naval_doctrine = 0.07 }
-    }
-    if = {
-        limit = { has_idea = GER_heinz_guderian_theorist }
-        set_country_flag = has_research_idea_GER_heinz_guderian_theorist
-        add_to_variable = { research_modifier@land_doctrine = 0.05 }
-    }
-    if = {
-        limit = { has_idea = GER_erich_von_manstein_theorist }
-        set_country_flag = has_research_idea_GER_erich_von_manstein_theorist
-        add_to_variable = { research_modifier@cat_mobile_warfare = 0.10 }
-    }
-    if = {
-        limit = { has_idea = GER_walter_model_theorist }
-        set_country_flag = has_research_idea_GER_walter_model_theorist
-        add_to_variable = { research_modifier@cat_elastic_defence = 0.10 }
-    }
-    if = {
-        limit = { has_idea = GER_claus_von_stauffenberg_theorist }
-        set_country_flag = has_research_idea_GER_claus_von_stauffenberg_theorist
-        add_to_variable = { research_modifier@cat_brigade_doctrine = 0.10 }
-    }
-    if = {
-        limit = { has_idea = GER_fedor_von_bock_theorist }
-        set_country_flag = has_research_idea_GER_fedor_von_bock_theorist
-        add_to_variable = { research_modifier@cat_command = 0.10 }
-    }
-    if = {
-        limit = { has_idea = GER_gotthard_heinrici_theorist }
-        set_country_flag = has_research_idea_GER_gotthard_heinrici_theorist
-        add_to_variable = { research_modifier@cat_operational_support = 0.10 }
-    }
-    if = {
-        limit = { has_idea = GER_wolfram_freiherr_von_richthofen_theorist }
-        set_country_flag = has_research_idea_GER_wolfram_freiherr_von_richthofen_theorist
-        add_to_variable = { research_modifier@cat_battlefield_support = 0.10 }
-    }
-    if = {
-        limit = { has_idea = GER_alfred_saalwachter_theorist }
-        set_country_flag = has_research_idea_GER_alfred_saalwachter_theorist
-        add_to_variable = { research_modifier@naval_doctrine_trade_interdiction = 0.05 }
-        add_to_variable = { research_modifier@naval_doctrine_submarine = 0.05 }
-        add_to_variable = { research_modifier@naval_doctrine = 0.05 }
-    }
-    if = {
-        limit = { has_idea = GRE_panagiotis_kanellopoulos_economic_minister }
-        set_country_flag = has_research_idea_GRE_panagiotis_kanellopoulos_economic_minister
-        add_to_variable = { research_modifier@tool_tech = 0.05 }
-    }
-    if = {
-        limit = { has_idea = GRE_nikolaos_plastiras_theorist }
-        set_country_flag = has_research_idea_GRE_nikolaos_plastiras_theorist
-        add_to_variable = { research_modifier@land_doctrine = 0.07 }
-    }
-    if = {
-        limit = { has_idea = GRE_eleftherios_venizelos_theorist }
-        set_country_flag = has_research_idea_GRE_eleftherios_venizelos_theorist
-        add_to_variable = { research_modifier@air_doctrine = 0.07 }
-    }
-    if = {
-        limit = { has_idea = GUA_w_tesch_orlando_theorist }
-        set_country_flag = has_research_idea_GUA_w_tesch_orlando_theorist
-        add_to_variable = { research_modifier@naval_doctrine = 0.070 }
-    }
-    if = {
-        limit = { has_idea = GUA_m_ydigaras_fuentes_theorist }
-        set_country_flag = has_research_idea_GUA_m_ydigaras_fuentes_theorist
-        add_to_variable = { research_modifier@land_doctrine = 0.070 }
-    }
-    if = {
-        limit = { has_idea = GXC_bai_yeung_theorist }
-        set_country_flag = has_research_idea_GXC_bai_yeung_theorist
-        add_to_variable = { research_modifier@air_doctrine = 0.070 }
-    }
-    if = {
-        limit = { has_idea = GXC_heng_lo_theorist }
-        set_country_flag = has_research_idea_GXC_heng_lo_theorist
-        add_to_variable = { research_modifier@naval_doctrine = 0.070 }
-    }
-    if = {
-        limit = { has_idea = GXC_yu_hanmou_theorist }
-        set_country_flag = has_research_idea_GXC_yu_hanmou_theorist
-        add_to_variable = { research_modifier@land_doctrine = 0.070 }
     }
     if = {
         limit = { has_idea = GXC_bai_chongxi_theorist }
@@ -7164,119 +6199,9 @@ initialize_idea_research_modifiers = {
         add_to_variable = { research_modifier@naval_doctrine = 0.07 }
     }
     if = {
-        limit = { has_idea = HAI_emilie_lescot_theorist }
-        set_country_flag = has_research_idea_HAI_emilie_lescot_theorist
-        add_to_variable = { research_modifier@land_doctrine = 0.070 }
-    }
-    if = {
-        limit = { has_idea = HAI_pascale_b_g_guillaume_theorist }
-        set_country_flag = has_research_idea_HAI_pascale_b_g_guillaume_theorist
-        add_to_variable = { research_modifier@air_doctrine = 0.070 }
-    }
-    if = {
-        limit = { has_idea = HAI_georges_leger_theorist }
-        set_country_flag = has_research_idea_HAI_georges_leger_theorist
-        add_to_variable = { research_modifier@naval_doctrine = 0.070 }
-    }
-    if = {
         limit = { has_idea = HOL_godfried_van_voorst_tot_voorst_theorist }
         set_country_flag = has_research_idea_HOL_godfried_van_voorst_tot_voorst_theorist
         add_to_variable = { research_modifier@land_doctrine = 0.070 }
-    }
-    if = {
-        limit = { has_idea = HOL_izaak_reijnders_theorist }
-        set_country_flag = has_research_idea_HOL_izaak_reijnders_theorist
-        add_to_variable = { research_modifier@cat_command = 0.100 }
-    }
-    if = {
-        limit = { has_idea = HOL_johannes_theodorus_furstner_theorist }
-        set_country_flag = has_research_idea_HOL_johannes_theodorus_furstner_theorist
-        add_to_variable = { research_modifier@naval_doctrine = 0.070 }
-    }
-    if = {
-        limit = { has_idea = HOL_marius_raaijmakers_theorist }
-        set_country_flag = has_research_idea_HOL_marius_raaijmakers_theorist
-        add_to_variable = { research_modifier@air_doctrine = 0.070 }
-    }
-    if = {
-        limit = { has_idea = HON_rufio_villegas_theorist }
-        set_country_flag = has_research_idea_HON_rufio_villegas_theorist
-        add_to_variable = { research_modifier@naval_doctrine = 0.070 }
-    }
-    if = {
-        limit = { has_idea = HON_carlos_molina_dejonje_theorist }
-        set_country_flag = has_research_idea_HON_carlos_molina_dejonje_theorist
-        add_to_variable = { research_modifier@air_doctrine = 0.070 }
-    }
-    if = {
-        limit = { has_idea = HON_juan_b_valladares_theorist }
-        set_country_flag = has_research_idea_HON_juan_b_valladares_theorist
-        add_to_variable = { research_modifier@land_doctrine = 0.070 }
-    }
-    if = {
-        limit = { has_idea = HUN_laky_economic_minister }
-        set_country_flag = has_research_idea_HUN_laky_economic_minister
-        add_to_variable = { research_modifier@computing_tech = 0.02 }
-    }
-    if = {
-        limit = { has_idea = HUN_antal_kunder_domestic_minister }
-        set_country_flag = has_research_idea_HUN_antal_kunder_domestic_minister
-        add_to_variable = { research_modifier@electronics = 0.01 }
-    }
-    if = {
-        limit = { has_idea = HUN_istvan_shvoy_theorist }
-        set_country_flag = has_research_idea_HUN_istvan_shvoy_theorist
-        add_to_variable = { research_modifier@land_doctrine = 0.07 }
-    }
-    if = {
-        limit = { has_idea = HUN_edgar_keksz_theorist }
-        set_country_flag = has_research_idea_HUN_edgar_keksz_theorist
-        add_to_variable = { research_modifier@air_doctrine = 0.07 }
-    }
-    if = {
-        limit = { has_idea = HUN_teofil_harosy_theorist }
-        set_country_flag = has_research_idea_HUN_teofil_harosy_theorist
-        add_to_variable = { research_modifier@cat_grand_battle_plan = 0.1 }
-    }
-    if = {
-        limit = { has_idea = HUN_ferenc_vitez_szentnemedy_theorist }
-        set_country_flag = has_research_idea_HUN_ferenc_vitez_szentnemedy_theorist
-        add_to_variable = { research_modifier@cat_battlefield_support = 0.1 }
-    }
-    if = {
-        limit = { has_idea = IRE_henry_somerville_navy_chief }
-        set_country_flag = has_research_idea_IRE_henry_somerville_navy_chief
-        add_to_variable = { research_modifier@naval_doctrine = 0.050 }
-    }
-    if = {
-        limit = { has_idea = IRE_oscar_traynor_theorist }
-        set_country_flag = has_research_idea_IRE_oscar_traynor_theorist
-        add_to_variable = { research_modifier@air_doctrine = 0.070 }
-    }
-    if = {
-        limit = { has_idea = IRE_michael_joe_costello_theorist }
-        set_country_flag = has_research_idea_IRE_michael_joe_costello_theorist
-        add_to_variable = { research_modifier@land_doctrine = 0.070 }
-    }
-    if = {
-        limit = { has_idea = IRQ_ismail_tohalla_economic_minister }
-        set_country_flag = has_research_idea_IRQ_ismail_tohalla_economic_minister
-        add_to_variable = { research_modifier@tool_tech = 0.05 }
-    }
-    if = {
-        limit = { has_idea = IRQ_mustafa_al_quidsi_theorist }
-        set_country_flag = has_research_idea_IRQ_mustafa_al_quidsi_theorist
-        add_to_variable = { research_modifier@land_doctrine = 0.07 }
-    }
-    if = {
-        limit = { has_idea = IRQ_ali_ben_jawad_theorist }
-        set_country_flag = has_research_idea_IRQ_ali_ben_jawad_theorist
-        add_to_variable = { research_modifier@air_doctrine = 0.07 }
-    }
-    if = {
-        limit = { has_idea = IRQ_iskandar_al-shami_theorist }
-        set_country_flag = has_research_idea_IRQ_iskandar_al-shami_theorist
-        add_to_variable = { research_modifier@naval_doctrine = 0.07 }
     }
     if = {
         limit = { has_idea = ITA_rodolfo_graziani_theorist }
@@ -7284,60 +6209,9 @@ initialize_idea_research_modifiers = {
         add_to_variable = { research_modifier@cat_grand_battle_plan = 0.10 }
     }
     if = {
-        limit = { has_idea = ITA_giovanni_messe_theorist }
-        set_country_flag = has_research_idea_ITA_giovanni_messe_theorist
-        add_to_variable = { research_modifier@cat_mobile_warfare = 0.10 }
-    }
-    if = {
-        limit = { has_idea = ITA_angelo_iachino_theorist }
-        set_country_flag = has_research_idea_ITA_angelo_iachino_theorist
-        add_to_variable = { research_modifier@naval_doctrine_fleet_in_being = 0.10 }
-        add_to_variable = { research_modifier@naval_doctrine = 0.05 }
-    }
-    if = {
-        limit = { has_idea = ITA_romeo_oliva_theorist }
-        set_country_flag = has_research_idea_ITA_romeo_oliva_theorist
-        add_to_variable = { research_modifier@naval_doctrine_submarine = 0.1 }
-    }
-    if = {
-        limit = { has_idea = ITA_giuseppe_fioravanzo_theorist }
-        set_country_flag = has_research_idea_ITA_giuseppe_fioravanzo_theorist
-        add_to_variable = { research_modifier@naval_doctrine = 0.07 }
-    }
-    if = {
-        limit = { has_idea = ITA_giuseppe_cenni_theorist }
-        set_country_flag = has_research_idea_ITA_giuseppe_cenni_theorist
-        add_to_variable = { research_modifier@cat_operational_integrity = 0.10 }
-    }
-    if = {
-        limit = { has_idea = ITA_amedeo_mecozzi_theorist }
-        set_country_flag = has_research_idea_ITA_amedeo_mecozzi_theorist
-        add_to_variable = { research_modifier@cat_operational_integrity = 0.10 }
-    }
-    if = {
-        limit = { has_idea = ITA_renato_sandalli_theorist }
-        set_country_flag = has_research_idea_ITA_renato_sandalli_theorist
-        add_to_variable = { research_modifier@air_doctrine = 0.07 }
-    }
-    if = {
-        limit = { has_idea = JAP_yamashita_tomoyuki_theorist }
-        set_country_flag = has_research_idea_JAP_yamashita_tomoyuki_theorist
-        add_to_variable = { research_modifier@cat_assault_operations = 0.10 }
-    }
-    if = {
-        limit = { has_idea = JAP_nishio_toshizo_theorist }
-        set_country_flag = has_research_idea_JAP_nishio_toshizo_theorist
-        add_to_variable = { research_modifier@cat_containment = 0.10 }
-    }
-    if = {
         limit = { has_idea = JAP_itagaki_seishiro_theorist }
         set_country_flag = has_research_idea_JAP_itagaki_seishiro_theorist
         add_to_variable = { research_modifier@cat_operational_support = 0.10 }
-    }
-    if = {
-        limit = { has_idea = JAP_yamada_otozo_theorist }
-        set_country_flag = has_research_idea_JAP_yamada_otozo_theorist
-        add_to_variable = { research_modifier@cat_command = 0.10 }
     }
     if = {
         limit = { has_idea = JAP_yamamoto_isoroku_theorist }
@@ -7347,401 +6221,9 @@ initialize_idea_research_modifiers = {
         add_to_variable = { research_modifier@naval_doctrine = 0.05 }
     }
     if = {
-        limit = { has_idea = JAP_hino_kumazo_theorist }
-        set_country_flag = has_research_idea_JAP_hino_kumazo_theorist
-        add_to_variable = { research_modifier@air_doctrine = 0.07 }
-    }
-    if = {
-        limit = { has_idea = JAP_yoshitoshi_tokugawa_theorist }
-        set_country_flag = has_research_idea_JAP_yoshitoshi_tokugawa_theorist
-        add_to_variable = { research_modifier@cat_operational_integrity = 0.10 }
-    }
-    if = {
-        limit = { has_idea = JAP_minoru_genda_theorist }
-        set_country_flag = has_research_idea_JAP_minoru_genda_theorist
-        add_to_variable = { research_modifier@naval_doctrine = 0.07 }
-    }
-    if = {
-        limit = { has_idea = JAP_kuroda_theorist }
-        set_country_flag = has_research_idea_JAP_kuroda_theorist
-        add_to_variable = { research_modifier@cat_brigade_doctrine = 0.10 }
-    }
-    if = {
-        limit = { has_idea = JAP_kanin_kotohito_theorist }
-        set_country_flag = has_research_idea_JAP_kanin_kotohito_theorist
-        add_to_variable = { research_modifier@ww1_doctrine = 0.15 }
-        add_to_variable = { research_modifier@land_doctrine = 0.02 }
-    }
-    if = {
-        limit = { has_idea = JAP_ryoichi_sasakawa_economic_minister }
-        set_country_flag = has_research_idea_JAP_ryoichi_sasakawa_economic_minister
-        add_to_variable = { research_modifier@tool_tech = 0.05 }
-    }
-    if = {
-        limit = { has_idea = LAT_ludvigs_ctis_theorist }
-        set_country_flag = has_research_idea_LAT_ludvigs_ctis_theorist
-        add_to_variable = { research_modifier@land_doctrine = 0.070 }
-    }
-    if = {
-        limit = { has_idea = LAT_kornelijs_veidnieks_theorist }
-        set_country_flag = has_research_idea_LAT_kornelijs_veidnieks_theorist
-        add_to_variable = { research_modifier@air_doctrine = 0.070 }
-    }
-    if = {
-        limit = { has_idea = LIB_aaron_pinn_theorist }
-        set_country_flag = has_research_idea_LIB_aaron_pinn_theorist
-        add_to_variable = { research_modifier@land_doctrine = 0.070 }
-    }
-    if = {
-        limit = { has_idea = LIB_joseph_smith_theorist }
-        set_country_flag = has_research_idea_LIB_joseph_smith_theorist
-        add_to_variable = { research_modifier@air_doctrine = 0.070 }
-    }
-    if = {
-        limit = { has_idea = LIB_stewart_holland_theorist }
-        set_country_flag = has_research_idea_LIB_stewart_holland_theorist
-        add_to_variable = { research_modifier@naval_doctrine = 0.070 }
-    }
-    if = {
-        limit = { has_idea = LIT_vincentas_latozaite_theorist }
-        set_country_flag = has_research_idea_LIT_vincentas_latozaite_theorist
-        add_to_variable = { research_modifier@air_doctrine = 0.070 }
-    }
-    if = {
-        limit = { has_idea = LIT_jonas_cernius_theorist }
-        set_country_flag = has_research_idea_LIT_jonas_cernius_theorist
-        add_to_variable = { research_modifier@land_doctrine = 0.070 }
-    }
-    if = {
-        limit = { has_idea = LUX_alex_federspiel_theorist }
-        set_country_flag = has_research_idea_LUX_alex_federspiel_theorist
-        add_to_variable = { research_modifier@land_doctrine = 0.07 }
-    }
-    if = {
-        limit = { has_idea = LUX_nicolas_de_dixmude_theorist }
-        set_country_flag = has_research_idea_LUX_nicolas_de_dixmude_theorist
-        add_to_variable = { research_modifier@air_doctrine = 0.07 }
-    }
-    if = {
-        limit = { has_idea = LUX_florent_destriveaux_theorist }
-        set_country_flag = has_research_idea_LUX_florent_destriveaux_theorist
-        add_to_variable = { research_modifier@naval_doctrine = 0.07 }
-    }
-    if = {
-        limit = { has_idea = MCK_itagaki_seishiro_theorist }
-        set_country_flag = has_research_idea_MCK_itagaki_seishiro_theorist
-        add_to_variable = { research_modifier@land_doctrine = 0.1 }
-    }
-    if = {
-        limit = { has_idea = MAN_deng_linge_theorist }
-        set_country_flag = has_research_idea_MAN_deng_linge_theorist
-        add_to_variable = { research_modifier@air_doctrine = 0.07 }
-    }
-    if = {
-        limit = { has_idea = MAN_genrikh_lyushkov_theorist }
-        set_country_flag = has_research_idea_MAN_genrikh_lyushkov_theorist
-        add_to_variable = { research_modifier@cat_mobile_warfare = 0.10 }
-    }
-    if = {
-        limit = { has_idea = MEN_prince_demchugdongrub_theorist }
-        set_country_flag = has_research_idea_MEN_prince_demchugdongrub_theorist
-        add_to_variable = { research_modifier@land_doctrine = 0.07 }
-    }
-    if = {
-        limit = { has_idea = MEN_deng_linge_theorist }
-        set_country_flag = has_research_idea_MEN_deng_linge_theorist
-        add_to_variable = { research_modifier@air_doctrine = 0.07 }
-    }
-    if = {
         limit = { has_idea = MEX_manuel_perez_trevino_theorist }
         set_country_flag = has_research_idea_MEX_manuel_perez_trevino_theorist
         add_to_variable = { research_modifier@cat_superior_firepower = 0.100 }
-    }
-    if = {
-        limit = { has_idea = MEX_agustin_olachea_theorist }
-        set_country_flag = has_research_idea_MEX_agustin_olachea_theorist
-        add_to_variable = { research_modifier@air_doctrine = 0.070 }
-    }
-    if = {
-        limit = { has_idea = MEX_enrique_estrada_theorist }
-        set_country_flag = has_research_idea_MEX_enrique_estrada_theorist
-        add_to_variable = { research_modifier@land_doctrine = 0.070 }
-    }
-    if = {
-        limit = { has_idea = MON_dagva_theorist }
-        set_country_flag = has_research_idea_MON_dagva_theorist
-        add_to_variable = { research_modifier@land_doctrine = 0.07 }
-    }
-    if = {
-        limit = { has_idea = MON_ulanhu_theorist }
-        set_country_flag = has_research_idea_MON_ulanhu_theorist
-        add_to_variable = { research_modifier@air_doctrine = 0.07 }
-    }
-    if = {
-        limit = { has_idea = NEP_kaiser_rana_theorist }
-        set_country_flag = has_research_idea_NEP_kaiser_rana_theorist
-        add_to_variable = { research_modifier@ww1_doctrine = 0.15 }
-        add_to_variable = { research_modifier@land_doctrine = 0.03 }
-    }
-    if = {
-        limit = { has_idea = NEP_robert_mainwaring_theorist }
-        set_country_flag = has_research_idea_NEP_robert_mainwaring_theorist
-        add_to_variable = { research_modifier@land_doctrine = 0.07 }
-    }
-    if = {
-        limit = { has_idea = NEP_gehendra_rana_theorist }
-        set_country_flag = has_research_idea_NEP_gehendra_rana_theorist
-        add_to_variable = { research_modifier@air_doctrine = 0.07 }
-    }
-    if = {
-        limit = { has_idea = NIC_maximiliano_benito_theorist }
-        set_country_flag = has_research_idea_NIC_maximiliano_benito_theorist
-        add_to_variable = { research_modifier@land_doctrine = 0.07 }
-    }
-    if = {
-        limit = { has_idea = NIC_toribio_fermin_theorist }
-        set_country_flag = has_research_idea_NIC_toribio_fermin_theorist
-        add_to_variable = { research_modifier@naval_doctrine = 0.07 }
-    }
-    if = {
-        limit = { has_idea = NIC_sebastian_morazan_theorist }
-        set_country_flag = has_research_idea_NIC_sebastian_morazan_theorist
-        add_to_variable = { research_modifier@air_doctrine = 0.07 }
-    }
-    if = {
-        limit = { has_idea = NOR_skule_storheil_theorist }
-        set_country_flag = has_research_idea_NOR_skule_storheil_theorist
-        add_to_variable = { research_modifier@naval_doctrine = 0.070 }
-    }
-    if = {
-        limit = { has_idea = NOR_tryggve_gran_theorist }
-        set_country_flag = has_research_idea_NOR_tryggve_gran_theorist
-        add_to_variable = { research_modifier@air_doctrine = 0.070 }
-    }
-    if = {
-        limit = { has_idea = NOR_konrad_sundlo_theorist }
-        set_country_flag = has_research_idea_NOR_konrad_sundlo_theorist
-        add_to_variable = { research_modifier@land_doctrine = 0.070 }
-    }
-    if = {
-        limit = { has_idea = NZL_r_a_cochrane_theorist }
-        set_country_flag = has_research_idea_NZL_r_a_cochrane_theorist
-        add_to_variable = { research_modifier@air_doctrine = 0.070 }
-    }
-    if = {
-        limit = { has_idea = NZL_alexander_aitken_political_minister }
-        set_country_flag = has_research_idea_NZL_alexander_aitken_political_minister
-        add_to_variable = { research_modifier@electronics = 0.010 }
-    }
-    if = {
-        limit = { has_idea = NZL_keith_j_holyoake_theorist }
-        set_country_flag = has_research_idea_NZL_keith_j_holyoake_theorist
-        add_to_variable = { research_modifier@land_doctrine = 0.070 }
-    }
-    if = {
-        limit = { has_idea = NZL_arthur_dawes_theorist }
-        set_country_flag = has_research_idea_NZL_arthur_dawes_theorist
-        add_to_variable = { research_modifier@naval_doctrine = 0.070 }
-    }
-    if = {
-        limit = { has_idea = OMA_musa_al_saif_theorist }
-        set_country_flag = has_research_idea_OMA_musa_al_saif_theorist
-        add_to_variable = { research_modifier@land_doctrine = 0.07 }
-    }
-    if = {
-        limit = { has_idea = OMA_fayur_kassis_theorist }
-        set_country_flag = has_research_idea_OMA_fayur_kassis_theorist
-        add_to_variable = { research_modifier@air_doctrine = 0.07 }
-    }
-    if = {
-        limit = { has_idea = OMA_abdul_rahal_theorist }
-        set_country_flag = has_research_idea_OMA_abdul_rahal_theorist
-        add_to_variable = { research_modifier@naval_doctrine = 0.07 }
-    }
-    if = {
-        limit = { has_idea = PAN_enrique_jimenez_brin_theorist }
-        set_country_flag = has_research_idea_PAN_enrique_jimenez_brin_theorist
-        add_to_variable = { research_modifier@land_doctrine = 0.070 }
-    }
-    if = {
-        limit = { has_idea = PAN_marcos_a_gelabert_theorist }
-        set_country_flag = has_research_idea_PAN_marcos_a_gelabert_theorist
-        add_to_variable = { research_modifier@air_doctrine = 0.070 }
-    }
-    if = {
-        limit = { has_idea = PAN_arturo_osborne_irraga_theorist }
-        set_country_flag = has_research_idea_PAN_arturo_osborne_irraga_theorist
-        add_to_variable = { research_modifier@naval_doctrine = 0.070 }
-    }
-    if = {
-        limit = { has_idea = PAR_higenio_morinigo_martinez_theorist }
-        set_country_flag = has_research_idea_PAR_higenio_morinigo_martinez_theorist
-        add_to_variable = { research_modifier@naval_doctrine = 0.070 }
-    }
-    if = {
-        limit = { has_idea = PAR_juan_natalicio_gonzalez_theorist }
-        set_country_flag = has_research_idea_PAR_juan_natalicio_gonzalez_theorist
-        add_to_variable = { research_modifier@land_doctrine = 0.070 }
-    }
-    if = {
-        limit = { has_idea = PER_mohammad_reza_pahlavi_theorist }
-        set_country_flag = has_research_idea_PER_mohammad_reza_pahlavi_theorist
-        add_to_variable = { research_modifier@land_doctrine = 0.07 }
-    }
-    if = {
-        limit = { has_idea = PER_mortezaqoli_economic_minister }
-        set_country_flag = has_research_idea_PER_mortezaqoli_economic_minister
-        add_to_variable = { research_modifier@fuel_tech = 0.03 }
-    }
-    if = {
-        limit = { has_idea = PER_ismail_domestic_minister }
-        set_country_flag = has_research_idea_PER_ismail_domestic_minister
-        add_to_variable = { research_modifier@medical_tech = 0.02 }
-        add_to_variable = { research_modifier@rocketry = 0.05 }
-    }
-    if = {
-        limit = { has_idea = PER_hossein_afkhami_theorist }
-        set_country_flag = has_research_idea_PER_hossein_afkhami_theorist
-        add_to_variable = { research_modifier@naval_doctrine = 0.07 }
-    }
-    if = {
-        limit = { has_idea = PER_ali_akbar_deiva_theorist }
-        set_country_flag = has_research_idea_PER_ali_akbar_deiva_theorist
-        add_to_variable = { research_modifier@air_doctrine = 0.07 }
-    }
-    if = {
-        limit = { has_idea = PHI_benito_n_ebuen_theorist }
-        set_country_flag = has_research_idea_PHI_benito_n_ebuen_theorist
-        add_to_variable = { research_modifier@land_doctrine = 0.07 }
-    }
-    if = {
-        limit = { has_idea = PHI_victor_h_dizon_theorist }
-        set_country_flag = has_research_idea_PHI_victor_h_dizon_theorist
-        add_to_variable = { research_modifier@naval_doctrine = 0.07 }
-    }
-    if = {
-        limit = { has_idea = PHI_ramon_a_alcaraz_theorist }
-        set_country_flag = has_research_idea_PHI_ramon_a_alcaraz_theorist
-        add_to_variable = { research_modifier@air_doctrine = 0.07 }
-    }
-    if = {
-        limit = { has_idea = POL_tomislaw_lupaszko_theorist }
-        set_country_flag = has_research_idea_POL_tomislaw_lupaszko_theorist
-        add_to_variable = { research_modifier@land_doctrine = 0.07 }
-    }
-    if = {
-        limit = { has_idea = POL_wladyslaw_kalkus_theorist }
-        set_country_flag = has_research_idea_POL_wladyslaw_kalkus_theorist
-        add_to_variable = { research_modifier@air_doctrine = 0.07 }
-    }
-    if = {
-        limit = { has_idea = POL_eugeniusz_kwiatkowiski_political_advisor }
-        set_country_flag = has_research_idea_POL_eugeniusz_kwiatkowiski_political_advisor
-        add_to_variable = { research_modifier@decryption_tech = 0.02 }
-    }
-    if = {
-        limit = { has_idea = POL_maksymilian_ciezki_political_advisor }
-        set_country_flag = has_research_idea_POL_maksymilian_ciezki_political_advisor
-        add_to_variable = { research_modifier@decryption_tech = 0.02 }
-    }
-    if = {
-        limit = { has_idea = POL_gwido_langer_political_advisor }
-        set_country_flag = has_research_idea_POL_gwido_langer_political_advisor
-        add_to_variable = { research_modifier@decryption_tech = 0.02 }
-    }
-    if = {
-        limit = { has_idea = POR_jose_norton_de_matos_theorist }
-        set_country_flag = has_research_idea_POR_jose_norton_de_matos_theorist
-        add_to_variable = { research_modifier@land_doctrine = 0.07 }
-    }
-    if = {
-        limit = { has_idea = POR_jose_freitas_economic_minister }
-        set_country_flag = has_research_idea_POR_jose_freitas_economic_minister
-        add_to_variable = { research_modifier@tool_tech = 0.05 }
-    }
-    if = {
-        limit = { has_idea = POR_jose_manuel_sarmento_de_beires_theorist }
-        set_country_flag = has_research_idea_POR_jose_manuel_sarmento_de_beires_theorist
-        add_to_variable = { research_modifier@air_doctrine = 0.07 }
-    }
-    if = {
-        limit = { has_idea = POR_ortins_manuel_bettencourt_theorist }
-        set_country_flag = has_research_idea_POR_ortins_manuel_bettencourt_theorist
-        add_to_variable = { research_modifier@naval_doctrine_fleet_in_being = 0.10 }
-        add_to_variable = { research_modifier@naval_doctrine = 0.05 }
-    }
-    if = {
-        limit = { has_idea = PRC_kwong_sun_ma_theorist }
-        set_country_flag = has_research_idea_PRC_kwong_sun_ma_theorist
-        add_to_variable = { research_modifier@land_doctrine = 0.07 }
-    }
-    if = {
-        limit = { has_idea = PRC_hsia_tian_theorist }
-        set_country_flag = has_research_idea_PRC_hsia_tian_theorist
-        add_to_variable = { research_modifier@air_doctrine = 0.07 }
-    }
-    if = {
-        limit = { has_idea = PRC_zhang_wei_theorist }
-        set_country_flag = has_research_idea_PRC_zhang_wei_theorist
-        add_to_variable = { research_modifier@naval_doctrine = 0.07 }
-    }
-    if = {
-        limit = { has_idea = PRU_ernesto_scroth_theorist }
-        set_country_flag = has_research_idea_PRU_ernesto_scroth_theorist
-        add_to_variable = { research_modifier@naval_doctrine = 0.070 }
-    }
-    if = {
-        limit = { has_idea = PRU_luis_ramirez_ortiz_theorist }
-        set_country_flag = has_research_idea_PRU_luis_ramirez_ortiz_theorist
-        add_to_variable = { research_modifier@land_doctrine = 0.070 }
-    }
-    if = {
-        limit = { has_idea = PRU_romulo_frias_theorist }
-        set_country_flag = has_research_idea_PRU_romulo_frias_theorist
-        add_to_variable = { research_modifier@air_doctrine = 0.070 }
-    }
-    if = {
-        limit = { has_idea = RAJ_rajendra_prasad_theorist }
-        set_country_flag = has_research_idea_RAJ_rajendra_prasad_theorist
-        add_to_variable = { research_modifier@land_doctrine = 0.070 }
-    }
-    if = {
-        limit = { has_idea = RAJ_saha_meghnad_political_minister }
-        set_country_flag = has_research_idea_RAJ_saha_meghnad_political_minister
-        add_to_variable = { research_modifier@electronics = 0.010 }
-    }
-    if = {
-        limit = { has_idea = RAJ_homi_j_bhabha_theorist }
-        set_country_flag = has_research_idea_RAJ_homi_j_bhabha_theorist
-        add_to_variable = { research_modifier@nuclear = 0.070 }
-    }
-    if = {
-        limit = { has_idea = RAJ_bahadur_jayla_of_khoch_bahur_theorist }
-        set_country_flag = has_research_idea_RAJ_bahadur_jayla_of_khoch_bahur_theorist
-        add_to_variable = { research_modifier@naval_doctrine = 0.070 }
-    }
-    if = {
-        limit = { has_idea = RAJ_anyang_bhula_theorist }
-        set_country_flag = has_research_idea_RAJ_anyang_bhula_theorist
-        add_to_variable = { research_modifier@air_doctrine = 0.070 }
-    }
-    if = {
-        limit = { has_idea = ROM_gheorghe_potopeanu_theorist }
-        set_country_flag = has_research_idea_ROM_gheorghe_potopeanu_theorist
-        add_to_variable = { research_modifier@land_doctrine = 0.06 }
-        add_to_variable = { research_modifier@artillery = 0.03 }
-    }
-    if = {
-        limit = { has_idea = ROM_nicolae_stoenescu_theorist }
-        set_country_flag = has_research_idea_ROM_nicolae_stoenescu_theorist
-        add_to_variable = { research_modifier@land_doctrine = 0.07 }
-        add_to_variable = { research_modifier@armor_tech = 0.10 }
-    }
-    if = {
-        limit = { has_idea = ROM_florea_tenescu_theorist }
-        set_country_flag = has_research_idea_ROM_florea_tenescu_theorist
-        add_to_variable = { research_modifier@land_doctrine = 0.02 }
-        add_to_variable = { research_modifier@ww1_doctrine = 0.12 }
     }
     if = {
         limit = { has_idea = ROM_emanoil_ionescu_theorist }
@@ -7749,419 +6231,1258 @@ initialize_idea_research_modifiers = {
         add_to_variable = { research_modifier@air_doctrine = 0.07 }
     }
     if = {
-        limit = { has_idea = SAF_j_f_van_rensburg_theorist }
-        set_country_flag = has_research_idea_SAF_j_f_van_rensburg_theorist
-        add_to_variable = { research_modifier@land_doctrine = 0.070 }
-    }
-    if = {
-        limit = { has_idea = SAF_s_p_le_roux_theorist }
-        set_country_flag = has_research_idea_SAF_s_p_le_roux_theorist
-        add_to_variable = { research_modifier@air_doctrine = 0.070 }
-    }
-    if = {
-        limit = { has_idea = SAF_arthur_hall_political_minister }
-        set_country_flag = has_research_idea_SAF_arthur_hall_political_minister
-        add_to_variable = { research_modifier@excavation_tech = 0.020 }
-    }
-    if = {
-        limit = { has_idea = SAU_sa_ad_shaddad_al_outaibi_theorist }
-        set_country_flag = has_research_idea_SAU_sa_ad_shaddad_al_outaibi_theorist
-        add_to_variable = { research_modifier@land_doctrine = 0.07 }
-    }
-    if = {
-        limit = { has_idea = SAU_hamed_al_sabani_theorist }
-        set_country_flag = has_research_idea_SAU_hamed_al_sabani_theorist
-        add_to_variable = { research_modifier@naval_doctrine = 0.07 }
-    }
-    if = {
-        limit = { has_idea = SCC_fu_chang_theorist }
-        set_country_flag = has_research_idea_SCC_fu_chang_theorist
-        add_to_variable = { research_modifier@land_doctrine = 0.07 }
-    }
-    if = {
-        limit = { has_idea = SHX_wang_li_sun_theorist }
-        set_country_flag = has_research_idea_SHX_wang_li_sun_theorist
-        add_to_variable = { research_modifier@air_doctrine = 0.070 }
-    }
-    if = {
-        limit = { has_idea = SHX_ma_tian_theorist }
-        set_country_flag = has_research_idea_SHX_ma_tian_theorist
-        add_to_variable = { research_modifier@land_doctrine = 0.070 }
-    }
-    if = {
-        limit = { has_idea = SIA_manphya_khanphialong_theorist }
-        set_country_flag = has_research_idea_SIA_manphya_khanphialong_theorist
-        add_to_variable = { research_modifier@land_doctrine = 0.07 }
-    }
-    if = {
-        limit = { has_idea = SIA_sawat_phutianands_theorist }
-        set_country_flag = has_research_idea_SIA_sawat_phutianands_theorist
-        add_to_variable = { research_modifier@naval_doctrine = 0.07 }
-    }
-    if = {
-        limit = { has_idea = SIA_phra_silpasakrakorn_theorist }
-        set_country_flag = has_research_idea_SIA_phra_silpasakrakorn_theorist
-        add_to_variable = { research_modifier@air_doctrine = 0.07 }
-    }
-    if = {
-        limit = { has_idea = SIK_xie_peng_theorist }
-        set_country_flag = has_research_idea_SIK_xie_peng_theorist
-        add_to_variable = { research_modifier@air_doctrine = 0.070 }
-    }
-    if = {
-        limit = { has_idea = SIK_gao_jiang_theorist }
-        set_country_flag = has_research_idea_SIK_gao_jiang_theorist
-        add_to_variable = { research_modifier@naval_doctrine = 0.070 }
-    }
-    if = {
-        limit = { has_idea = SIK_tan_ma_theorist }
-        set_country_flag = has_research_idea_SIK_tan_ma_theorist
-        add_to_variable = { research_modifier@land_doctrine = 0.070 }
-    }
-    if = {
-        limit = { has_idea = SLO_emil_lendvay_theorist }
-        set_country_flag = has_research_idea_SLO_emil_lendvay_theorist
-        add_to_variable = { research_modifier@land_doctrine = 0.070 }
-    }
-    if = {
-        limit = { has_idea = SLO_mikulas_markus_theorist }
-        set_country_flag = has_research_idea_SLO_mikulas_markus_theorist
-        add_to_variable = { research_modifier@cat_defense_docs = 0.150 }
-    }
-    if = {
-        limit = { has_idea = SLO_vojtech_daubner_theorist }
-        set_country_flag = has_research_idea_SLO_vojtech_daubner_theorist
-        add_to_variable = { research_modifier@air_doctrine = 0.070 }
-    }
-    if = {
-        limit = { has_idea = SLO_juraj_puskar_theorist }
-        set_country_flag = has_research_idea_SLO_juraj_puskar_theorist
-        add_to_variable = { research_modifier@cat_battlefield_support = 0.100 }
-    }
-    if = {
-        limit = { has_idea = SLO_jozef_hora_theorist }
-        set_country_flag = has_research_idea_SLO_jozef_hora_theorist
-        add_to_variable = { research_modifier@naval_doctrine = 0.070 }
-    }
-    if = {
-        limit = { has_idea = SOV_tukhachevsky_mikhail_theorist }
-        set_country_flag = has_research_idea_SOV_tukhachevsky_mikhail_theorist
-        add_to_variable = { research_modifier@cat_mass_assault = 0.10 }
-    }
-    if = {
-        limit = { has_idea = SOV_shaposhnikov_boris_theorist }
-        set_country_flag = has_research_idea_SOV_shaposhnikov_boris_theorist
-        add_to_variable = { research_modifier@land_doctrine = 0.05 }
-    }
-    if = {
-        limit = { has_idea = SOV_georgy_malenkov_economic_minister }
-        set_country_flag = has_research_idea_SOV_georgy_malenkov_economic_minister
-        add_to_variable = { research_modifier@nuclear = 0.05 }
-        add_to_variable = { research_modifier@air_equipment = 0.02 }
-    }
-    if = {
-        limit = { has_idea = SOV_berzarin_theorist }
-        set_country_flag = has_research_idea_SOV_berzarin_theorist
-        add_to_variable = { research_modifier@cat_containment = 0.10 }
-    }
-    if = {
-        limit = { has_idea = SOV_ivan_konev_theorist }
-        set_country_flag = has_research_idea_SOV_ivan_konev_theorist
-        add_to_variable = { research_modifier@cat_command = 0.10 }
-    }
-    if = {
-        limit = { has_idea = SOV_rodion_malinovsky_theorist }
-        set_country_flag = has_research_idea_SOV_rodion_malinovsky_theorist
-        add_to_variable = { research_modifier@cat_brigade_doctrine = 0.10 }
-    }
-    if = {
-        limit = { has_idea = SOV_georgy_zhukov_theorist }
-        set_country_flag = has_research_idea_SOV_georgy_zhukov_theorist
-        add_to_variable = { research_modifier@cat_mass_assault = 0.10 }
-    }
-    if = {
-        limit = { has_idea = SOV_sergey_gorshkov_theorist }
-        set_country_flag = has_research_idea_SOV_sergey_gorshkov_theorist
-        add_to_variable = { research_modifier@naval_doctrine = 0.07 }
-    }
-    if = {
-        limit = { has_idea = SOV_vladimir_tributs_theorist }
-        set_country_flag = has_research_idea_SOV_vladimir_tributs_theorist
-        add_to_variable = { research_modifier@naval_doctrine_fleet_in_being = 0.10 }
-        add_to_variable = { research_modifier@naval_doctrine = 0.05 }
-    }
-    if = {
-        limit = { has_idea = SOV_sergey_rudenko_theorist }
-        set_country_flag = has_research_idea_SOV_sergey_rudenko_theorist
-        add_to_variable = { research_modifier@cat_battlefield_support = 0.10 }
-    }
-    if = {
-        limit = { has_idea = SOV_aleksandr_golovanov_theorist }
-        set_country_flag = has_research_idea_SOV_aleksandr_golovanov_theorist
-        add_to_variable = { research_modifier@air_doctrine = 0.07 }
-    }
-    if = {
-        limit = { has_idea = SPR_nicolas_molero_theorist }
-        set_country_flag = has_research_idea_SPR_nicolas_molero_theorist
-        add_to_variable = { research_modifier@land_doctrine = 0.07 }
-    }
-    if = {
-        limit = { has_idea = SPR_andres_saborit_colomer_theorist }
-        set_country_flag = has_research_idea_SPR_andres_saborit_colomer_theorist
-        add_to_variable = { research_modifier@naval_doctrine = 0.07 }
-    }
-    if = {
-        limit = { has_idea = SPR_vicente_rojo_lluch_theorist }
-        set_country_flag = has_research_idea_SPR_vicente_rojo_lluch_theorist
-        add_to_variable = { research_modifier@cat_grand_battle_plan = 0.15 }
-    }
-    if = {
-        limit = { has_idea = SPA_jose_enrique_varela_theorist }
-        set_country_flag = has_research_idea_SPA_jose_enrique_varela_theorist
-        add_to_variable = { research_modifier@land_doctrine = 0.07 }
-    }
-    if = {
-        limit = { has_idea = SPA_emilio_herrera_theorist }
-        set_country_flag = has_research_idea_SPA_emilio_herrera_theorist
-        add_to_variable = { research_modifier@air_doctrine = 0.07 }
-    }
-    if = {
-        limit = { has_idea = SWE_erik_palmstierna_theorist }
-        set_country_flag = has_research_idea_SWE_erik_palmstierna_theorist
-        add_to_variable = { research_modifier@naval_doctrine = 0.070 }
-    }
-    if = {
-        limit = { has_idea = SWE_arne_beurling_theorist }
-        set_country_flag = has_research_idea_SWE_arne_beurling_theorist
-        add_to_variable = { research_modifier@computing_tech = 0.100 }
-        add_to_variable = { research_modifier@encryption_tech = 0.100 }
-        add_to_variable = { research_modifier@decryption_tech = 0.100 }
-    }
-    if = {
-        limit = { has_idea = SWE_helge_jung_theorist }
-        set_country_flag = has_research_idea_SWE_helge_jung_theorist
-        add_to_variable = { research_modifier@land_doctrine = 0.070 }
-    }
-    if = {
-        limit = { has_idea = SWE_William_Yngve_Anderson_theorist }
-        set_country_flag = has_research_idea_SWE_William_Yngve_Anderson_theorist
-        add_to_variable = { research_modifier@air_doctrine = 0.070 }
-    }
-    if = {
-        limit = { has_idea = SWE_alf_lysholm_theorist }
-        set_country_flag = has_research_idea_SWE_alf_lysholm_theorist
-        add_to_variable = { research_modifier@rocketry = 0.100 }
-    }
-    if = {
-        limit = { has_idea = SWE_bertil_ohlin_economic_minister }
-        set_country_flag = has_research_idea_SWE_bertil_ohlin_economic_minister
-        add_to_variable = { research_modifier@tool_tech = 0.05 }
-    }
-    if = {
-        limit = { has_idea = SWI_rudolf_minger_economic_minister }
-        set_country_flag = has_research_idea_SWI_rudolf_minger_economic_minister
-        add_to_variable = { research_modifier@tool_tech = 0.05 }
-    }
-    if = {
-        limit = { has_idea = SWI_huber_j_theorist }
-        set_country_flag = has_research_idea_SWI_huber_j_theorist
-        add_to_variable = { research_modifier@land_doctrine = 0.07 }
-    }
-    if = {
-        limit = { has_idea = SWI_werner_jenni_theorist }
-        set_country_flag = has_research_idea_SWI_werner_jenni_theorist
-        add_to_variable = { research_modifier@land_doctrine = 0.07 }
-    }
-    if = {
-        limit = { has_idea = SWI_oskar_bider_theorist }
-        set_country_flag = has_research_idea_SWI_oskar_bider_theorist
-        add_to_variable = { research_modifier@air_doctrine = 0.07 }
-    }
-    if = {
-        limit = { has_idea = TAN_alaverdov_theorist }
-        set_country_flag = has_research_idea_TAN_alaverdov_theorist
-        add_to_variable = { research_modifier@land_doctrine = 0.070 }
-    }
-    if = {
-        limit = { has_idea = TAN_ruzhenko_theorist }
-        set_country_flag = has_research_idea_TAN_ruzhenko_theorist
-        add_to_variable = { research_modifier@air_doctrine = 0.070 }
-    }
-    if = {
-        limit = { has_idea = TIB_yutok_tashi_dondrub_theorist }
-        set_country_flag = has_research_idea_TIB_yutok_tashi_dondrub_theorist
-        add_to_variable = { research_modifier@land_doctrine = 0.070 }
-    }
-    if = {
-        limit = { has_idea = TIB_chama_samphe_theorist }
-        set_country_flag = has_research_idea_TIB_chama_samphe_theorist
-        add_to_variable = { research_modifier@naval_doctrine = 0.070 }
-    }
-    if = {
-        limit = { has_idea = TIB_philip_neame_theorist }
-        set_country_flag = has_research_idea_TIB_philip_neame_theorist
-        add_to_variable = { research_modifier@cat_grand_battle_plan = 0.100 }
-    }
-    if = {
-        limit = { has_idea = TIB_gyato_wangdu_theorist }
-        set_country_flag = has_research_idea_TIB_gyato_wangdu_theorist
-        add_to_variable = { research_modifier@land_doctrine = 0.070 }
-    }
-    if = {
-        limit = { has_idea = TIB_sampo_tsewang_rigzin_theorist }
-        set_country_flag = has_research_idea_TIB_sampo_tsewang_rigzin_theorist
-        add_to_variable = { research_modifier@air_doctrine = 0.070 }
-    }
-    if = {
-        limit = { has_idea = TIB_ENG_air_theorist_theorist }
-        set_country_flag = has_research_idea_TIB_ENG_air_theorist_theorist
-        add_to_variable = { research_modifier@air_doctrine = 0.070 }
-    }
-    if = {
-        limit = { has_idea = TIB_rinzin_dorji_economic_minister }
-        set_country_flag = has_research_idea_TIB_rinzin_dorji_economic_minister
-        add_to_variable = { research_modifier@tool_tech = 0.05 }
-    }
-    if = {
-        limit = { has_idea = TUR_mehmet_gunaltay_theorist }
-        set_country_flag = has_research_idea_TUR_mehmet_gunaltay_theorist
-        add_to_variable = { research_modifier@land_doctrine = 0.070 }
-    }
-    if = {
-        limit = { has_idea = URG_ernesto_sanchez_elizondo_theorist }
-        set_country_flag = has_research_idea_URG_ernesto_sanchez_elizondo_theorist
-        add_to_variable = { research_modifier@air_doctrine = 0.070 }
-    }
-    if = {
-        limit = { has_idea = URG_vittorio_amato_masso_theorist }
-        set_country_flag = has_research_idea_URG_vittorio_amato_masso_theorist
-        add_to_variable = { research_modifier@land_doctrine = 0.070 }
-    }
-    if = {
-        limit = { has_idea = USA_marc_mitscher_theorist }
-        set_country_flag = has_research_idea_USA_marc_mitscher_theorist
-        add_to_variable = { research_modifier@naval_doctrine_fleet_in_being = 0.070 }
-        add_to_variable = { research_modifier@naval_doctrine_carrier = 0.070 }
-        add_to_variable = { research_modifier@naval_doctrine = 0.050 }
-    }
-    if = {
-        limit = { has_idea = USA_curtis_lemay_theorist }
-        set_country_flag = has_research_idea_USA_curtis_lemay_theorist
-        add_to_variable = { research_modifier@cat_strategic_destruction = 0.100 }
-    }
-    if = {
-        limit = { has_idea = USA_george_patton_theorist }
-        set_country_flag = has_research_idea_USA_george_patton_theorist
-        add_to_variable = { research_modifier@cat_mobile_warfare = 0.100 }
-    }
-    if = {
-        limit = { has_idea = USA_dewitt_clinton_ramsey_theorist }
-        set_country_flag = has_research_idea_USA_dewitt_clinton_ramsey_theorist
-        add_to_variable = { research_modifier@naval_doctrine = 0.070 }
-    }
-    if = {
-        limit = { has_idea = USA_harold_mcclelland_theorist }
-        set_country_flag = has_research_idea_USA_harold_mcclelland_theorist
-        add_to_variable = { research_modifier@air_doctrine = 0.070 }
-    }
-    if = {
         limit = { has_idea = USA_omar_bradley_theorist }
         set_country_flag = has_research_idea_USA_omar_bradley_theorist
         add_to_variable = { research_modifier@cat_superior_firepower = 0.100 }
     }
-    if = {
-        limit = { has_idea = USA_henry_stimson_economic_minister }
-        set_country_flag = has_research_idea_USA_henry_stimson_economic_minister
-        add_to_variable = { research_modifier@tool_tech = 0.05 }
-    }
-    if = {
-        limit = { has_idea = VEN_carlos_garcia_mendoza_theorist }
-        set_country_flag = has_research_idea_VEN_carlos_garcia_mendoza_theorist
-        add_to_variable = { research_modifier@land_doctrine = 0.070 }
-    }
-    if = {
-        limit = { has_idea = VEN_antonio_casas_gonzalez_theorist }
-        set_country_flag = has_research_idea_VEN_antonio_casas_gonzalez_theorist
-        add_to_variable = { research_modifier@naval_doctrine = 0.070 }
-    }
-    if = {
-        limit = { has_idea = VEN_jose_polares_pavon_theorist }
-        set_country_flag = has_research_idea_VEN_jose_polares_pavon_theorist
-        add_to_variable = { research_modifier@air_doctrine = 0.070 }
-    }
-    if = {
-        limit = { has_idea = VIC_lucien_lacaze_theorist }
-        set_country_flag = has_research_idea_VIC_lucien_lacaze_theorist
-        add_to_variable = { research_modifier@naval_doctrine = 0.070 }
-    }
-    if = {
-        limit = { has_idea = XIA_liu_xing_theorist }
-        set_country_flag = has_research_idea_XIA_liu_xing_theorist
-        add_to_variable = { research_modifier@land_doctrine = 0.07 }
-    }
-    if = {
-        limit = { has_idea = XSM_ma_hongkui_theorist }
-        set_country_flag = has_research_idea_XSM_ma_hongkui_theorist
-        add_to_variable = { research_modifier@air_doctrine = 0.070 }
-    }
-    if = {
-        limit = { has_idea = XSM_keng_shoushan_theorist }
-        set_country_flag = has_research_idea_XSM_keng_shoushan_theorist
-        add_to_variable = { research_modifier@land_doctrine = 0.070 }
-    }
-    if = {
-        limit = { has_idea = YEM_sa_ud_ibn_umar_theorist }
-        set_country_flag = has_research_idea_YEM_sa_ud_ibn_umar_theorist
-        add_to_variable = { research_modifier@land_doctrine = 0.07 }
-    }
-    if = {
-        limit = { has_idea = YEM_yusuf_ibn_khalid_theorist }
-        set_country_flag = has_research_idea_YEM_yusuf_ibn_khalid_theorist
-        add_to_variable = { research_modifier@naval_doctrine = 0.07 }
-    }
-    if = {
-        limit = { has_idea = YEM_khalid_ibn_yusuf_theorist }
-        set_country_flag = has_research_idea_YEM_khalid_ibn_yusuf_theorist
-        add_to_variable = { research_modifier@air_doctrine = 0.07 }
-    }
-    if = {
-        limit = { has_idea = YUG_anton_kozarev_theorist }
-        set_country_flag = has_research_idea_YUG_anton_kozarev_theorist
-        add_to_variable = { research_modifier@land_doctrine = 0.07 }
-    }
-    if = {
-        limit = { has_idea = YUG_petar_vukcevic_theorist }
-        set_country_flag = has_research_idea_YUG_petar_vukcevic_theorist
-        add_to_variable = { research_modifier@naval_doctrine = 0.07 }
-    }
-    if = {
-        limit = { has_idea = YUN_liao_fang_theorist }
-        set_country_flag = has_research_idea_YUN_liao_fang_theorist
-        add_to_variable = { research_modifier@naval_doctrine = 0.070 }
-    }
-    if = {
-        limit = { has_idea = YUN_zhu_hu_theorist }
-        set_country_flag = has_research_idea_YUN_zhu_hu_theorist
-        add_to_variable = { research_modifier@air_doctrine = 0.070 }
-    }
-    if = {
-        limit = { has_idea = YUN_pan_tian_theorist }
-        set_country_flag = has_research_idea_YUN_pan_tian_theorist
-        add_to_variable = { research_modifier@land_doctrine = 0.07 }
-    }
-    if = {
-        limit = { has_idea = YUT_yu_hanmou_theorist }
-        set_country_flag = has_research_idea_YUT_yu_hanmou_theorist
-        add_to_variable = { research_modifier@land_doctrine = 0.07 }
-    }
-    if = {
-        limit = { has_idea = YUT_xu_heng_theorist }
-        set_country_flag = has_research_idea_YUT_xu_heng_theorist
-        add_to_variable = { research_modifier@land_doctrine = 0.07 }
-    }
-    if = {
-        limit = { has_idea = YUT_zhou_baoheng_theorist }
-        set_country_flag = has_research_idea_YUT_zhou_baoheng_theorist
-        add_to_variable = { research_modifier@land_doctrine = 0.07 }
-    }
+	# KR timed studies follow the BlackICE idea initialization convention.
+	clear_variable = research_modifier@amphibious_operations
+	clear_variable = research_modifier@beachhead_consolidation
+	clear_variable = research_modifier@airhead_doc
+	clear_variable = research_modifier@vertical_envelopment
+	clear_variable = research_modifier@alphine_battles
+	clear_variable = research_modifier@extreme_environment_training
+	clear_variable = research_modifier@survival_training
+	clear_variable = research_modifier@elite_forces
+	clr_country_flag = has_research_idea_ki_study_10_CA_prepare_the_next_generation_land
+	clr_country_flag = has_research_idea_ki_study_10_ACC_protecting_Columbia_land
+	clr_country_flag = has_research_idea_ki_study_10_ANQ_naval_officer_training_naval
+	clr_country_flag = has_research_idea_ki_study_10_ANQ_nanjing_air_corps_air
+	clr_country_flag = has_research_idea_ki_study_10_ANQ_chinese_drill_standards_land
+	clr_country_flag = has_research_idea_ki_study_10_APG_take_the_fight_abroad_land
+	clr_country_flag = has_research_idea_ki_study_10_ARG_Modern_Doctrine_II_land
+	clr_country_flag = has_research_idea_ki_study_10_ARG_War_Experience_air
+	clr_country_flag = has_research_idea_ki_study_10_ARG_Fleet_Movements_naval
+	clr_country_flag = has_research_idea_ki_study_20_BAT_shared_doctrine_development_land
+	clr_country_flag = has_research_idea_ki_study_10_BAT_german_language_courses_land
+	clr_country_flag = has_research_idea_ki_study_10_BAT_western_naval_doctrine_land
+	clr_country_flag = has_research_idea_ki_study_20_BAT_western_air_doctrine_air
+	clr_country_flag = has_research_idea_ki_study_20_BAT_western_naval_doctrine_naval
+	clr_country_flag = has_research_idea_ki_study_10_BEL_Joint_Doctrine_Developement_land
+	clr_country_flag = has_research_idea_ki_study_10_BEL_Naval_Officer_Academy_naval
+	clr_country_flag = has_research_idea_ki_study_10_bhu_recruit_mountain_guides_mountaineers_1
+	clr_country_flag = has_research_idea_ki_study_10_bhu_recruit_mountain_guides_mountaineers_2
+	clr_country_flag = has_research_idea_ki_study_10_BRA_doctrine_usa_land
+	clr_country_flag = has_research_idea_ki_study_10_BRA_further_hvy_doctrine_naval
+	clr_country_flag = has_research_idea_ki_study_15_BUL_rusev_reform_plan_superior_firepower
+	clr_country_flag = has_research_idea_ki_study_10_BUL_rusev_reform_plan_land
+	clr_country_flag = has_research_idea_ki_study_10_CAN_imperial_air_training_plan_air
+	clr_country_flag = has_research_idea_ki_study_10_CAN_deal_with_admiralty_naval
+	clr_country_flag = has_research_idea_ki_study_10_CAN_new_officers_naval
+	clr_country_flag = has_research_idea_ki_study_10_CAN_new_warfare_land
+	clr_country_flag = has_research_idea_ki_study_15_CENdem_joint_comman_leaders_land
+	clr_country_flag = has_research_idea_ki_study_10_CENdem_combined_arms_training_air
+	clr_country_flag = has_research_idea_ki_study_10_CENdem_a_most_loyal_army_to_the_confederation_land
+	clr_country_flag = has_research_idea_ki_study_15_CENdem_flagship_designs_naval
+	clr_country_flag = has_research_idea_ki_study_15_CENdem_dogfight_training_air
+	clr_country_flag = has_research_idea_ki_study_10_CENmil_border_exercises_land
+	clr_country_flag = has_research_idea_ki_study_10_CENmil_adapt_terrain_land
+	clr_country_flag = has_research_idea_ki_study_10_CENmil_military_with_a_state_land
+	clr_country_flag = has_research_idea_ki_study_15_CENmil_protecc_sky_air
+	clr_country_flag = has_research_idea_ki_study_15_CENmil_dual_sea_protecc_naval
+	clr_country_flag = has_research_idea_ki_study_10_CEN_military_academy_land
+	clr_country_flag = has_research_idea_ki_study_15_CEN_air_soc_airforce_air
+	clr_country_flag = has_research_idea_ki_study_15_CEN_naval_heavy_production_focus_naval
+	clr_country_flag = has_research_idea_ki_study_10_CEN_naval_light_production_naval
+	clr_country_flag = has_research_idea_ki_study_10_CHI_encirclement_tactics_land
+	clr_country_flag = has_research_idea_ki_study_25_CHI_force_concentration_land
+	clr_country_flag = has_research_idea_ki_study_10_CHI_study_european_air_air
+	clr_country_flag = has_research_idea_ki_study_10_CHI_encourage_doctrine_of_initiative_air
+	clr_country_flag = has_research_idea_ki_study_10_CHI_new_navy_new_traditions_naval
+	clr_country_flag = has_research_idea_ki_study_10_CHL_airdoc2_air
+	clr_country_flag = has_research_idea_ki_study_10_CHL_highseas2_naval
+	clr_country_flag = has_research_idea_ki_study_10_CHL_doctrine_offense_land
+	clr_country_flag = has_research_idea_ki_study_10_COL_modern_divisions_land
+	clr_country_flag = has_research_idea_ki_study_10_COS_Funds_for_the_Officer_Academy_land
+	clr_country_flag = has_research_idea_ki_study_10_CUB_marine_expand_marines_1
+	clr_country_flag = has_research_idea_ki_study_10_CUB_marine_expand_marines_2
+	clr_country_flag = has_research_idea_ki_study_10_CUB_new_landing_craft_marines_1
+	clr_country_flag = has_research_idea_ki_study_10_CUB_new_landing_craft_marines_2
+	clr_country_flag = has_research_idea_ki_study_10_DOM_further_doctrine_naval
+	clr_country_flag = has_research_idea_ki_study_10_DOM_integration_air
+	clr_country_flag = has_research_idea_ki_study_20_EGY_Joint_Defence_Council_land
+	clr_country_flag = has_research_idea_ki_study_10_EGY_marine_focus_marines_1
+	clr_country_flag = has_research_idea_ki_study_10_EGY_marine_focus_marines_2
+	clr_country_flag = has_research_idea_ki_study_10_EGY_egyptian_paratroopers_paratroopers_1
+	clr_country_flag = has_research_idea_ki_study_10_EGY_egyptian_paratroopers_paratroopers_2
+	clr_country_flag = has_research_idea_ki_study_10_ELS_military_academy_land
+	clr_country_flag = has_research_idea_ki_study_10_ENG_doctrinal_studies_land
+	clr_country_flag = has_research_idea_ki_study_10_ENG_republican_marines_marines_1
+	clr_country_flag = has_research_idea_ki_study_10_ENG_republican_marines_marines_2
+	clr_country_flag = has_research_idea_ki_study_10_ETH_Modernise_High_Command_land
+	clr_country_flag = has_research_idea_ki_study_10_ETH_Improve_Drilling_land
+	clr_country_flag = has_research_idea_ki_study_10_ETH_Advanced_Doctrine_air
+	clr_country_flag = has_research_idea_ki_study_10_ETH_Doctrine_II_naval
+	clr_country_flag = has_research_idea_ki_study_10_FIN_create_the_sotakorkeakoulu_land
+	clr_country_flag = has_research_idea_ki_study_10_FNG_Obtain_Japanese_Instructors_land
+	clr_country_flag = has_research_idea_ki_study_10_FNG_Regular_River_Patrols_naval
+	clr_country_flag = has_research_idea_ki_study_10_FNG_Shoutai_Tactics_air
+	clr_country_flag = has_research_idea_ki_study_10_FRA_eyes_on_the_ligne_bleue_mountaineers_1
+	clr_country_flag = has_research_idea_ki_study_10_FRA_eyes_on_the_ligne_bleue_mountaineers_2
+	clr_country_flag = has_research_idea_ki_study_10_FRA_reform_the_high_command_land
+	clr_country_flag = has_research_idea_ki_study_10_FRA_colonnes_de_neptune_marines_1
+	clr_country_flag = has_research_idea_ki_study_10_FRA_colonnes_de_neptune_marines_2
+	clr_country_flag = has_research_idea_ki_study_10_FRA_close_naval_coordination_naval
+	clr_country_flag = has_research_idea_ki_study_10_FRA_groupes_de_linfanterie_de_lair_paratroopers_1
+	clr_country_flag = has_research_idea_ki_study_10_FRA_groupes_de_linfanterie_de_lair_paratroopers_2
+	clr_country_flag = has_research_idea_ki_study_10_GER_fireteam_tactics_land
+	clr_country_flag = has_research_idea_ki_study_10_GER_jet_technology_air
+	clr_country_flag = has_research_idea_ki_study_10_GER_modern_carriers_naval
+	clr_country_flag = has_research_idea_ki_study_10_GRE_dominate_heights_air
+	clr_country_flag = has_research_idea_ki_study_10_GRE_navy_motto_naval
+	clr_country_flag = has_research_idea_ki_study_10_GXC_establishment_of_the_zhongyangjun_mountaineers_1
+	clr_country_flag = has_research_idea_ki_study_10_GXC_establishment_of_the_zhongyangjun_mountaineers_2
+	clr_country_flag = has_research_idea_ki_study_10_GXC_funding_the_gui_jun_accelerated_school_land
+	clr_country_flag = has_research_idea_ki_study_10_GXC_the_necessary_vanguard_of_revolution_land
+	clr_country_flag = has_research_idea_ki_study_25_GXC_an_innovative_army_corps_land
+	clr_country_flag = has_research_idea_ki_study_10_GXC_airborne_special_service_paratroopers_1
+	clr_country_flag = has_research_idea_ki_study_10_GXC_airborne_special_service_paratroopers_2
+	clr_country_flag = has_research_idea_ki_study_10_GXC_centralise_air_doctrine_air
+	clr_country_flag = has_research_idea_ki_study_10_GXC_ingenuity_at_our_fingertips_naval
+	clr_country_flag = has_research_idea_ki_study_10_HAI_modern_army_land
+	clr_country_flag = has_research_idea_ki_study_10_HAW_new_naval_tactics_naval
+	clr_country_flag = has_research_idea_ki_study_10_HAW_paratrooper_focus_paratroopers_1
+	clr_country_flag = has_research_idea_ki_study_10_HAW_paratrooper_focus_paratroopers_2
+	clr_country_flag = has_research_idea_ki_study_10_HND_touch_the_sky_with_glory_air
+	clr_country_flag = has_research_idea_ki_study_10_HNN_critiquing_our_mistakes_land
+	clr_country_flag = has_research_idea_ki_study_25_HNN_victory_through_innovation_land
+	clr_country_flag = has_research_idea_ki_study_10_HON_mil_research_land
+	clr_country_flag = has_research_idea_ki_study_10_IRE_rotational_training_sessions_air
+	clr_country_flag = has_research_idea_ki_study_10_IRE_establish_naval_college_naval
+	clr_country_flag = has_research_idea_ki_study_10_IRE_diversify_doctrines_land
+	clr_country_flag = has_research_idea_ki_study_15_IRE_lessons_from_eastern_front_land
+	clr_country_flag = has_research_idea_ki_study_15_IRE_lessons_from_eastern_front_air
+	clr_country_flag = has_research_idea_ki_study_10_ITA_modernize_alpini_mountaineers_1
+	clr_country_flag = has_research_idea_ki_study_10_ITA_modernize_alpini_mountaineers_2
+	clr_country_flag = has_research_idea_ki_study_10_ITA_create_paratroopers_paratroopers_1
+	clr_country_flag = has_research_idea_ki_study_10_ITA_create_paratroopers_paratroopers_2
+	clr_country_flag = has_research_idea_ki_study_10_ITA_finish_reforms_land
+	clr_country_flag = has_research_idea_ki_study_10_ITA_paracadutisi_paratroopers_1
+	clr_country_flag = has_research_idea_ki_study_10_ITA_paracadutisi_paratroopers_2
+	clr_country_flag = has_research_idea_ki_study_10_ITA_republican_marines_marines_1
+	clr_country_flag = has_research_idea_ki_study_10_ITA_republican_marines_marines_2
+	clr_country_flag = has_research_idea_ki_study_10_JAP_intensive_pilot_training_air
+	clr_country_flag = has_research_idea_ki_study_10_JAP_envolepment_tactics_land
+	clr_country_flag = has_research_idea_ki_study_10_JAP_naval_wargames_naval
+	clr_country_flag = has_research_idea_ki_study_10_LEP_innovation_breeds_victory_land
+	clr_country_flag = has_research_idea_ki_study_10_LIT_study_infiltration_tactics_land
+	clr_country_flag = has_research_idea_ki_study_10_SWA_naval_expansion_naval
+	clr_country_flag = has_research_idea_ki_study_10_SWA_german_naval_support_naval
+	clr_country_flag = has_research_idea_ki_study_10_SWA_land_expansion_land
+	clr_country_flag = has_research_idea_ki_study_10_MEX_paratroopers_paratroopers_1
+	clr_country_flag = has_research_idea_ki_study_10_MEX_paratroopers_paratroopers_2
+	clr_country_flag = has_research_idea_ki_study_10_MON_modernisation_of_doctrine_land
+	clr_country_flag = has_research_idea_ki_study_10_NEE_Continental_Rangers_rangers_1
+	clr_country_flag = has_research_idea_ki_study_10_NEE_Continental_Rangers_rangers_2
+	clr_country_flag = has_research_idea_ki_study_10_NEP_specialise_the_doctrines_mountaineers_1
+	clr_country_flag = has_research_idea_ki_study_10_NEP_specialise_the_doctrines_mountaineers_2
+	clr_country_flag = has_research_idea_ki_study_20_NEP_copying_indian_tactics_land
+	clr_country_flag = has_research_idea_ki_study_20_NEP_training_from_foreign_advisors_land
+	clr_country_flag = has_research_idea_ki_study_10_NATFRA_Lessons_Second_War_land
+	clr_country_flag = has_research_idea_ki_study_20_NATFRA_World_Navy_naval
+	clr_country_flag = has_research_idea_ki_study_10_NIC_a_modern_force_land
+	clr_country_flag = has_research_idea_ki_study_10_NIC_revolutionary_guerilla_academy_land
+	clr_country_flag = has_research_idea_ki_study_15_PAN_new_military_academy_land
+	clr_country_flag = has_research_idea_ki_study_10_POL_Marriage_to_the_Sea_naval
+	clr_country_flag = has_research_idea_ki_study_10_POR_doctrine_reform_land
+	clr_country_flag = has_research_idea_ki_study_10_POR_projection_of_airpower_air
+	clr_country_flag = has_research_idea_ki_study_10_PRF_princes_of_the_air_air
+	clr_country_flag = has_research_idea_ki_study_10_PRF_conquest_of_the_beaches_marines_1
+	clr_country_flag = has_research_idea_ki_study_10_PRF_conquest_of_the_beaches_marines_2
+	clr_country_flag = has_research_idea_ki_study_10_PRU_pacific_armada_naval
+	clr_country_flag = has_research_idea_ki_study_10_PRU_air_drills_air
+	clr_country_flag = has_research_idea_ki_study_10_QIE_YCP_modern_warfare_land
+	clr_country_flag = has_research_idea_ki_study_25_QIE_best_money_can_buy_land
+	clr_country_flag = has_research_idea_ki_study_10_QIE_utilising_our_connections_naval
+	clr_country_flag = has_research_idea_ki_study_10_QIE_extend_the_80_division_plan_land
+	clr_country_flag = has_research_idea_ki_study_10_RAJ_continental_airforce_air
+	clr_country_flag = has_research_idea_ki_study_10_RAJ_prioritise_naval_assaults_marines_1
+	clr_country_flag = has_research_idea_ki_study_10_RAJ_prioritise_naval_assaults_marines_2
+	clr_country_flag = has_research_idea_ki_study_10_RUS_army_of_air_new_battlefield_support
+	clr_country_flag = has_research_idea_ki_study_10_RUS_bomber_clique_new_operational_integrity
+	clr_country_flag = has_research_idea_ki_study_10_RUS_bomber_clique_new_strategic_destruction
+	clr_country_flag = has_research_idea_ki_study_10_RUS_create_the_VDV_paratroopers_1
+	clr_country_flag = has_research_idea_ki_study_10_RUS_create_the_VDV_paratroopers_2
+	clr_country_flag = has_research_idea_ki_study_10_RUS_naval_infantry_marines_1
+	clr_country_flag = has_research_idea_ki_study_10_RUS_naval_infantry_marines_2
+	clr_country_flag = has_research_idea_ki_study_10_SAF_south_african_military_college_land
+	clr_country_flag = has_research_idea_ki_study_10_SER_New_Army_Tactics_land
+	clr_country_flag = has_research_idea_ki_study_10_SHD_purchase_convoys_naval
+	clr_country_flag = has_research_idea_ki_study_10_SHX_joint_training_land
+	clr_country_flag = has_research_idea_ki_study_10_SHX_renovate_military_academies_land
+	clr_country_flag = has_research_idea_ki_study_10_SHX_future_of_war_land
+	clr_country_flag = has_research_idea_ki_study_10_SIC_naval_drilling_naval
+	clr_country_flag = has_research_idea_ki_study_10_SOM_controlofnearbyseas_naval
+	clr_country_flag = has_research_idea_ki_study_10_SOM_airdoc_air
+	clr_country_flag = has_research_idea_ki_study_10_SRD_naval_hit_and_run_tactics_naval
+	clr_country_flag = has_research_idea_ki_study_10_SRD_train_the_aerial_cavalry_air
+	clr_country_flag = has_research_idea_ki_study_10_SRD_hire_veteran_instructors_land
+	clr_country_flag = has_research_idea_ki_study_10_SRI_brigate_marine_marines_1
+	clr_country_flag = has_research_idea_ki_study_10_SRI_brigate_marine_marines_2
+	clr_country_flag = has_research_idea_ki_study_10_SRI_alpini_rossi_mountaineers_1
+	clr_country_flag = has_research_idea_ki_study_10_SRI_alpini_rossi_mountaineers_2
+	clr_country_flag = has_research_idea_ki_study_10_SRI_carabinieri_del_cielo_paratroopers_1
+	clr_country_flag = has_research_idea_ki_study_10_SRI_carabinieri_del_cielo_paratroopers_2
+	clr_country_flag = has_research_idea_ki_study_10_SWI_new_tactics_air
+	clr_country_flag = has_research_idea_ki_study_10_TRK_studying_caucasus_tactics_mountaineers_1
+	clr_country_flag = has_research_idea_ki_study_10_TRK_studying_caucasus_tactics_mountaineers_2
+	clr_country_flag = has_research_idea_ki_study_10_CHN_master_of_the_east_continent_focus_mountaineers_1
+	clr_country_flag = has_research_idea_ki_study_10_CHN_master_of_the_east_continent_focus_mountaineers_2
+	clr_country_flag = has_research_idea_ki_study_10_USA_take_the_fight_abroad_land
+	clr_country_flag = has_research_idea_ki_study_10_VIN_Doctrine_Effort_naval
+	clr_country_flag = has_research_idea_ki_study_20_VIN_Doctrine_Effort_naval
+	clr_country_flag = has_research_idea_ki_study_10_WCA_caf_schools_air
+	clr_country_flag = has_research_idea_ki_study_10_WCA_professionalize_continental_army_land
+	clr_country_flag = has_research_idea_ki_study_10_WCA_states_red_guards_land
+	clr_country_flag = has_research_idea_ki_study_10_WCA_navy_of_new_age_naval
+	clr_country_flag = has_research_idea_ki_study_10_WIF_entente_doctrine_naval
+	clr_country_flag = has_research_idea_ki_study_20_WIF_entente_doctrine_naval
+	clr_country_flag = has_research_idea_ki_study_10_WIF_naval_academy_naval
+	clr_country_flag = has_research_idea_ki_study_20_WIF_naval_academy_naval
+	clr_country_flag = has_research_idea_ki_study_10_XSM_leading_charge_land
+	clr_country_flag = has_research_idea_ki_study_10_YUN_the_huguojuns_bureaucracy_mountaineers_1
+	clr_country_flag = has_research_idea_ki_study_10_YUN_the_huguojuns_bureaucracy_mountaineers_2
+	clr_country_flag = has_research_idea_ki_study_10_YUN_yunnans_most_premier_caste_land
+	clr_country_flag = has_research_idea_ki_study_10_YUN_acquiring_expertise_air
+	clr_country_flag = has_research_idea_ki_study_10_YUN_acquiring_expertise_naval
+	clr_country_flag = has_research_idea_ki_study_10_YUN_unified_air_doctrine_cohesion_air
+	clr_country_flag = has_research_idea_ki_study_10_russia_flavour_events_165_t_mountaineers_1
+	clr_country_flag = has_research_idea_ki_study_10_russia_flavour_events_165_t_mountaineers_2
+	clr_country_flag = has_research_idea_RUS_terror_bomber_school
+	clear_variable = ki_last_cat_mobile_warfare
+	clear_variable = ki_last_cat_superior_firepower
+	clear_variable = ki_last_cat_mass_assault
+	clear_variable = ki_last_cat_grand_battle_plan
+	clear_variable = ki_last_cat_strategic_destruction
+	clear_variable = ki_last_cat_operational_integrity
+	clear_variable = ki_last_cat_battlefield_support
+	clear_variable = ki_last_naval_doctrine_trade_interdiction
+	clear_variable = ki_last_naval_doctrine_fleet_in_being
+	clear_variable = ki_last_naval_doctrine_carrier
+	if = {
+		limit = { has_idea = ki_study_10_CA_prepare_the_next_generation_land }
+		set_country_flag = has_research_idea_ki_study_10_CA_prepare_the_next_generation_land
+		add_to_variable = { research_modifier@land_doctrine = 0.1 }
+	}
+	if = {
+		limit = { has_idea = ki_study_10_ACC_protecting_Columbia_land }
+		set_country_flag = has_research_idea_ki_study_10_ACC_protecting_Columbia_land
+		add_to_variable = { research_modifier@land_doctrine = 0.1 }
+	}
+	if = {
+		limit = { has_idea = ki_study_10_ANQ_naval_officer_training_naval }
+		set_country_flag = has_research_idea_ki_study_10_ANQ_naval_officer_training_naval
+		add_to_variable = { research_modifier@naval_doctrine = 0.1 }
+	}
+	if = {
+		limit = { has_idea = ki_study_10_ANQ_nanjing_air_corps_air }
+		set_country_flag = has_research_idea_ki_study_10_ANQ_nanjing_air_corps_air
+		add_to_variable = { research_modifier@air_doctrine = 0.1 }
+	}
+	if = {
+		limit = { has_idea = ki_study_10_ANQ_chinese_drill_standards_land }
+		set_country_flag = has_research_idea_ki_study_10_ANQ_chinese_drill_standards_land
+		add_to_variable = { research_modifier@land_doctrine = 0.1 }
+	}
+	if = {
+		limit = { has_idea = ki_study_10_APG_take_the_fight_abroad_land }
+		set_country_flag = has_research_idea_ki_study_10_APG_take_the_fight_abroad_land
+		add_to_variable = { research_modifier@land_doctrine = 0.1 }
+	}
+	if = {
+		limit = { has_idea = ki_study_10_ARG_Modern_Doctrine_II_land }
+		set_country_flag = has_research_idea_ki_study_10_ARG_Modern_Doctrine_II_land
+		add_to_variable = { research_modifier@land_doctrine = 0.1 }
+	}
+	if = {
+		limit = { has_idea = ki_study_10_ARG_War_Experience_air }
+		set_country_flag = has_research_idea_ki_study_10_ARG_War_Experience_air
+		add_to_variable = { research_modifier@air_doctrine = 0.1 }
+	}
+	if = {
+		limit = { has_idea = ki_study_10_ARG_Fleet_Movements_naval }
+		set_country_flag = has_research_idea_ki_study_10_ARG_Fleet_Movements_naval
+		add_to_variable = { research_modifier@naval_doctrine = 0.1 }
+	}
+	if = {
+		limit = { has_idea = ki_study_20_BAT_shared_doctrine_development_land }
+		set_country_flag = has_research_idea_ki_study_20_BAT_shared_doctrine_development_land
+		add_to_variable = { research_modifier@land_doctrine = 0.2 }
+	}
+	if = {
+		limit = { has_idea = ki_study_10_BAT_german_language_courses_land }
+		set_country_flag = has_research_idea_ki_study_10_BAT_german_language_courses_land
+		add_to_variable = { research_modifier@land_doctrine = 0.1 }
+	}
+	if = {
+		limit = { has_idea = ki_study_10_BAT_western_naval_doctrine_land }
+		set_country_flag = has_research_idea_ki_study_10_BAT_western_naval_doctrine_land
+		add_to_variable = { research_modifier@land_doctrine = 0.1 }
+	}
+	if = {
+		limit = { has_idea = ki_study_20_BAT_western_air_doctrine_air }
+		set_country_flag = has_research_idea_ki_study_20_BAT_western_air_doctrine_air
+		add_to_variable = { research_modifier@air_doctrine = 0.2 }
+	}
+	if = {
+		limit = { has_idea = ki_study_20_BAT_western_naval_doctrine_naval }
+		set_country_flag = has_research_idea_ki_study_20_BAT_western_naval_doctrine_naval
+		add_to_variable = { research_modifier@naval_doctrine = 0.2 }
+	}
+	if = {
+		limit = { has_idea = ki_study_10_BEL_Joint_Doctrine_Developement_land }
+		set_country_flag = has_research_idea_ki_study_10_BEL_Joint_Doctrine_Developement_land
+		add_to_variable = { research_modifier@land_doctrine = 0.1 }
+	}
+	if = {
+		limit = { has_idea = ki_study_10_BEL_Naval_Officer_Academy_naval }
+		set_country_flag = has_research_idea_ki_study_10_BEL_Naval_Officer_Academy_naval
+		add_to_variable = { research_modifier@naval_doctrine = 0.1 }
+	}
+	if = {
+		limit = { has_idea = ki_study_10_bhu_recruit_mountain_guides_mountaineers_1 }
+		set_country_flag = has_research_idea_ki_study_10_bhu_recruit_mountain_guides_mountaineers_1
+		add_to_variable = { research_modifier@alphine_battles = 0.1 }
+	}
+	if = {
+		limit = { has_idea = ki_study_10_bhu_recruit_mountain_guides_mountaineers_2 }
+		set_country_flag = has_research_idea_ki_study_10_bhu_recruit_mountain_guides_mountaineers_2
+		add_to_variable = { research_modifier@extreme_environment_training = 0.1 }
+	}
+	if = {
+		limit = { has_idea = ki_study_10_BRA_doctrine_usa_land }
+		set_country_flag = has_research_idea_ki_study_10_BRA_doctrine_usa_land
+		add_to_variable = { research_modifier@land_doctrine = 0.1 }
+	}
+	if = {
+		limit = { has_idea = ki_study_10_BRA_further_hvy_doctrine_naval }
+		set_country_flag = has_research_idea_ki_study_10_BRA_further_hvy_doctrine_naval
+		add_to_variable = { research_modifier@naval_doctrine = 0.1 }
+	}
+	if = {
+		limit = { has_idea = ki_study_15_BUL_rusev_reform_plan_superior_firepower }
+		set_country_flag = has_research_idea_ki_study_15_BUL_rusev_reform_plan_superior_firepower
+		add_to_variable = { research_modifier@cat_superior_firepower = 0.15 }
+	}
+	if = {
+		limit = { has_idea = ki_study_10_BUL_rusev_reform_plan_land }
+		set_country_flag = has_research_idea_ki_study_10_BUL_rusev_reform_plan_land
+		add_to_variable = { research_modifier@land_doctrine = 0.1 }
+	}
+	if = {
+		limit = { has_idea = ki_study_10_CAN_imperial_air_training_plan_air }
+		set_country_flag = has_research_idea_ki_study_10_CAN_imperial_air_training_plan_air
+		add_to_variable = { research_modifier@air_doctrine = 0.1 }
+	}
+	if = {
+		limit = { has_idea = ki_study_10_CAN_deal_with_admiralty_naval }
+		set_country_flag = has_research_idea_ki_study_10_CAN_deal_with_admiralty_naval
+		add_to_variable = { research_modifier@naval_doctrine = 0.1 }
+	}
+	if = {
+		limit = { has_idea = ki_study_10_CAN_new_officers_naval }
+		set_country_flag = has_research_idea_ki_study_10_CAN_new_officers_naval
+		add_to_variable = { research_modifier@naval_doctrine = 0.1 }
+	}
+	if = {
+		limit = { has_idea = ki_study_10_CAN_new_warfare_land }
+		set_country_flag = has_research_idea_ki_study_10_CAN_new_warfare_land
+		add_to_variable = { research_modifier@land_doctrine = 0.1 }
+	}
+	if = {
+		limit = { has_idea = ki_study_15_CENdem_joint_comman_leaders_land }
+		set_country_flag = has_research_idea_ki_study_15_CENdem_joint_comman_leaders_land
+		add_to_variable = { research_modifier@land_doctrine = 0.15 }
+	}
+	if = {
+		limit = { has_idea = ki_study_10_CENdem_combined_arms_training_air }
+		set_country_flag = has_research_idea_ki_study_10_CENdem_combined_arms_training_air
+		add_to_variable = { research_modifier@air_doctrine = 0.1 }
+	}
+	if = {
+		limit = { has_idea = ki_study_10_CENdem_a_most_loyal_army_to_the_confederation_land }
+		set_country_flag = has_research_idea_ki_study_10_CENdem_a_most_loyal_army_to_the_confederation_land
+		add_to_variable = { research_modifier@land_doctrine = 0.1 }
+	}
+	if = {
+		limit = { has_idea = ki_study_15_CENdem_flagship_designs_naval }
+		set_country_flag = has_research_idea_ki_study_15_CENdem_flagship_designs_naval
+		add_to_variable = { research_modifier@naval_doctrine = 0.15 }
+	}
+	if = {
+		limit = { has_idea = ki_study_15_CENdem_dogfight_training_air }
+		set_country_flag = has_research_idea_ki_study_15_CENdem_dogfight_training_air
+		add_to_variable = { research_modifier@air_doctrine = 0.15 }
+	}
+	if = {
+		limit = { has_idea = ki_study_10_CENmil_border_exercises_land }
+		set_country_flag = has_research_idea_ki_study_10_CENmil_border_exercises_land
+		add_to_variable = { research_modifier@land_doctrine = 0.1 }
+	}
+	if = {
+		limit = { has_idea = ki_study_10_CENmil_adapt_terrain_land }
+		set_country_flag = has_research_idea_ki_study_10_CENmil_adapt_terrain_land
+		add_to_variable = { research_modifier@land_doctrine = 0.1 }
+	}
+	if = {
+		limit = { has_idea = ki_study_10_CENmil_military_with_a_state_land }
+		set_country_flag = has_research_idea_ki_study_10_CENmil_military_with_a_state_land
+		add_to_variable = { research_modifier@land_doctrine = 0.1 }
+	}
+	if = {
+		limit = { has_idea = ki_study_15_CENmil_protecc_sky_air }
+		set_country_flag = has_research_idea_ki_study_15_CENmil_protecc_sky_air
+		add_to_variable = { research_modifier@air_doctrine = 0.15 }
+	}
+	if = {
+		limit = { has_idea = ki_study_15_CENmil_dual_sea_protecc_naval }
+		set_country_flag = has_research_idea_ki_study_15_CENmil_dual_sea_protecc_naval
+		add_to_variable = { research_modifier@naval_doctrine = 0.15 }
+	}
+	if = {
+		limit = { has_idea = ki_study_10_CEN_military_academy_land }
+		set_country_flag = has_research_idea_ki_study_10_CEN_military_academy_land
+		add_to_variable = { research_modifier@land_doctrine = 0.1 }
+	}
+	if = {
+		limit = { has_idea = ki_study_15_CEN_air_soc_airforce_air }
+		set_country_flag = has_research_idea_ki_study_15_CEN_air_soc_airforce_air
+		add_to_variable = { research_modifier@air_doctrine = 0.15 }
+	}
+	if = {
+		limit = { has_idea = ki_study_15_CEN_naval_heavy_production_focus_naval }
+		set_country_flag = has_research_idea_ki_study_15_CEN_naval_heavy_production_focus_naval
+		add_to_variable = { research_modifier@naval_doctrine = 0.15 }
+	}
+	if = {
+		limit = { has_idea = ki_study_10_CEN_naval_light_production_naval }
+		set_country_flag = has_research_idea_ki_study_10_CEN_naval_light_production_naval
+		add_to_variable = { research_modifier@naval_doctrine = 0.1 }
+	}
+	if = {
+		limit = { has_idea = ki_study_10_CHI_encirclement_tactics_land }
+		set_country_flag = has_research_idea_ki_study_10_CHI_encirclement_tactics_land
+		add_to_variable = { research_modifier@land_doctrine = 0.1 }
+	}
+	if = {
+		limit = { has_idea = ki_study_25_CHI_force_concentration_land }
+		set_country_flag = has_research_idea_ki_study_25_CHI_force_concentration_land
+		add_to_variable = { research_modifier@land_doctrine = 0.25 }
+	}
+	if = {
+		limit = { has_idea = ki_study_10_CHI_study_european_air_air }
+		set_country_flag = has_research_idea_ki_study_10_CHI_study_european_air_air
+		add_to_variable = { research_modifier@air_doctrine = 0.1 }
+	}
+	if = {
+		limit = { has_idea = ki_study_10_CHI_encourage_doctrine_of_initiative_air }
+		set_country_flag = has_research_idea_ki_study_10_CHI_encourage_doctrine_of_initiative_air
+		add_to_variable = { research_modifier@air_doctrine = 0.10 }
+	}
+	if = {
+		limit = { has_idea = ki_study_10_CHI_new_navy_new_traditions_naval }
+		set_country_flag = has_research_idea_ki_study_10_CHI_new_navy_new_traditions_naval
+		add_to_variable = { research_modifier@naval_doctrine = 0.10 }
+	}
+	if = {
+		limit = { has_idea = ki_study_10_CHL_airdoc2_air }
+		set_country_flag = has_research_idea_ki_study_10_CHL_airdoc2_air
+		add_to_variable = { research_modifier@air_doctrine = 0.1 }
+	}
+	if = {
+		limit = { has_idea = ki_study_10_CHL_highseas2_naval }
+		set_country_flag = has_research_idea_ki_study_10_CHL_highseas2_naval
+		add_to_variable = { research_modifier@naval_doctrine = 0.1 }
+	}
+	if = {
+		limit = { has_idea = ki_study_10_CHL_doctrine_offense_land }
+		set_country_flag = has_research_idea_ki_study_10_CHL_doctrine_offense_land
+		add_to_variable = { research_modifier@land_doctrine = 0.1 }
+	}
+	if = {
+		limit = { has_idea = ki_study_10_COL_modern_divisions_land }
+		set_country_flag = has_research_idea_ki_study_10_COL_modern_divisions_land
+		add_to_variable = { research_modifier@land_doctrine = 0.1 }
+	}
+	if = {
+		limit = { has_idea = ki_study_10_COS_Funds_for_the_Officer_Academy_land }
+		set_country_flag = has_research_idea_ki_study_10_COS_Funds_for_the_Officer_Academy_land
+		add_to_variable = { research_modifier@land_doctrine = 0.1 }
+	}
+	if = {
+		limit = { has_idea = ki_study_10_CUB_marine_expand_marines_1 }
+		set_country_flag = has_research_idea_ki_study_10_CUB_marine_expand_marines_1
+		add_to_variable = { research_modifier@amphibious_operations = 0.1 }
+	}
+	if = {
+		limit = { has_idea = ki_study_10_CUB_marine_expand_marines_2 }
+		set_country_flag = has_research_idea_ki_study_10_CUB_marine_expand_marines_2
+		add_to_variable = { research_modifier@beachhead_consolidation = 0.1 }
+	}
+	if = {
+		limit = { has_idea = ki_study_10_CUB_new_landing_craft_marines_1 }
+		set_country_flag = has_research_idea_ki_study_10_CUB_new_landing_craft_marines_1
+		add_to_variable = { research_modifier@amphibious_operations = 0.1 }
+	}
+	if = {
+		limit = { has_idea = ki_study_10_CUB_new_landing_craft_marines_2 }
+		set_country_flag = has_research_idea_ki_study_10_CUB_new_landing_craft_marines_2
+		add_to_variable = { research_modifier@beachhead_consolidation = 0.1 }
+	}
+	if = {
+		limit = { has_idea = ki_study_10_DOM_further_doctrine_naval }
+		set_country_flag = has_research_idea_ki_study_10_DOM_further_doctrine_naval
+		add_to_variable = { research_modifier@naval_doctrine = 0.1 }
+	}
+	if = {
+		limit = { has_idea = ki_study_10_DOM_integration_air }
+		set_country_flag = has_research_idea_ki_study_10_DOM_integration_air
+		add_to_variable = { research_modifier@air_doctrine = 0.1 }
+	}
+	if = {
+		limit = { has_idea = ki_study_20_EGY_Joint_Defence_Council_land }
+		set_country_flag = has_research_idea_ki_study_20_EGY_Joint_Defence_Council_land
+		add_to_variable = { research_modifier@land_doctrine = 0.2 }
+	}
+	if = {
+		limit = { has_idea = ki_study_10_EGY_marine_focus_marines_1 }
+		set_country_flag = has_research_idea_ki_study_10_EGY_marine_focus_marines_1
+		add_to_variable = { research_modifier@amphibious_operations = 0.1 }
+	}
+	if = {
+		limit = { has_idea = ki_study_10_EGY_marine_focus_marines_2 }
+		set_country_flag = has_research_idea_ki_study_10_EGY_marine_focus_marines_2
+		add_to_variable = { research_modifier@beachhead_consolidation = 0.1 }
+	}
+	if = {
+		limit = { has_idea = ki_study_10_EGY_egyptian_paratroopers_paratroopers_1 }
+		set_country_flag = has_research_idea_ki_study_10_EGY_egyptian_paratroopers_paratroopers_1
+		add_to_variable = { research_modifier@airhead_doc = 0.1 }
+	}
+	if = {
+		limit = { has_idea = ki_study_10_EGY_egyptian_paratroopers_paratroopers_2 }
+		set_country_flag = has_research_idea_ki_study_10_EGY_egyptian_paratroopers_paratroopers_2
+		add_to_variable = { research_modifier@vertical_envelopment = 0.1 }
+	}
+	if = {
+		limit = { has_idea = ki_study_10_ELS_military_academy_land }
+		set_country_flag = has_research_idea_ki_study_10_ELS_military_academy_land
+		add_to_variable = { research_modifier@land_doctrine = 0.1 }
+	}
+	if = {
+		limit = { has_idea = ki_study_10_ENG_doctrinal_studies_land }
+		set_country_flag = has_research_idea_ki_study_10_ENG_doctrinal_studies_land
+		add_to_variable = { research_modifier@land_doctrine = 0.1 }
+	}
+	if = {
+		limit = { has_idea = ki_study_10_ENG_republican_marines_marines_1 }
+		set_country_flag = has_research_idea_ki_study_10_ENG_republican_marines_marines_1
+		add_to_variable = { research_modifier@amphibious_operations = 0.1 }
+	}
+	if = {
+		limit = { has_idea = ki_study_10_ENG_republican_marines_marines_2 }
+		set_country_flag = has_research_idea_ki_study_10_ENG_republican_marines_marines_2
+		add_to_variable = { research_modifier@beachhead_consolidation = 0.1 }
+	}
+	if = {
+		limit = { has_idea = ki_study_10_ETH_Modernise_High_Command_land }
+		set_country_flag = has_research_idea_ki_study_10_ETH_Modernise_High_Command_land
+		add_to_variable = { research_modifier@land_doctrine = 0.1 }
+	}
+	if = {
+		limit = { has_idea = ki_study_10_ETH_Improve_Drilling_land }
+		set_country_flag = has_research_idea_ki_study_10_ETH_Improve_Drilling_land
+		add_to_variable = { research_modifier@land_doctrine = 0.1 }
+	}
+	if = {
+		limit = { has_idea = ki_study_10_ETH_Advanced_Doctrine_air }
+		set_country_flag = has_research_idea_ki_study_10_ETH_Advanced_Doctrine_air
+		add_to_variable = { research_modifier@air_doctrine = 0.1 }
+	}
+	if = {
+		limit = { has_idea = ki_study_10_ETH_Doctrine_II_naval }
+		set_country_flag = has_research_idea_ki_study_10_ETH_Doctrine_II_naval
+		add_to_variable = { research_modifier@naval_doctrine = 0.1 }
+	}
+	if = {
+		limit = { has_idea = ki_study_10_FIN_create_the_sotakorkeakoulu_land }
+		set_country_flag = has_research_idea_ki_study_10_FIN_create_the_sotakorkeakoulu_land
+		add_to_variable = { research_modifier@land_doctrine = 0.1 }
+	}
+	if = {
+		limit = { has_idea = ki_study_10_FNG_Obtain_Japanese_Instructors_land }
+		set_country_flag = has_research_idea_ki_study_10_FNG_Obtain_Japanese_Instructors_land
+		add_to_variable = { research_modifier@land_doctrine = 0.1 }
+	}
+	if = {
+		limit = { has_idea = ki_study_10_FNG_Regular_River_Patrols_naval }
+		set_country_flag = has_research_idea_ki_study_10_FNG_Regular_River_Patrols_naval
+		add_to_variable = { research_modifier@naval_doctrine = 0.1 }
+	}
+	if = {
+		limit = { has_idea = ki_study_10_FNG_Shoutai_Tactics_air }
+		set_country_flag = has_research_idea_ki_study_10_FNG_Shoutai_Tactics_air
+		add_to_variable = { research_modifier@air_doctrine = 0.1 }
+	}
+	if = {
+		limit = { has_idea = ki_study_10_FRA_eyes_on_the_ligne_bleue_mountaineers_1 }
+		set_country_flag = has_research_idea_ki_study_10_FRA_eyes_on_the_ligne_bleue_mountaineers_1
+		add_to_variable = { research_modifier@alphine_battles = 0.1 }
+	}
+	if = {
+		limit = { has_idea = ki_study_10_FRA_eyes_on_the_ligne_bleue_mountaineers_2 }
+		set_country_flag = has_research_idea_ki_study_10_FRA_eyes_on_the_ligne_bleue_mountaineers_2
+		add_to_variable = { research_modifier@extreme_environment_training = 0.1 }
+	}
+	if = {
+		limit = { has_idea = ki_study_10_FRA_reform_the_high_command_land }
+		set_country_flag = has_research_idea_ki_study_10_FRA_reform_the_high_command_land
+		add_to_variable = { research_modifier@land_doctrine = 0.1 }
+	}
+	if = {
+		limit = { has_idea = ki_study_10_FRA_colonnes_de_neptune_marines_1 }
+		set_country_flag = has_research_idea_ki_study_10_FRA_colonnes_de_neptune_marines_1
+		add_to_variable = { research_modifier@amphibious_operations = 0.1 }
+	}
+	if = {
+		limit = { has_idea = ki_study_10_FRA_colonnes_de_neptune_marines_2 }
+		set_country_flag = has_research_idea_ki_study_10_FRA_colonnes_de_neptune_marines_2
+		add_to_variable = { research_modifier@beachhead_consolidation = 0.1 }
+	}
+	if = {
+		limit = { has_idea = ki_study_10_FRA_close_naval_coordination_naval }
+		set_country_flag = has_research_idea_ki_study_10_FRA_close_naval_coordination_naval
+		add_to_variable = { research_modifier@naval_doctrine = 0.1 }
+	}
+	if = {
+		limit = { has_idea = ki_study_10_FRA_groupes_de_linfanterie_de_lair_paratroopers_1 }
+		set_country_flag = has_research_idea_ki_study_10_FRA_groupes_de_linfanterie_de_lair_paratroopers_1
+		add_to_variable = { research_modifier@airhead_doc = 0.1 }
+	}
+	if = {
+		limit = { has_idea = ki_study_10_FRA_groupes_de_linfanterie_de_lair_paratroopers_2 }
+		set_country_flag = has_research_idea_ki_study_10_FRA_groupes_de_linfanterie_de_lair_paratroopers_2
+		add_to_variable = { research_modifier@vertical_envelopment = 0.1 }
+	}
+	if = {
+		limit = { has_idea = ki_study_10_GER_fireteam_tactics_land }
+		set_country_flag = has_research_idea_ki_study_10_GER_fireteam_tactics_land
+		add_to_variable = { research_modifier@land_doctrine = 0.1 }
+	}
+	if = {
+		limit = { has_idea = ki_study_10_GER_jet_technology_air }
+		set_country_flag = has_research_idea_ki_study_10_GER_jet_technology_air
+		add_to_variable = { research_modifier@air_doctrine = 0.1 }
+	}
+	if = {
+		limit = { has_idea = ki_study_10_GER_modern_carriers_naval }
+		set_country_flag = has_research_idea_ki_study_10_GER_modern_carriers_naval
+		add_to_variable = { research_modifier@naval_doctrine = 0.1 }
+	}
+	if = {
+		limit = { has_idea = ki_study_10_GRE_dominate_heights_air }
+		set_country_flag = has_research_idea_ki_study_10_GRE_dominate_heights_air
+		add_to_variable = { research_modifier@air_doctrine = 0.1 }
+	}
+	if = {
+		limit = { has_idea = ki_study_10_GRE_navy_motto_naval }
+		set_country_flag = has_research_idea_ki_study_10_GRE_navy_motto_naval
+		add_to_variable = { research_modifier@naval_doctrine = 0.1 }
+	}
+	if = {
+		limit = { has_idea = ki_study_10_GXC_establishment_of_the_zhongyangjun_mountaineers_1 }
+		set_country_flag = has_research_idea_ki_study_10_GXC_establishment_of_the_zhongyangjun_mountaineers_1
+		add_to_variable = { research_modifier@alphine_battles = 0.1 }
+	}
+	if = {
+		limit = { has_idea = ki_study_10_GXC_establishment_of_the_zhongyangjun_mountaineers_2 }
+		set_country_flag = has_research_idea_ki_study_10_GXC_establishment_of_the_zhongyangjun_mountaineers_2
+		add_to_variable = { research_modifier@extreme_environment_training = 0.1 }
+	}
+	if = {
+		limit = { has_idea = ki_study_10_GXC_funding_the_gui_jun_accelerated_school_land }
+		set_country_flag = has_research_idea_ki_study_10_GXC_funding_the_gui_jun_accelerated_school_land
+		add_to_variable = { research_modifier@land_doctrine = 0.1 }
+	}
+	if = {
+		limit = { has_idea = ki_study_10_GXC_the_necessary_vanguard_of_revolution_land }
+		set_country_flag = has_research_idea_ki_study_10_GXC_the_necessary_vanguard_of_revolution_land
+		add_to_variable = { research_modifier@land_doctrine = 0.1 }
+	}
+	if = {
+		limit = { has_idea = ki_study_25_GXC_an_innovative_army_corps_land }
+		set_country_flag = has_research_idea_ki_study_25_GXC_an_innovative_army_corps_land
+		add_to_variable = { research_modifier@land_doctrine = 0.25 }
+	}
+	if = {
+		limit = { has_idea = ki_study_10_GXC_airborne_special_service_paratroopers_1 }
+		set_country_flag = has_research_idea_ki_study_10_GXC_airborne_special_service_paratroopers_1
+		add_to_variable = { research_modifier@airhead_doc = 0.1 }
+	}
+	if = {
+		limit = { has_idea = ki_study_10_GXC_airborne_special_service_paratroopers_2 }
+		set_country_flag = has_research_idea_ki_study_10_GXC_airborne_special_service_paratroopers_2
+		add_to_variable = { research_modifier@vertical_envelopment = 0.1 }
+	}
+	if = {
+		limit = { has_idea = ki_study_10_GXC_centralise_air_doctrine_air }
+		set_country_flag = has_research_idea_ki_study_10_GXC_centralise_air_doctrine_air
+		add_to_variable = { research_modifier@air_doctrine = 0.1 }
+	}
+	if = {
+		limit = { has_idea = ki_study_10_GXC_ingenuity_at_our_fingertips_naval }
+		set_country_flag = has_research_idea_ki_study_10_GXC_ingenuity_at_our_fingertips_naval
+		add_to_variable = { research_modifier@naval_doctrine = 0.1 }
+	}
+	if = {
+		limit = { has_idea = ki_study_10_HAI_modern_army_land }
+		set_country_flag = has_research_idea_ki_study_10_HAI_modern_army_land
+		add_to_variable = { research_modifier@land_doctrine = 0.1 }
+	}
+	if = {
+		limit = { has_idea = ki_study_10_HAW_new_naval_tactics_naval }
+		set_country_flag = has_research_idea_ki_study_10_HAW_new_naval_tactics_naval
+		add_to_variable = { research_modifier@naval_doctrine = 0.1 }
+	}
+	if = {
+		limit = { has_idea = ki_study_10_HAW_paratrooper_focus_paratroopers_1 }
+		set_country_flag = has_research_idea_ki_study_10_HAW_paratrooper_focus_paratroopers_1
+		add_to_variable = { research_modifier@airhead_doc = 0.1 }
+	}
+	if = {
+		limit = { has_idea = ki_study_10_HAW_paratrooper_focus_paratroopers_2 }
+		set_country_flag = has_research_idea_ki_study_10_HAW_paratrooper_focus_paratroopers_2
+		add_to_variable = { research_modifier@vertical_envelopment = 0.1 }
+	}
+	if = {
+		limit = { has_idea = ki_study_10_HND_touch_the_sky_with_glory_air }
+		set_country_flag = has_research_idea_ki_study_10_HND_touch_the_sky_with_glory_air
+		add_to_variable = { research_modifier@air_doctrine = 0.1 }
+	}
+	if = {
+		limit = { has_idea = ki_study_10_HNN_critiquing_our_mistakes_land }
+		set_country_flag = has_research_idea_ki_study_10_HNN_critiquing_our_mistakes_land
+		add_to_variable = { research_modifier@land_doctrine = 0.1 }
+	}
+	if = {
+		limit = { has_idea = ki_study_25_HNN_victory_through_innovation_land }
+		set_country_flag = has_research_idea_ki_study_25_HNN_victory_through_innovation_land
+		add_to_variable = { research_modifier@land_doctrine = 0.25 }
+	}
+	if = {
+		limit = { has_idea = ki_study_10_HON_mil_research_land }
+		set_country_flag = has_research_idea_ki_study_10_HON_mil_research_land
+		add_to_variable = { research_modifier@land_doctrine = 0.1 }
+	}
+	if = {
+		limit = { has_idea = ki_study_10_IRE_rotational_training_sessions_air }
+		set_country_flag = has_research_idea_ki_study_10_IRE_rotational_training_sessions_air
+		add_to_variable = { research_modifier@air_doctrine = 0.1 }
+	}
+	if = {
+		limit = { has_idea = ki_study_10_IRE_establish_naval_college_naval }
+		set_country_flag = has_research_idea_ki_study_10_IRE_establish_naval_college_naval
+		add_to_variable = { research_modifier@naval_doctrine = 0.1 }
+	}
+	if = {
+		limit = { has_idea = ki_study_10_IRE_diversify_doctrines_land }
+		set_country_flag = has_research_idea_ki_study_10_IRE_diversify_doctrines_land
+		add_to_variable = { research_modifier@land_doctrine = 0.1 }
+	}
+	if = {
+		limit = { has_idea = ki_study_15_IRE_lessons_from_eastern_front_land }
+		set_country_flag = has_research_idea_ki_study_15_IRE_lessons_from_eastern_front_land
+		add_to_variable = { research_modifier@land_doctrine = 0.15 }
+	}
+	if = {
+		limit = { has_idea = ki_study_15_IRE_lessons_from_eastern_front_air }
+		set_country_flag = has_research_idea_ki_study_15_IRE_lessons_from_eastern_front_air
+		add_to_variable = { research_modifier@air_doctrine = 0.15 }
+	}
+	if = {
+		limit = { has_idea = ki_study_10_ITA_modernize_alpini_mountaineers_1 }
+		set_country_flag = has_research_idea_ki_study_10_ITA_modernize_alpini_mountaineers_1
+		add_to_variable = { research_modifier@alphine_battles = 0.1 }
+	}
+	if = {
+		limit = { has_idea = ki_study_10_ITA_modernize_alpini_mountaineers_2 }
+		set_country_flag = has_research_idea_ki_study_10_ITA_modernize_alpini_mountaineers_2
+		add_to_variable = { research_modifier@extreme_environment_training = 0.1 }
+	}
+	if = {
+		limit = { has_idea = ki_study_10_ITA_create_paratroopers_paratroopers_1 }
+		set_country_flag = has_research_idea_ki_study_10_ITA_create_paratroopers_paratroopers_1
+		add_to_variable = { research_modifier@airhead_doc = 0.1 }
+	}
+	if = {
+		limit = { has_idea = ki_study_10_ITA_create_paratroopers_paratroopers_2 }
+		set_country_flag = has_research_idea_ki_study_10_ITA_create_paratroopers_paratroopers_2
+		add_to_variable = { research_modifier@vertical_envelopment = 0.1 }
+	}
+	if = {
+		limit = { has_idea = ki_study_10_ITA_finish_reforms_land }
+		set_country_flag = has_research_idea_ki_study_10_ITA_finish_reforms_land
+		add_to_variable = { research_modifier@land_doctrine = 0.1 }
+	}
+	if = {
+		limit = { has_idea = ki_study_10_ITA_paracadutisi_paratroopers_1 }
+		set_country_flag = has_research_idea_ki_study_10_ITA_paracadutisi_paratroopers_1
+		add_to_variable = { research_modifier@airhead_doc = 0.1 }
+	}
+	if = {
+		limit = { has_idea = ki_study_10_ITA_paracadutisi_paratroopers_2 }
+		set_country_flag = has_research_idea_ki_study_10_ITA_paracadutisi_paratroopers_2
+		add_to_variable = { research_modifier@vertical_envelopment = 0.1 }
+	}
+	if = {
+		limit = { has_idea = ki_study_10_ITA_republican_marines_marines_1 }
+		set_country_flag = has_research_idea_ki_study_10_ITA_republican_marines_marines_1
+		add_to_variable = { research_modifier@amphibious_operations = 0.1 }
+	}
+	if = {
+		limit = { has_idea = ki_study_10_ITA_republican_marines_marines_2 }
+		set_country_flag = has_research_idea_ki_study_10_ITA_republican_marines_marines_2
+		add_to_variable = { research_modifier@beachhead_consolidation = 0.1 }
+	}
+	if = {
+		limit = { has_idea = ki_study_10_JAP_intensive_pilot_training_air }
+		set_country_flag = has_research_idea_ki_study_10_JAP_intensive_pilot_training_air
+		add_to_variable = { research_modifier@air_doctrine = 0.1 }
+	}
+	if = {
+		limit = { has_idea = ki_study_10_JAP_envolepment_tactics_land }
+		set_country_flag = has_research_idea_ki_study_10_JAP_envolepment_tactics_land
+		add_to_variable = { research_modifier@land_doctrine = 0.1 }
+	}
+	if = {
+		limit = { has_idea = ki_study_10_JAP_naval_wargames_naval }
+		set_country_flag = has_research_idea_ki_study_10_JAP_naval_wargames_naval
+		add_to_variable = { research_modifier@naval_doctrine = 0.1 }
+	}
+	if = {
+		limit = { has_idea = ki_study_10_LEP_innovation_breeds_victory_land }
+		set_country_flag = has_research_idea_ki_study_10_LEP_innovation_breeds_victory_land
+		add_to_variable = { research_modifier@land_doctrine = 0.1 }
+	}
+	if = {
+		limit = { has_idea = ki_study_10_LIT_study_infiltration_tactics_land }
+		set_country_flag = has_research_idea_ki_study_10_LIT_study_infiltration_tactics_land
+		add_to_variable = { research_modifier@land_doctrine = 0.1 }
+	}
+	if = {
+		limit = { has_idea = ki_study_10_SWA_naval_expansion_naval }
+		set_country_flag = has_research_idea_ki_study_10_SWA_naval_expansion_naval
+		add_to_variable = { research_modifier@naval_doctrine = 0.1 }
+	}
+	if = {
+		limit = { has_idea = ki_study_10_SWA_german_naval_support_naval }
+		set_country_flag = has_research_idea_ki_study_10_SWA_german_naval_support_naval
+		add_to_variable = { research_modifier@naval_doctrine = 0.1 }
+	}
+	if = {
+		limit = { has_idea = ki_study_10_SWA_land_expansion_land }
+		set_country_flag = has_research_idea_ki_study_10_SWA_land_expansion_land
+		add_to_variable = { research_modifier@land_doctrine = 0.1 }
+	}
+	if = {
+		limit = { has_idea = ki_study_10_MEX_paratroopers_paratroopers_1 }
+		set_country_flag = has_research_idea_ki_study_10_MEX_paratroopers_paratroopers_1
+		add_to_variable = { research_modifier@airhead_doc = 0.1 }
+	}
+	if = {
+		limit = { has_idea = ki_study_10_MEX_paratroopers_paratroopers_2 }
+		set_country_flag = has_research_idea_ki_study_10_MEX_paratroopers_paratroopers_2
+		add_to_variable = { research_modifier@vertical_envelopment = 0.1 }
+	}
+	if = {
+		limit = { has_idea = ki_study_10_MON_modernisation_of_doctrine_land }
+		set_country_flag = has_research_idea_ki_study_10_MON_modernisation_of_doctrine_land
+		add_to_variable = { research_modifier@land_doctrine = 0.10 }
+	}
+	if = {
+		limit = { has_idea = ki_study_10_NEE_Continental_Rangers_rangers_1 }
+		set_country_flag = has_research_idea_ki_study_10_NEE_Continental_Rangers_rangers_1
+		add_to_variable = { research_modifier@survival_training = 0.1 }
+	}
+	if = {
+		limit = { has_idea = ki_study_10_NEE_Continental_Rangers_rangers_2 }
+		set_country_flag = has_research_idea_ki_study_10_NEE_Continental_Rangers_rangers_2
+		add_to_variable = { research_modifier@elite_forces = 0.1 }
+	}
+	if = {
+		limit = { has_idea = ki_study_10_NEP_specialise_the_doctrines_mountaineers_1 }
+		set_country_flag = has_research_idea_ki_study_10_NEP_specialise_the_doctrines_mountaineers_1
+		add_to_variable = { research_modifier@alphine_battles = 0.1 }
+	}
+	if = {
+		limit = { has_idea = ki_study_10_NEP_specialise_the_doctrines_mountaineers_2 }
+		set_country_flag = has_research_idea_ki_study_10_NEP_specialise_the_doctrines_mountaineers_2
+		add_to_variable = { research_modifier@extreme_environment_training = 0.1 }
+	}
+	if = {
+		limit = { has_idea = ki_study_20_NEP_copying_indian_tactics_land }
+		set_country_flag = has_research_idea_ki_study_20_NEP_copying_indian_tactics_land
+		add_to_variable = { research_modifier@land_doctrine = 0.2 }
+	}
+	if = {
+		limit = { has_idea = ki_study_20_NEP_training_from_foreign_advisors_land }
+		set_country_flag = has_research_idea_ki_study_20_NEP_training_from_foreign_advisors_land
+		add_to_variable = { research_modifier@land_doctrine = 0.2 }
+	}
+	if = {
+		limit = { has_idea = ki_study_10_NATFRA_Lessons_Second_War_land }
+		set_country_flag = has_research_idea_ki_study_10_NATFRA_Lessons_Second_War_land
+		add_to_variable = { research_modifier@land_doctrine = 0.1 }
+	}
+	if = {
+		limit = { has_idea = ki_study_20_NATFRA_World_Navy_naval }
+		set_country_flag = has_research_idea_ki_study_20_NATFRA_World_Navy_naval
+		add_to_variable = { research_modifier@naval_doctrine = 0.2 }
+	}
+	if = {
+		limit = { has_idea = ki_study_10_NIC_a_modern_force_land }
+		set_country_flag = has_research_idea_ki_study_10_NIC_a_modern_force_land
+		add_to_variable = { research_modifier@land_doctrine = 0.1 }
+	}
+	if = {
+		limit = { has_idea = ki_study_10_NIC_revolutionary_guerilla_academy_land }
+		set_country_flag = has_research_idea_ki_study_10_NIC_revolutionary_guerilla_academy_land
+		add_to_variable = { research_modifier@land_doctrine = 0.1 }
+	}
+	if = {
+		limit = { has_idea = ki_study_15_PAN_new_military_academy_land }
+		set_country_flag = has_research_idea_ki_study_15_PAN_new_military_academy_land
+		add_to_variable = { research_modifier@land_doctrine = 0.15 }
+	}
+	if = {
+		limit = { has_idea = ki_study_10_POL_Marriage_to_the_Sea_naval }
+		set_country_flag = has_research_idea_ki_study_10_POL_Marriage_to_the_Sea_naval
+		add_to_variable = { research_modifier@naval_doctrine = 0.1 }
+	}
+	if = {
+		limit = { has_idea = ki_study_10_POR_doctrine_reform_land }
+		set_country_flag = has_research_idea_ki_study_10_POR_doctrine_reform_land
+		add_to_variable = { research_modifier@land_doctrine = 0.1 }
+	}
+	if = {
+		limit = { has_idea = ki_study_10_POR_projection_of_airpower_air }
+		set_country_flag = has_research_idea_ki_study_10_POR_projection_of_airpower_air
+		add_to_variable = { research_modifier@air_doctrine = 0.1 }
+	}
+	if = {
+		limit = { has_idea = ki_study_10_PRF_princes_of_the_air_air }
+		set_country_flag = has_research_idea_ki_study_10_PRF_princes_of_the_air_air
+		add_to_variable = { research_modifier@air_doctrine = 0.1 }
+	}
+	if = {
+		limit = { has_idea = ki_study_10_PRF_conquest_of_the_beaches_marines_1 }
+		set_country_flag = has_research_idea_ki_study_10_PRF_conquest_of_the_beaches_marines_1
+		add_to_variable = { research_modifier@amphibious_operations = 0.1 }
+	}
+	if = {
+		limit = { has_idea = ki_study_10_PRF_conquest_of_the_beaches_marines_2 }
+		set_country_flag = has_research_idea_ki_study_10_PRF_conquest_of_the_beaches_marines_2
+		add_to_variable = { research_modifier@beachhead_consolidation = 0.1 }
+	}
+	if = {
+		limit = { has_idea = ki_study_10_PRU_pacific_armada_naval }
+		set_country_flag = has_research_idea_ki_study_10_PRU_pacific_armada_naval
+		add_to_variable = { research_modifier@naval_doctrine = 0.1 }
+	}
+	if = {
+		limit = { has_idea = ki_study_10_PRU_air_drills_air }
+		set_country_flag = has_research_idea_ki_study_10_PRU_air_drills_air
+		add_to_variable = { research_modifier@air_doctrine = 0.1 }
+	}
+	if = {
+		limit = { has_idea = ki_study_10_QIE_YCP_modern_warfare_land }
+		set_country_flag = has_research_idea_ki_study_10_QIE_YCP_modern_warfare_land
+		add_to_variable = { research_modifier@land_doctrine = 0.1 }
+	}
+	if = {
+		limit = { has_idea = ki_study_25_QIE_best_money_can_buy_land }
+		set_country_flag = has_research_idea_ki_study_25_QIE_best_money_can_buy_land
+		add_to_variable = { research_modifier@land_doctrine = 0.25 }
+	}
+	if = {
+		limit = { has_idea = ki_study_10_QIE_utilising_our_connections_naval }
+		set_country_flag = has_research_idea_ki_study_10_QIE_utilising_our_connections_naval
+		add_to_variable = { research_modifier@naval_doctrine = 0.10 }
+	}
+	if = {
+		limit = { has_idea = ki_study_10_QIE_extend_the_80_division_plan_land }
+		set_country_flag = has_research_idea_ki_study_10_QIE_extend_the_80_division_plan_land
+		add_to_variable = { research_modifier@land_doctrine = 0.10 }
+	}
+	if = {
+		limit = { has_idea = ki_study_10_RAJ_continental_airforce_air }
+		set_country_flag = has_research_idea_ki_study_10_RAJ_continental_airforce_air
+		add_to_variable = { research_modifier@air_doctrine = 0.1 }
+	}
+	if = {
+		limit = { has_idea = ki_study_10_RAJ_prioritise_naval_assaults_marines_1 }
+		set_country_flag = has_research_idea_ki_study_10_RAJ_prioritise_naval_assaults_marines_1
+		add_to_variable = { research_modifier@amphibious_operations = 0.1 }
+	}
+	if = {
+		limit = { has_idea = ki_study_10_RAJ_prioritise_naval_assaults_marines_2 }
+		set_country_flag = has_research_idea_ki_study_10_RAJ_prioritise_naval_assaults_marines_2
+		add_to_variable = { research_modifier@beachhead_consolidation = 0.1 }
+	}
+	if = {
+		limit = { has_idea = ki_study_10_RUS_army_of_air_new_battlefield_support }
+		set_country_flag = has_research_idea_ki_study_10_RUS_army_of_air_new_battlefield_support
+		add_to_variable = { research_modifier@cat_battlefield_support = 0.1 }
+	}
+	if = {
+		limit = { has_idea = ki_study_10_RUS_bomber_clique_new_operational_integrity }
+		set_country_flag = has_research_idea_ki_study_10_RUS_bomber_clique_new_operational_integrity
+		add_to_variable = { research_modifier@cat_operational_integrity = 0.1 }
+	}
+	if = {
+		limit = { has_idea = ki_study_10_RUS_bomber_clique_new_strategic_destruction }
+		set_country_flag = has_research_idea_ki_study_10_RUS_bomber_clique_new_strategic_destruction
+		add_to_variable = { research_modifier@cat_strategic_destruction = 0.1 }
+	}
+	if = {
+		limit = { has_idea = ki_study_10_RUS_create_the_VDV_paratroopers_1 }
+		set_country_flag = has_research_idea_ki_study_10_RUS_create_the_VDV_paratroopers_1
+		add_to_variable = { research_modifier@airhead_doc = 0.1 }
+	}
+	if = {
+		limit = { has_idea = ki_study_10_RUS_create_the_VDV_paratroopers_2 }
+		set_country_flag = has_research_idea_ki_study_10_RUS_create_the_VDV_paratroopers_2
+		add_to_variable = { research_modifier@vertical_envelopment = 0.1 }
+	}
+	if = {
+		limit = { has_idea = ki_study_10_RUS_naval_infantry_marines_1 }
+		set_country_flag = has_research_idea_ki_study_10_RUS_naval_infantry_marines_1
+		add_to_variable = { research_modifier@amphibious_operations = 0.1 }
+	}
+	if = {
+		limit = { has_idea = ki_study_10_RUS_naval_infantry_marines_2 }
+		set_country_flag = has_research_idea_ki_study_10_RUS_naval_infantry_marines_2
+		add_to_variable = { research_modifier@beachhead_consolidation = 0.1 }
+	}
+	if = {
+		limit = { has_idea = ki_study_10_SAF_south_african_military_college_land }
+		set_country_flag = has_research_idea_ki_study_10_SAF_south_african_military_college_land
+		add_to_variable = { research_modifier@land_doctrine = 0.1 }
+	}
+	if = {
+		limit = { has_idea = ki_study_10_SER_New_Army_Tactics_land }
+		set_country_flag = has_research_idea_ki_study_10_SER_New_Army_Tactics_land
+		add_to_variable = { research_modifier@land_doctrine = 0.1 }
+	}
+	if = {
+		limit = { has_idea = ki_study_10_SHD_purchase_convoys_naval }
+		set_country_flag = has_research_idea_ki_study_10_SHD_purchase_convoys_naval
+		add_to_variable = { research_modifier@naval_doctrine = 0.10 }
+	}
+	if = {
+		limit = { has_idea = ki_study_10_SHX_joint_training_land }
+		set_country_flag = has_research_idea_ki_study_10_SHX_joint_training_land
+		add_to_variable = { research_modifier@land_doctrine = 0.10 }
+	}
+	if = {
+		limit = { has_idea = ki_study_10_SHX_renovate_military_academies_land }
+		set_country_flag = has_research_idea_ki_study_10_SHX_renovate_military_academies_land
+		add_to_variable = { research_modifier@land_doctrine = 0.10 }
+	}
+	if = {
+		limit = { has_idea = ki_study_10_SHX_future_of_war_land }
+		set_country_flag = has_research_idea_ki_study_10_SHX_future_of_war_land
+		add_to_variable = { research_modifier@land_doctrine = 0.10 }
+	}
+	if = {
+		limit = { has_idea = ki_study_10_SIC_naval_drilling_naval }
+		set_country_flag = has_research_idea_ki_study_10_SIC_naval_drilling_naval
+		add_to_variable = { research_modifier@naval_doctrine = 0.1 }
+	}
+	if = {
+		limit = { has_idea = ki_study_10_SOM_controlofnearbyseas_naval }
+		set_country_flag = has_research_idea_ki_study_10_SOM_controlofnearbyseas_naval
+		add_to_variable = { research_modifier@naval_doctrine = 0.1 }
+	}
+	if = {
+		limit = { has_idea = ki_study_10_SOM_airdoc_air }
+		set_country_flag = has_research_idea_ki_study_10_SOM_airdoc_air
+		add_to_variable = { research_modifier@air_doctrine = 0.1 }
+	}
+	if = {
+		limit = { has_idea = ki_study_10_SRD_naval_hit_and_run_tactics_naval }
+		set_country_flag = has_research_idea_ki_study_10_SRD_naval_hit_and_run_tactics_naval
+		add_to_variable = { research_modifier@naval_doctrine = 0.1 }
+	}
+	if = {
+		limit = { has_idea = ki_study_10_SRD_train_the_aerial_cavalry_air }
+		set_country_flag = has_research_idea_ki_study_10_SRD_train_the_aerial_cavalry_air
+		add_to_variable = { research_modifier@air_doctrine = 0.1 }
+	}
+	if = {
+		limit = { has_idea = ki_study_10_SRD_hire_veteran_instructors_land }
+		set_country_flag = has_research_idea_ki_study_10_SRD_hire_veteran_instructors_land
+		add_to_variable = { research_modifier@land_doctrine = 0.1 }
+	}
+	if = {
+		limit = { has_idea = ki_study_10_SRI_brigate_marine_marines_1 }
+		set_country_flag = has_research_idea_ki_study_10_SRI_brigate_marine_marines_1
+		add_to_variable = { research_modifier@amphibious_operations = 0.1 }
+	}
+	if = {
+		limit = { has_idea = ki_study_10_SRI_brigate_marine_marines_2 }
+		set_country_flag = has_research_idea_ki_study_10_SRI_brigate_marine_marines_2
+		add_to_variable = { research_modifier@beachhead_consolidation = 0.1 }
+	}
+	if = {
+		limit = { has_idea = ki_study_10_SRI_alpini_rossi_mountaineers_1 }
+		set_country_flag = has_research_idea_ki_study_10_SRI_alpini_rossi_mountaineers_1
+		add_to_variable = { research_modifier@alphine_battles = 0.1 }
+	}
+	if = {
+		limit = { has_idea = ki_study_10_SRI_alpini_rossi_mountaineers_2 }
+		set_country_flag = has_research_idea_ki_study_10_SRI_alpini_rossi_mountaineers_2
+		add_to_variable = { research_modifier@extreme_environment_training = 0.1 }
+	}
+	if = {
+		limit = { has_idea = ki_study_10_SRI_carabinieri_del_cielo_paratroopers_1 }
+		set_country_flag = has_research_idea_ki_study_10_SRI_carabinieri_del_cielo_paratroopers_1
+		add_to_variable = { research_modifier@airhead_doc = 0.1 }
+	}
+	if = {
+		limit = { has_idea = ki_study_10_SRI_carabinieri_del_cielo_paratroopers_2 }
+		set_country_flag = has_research_idea_ki_study_10_SRI_carabinieri_del_cielo_paratroopers_2
+		add_to_variable = { research_modifier@vertical_envelopment = 0.1 }
+	}
+	if = {
+		limit = { has_idea = ki_study_10_SWI_new_tactics_air }
+		set_country_flag = has_research_idea_ki_study_10_SWI_new_tactics_air
+		add_to_variable = { research_modifier@air_doctrine = 0.1 }
+	}
+	if = {
+		limit = { has_idea = ki_study_10_TRK_studying_caucasus_tactics_mountaineers_1 }
+		set_country_flag = has_research_idea_ki_study_10_TRK_studying_caucasus_tactics_mountaineers_1
+		add_to_variable = { research_modifier@alphine_battles = 0.1 }
+	}
+	if = {
+		limit = { has_idea = ki_study_10_TRK_studying_caucasus_tactics_mountaineers_2 }
+		set_country_flag = has_research_idea_ki_study_10_TRK_studying_caucasus_tactics_mountaineers_2
+		add_to_variable = { research_modifier@extreme_environment_training = 0.1 }
+	}
+	if = {
+		limit = { has_idea = ki_study_10_CHN_master_of_the_east_continent_focus_mountaineers_1 }
+		set_country_flag = has_research_idea_ki_study_10_CHN_master_of_the_east_continent_focus_mountaineers_1
+		add_to_variable = { research_modifier@alphine_battles = 0.1 }
+	}
+	if = {
+		limit = { has_idea = ki_study_10_CHN_master_of_the_east_continent_focus_mountaineers_2 }
+		set_country_flag = has_research_idea_ki_study_10_CHN_master_of_the_east_continent_focus_mountaineers_2
+		add_to_variable = { research_modifier@extreme_environment_training = 0.1 }
+	}
+	if = {
+		limit = { has_idea = ki_study_10_USA_take_the_fight_abroad_land }
+		set_country_flag = has_research_idea_ki_study_10_USA_take_the_fight_abroad_land
+		add_to_variable = { research_modifier@land_doctrine = 0.1 }
+	}
+	if = {
+		limit = { has_idea = ki_study_10_VIN_Doctrine_Effort_naval }
+		set_country_flag = has_research_idea_ki_study_10_VIN_Doctrine_Effort_naval
+		add_to_variable = { research_modifier@naval_doctrine = 0.1 }
+	}
+	if = {
+		limit = { has_idea = ki_study_20_VIN_Doctrine_Effort_naval }
+		set_country_flag = has_research_idea_ki_study_20_VIN_Doctrine_Effort_naval
+		add_to_variable = { research_modifier@naval_doctrine = 0.2 }
+	}
+	if = {
+		limit = { has_idea = ki_study_10_WCA_caf_schools_air }
+		set_country_flag = has_research_idea_ki_study_10_WCA_caf_schools_air
+		add_to_variable = { research_modifier@air_doctrine = 0.1 }
+	}
+	if = {
+		limit = { has_idea = ki_study_10_WCA_professionalize_continental_army_land }
+		set_country_flag = has_research_idea_ki_study_10_WCA_professionalize_continental_army_land
+		add_to_variable = { research_modifier@land_doctrine = 0.1 }
+	}
+	if = {
+		limit = { has_idea = ki_study_10_WCA_states_red_guards_land }
+		set_country_flag = has_research_idea_ki_study_10_WCA_states_red_guards_land
+		add_to_variable = { research_modifier@land_doctrine = 0.1 }
+	}
+	if = {
+		limit = { has_idea = ki_study_10_WCA_navy_of_new_age_naval }
+		set_country_flag = has_research_idea_ki_study_10_WCA_navy_of_new_age_naval
+		add_to_variable = { research_modifier@naval_doctrine = 0.1 }
+	}
+	if = {
+		limit = { has_idea = ki_study_10_WIF_entente_doctrine_naval }
+		set_country_flag = has_research_idea_ki_study_10_WIF_entente_doctrine_naval
+		add_to_variable = { research_modifier@naval_doctrine = 0.1 }
+	}
+	if = {
+		limit = { has_idea = ki_study_20_WIF_entente_doctrine_naval }
+		set_country_flag = has_research_idea_ki_study_20_WIF_entente_doctrine_naval
+		add_to_variable = { research_modifier@naval_doctrine = 0.2 }
+	}
+	if = {
+		limit = { has_idea = ki_study_10_WIF_naval_academy_naval }
+		set_country_flag = has_research_idea_ki_study_10_WIF_naval_academy_naval
+		add_to_variable = { research_modifier@naval_doctrine = 0.1 }
+	}
+	if = {
+		limit = { has_idea = ki_study_20_WIF_naval_academy_naval }
+		set_country_flag = has_research_idea_ki_study_20_WIF_naval_academy_naval
+		add_to_variable = { research_modifier@naval_doctrine = 0.2 }
+	}
+	if = {
+		limit = { has_idea = ki_study_10_XSM_leading_charge_land }
+		set_country_flag = has_research_idea_ki_study_10_XSM_leading_charge_land
+		add_to_variable = { research_modifier@land_doctrine = 0.1 }
+	}
+	if = {
+		limit = { has_idea = ki_study_10_YUN_the_huguojuns_bureaucracy_mountaineers_1 }
+		set_country_flag = has_research_idea_ki_study_10_YUN_the_huguojuns_bureaucracy_mountaineers_1
+		add_to_variable = { research_modifier@alphine_battles = 0.1 }
+	}
+	if = {
+		limit = { has_idea = ki_study_10_YUN_the_huguojuns_bureaucracy_mountaineers_2 }
+		set_country_flag = has_research_idea_ki_study_10_YUN_the_huguojuns_bureaucracy_mountaineers_2
+		add_to_variable = { research_modifier@extreme_environment_training = 0.1 }
+	}
+	if = {
+		limit = { has_idea = ki_study_10_YUN_yunnans_most_premier_caste_land }
+		set_country_flag = has_research_idea_ki_study_10_YUN_yunnans_most_premier_caste_land
+		add_to_variable = { research_modifier@land_doctrine = 0.10 }
+	}
+	if = {
+		limit = { has_idea = ki_study_10_YUN_acquiring_expertise_air }
+		set_country_flag = has_research_idea_ki_study_10_YUN_acquiring_expertise_air
+		add_to_variable = { research_modifier@air_doctrine = 0.10 }
+	}
+	if = {
+		limit = { has_idea = ki_study_10_YUN_acquiring_expertise_naval }
+		set_country_flag = has_research_idea_ki_study_10_YUN_acquiring_expertise_naval
+		add_to_variable = { research_modifier@naval_doctrine = 0.10 }
+	}
+	if = {
+		limit = { has_idea = ki_study_10_YUN_unified_air_doctrine_cohesion_air }
+		set_country_flag = has_research_idea_ki_study_10_YUN_unified_air_doctrine_cohesion_air
+		add_to_variable = { research_modifier@air_doctrine = 0.10 }
+	}
+	if = {
+		limit = { has_idea = ki_study_10_russia_flavour_events_165_t_mountaineers_1 }
+		set_country_flag = has_research_idea_ki_study_10_russia_flavour_events_165_t_mountaineers_1
+		add_to_variable = { research_modifier@alphine_battles = 0.1 }
+	}
+	if = {
+		limit = { has_idea = ki_study_10_russia_flavour_events_165_t_mountaineers_2 }
+		set_country_flag = has_research_idea_ki_study_10_russia_flavour_events_165_t_mountaineers_2
+		add_to_variable = { research_modifier@extreme_environment_training = 0.1 }
+	}
+	if = {
+		limit = { has_idea = RUS_terror_bomber_school }
+		set_country_flag = has_research_idea_RUS_terror_bomber_school
+		add_to_variable = { research_modifier@cat_strategic_destruction = 0.15 }
+	}
+	ki_refresh_theorist_research = yes
 }

@@ -45,6 +45,7 @@ on_actions = {
 	# old saves never fire on_startup again -> one-shot fallback
 	on_daily = {
 		effect = {
+			ki_refresh_theorist_research = yes
 			# [ki 453] 读档不重跑 on_startup 时的组旗帜补齐
 			if = {
 				limit = { NOT = { has_global_flag = ki_bice_groups_initialized } }

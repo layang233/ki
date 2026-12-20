@@ -1,0 +1,3616 @@
+ideas = {
+	hidden_ideas = {
+		ki_study_10_CA_prepare_the_next_generation_land = {
+			allowed = { always = no }
+			research_bonus = { land_doctrine = 0.1 }
+			on_add = {
+				if = {
+					limit = { NOT = { has_country_flag = has_research_idea_ki_study_10_CA_prepare_the_next_generation_land } }
+					set_country_flag = has_research_idea_ki_study_10_CA_prepare_the_next_generation_land
+					add_to_variable = { research_modifier@land_doctrine = 0.1 }
+				}
+			}
+			on_remove = {
+				if = {
+					limit = { has_country_flag = has_research_idea_ki_study_10_CA_prepare_the_next_generation_land }
+					clr_country_flag = has_research_idea_ki_study_10_CA_prepare_the_next_generation_land
+					subtract_from_variable = { research_modifier@land_doctrine = 0.1 }
+				}
+			}
+		}
+		ki_study_10_ACC_protecting_Columbia_land = {
+			allowed = { always = no }
+			research_bonus = { land_doctrine = 0.1 }
+			on_add = {
+				if = {
+					limit = { NOT = { has_country_flag = has_research_idea_ki_study_10_ACC_protecting_Columbia_land } }
+					set_country_flag = has_research_idea_ki_study_10_ACC_protecting_Columbia_land
+					add_to_variable = { research_modifier@land_doctrine = 0.1 }
+				}
+			}
+			on_remove = {
+				if = {
+					limit = { has_country_flag = has_research_idea_ki_study_10_ACC_protecting_Columbia_land }
+					clr_country_flag = has_research_idea_ki_study_10_ACC_protecting_Columbia_land
+					subtract_from_variable = { research_modifier@land_doctrine = 0.1 }
+				}
+			}
+		}
+		ki_study_10_ANQ_naval_officer_training_naval = {
+			allowed = { always = no }
+			research_bonus = { naval_doctrine = 0.1 }
+			on_add = {
+				if = {
+					limit = { NOT = { has_country_flag = has_research_idea_ki_study_10_ANQ_naval_officer_training_naval } }
+					set_country_flag = has_research_idea_ki_study_10_ANQ_naval_officer_training_naval
+					add_to_variable = { research_modifier@naval_doctrine = 0.1 }
+				}
+			}
+			on_remove = {
+				if = {
+					limit = { has_country_flag = has_research_idea_ki_study_10_ANQ_naval_officer_training_naval }
+					clr_country_flag = has_research_idea_ki_study_10_ANQ_naval_officer_training_naval
+					subtract_from_variable = { research_modifier@naval_doctrine = 0.1 }
+				}
+			}
+		}
+		ki_study_10_ANQ_nanjing_air_corps_air = {
+			allowed = { always = no }
+			research_bonus = { air_doctrine = 0.1 }
+			on_add = {
+				if = {
+					limit = { NOT = { has_country_flag = has_research_idea_ki_study_10_ANQ_nanjing_air_corps_air } }
+					set_country_flag = has_research_idea_ki_study_10_ANQ_nanjing_air_corps_air
+					add_to_variable = { research_modifier@air_doctrine = 0.1 }
+				}
+			}
+			on_remove = {
+				if = {
+					limit = { has_country_flag = has_research_idea_ki_study_10_ANQ_nanjing_air_corps_air }
+					clr_country_flag = has_research_idea_ki_study_10_ANQ_nanjing_air_corps_air
+					subtract_from_variable = { research_modifier@air_doctrine = 0.1 }
+				}
+			}
+		}
+		ki_study_10_ANQ_chinese_drill_standards_land = {
+			allowed = { always = no }
+			research_bonus = { land_doctrine = 0.1 }
+			on_add = {
+				if = {
+					limit = { NOT = { has_country_flag = has_research_idea_ki_study_10_ANQ_chinese_drill_standards_land } }
+					set_country_flag = has_research_idea_ki_study_10_ANQ_chinese_drill_standards_land
+					add_to_variable = { research_modifier@land_doctrine = 0.1 }
+				}
+			}
+			on_remove = {
+				if = {
+					limit = { has_country_flag = has_research_idea_ki_study_10_ANQ_chinese_drill_standards_land }
+					clr_country_flag = has_research_idea_ki_study_10_ANQ_chinese_drill_standards_land
+					subtract_from_variable = { research_modifier@land_doctrine = 0.1 }
+				}
+			}
+		}
+		ki_study_10_APG_take_the_fight_abroad_land = {
+			allowed = { always = no }
+			research_bonus = { land_doctrine = 0.1 }
+			on_add = {
+				if = {
+					limit = { NOT = { has_country_flag = has_research_idea_ki_study_10_APG_take_the_fight_abroad_land } }
+					set_country_flag = has_research_idea_ki_study_10_APG_take_the_fight_abroad_land
+					add_to_variable = { research_modifier@land_doctrine = 0.1 }
+				}
+			}
+			on_remove = {
+				if = {
+					limit = { has_country_flag = has_research_idea_ki_study_10_APG_take_the_fight_abroad_land }
+					clr_country_flag = has_research_idea_ki_study_10_APG_take_the_fight_abroad_land
+					subtract_from_variable = { research_modifier@land_doctrine = 0.1 }
+				}
+			}
+		}
+		ki_study_10_ARG_Modern_Doctrine_II_land = {
+			allowed = { always = no }
+			research_bonus = { land_doctrine = 0.1 }
+			on_add = {
+				if = {
+					limit = { NOT = { has_country_flag = has_research_idea_ki_study_10_ARG_Modern_Doctrine_II_land } }
+					set_country_flag = has_research_idea_ki_study_10_ARG_Modern_Doctrine_II_land
+					add_to_variable = { research_modifier@land_doctrine = 0.1 }
+				}
+			}
+			on_remove = {
+				if = {
+					limit = { has_country_flag = has_research_idea_ki_study_10_ARG_Modern_Doctrine_II_land }
+					clr_country_flag = has_research_idea_ki_study_10_ARG_Modern_Doctrine_II_land
+					subtract_from_variable = { research_modifier@land_doctrine = 0.1 }
+				}
+			}
+		}
+		ki_study_10_ARG_War_Experience_air = {
+			allowed = { always = no }
+			research_bonus = { air_doctrine = 0.1 }
+			on_add = {
+				if = {
+					limit = { NOT = { has_country_flag = has_research_idea_ki_study_10_ARG_War_Experience_air } }
+					set_country_flag = has_research_idea_ki_study_10_ARG_War_Experience_air
+					add_to_variable = { research_modifier@air_doctrine = 0.1 }
+				}
+			}
+			on_remove = {
+				if = {
+					limit = { has_country_flag = has_research_idea_ki_study_10_ARG_War_Experience_air }
+					clr_country_flag = has_research_idea_ki_study_10_ARG_War_Experience_air
+					subtract_from_variable = { research_modifier@air_doctrine = 0.1 }
+				}
+			}
+		}
+		ki_study_10_ARG_Fleet_Movements_naval = {
+			allowed = { always = no }
+			research_bonus = { naval_doctrine = 0.1 }
+			on_add = {
+				if = {
+					limit = { NOT = { has_country_flag = has_research_idea_ki_study_10_ARG_Fleet_Movements_naval } }
+					set_country_flag = has_research_idea_ki_study_10_ARG_Fleet_Movements_naval
+					add_to_variable = { research_modifier@naval_doctrine = 0.1 }
+				}
+			}
+			on_remove = {
+				if = {
+					limit = { has_country_flag = has_research_idea_ki_study_10_ARG_Fleet_Movements_naval }
+					clr_country_flag = has_research_idea_ki_study_10_ARG_Fleet_Movements_naval
+					subtract_from_variable = { research_modifier@naval_doctrine = 0.1 }
+				}
+			}
+		}
+		ki_study_20_BAT_shared_doctrine_development_land = {
+			allowed = { always = no }
+			research_bonus = { land_doctrine = 0.2 }
+			on_add = {
+				if = {
+					limit = { NOT = { has_country_flag = has_research_idea_ki_study_20_BAT_shared_doctrine_development_land } }
+					set_country_flag = has_research_idea_ki_study_20_BAT_shared_doctrine_development_land
+					add_to_variable = { research_modifier@land_doctrine = 0.2 }
+				}
+			}
+			on_remove = {
+				if = {
+					limit = { has_country_flag = has_research_idea_ki_study_20_BAT_shared_doctrine_development_land }
+					clr_country_flag = has_research_idea_ki_study_20_BAT_shared_doctrine_development_land
+					subtract_from_variable = { research_modifier@land_doctrine = 0.2 }
+				}
+			}
+		}
+		ki_study_10_BAT_german_language_courses_land = {
+			allowed = { always = no }
+			research_bonus = { land_doctrine = 0.1 }
+			on_add = {
+				if = {
+					limit = { NOT = { has_country_flag = has_research_idea_ki_study_10_BAT_german_language_courses_land } }
+					set_country_flag = has_research_idea_ki_study_10_BAT_german_language_courses_land
+					add_to_variable = { research_modifier@land_doctrine = 0.1 }
+				}
+			}
+			on_remove = {
+				if = {
+					limit = { has_country_flag = has_research_idea_ki_study_10_BAT_german_language_courses_land }
+					clr_country_flag = has_research_idea_ki_study_10_BAT_german_language_courses_land
+					subtract_from_variable = { research_modifier@land_doctrine = 0.1 }
+				}
+			}
+		}
+		ki_study_10_BAT_western_naval_doctrine_land = {
+			allowed = { always = no }
+			research_bonus = { land_doctrine = 0.1 }
+			on_add = {
+				if = {
+					limit = { NOT = { has_country_flag = has_research_idea_ki_study_10_BAT_western_naval_doctrine_land } }
+					set_country_flag = has_research_idea_ki_study_10_BAT_western_naval_doctrine_land
+					add_to_variable = { research_modifier@land_doctrine = 0.1 }
+				}
+			}
+			on_remove = {
+				if = {
+					limit = { has_country_flag = has_research_idea_ki_study_10_BAT_western_naval_doctrine_land }
+					clr_country_flag = has_research_idea_ki_study_10_BAT_western_naval_doctrine_land
+					subtract_from_variable = { research_modifier@land_doctrine = 0.1 }
+				}
+			}
+		}
+		ki_study_20_BAT_western_air_doctrine_air = {
+			allowed = { always = no }
+			research_bonus = { air_doctrine = 0.2 }
+			on_add = {
+				if = {
+					limit = { NOT = { has_country_flag = has_research_idea_ki_study_20_BAT_western_air_doctrine_air } }
+					set_country_flag = has_research_idea_ki_study_20_BAT_western_air_doctrine_air
+					add_to_variable = { research_modifier@air_doctrine = 0.2 }
+				}
+			}
+			on_remove = {
+				if = {
+					limit = { has_country_flag = has_research_idea_ki_study_20_BAT_western_air_doctrine_air }
+					clr_country_flag = has_research_idea_ki_study_20_BAT_western_air_doctrine_air
+					subtract_from_variable = { research_modifier@air_doctrine = 0.2 }
+				}
+			}
+		}
+		ki_study_20_BAT_western_naval_doctrine_naval = {
+			allowed = { always = no }
+			research_bonus = { naval_doctrine = 0.2 }
+			on_add = {
+				if = {
+					limit = { NOT = { has_country_flag = has_research_idea_ki_study_20_BAT_western_naval_doctrine_naval } }
+					set_country_flag = has_research_idea_ki_study_20_BAT_western_naval_doctrine_naval
+					add_to_variable = { research_modifier@naval_doctrine = 0.2 }
+				}
+			}
+			on_remove = {
+				if = {
+					limit = { has_country_flag = has_research_idea_ki_study_20_BAT_western_naval_doctrine_naval }
+					clr_country_flag = has_research_idea_ki_study_20_BAT_western_naval_doctrine_naval
+					subtract_from_variable = { research_modifier@naval_doctrine = 0.2 }
+				}
+			}
+		}
+		ki_study_10_BEL_Joint_Doctrine_Developement_land = {
+			allowed = { always = no }
+			research_bonus = { land_doctrine = 0.1 }
+			on_add = {
+				if = {
+					limit = { NOT = { has_country_flag = has_research_idea_ki_study_10_BEL_Joint_Doctrine_Developement_land } }
+					set_country_flag = has_research_idea_ki_study_10_BEL_Joint_Doctrine_Developement_land
+					add_to_variable = { research_modifier@land_doctrine = 0.1 }
+				}
+			}
+			on_remove = {
+				if = {
+					limit = { has_country_flag = has_research_idea_ki_study_10_BEL_Joint_Doctrine_Developement_land }
+					clr_country_flag = has_research_idea_ki_study_10_BEL_Joint_Doctrine_Developement_land
+					subtract_from_variable = { research_modifier@land_doctrine = 0.1 }
+				}
+			}
+		}
+		ki_study_10_BEL_Naval_Officer_Academy_naval = {
+			allowed = { always = no }
+			research_bonus = { naval_doctrine = 0.1 }
+			on_add = {
+				if = {
+					limit = { NOT = { has_country_flag = has_research_idea_ki_study_10_BEL_Naval_Officer_Academy_naval } }
+					set_country_flag = has_research_idea_ki_study_10_BEL_Naval_Officer_Academy_naval
+					add_to_variable = { research_modifier@naval_doctrine = 0.1 }
+				}
+			}
+			on_remove = {
+				if = {
+					limit = { has_country_flag = has_research_idea_ki_study_10_BEL_Naval_Officer_Academy_naval }
+					clr_country_flag = has_research_idea_ki_study_10_BEL_Naval_Officer_Academy_naval
+					subtract_from_variable = { research_modifier@naval_doctrine = 0.1 }
+				}
+			}
+		}
+		ki_study_10_bhu_recruit_mountain_guides_mountaineers_1 = {
+			allowed = { always = no }
+			on_add = {
+				if = {
+					limit = { NOT = { has_country_flag = has_research_idea_ki_study_10_bhu_recruit_mountain_guides_mountaineers_1 } }
+					set_country_flag = has_research_idea_ki_study_10_bhu_recruit_mountain_guides_mountaineers_1
+					add_to_variable = { research_modifier@alphine_battles = 0.1 }
+				}
+			}
+			on_remove = {
+				if = {
+					limit = { has_country_flag = has_research_idea_ki_study_10_bhu_recruit_mountain_guides_mountaineers_1 }
+					clr_country_flag = has_research_idea_ki_study_10_bhu_recruit_mountain_guides_mountaineers_1
+					subtract_from_variable = { research_modifier@alphine_battles = 0.1 }
+				}
+			}
+		}
+		ki_study_10_bhu_recruit_mountain_guides_mountaineers_2 = {
+			allowed = { always = no }
+			on_add = {
+				if = {
+					limit = { NOT = { has_country_flag = has_research_idea_ki_study_10_bhu_recruit_mountain_guides_mountaineers_2 } }
+					set_country_flag = has_research_idea_ki_study_10_bhu_recruit_mountain_guides_mountaineers_2
+					add_to_variable = { research_modifier@extreme_environment_training = 0.1 }
+				}
+			}
+			on_remove = {
+				if = {
+					limit = { has_country_flag = has_research_idea_ki_study_10_bhu_recruit_mountain_guides_mountaineers_2 }
+					clr_country_flag = has_research_idea_ki_study_10_bhu_recruit_mountain_guides_mountaineers_2
+					subtract_from_variable = { research_modifier@extreme_environment_training = 0.1 }
+				}
+			}
+		}
+		ki_study_10_BRA_doctrine_usa_land = {
+			allowed = { always = no }
+			research_bonus = { land_doctrine = 0.1 }
+			on_add = {
+				if = {
+					limit = { NOT = { has_country_flag = has_research_idea_ki_study_10_BRA_doctrine_usa_land } }
+					set_country_flag = has_research_idea_ki_study_10_BRA_doctrine_usa_land
+					add_to_variable = { research_modifier@land_doctrine = 0.1 }
+				}
+			}
+			on_remove = {
+				if = {
+					limit = { has_country_flag = has_research_idea_ki_study_10_BRA_doctrine_usa_land }
+					clr_country_flag = has_research_idea_ki_study_10_BRA_doctrine_usa_land
+					subtract_from_variable = { research_modifier@land_doctrine = 0.1 }
+				}
+			}
+		}
+		ki_study_10_BRA_further_hvy_doctrine_naval = {
+			allowed = { always = no }
+			research_bonus = { naval_doctrine = 0.1 }
+			on_add = {
+				if = {
+					limit = { NOT = { has_country_flag = has_research_idea_ki_study_10_BRA_further_hvy_doctrine_naval } }
+					set_country_flag = has_research_idea_ki_study_10_BRA_further_hvy_doctrine_naval
+					add_to_variable = { research_modifier@naval_doctrine = 0.1 }
+				}
+			}
+			on_remove = {
+				if = {
+					limit = { has_country_flag = has_research_idea_ki_study_10_BRA_further_hvy_doctrine_naval }
+					clr_country_flag = has_research_idea_ki_study_10_BRA_further_hvy_doctrine_naval
+					subtract_from_variable = { research_modifier@naval_doctrine = 0.1 }
+				}
+			}
+		}
+		ki_study_15_BUL_rusev_reform_plan_superior_firepower = {
+			allowed = { always = no }
+			research_bonus = { cat_superior_firepower = 0.15 }
+			on_add = {
+				if = {
+					limit = { NOT = { has_country_flag = has_research_idea_ki_study_15_BUL_rusev_reform_plan_superior_firepower } }
+					set_country_flag = has_research_idea_ki_study_15_BUL_rusev_reform_plan_superior_firepower
+					add_to_variable = { research_modifier@cat_superior_firepower = 0.15 }
+				}
+			}
+			on_remove = {
+				if = {
+					limit = { has_country_flag = has_research_idea_ki_study_15_BUL_rusev_reform_plan_superior_firepower }
+					clr_country_flag = has_research_idea_ki_study_15_BUL_rusev_reform_plan_superior_firepower
+					subtract_from_variable = { research_modifier@cat_superior_firepower = 0.15 }
+				}
+			}
+		}
+		ki_study_10_BUL_rusev_reform_plan_land = {
+			allowed = { always = no }
+			research_bonus = { land_doctrine = 0.1 }
+			on_add = {
+				if = {
+					limit = { NOT = { has_country_flag = has_research_idea_ki_study_10_BUL_rusev_reform_plan_land } }
+					set_country_flag = has_research_idea_ki_study_10_BUL_rusev_reform_plan_land
+					add_to_variable = { research_modifier@land_doctrine = 0.1 }
+				}
+			}
+			on_remove = {
+				if = {
+					limit = { has_country_flag = has_research_idea_ki_study_10_BUL_rusev_reform_plan_land }
+					clr_country_flag = has_research_idea_ki_study_10_BUL_rusev_reform_plan_land
+					subtract_from_variable = { research_modifier@land_doctrine = 0.1 }
+				}
+			}
+		}
+		ki_study_10_CAN_imperial_air_training_plan_air = {
+			allowed = { always = no }
+			research_bonus = { air_doctrine = 0.1 }
+			on_add = {
+				if = {
+					limit = { NOT = { has_country_flag = has_research_idea_ki_study_10_CAN_imperial_air_training_plan_air } }
+					set_country_flag = has_research_idea_ki_study_10_CAN_imperial_air_training_plan_air
+					add_to_variable = { research_modifier@air_doctrine = 0.1 }
+				}
+			}
+			on_remove = {
+				if = {
+					limit = { has_country_flag = has_research_idea_ki_study_10_CAN_imperial_air_training_plan_air }
+					clr_country_flag = has_research_idea_ki_study_10_CAN_imperial_air_training_plan_air
+					subtract_from_variable = { research_modifier@air_doctrine = 0.1 }
+				}
+			}
+		}
+		ki_study_10_CAN_deal_with_admiralty_naval = {
+			allowed = { always = no }
+			research_bonus = { naval_doctrine = 0.1 }
+			on_add = {
+				if = {
+					limit = { NOT = { has_country_flag = has_research_idea_ki_study_10_CAN_deal_with_admiralty_naval } }
+					set_country_flag = has_research_idea_ki_study_10_CAN_deal_with_admiralty_naval
+					add_to_variable = { research_modifier@naval_doctrine = 0.1 }
+				}
+			}
+			on_remove = {
+				if = {
+					limit = { has_country_flag = has_research_idea_ki_study_10_CAN_deal_with_admiralty_naval }
+					clr_country_flag = has_research_idea_ki_study_10_CAN_deal_with_admiralty_naval
+					subtract_from_variable = { research_modifier@naval_doctrine = 0.1 }
+				}
+			}
+		}
+		ki_study_10_CAN_new_officers_naval = {
+			allowed = { always = no }
+			research_bonus = { naval_doctrine = 0.1 }
+			on_add = {
+				if = {
+					limit = { NOT = { has_country_flag = has_research_idea_ki_study_10_CAN_new_officers_naval } }
+					set_country_flag = has_research_idea_ki_study_10_CAN_new_officers_naval
+					add_to_variable = { research_modifier@naval_doctrine = 0.1 }
+				}
+			}
+			on_remove = {
+				if = {
+					limit = { has_country_flag = has_research_idea_ki_study_10_CAN_new_officers_naval }
+					clr_country_flag = has_research_idea_ki_study_10_CAN_new_officers_naval
+					subtract_from_variable = { research_modifier@naval_doctrine = 0.1 }
+				}
+			}
+		}
+		ki_study_10_CAN_new_warfare_land = {
+			allowed = { always = no }
+			research_bonus = { land_doctrine = 0.1 }
+			on_add = {
+				if = {
+					limit = { NOT = { has_country_flag = has_research_idea_ki_study_10_CAN_new_warfare_land } }
+					set_country_flag = has_research_idea_ki_study_10_CAN_new_warfare_land
+					add_to_variable = { research_modifier@land_doctrine = 0.1 }
+				}
+			}
+			on_remove = {
+				if = {
+					limit = { has_country_flag = has_research_idea_ki_study_10_CAN_new_warfare_land }
+					clr_country_flag = has_research_idea_ki_study_10_CAN_new_warfare_land
+					subtract_from_variable = { research_modifier@land_doctrine = 0.1 }
+				}
+			}
+		}
+		ki_study_15_CENdem_joint_comman_leaders_land = {
+			allowed = { always = no }
+			research_bonus = { land_doctrine = 0.15 }
+			on_add = {
+				if = {
+					limit = { NOT = { has_country_flag = has_research_idea_ki_study_15_CENdem_joint_comman_leaders_land } }
+					set_country_flag = has_research_idea_ki_study_15_CENdem_joint_comman_leaders_land
+					add_to_variable = { research_modifier@land_doctrine = 0.15 }
+				}
+			}
+			on_remove = {
+				if = {
+					limit = { has_country_flag = has_research_idea_ki_study_15_CENdem_joint_comman_leaders_land }
+					clr_country_flag = has_research_idea_ki_study_15_CENdem_joint_comman_leaders_land
+					subtract_from_variable = { research_modifier@land_doctrine = 0.15 }
+				}
+			}
+		}
+		ki_study_10_CENdem_combined_arms_training_air = {
+			allowed = { always = no }
+			research_bonus = { air_doctrine = 0.1 }
+			on_add = {
+				if = {
+					limit = { NOT = { has_country_flag = has_research_idea_ki_study_10_CENdem_combined_arms_training_air } }
+					set_country_flag = has_research_idea_ki_study_10_CENdem_combined_arms_training_air
+					add_to_variable = { research_modifier@air_doctrine = 0.1 }
+				}
+			}
+			on_remove = {
+				if = {
+					limit = { has_country_flag = has_research_idea_ki_study_10_CENdem_combined_arms_training_air }
+					clr_country_flag = has_research_idea_ki_study_10_CENdem_combined_arms_training_air
+					subtract_from_variable = { research_modifier@air_doctrine = 0.1 }
+				}
+			}
+		}
+		ki_study_10_CENdem_a_most_loyal_army_to_the_confederation_land = {
+			allowed = { always = no }
+			research_bonus = { land_doctrine = 0.1 }
+			on_add = {
+				if = {
+					limit = { NOT = { has_country_flag = has_research_idea_ki_study_10_CENdem_a_most_loyal_army_to_the_confederation_land } }
+					set_country_flag = has_research_idea_ki_study_10_CENdem_a_most_loyal_army_to_the_confederation_land
+					add_to_variable = { research_modifier@land_doctrine = 0.1 }
+				}
+			}
+			on_remove = {
+				if = {
+					limit = { has_country_flag = has_research_idea_ki_study_10_CENdem_a_most_loyal_army_to_the_confederation_land }
+					clr_country_flag = has_research_idea_ki_study_10_CENdem_a_most_loyal_army_to_the_confederation_land
+					subtract_from_variable = { research_modifier@land_doctrine = 0.1 }
+				}
+			}
+		}
+		ki_study_15_CENdem_flagship_designs_naval = {
+			allowed = { always = no }
+			research_bonus = { naval_doctrine = 0.15 }
+			on_add = {
+				if = {
+					limit = { NOT = { has_country_flag = has_research_idea_ki_study_15_CENdem_flagship_designs_naval } }
+					set_country_flag = has_research_idea_ki_study_15_CENdem_flagship_designs_naval
+					add_to_variable = { research_modifier@naval_doctrine = 0.15 }
+				}
+			}
+			on_remove = {
+				if = {
+					limit = { has_country_flag = has_research_idea_ki_study_15_CENdem_flagship_designs_naval }
+					clr_country_flag = has_research_idea_ki_study_15_CENdem_flagship_designs_naval
+					subtract_from_variable = { research_modifier@naval_doctrine = 0.15 }
+				}
+			}
+		}
+		ki_study_15_CENdem_dogfight_training_air = {
+			allowed = { always = no }
+			research_bonus = { air_doctrine = 0.15 }
+			on_add = {
+				if = {
+					limit = { NOT = { has_country_flag = has_research_idea_ki_study_15_CENdem_dogfight_training_air } }
+					set_country_flag = has_research_idea_ki_study_15_CENdem_dogfight_training_air
+					add_to_variable = { research_modifier@air_doctrine = 0.15 }
+				}
+			}
+			on_remove = {
+				if = {
+					limit = { has_country_flag = has_research_idea_ki_study_15_CENdem_dogfight_training_air }
+					clr_country_flag = has_research_idea_ki_study_15_CENdem_dogfight_training_air
+					subtract_from_variable = { research_modifier@air_doctrine = 0.15 }
+				}
+			}
+		}
+		ki_study_10_CENmil_border_exercises_land = {
+			allowed = { always = no }
+			research_bonus = { land_doctrine = 0.1 }
+			on_add = {
+				if = {
+					limit = { NOT = { has_country_flag = has_research_idea_ki_study_10_CENmil_border_exercises_land } }
+					set_country_flag = has_research_idea_ki_study_10_CENmil_border_exercises_land
+					add_to_variable = { research_modifier@land_doctrine = 0.1 }
+				}
+			}
+			on_remove = {
+				if = {
+					limit = { has_country_flag = has_research_idea_ki_study_10_CENmil_border_exercises_land }
+					clr_country_flag = has_research_idea_ki_study_10_CENmil_border_exercises_land
+					subtract_from_variable = { research_modifier@land_doctrine = 0.1 }
+				}
+			}
+		}
+		ki_study_10_CENmil_adapt_terrain_land = {
+			allowed = { always = no }
+			research_bonus = { land_doctrine = 0.1 }
+			on_add = {
+				if = {
+					limit = { NOT = { has_country_flag = has_research_idea_ki_study_10_CENmil_adapt_terrain_land } }
+					set_country_flag = has_research_idea_ki_study_10_CENmil_adapt_terrain_land
+					add_to_variable = { research_modifier@land_doctrine = 0.1 }
+				}
+			}
+			on_remove = {
+				if = {
+					limit = { has_country_flag = has_research_idea_ki_study_10_CENmil_adapt_terrain_land }
+					clr_country_flag = has_research_idea_ki_study_10_CENmil_adapt_terrain_land
+					subtract_from_variable = { research_modifier@land_doctrine = 0.1 }
+				}
+			}
+		}
+		ki_study_10_CENmil_military_with_a_state_land = {
+			allowed = { always = no }
+			research_bonus = { land_doctrine = 0.1 }
+			on_add = {
+				if = {
+					limit = { NOT = { has_country_flag = has_research_idea_ki_study_10_CENmil_military_with_a_state_land } }
+					set_country_flag = has_research_idea_ki_study_10_CENmil_military_with_a_state_land
+					add_to_variable = { research_modifier@land_doctrine = 0.1 }
+				}
+			}
+			on_remove = {
+				if = {
+					limit = { has_country_flag = has_research_idea_ki_study_10_CENmil_military_with_a_state_land }
+					clr_country_flag = has_research_idea_ki_study_10_CENmil_military_with_a_state_land
+					subtract_from_variable = { research_modifier@land_doctrine = 0.1 }
+				}
+			}
+		}
+		ki_study_15_CENmil_protecc_sky_air = {
+			allowed = { always = no }
+			research_bonus = { air_doctrine = 0.15 }
+			on_add = {
+				if = {
+					limit = { NOT = { has_country_flag = has_research_idea_ki_study_15_CENmil_protecc_sky_air } }
+					set_country_flag = has_research_idea_ki_study_15_CENmil_protecc_sky_air
+					add_to_variable = { research_modifier@air_doctrine = 0.15 }
+				}
+			}
+			on_remove = {
+				if = {
+					limit = { has_country_flag = has_research_idea_ki_study_15_CENmil_protecc_sky_air }
+					clr_country_flag = has_research_idea_ki_study_15_CENmil_protecc_sky_air
+					subtract_from_variable = { research_modifier@air_doctrine = 0.15 }
+				}
+			}
+		}
+		ki_study_15_CENmil_dual_sea_protecc_naval = {
+			allowed = { always = no }
+			research_bonus = { naval_doctrine = 0.15 }
+			on_add = {
+				if = {
+					limit = { NOT = { has_country_flag = has_research_idea_ki_study_15_CENmil_dual_sea_protecc_naval } }
+					set_country_flag = has_research_idea_ki_study_15_CENmil_dual_sea_protecc_naval
+					add_to_variable = { research_modifier@naval_doctrine = 0.15 }
+				}
+			}
+			on_remove = {
+				if = {
+					limit = { has_country_flag = has_research_idea_ki_study_15_CENmil_dual_sea_protecc_naval }
+					clr_country_flag = has_research_idea_ki_study_15_CENmil_dual_sea_protecc_naval
+					subtract_from_variable = { research_modifier@naval_doctrine = 0.15 }
+				}
+			}
+		}
+		ki_study_10_CEN_military_academy_land = {
+			allowed = { always = no }
+			research_bonus = { land_doctrine = 0.1 }
+			on_add = {
+				if = {
+					limit = { NOT = { has_country_flag = has_research_idea_ki_study_10_CEN_military_academy_land } }
+					set_country_flag = has_research_idea_ki_study_10_CEN_military_academy_land
+					add_to_variable = { research_modifier@land_doctrine = 0.1 }
+				}
+			}
+			on_remove = {
+				if = {
+					limit = { has_country_flag = has_research_idea_ki_study_10_CEN_military_academy_land }
+					clr_country_flag = has_research_idea_ki_study_10_CEN_military_academy_land
+					subtract_from_variable = { research_modifier@land_doctrine = 0.1 }
+				}
+			}
+		}
+		ki_study_15_CEN_air_soc_airforce_air = {
+			allowed = { always = no }
+			research_bonus = { air_doctrine = 0.15 }
+			on_add = {
+				if = {
+					limit = { NOT = { has_country_flag = has_research_idea_ki_study_15_CEN_air_soc_airforce_air } }
+					set_country_flag = has_research_idea_ki_study_15_CEN_air_soc_airforce_air
+					add_to_variable = { research_modifier@air_doctrine = 0.15 }
+				}
+			}
+			on_remove = {
+				if = {
+					limit = { has_country_flag = has_research_idea_ki_study_15_CEN_air_soc_airforce_air }
+					clr_country_flag = has_research_idea_ki_study_15_CEN_air_soc_airforce_air
+					subtract_from_variable = { research_modifier@air_doctrine = 0.15 }
+				}
+			}
+		}
+		ki_study_15_CEN_naval_heavy_production_focus_naval = {
+			allowed = { always = no }
+			research_bonus = { naval_doctrine = 0.15 }
+			on_add = {
+				if = {
+					limit = { NOT = { has_country_flag = has_research_idea_ki_study_15_CEN_naval_heavy_production_focus_naval } }
+					set_country_flag = has_research_idea_ki_study_15_CEN_naval_heavy_production_focus_naval
+					add_to_variable = { research_modifier@naval_doctrine = 0.15 }
+				}
+			}
+			on_remove = {
+				if = {
+					limit = { has_country_flag = has_research_idea_ki_study_15_CEN_naval_heavy_production_focus_naval }
+					clr_country_flag = has_research_idea_ki_study_15_CEN_naval_heavy_production_focus_naval
+					subtract_from_variable = { research_modifier@naval_doctrine = 0.15 }
+				}
+			}
+		}
+		ki_study_10_CEN_naval_light_production_naval = {
+			allowed = { always = no }
+			research_bonus = { naval_doctrine = 0.1 }
+			on_add = {
+				if = {
+					limit = { NOT = { has_country_flag = has_research_idea_ki_study_10_CEN_naval_light_production_naval } }
+					set_country_flag = has_research_idea_ki_study_10_CEN_naval_light_production_naval
+					add_to_variable = { research_modifier@naval_doctrine = 0.1 }
+				}
+			}
+			on_remove = {
+				if = {
+					limit = { has_country_flag = has_research_idea_ki_study_10_CEN_naval_light_production_naval }
+					clr_country_flag = has_research_idea_ki_study_10_CEN_naval_light_production_naval
+					subtract_from_variable = { research_modifier@naval_doctrine = 0.1 }
+				}
+			}
+		}
+		ki_study_10_CHI_encirclement_tactics_land = {
+			allowed = { always = no }
+			research_bonus = { land_doctrine = 0.1 }
+			on_add = {
+				if = {
+					limit = { NOT = { has_country_flag = has_research_idea_ki_study_10_CHI_encirclement_tactics_land } }
+					set_country_flag = has_research_idea_ki_study_10_CHI_encirclement_tactics_land
+					add_to_variable = { research_modifier@land_doctrine = 0.1 }
+				}
+			}
+			on_remove = {
+				if = {
+					limit = { has_country_flag = has_research_idea_ki_study_10_CHI_encirclement_tactics_land }
+					clr_country_flag = has_research_idea_ki_study_10_CHI_encirclement_tactics_land
+					subtract_from_variable = { research_modifier@land_doctrine = 0.1 }
+				}
+			}
+		}
+		ki_study_25_CHI_force_concentration_land = {
+			allowed = { always = no }
+			research_bonus = { land_doctrine = 0.25 }
+			on_add = {
+				if = {
+					limit = { NOT = { has_country_flag = has_research_idea_ki_study_25_CHI_force_concentration_land } }
+					set_country_flag = has_research_idea_ki_study_25_CHI_force_concentration_land
+					add_to_variable = { research_modifier@land_doctrine = 0.25 }
+				}
+			}
+			on_remove = {
+				if = {
+					limit = { has_country_flag = has_research_idea_ki_study_25_CHI_force_concentration_land }
+					clr_country_flag = has_research_idea_ki_study_25_CHI_force_concentration_land
+					subtract_from_variable = { research_modifier@land_doctrine = 0.25 }
+				}
+			}
+		}
+		ki_study_10_CHI_study_european_air_air = {
+			allowed = { always = no }
+			research_bonus = { air_doctrine = 0.1 }
+			on_add = {
+				if = {
+					limit = { NOT = { has_country_flag = has_research_idea_ki_study_10_CHI_study_european_air_air } }
+					set_country_flag = has_research_idea_ki_study_10_CHI_study_european_air_air
+					add_to_variable = { research_modifier@air_doctrine = 0.1 }
+				}
+			}
+			on_remove = {
+				if = {
+					limit = { has_country_flag = has_research_idea_ki_study_10_CHI_study_european_air_air }
+					clr_country_flag = has_research_idea_ki_study_10_CHI_study_european_air_air
+					subtract_from_variable = { research_modifier@air_doctrine = 0.1 }
+				}
+			}
+		}
+		ki_study_10_CHI_encourage_doctrine_of_initiative_air = {
+			allowed = { always = no }
+			research_bonus = { air_doctrine = 0.10 }
+			on_add = {
+				if = {
+					limit = { NOT = { has_country_flag = has_research_idea_ki_study_10_CHI_encourage_doctrine_of_initiative_air } }
+					set_country_flag = has_research_idea_ki_study_10_CHI_encourage_doctrine_of_initiative_air
+					add_to_variable = { research_modifier@air_doctrine = 0.10 }
+				}
+			}
+			on_remove = {
+				if = {
+					limit = { has_country_flag = has_research_idea_ki_study_10_CHI_encourage_doctrine_of_initiative_air }
+					clr_country_flag = has_research_idea_ki_study_10_CHI_encourage_doctrine_of_initiative_air
+					subtract_from_variable = { research_modifier@air_doctrine = 0.10 }
+				}
+			}
+		}
+		ki_study_10_CHI_new_navy_new_traditions_naval = {
+			allowed = { always = no }
+			research_bonus = { naval_doctrine = 0.10 }
+			on_add = {
+				if = {
+					limit = { NOT = { has_country_flag = has_research_idea_ki_study_10_CHI_new_navy_new_traditions_naval } }
+					set_country_flag = has_research_idea_ki_study_10_CHI_new_navy_new_traditions_naval
+					add_to_variable = { research_modifier@naval_doctrine = 0.10 }
+				}
+			}
+			on_remove = {
+				if = {
+					limit = { has_country_flag = has_research_idea_ki_study_10_CHI_new_navy_new_traditions_naval }
+					clr_country_flag = has_research_idea_ki_study_10_CHI_new_navy_new_traditions_naval
+					subtract_from_variable = { research_modifier@naval_doctrine = 0.10 }
+				}
+			}
+		}
+		ki_study_10_CHL_airdoc2_air = {
+			allowed = { always = no }
+			research_bonus = { air_doctrine = 0.1 }
+			on_add = {
+				if = {
+					limit = { NOT = { has_country_flag = has_research_idea_ki_study_10_CHL_airdoc2_air } }
+					set_country_flag = has_research_idea_ki_study_10_CHL_airdoc2_air
+					add_to_variable = { research_modifier@air_doctrine = 0.1 }
+				}
+			}
+			on_remove = {
+				if = {
+					limit = { has_country_flag = has_research_idea_ki_study_10_CHL_airdoc2_air }
+					clr_country_flag = has_research_idea_ki_study_10_CHL_airdoc2_air
+					subtract_from_variable = { research_modifier@air_doctrine = 0.1 }
+				}
+			}
+		}
+		ki_study_10_CHL_highseas2_naval = {
+			allowed = { always = no }
+			research_bonus = { naval_doctrine = 0.1 }
+			on_add = {
+				if = {
+					limit = { NOT = { has_country_flag = has_research_idea_ki_study_10_CHL_highseas2_naval } }
+					set_country_flag = has_research_idea_ki_study_10_CHL_highseas2_naval
+					add_to_variable = { research_modifier@naval_doctrine = 0.1 }
+				}
+			}
+			on_remove = {
+				if = {
+					limit = { has_country_flag = has_research_idea_ki_study_10_CHL_highseas2_naval }
+					clr_country_flag = has_research_idea_ki_study_10_CHL_highseas2_naval
+					subtract_from_variable = { research_modifier@naval_doctrine = 0.1 }
+				}
+			}
+		}
+		ki_study_10_CHL_doctrine_offense_land = {
+			allowed = { always = no }
+			research_bonus = { land_doctrine = 0.1 }
+			on_add = {
+				if = {
+					limit = { NOT = { has_country_flag = has_research_idea_ki_study_10_CHL_doctrine_offense_land } }
+					set_country_flag = has_research_idea_ki_study_10_CHL_doctrine_offense_land
+					add_to_variable = { research_modifier@land_doctrine = 0.1 }
+				}
+			}
+			on_remove = {
+				if = {
+					limit = { has_country_flag = has_research_idea_ki_study_10_CHL_doctrine_offense_land }
+					clr_country_flag = has_research_idea_ki_study_10_CHL_doctrine_offense_land
+					subtract_from_variable = { research_modifier@land_doctrine = 0.1 }
+				}
+			}
+		}
+		ki_study_10_COL_modern_divisions_land = {
+			allowed = { always = no }
+			research_bonus = { land_doctrine = 0.1 }
+			on_add = {
+				if = {
+					limit = { NOT = { has_country_flag = has_research_idea_ki_study_10_COL_modern_divisions_land } }
+					set_country_flag = has_research_idea_ki_study_10_COL_modern_divisions_land
+					add_to_variable = { research_modifier@land_doctrine = 0.1 }
+				}
+			}
+			on_remove = {
+				if = {
+					limit = { has_country_flag = has_research_idea_ki_study_10_COL_modern_divisions_land }
+					clr_country_flag = has_research_idea_ki_study_10_COL_modern_divisions_land
+					subtract_from_variable = { research_modifier@land_doctrine = 0.1 }
+				}
+			}
+		}
+		ki_study_10_COS_Funds_for_the_Officer_Academy_land = {
+			allowed = { always = no }
+			research_bonus = { land_doctrine = 0.1 }
+			on_add = {
+				if = {
+					limit = { NOT = { has_country_flag = has_research_idea_ki_study_10_COS_Funds_for_the_Officer_Academy_land } }
+					set_country_flag = has_research_idea_ki_study_10_COS_Funds_for_the_Officer_Academy_land
+					add_to_variable = { research_modifier@land_doctrine = 0.1 }
+				}
+			}
+			on_remove = {
+				if = {
+					limit = { has_country_flag = has_research_idea_ki_study_10_COS_Funds_for_the_Officer_Academy_land }
+					clr_country_flag = has_research_idea_ki_study_10_COS_Funds_for_the_Officer_Academy_land
+					subtract_from_variable = { research_modifier@land_doctrine = 0.1 }
+				}
+			}
+		}
+		ki_study_10_CUB_marine_expand_marines_1 = {
+			allowed = { always = no }
+			on_add = {
+				if = {
+					limit = { NOT = { has_country_flag = has_research_idea_ki_study_10_CUB_marine_expand_marines_1 } }
+					set_country_flag = has_research_idea_ki_study_10_CUB_marine_expand_marines_1
+					add_to_variable = { research_modifier@amphibious_operations = 0.1 }
+				}
+			}
+			on_remove = {
+				if = {
+					limit = { has_country_flag = has_research_idea_ki_study_10_CUB_marine_expand_marines_1 }
+					clr_country_flag = has_research_idea_ki_study_10_CUB_marine_expand_marines_1
+					subtract_from_variable = { research_modifier@amphibious_operations = 0.1 }
+				}
+			}
+		}
+		ki_study_10_CUB_marine_expand_marines_2 = {
+			allowed = { always = no }
+			on_add = {
+				if = {
+					limit = { NOT = { has_country_flag = has_research_idea_ki_study_10_CUB_marine_expand_marines_2 } }
+					set_country_flag = has_research_idea_ki_study_10_CUB_marine_expand_marines_2
+					add_to_variable = { research_modifier@beachhead_consolidation = 0.1 }
+				}
+			}
+			on_remove = {
+				if = {
+					limit = { has_country_flag = has_research_idea_ki_study_10_CUB_marine_expand_marines_2 }
+					clr_country_flag = has_research_idea_ki_study_10_CUB_marine_expand_marines_2
+					subtract_from_variable = { research_modifier@beachhead_consolidation = 0.1 }
+				}
+			}
+		}
+		ki_study_10_CUB_new_landing_craft_marines_1 = {
+			allowed = { always = no }
+			on_add = {
+				if = {
+					limit = { NOT = { has_country_flag = has_research_idea_ki_study_10_CUB_new_landing_craft_marines_1 } }
+					set_country_flag = has_research_idea_ki_study_10_CUB_new_landing_craft_marines_1
+					add_to_variable = { research_modifier@amphibious_operations = 0.1 }
+				}
+			}
+			on_remove = {
+				if = {
+					limit = { has_country_flag = has_research_idea_ki_study_10_CUB_new_landing_craft_marines_1 }
+					clr_country_flag = has_research_idea_ki_study_10_CUB_new_landing_craft_marines_1
+					subtract_from_variable = { research_modifier@amphibious_operations = 0.1 }
+				}
+			}
+		}
+		ki_study_10_CUB_new_landing_craft_marines_2 = {
+			allowed = { always = no }
+			on_add = {
+				if = {
+					limit = { NOT = { has_country_flag = has_research_idea_ki_study_10_CUB_new_landing_craft_marines_2 } }
+					set_country_flag = has_research_idea_ki_study_10_CUB_new_landing_craft_marines_2
+					add_to_variable = { research_modifier@beachhead_consolidation = 0.1 }
+				}
+			}
+			on_remove = {
+				if = {
+					limit = { has_country_flag = has_research_idea_ki_study_10_CUB_new_landing_craft_marines_2 }
+					clr_country_flag = has_research_idea_ki_study_10_CUB_new_landing_craft_marines_2
+					subtract_from_variable = { research_modifier@beachhead_consolidation = 0.1 }
+				}
+			}
+		}
+		ki_study_10_DOM_further_doctrine_naval = {
+			allowed = { always = no }
+			research_bonus = { naval_doctrine = 0.1 }
+			on_add = {
+				if = {
+					limit = { NOT = { has_country_flag = has_research_idea_ki_study_10_DOM_further_doctrine_naval } }
+					set_country_flag = has_research_idea_ki_study_10_DOM_further_doctrine_naval
+					add_to_variable = { research_modifier@naval_doctrine = 0.1 }
+				}
+			}
+			on_remove = {
+				if = {
+					limit = { has_country_flag = has_research_idea_ki_study_10_DOM_further_doctrine_naval }
+					clr_country_flag = has_research_idea_ki_study_10_DOM_further_doctrine_naval
+					subtract_from_variable = { research_modifier@naval_doctrine = 0.1 }
+				}
+			}
+		}
+		ki_study_10_DOM_integration_air = {
+			allowed = { always = no }
+			research_bonus = { air_doctrine = 0.1 }
+			on_add = {
+				if = {
+					limit = { NOT = { has_country_flag = has_research_idea_ki_study_10_DOM_integration_air } }
+					set_country_flag = has_research_idea_ki_study_10_DOM_integration_air
+					add_to_variable = { research_modifier@air_doctrine = 0.1 }
+				}
+			}
+			on_remove = {
+				if = {
+					limit = { has_country_flag = has_research_idea_ki_study_10_DOM_integration_air }
+					clr_country_flag = has_research_idea_ki_study_10_DOM_integration_air
+					subtract_from_variable = { research_modifier@air_doctrine = 0.1 }
+				}
+			}
+		}
+		ki_study_20_EGY_Joint_Defence_Council_land = {
+			allowed = { always = no }
+			research_bonus = { land_doctrine = 0.2 }
+			on_add = {
+				if = {
+					limit = { NOT = { has_country_flag = has_research_idea_ki_study_20_EGY_Joint_Defence_Council_land } }
+					set_country_flag = has_research_idea_ki_study_20_EGY_Joint_Defence_Council_land
+					add_to_variable = { research_modifier@land_doctrine = 0.2 }
+				}
+			}
+			on_remove = {
+				if = {
+					limit = { has_country_flag = has_research_idea_ki_study_20_EGY_Joint_Defence_Council_land }
+					clr_country_flag = has_research_idea_ki_study_20_EGY_Joint_Defence_Council_land
+					subtract_from_variable = { research_modifier@land_doctrine = 0.2 }
+				}
+			}
+		}
+		ki_study_10_EGY_marine_focus_marines_1 = {
+			allowed = { always = no }
+			on_add = {
+				if = {
+					limit = { NOT = { has_country_flag = has_research_idea_ki_study_10_EGY_marine_focus_marines_1 } }
+					set_country_flag = has_research_idea_ki_study_10_EGY_marine_focus_marines_1
+					add_to_variable = { research_modifier@amphibious_operations = 0.1 }
+				}
+			}
+			on_remove = {
+				if = {
+					limit = { has_country_flag = has_research_idea_ki_study_10_EGY_marine_focus_marines_1 }
+					clr_country_flag = has_research_idea_ki_study_10_EGY_marine_focus_marines_1
+					subtract_from_variable = { research_modifier@amphibious_operations = 0.1 }
+				}
+			}
+		}
+		ki_study_10_EGY_marine_focus_marines_2 = {
+			allowed = { always = no }
+			on_add = {
+				if = {
+					limit = { NOT = { has_country_flag = has_research_idea_ki_study_10_EGY_marine_focus_marines_2 } }
+					set_country_flag = has_research_idea_ki_study_10_EGY_marine_focus_marines_2
+					add_to_variable = { research_modifier@beachhead_consolidation = 0.1 }
+				}
+			}
+			on_remove = {
+				if = {
+					limit = { has_country_flag = has_research_idea_ki_study_10_EGY_marine_focus_marines_2 }
+					clr_country_flag = has_research_idea_ki_study_10_EGY_marine_focus_marines_2
+					subtract_from_variable = { research_modifier@beachhead_consolidation = 0.1 }
+				}
+			}
+		}
+		ki_study_10_EGY_egyptian_paratroopers_paratroopers_1 = {
+			allowed = { always = no }
+			on_add = {
+				if = {
+					limit = { NOT = { has_country_flag = has_research_idea_ki_study_10_EGY_egyptian_paratroopers_paratroopers_1 } }
+					set_country_flag = has_research_idea_ki_study_10_EGY_egyptian_paratroopers_paratroopers_1
+					add_to_variable = { research_modifier@airhead_doc = 0.1 }
+				}
+			}
+			on_remove = {
+				if = {
+					limit = { has_country_flag = has_research_idea_ki_study_10_EGY_egyptian_paratroopers_paratroopers_1 }
+					clr_country_flag = has_research_idea_ki_study_10_EGY_egyptian_paratroopers_paratroopers_1
+					subtract_from_variable = { research_modifier@airhead_doc = 0.1 }
+				}
+			}
+		}
+		ki_study_10_EGY_egyptian_paratroopers_paratroopers_2 = {
+			allowed = { always = no }
+			on_add = {
+				if = {
+					limit = { NOT = { has_country_flag = has_research_idea_ki_study_10_EGY_egyptian_paratroopers_paratroopers_2 } }
+					set_country_flag = has_research_idea_ki_study_10_EGY_egyptian_paratroopers_paratroopers_2
+					add_to_variable = { research_modifier@vertical_envelopment = 0.1 }
+				}
+			}
+			on_remove = {
+				if = {
+					limit = { has_country_flag = has_research_idea_ki_study_10_EGY_egyptian_paratroopers_paratroopers_2 }
+					clr_country_flag = has_research_idea_ki_study_10_EGY_egyptian_paratroopers_paratroopers_2
+					subtract_from_variable = { research_modifier@vertical_envelopment = 0.1 }
+				}
+			}
+		}
+		ki_study_10_ELS_military_academy_land = {
+			allowed = { always = no }
+			research_bonus = { land_doctrine = 0.1 }
+			on_add = {
+				if = {
+					limit = { NOT = { has_country_flag = has_research_idea_ki_study_10_ELS_military_academy_land } }
+					set_country_flag = has_research_idea_ki_study_10_ELS_military_academy_land
+					add_to_variable = { research_modifier@land_doctrine = 0.1 }
+				}
+			}
+			on_remove = {
+				if = {
+					limit = { has_country_flag = has_research_idea_ki_study_10_ELS_military_academy_land }
+					clr_country_flag = has_research_idea_ki_study_10_ELS_military_academy_land
+					subtract_from_variable = { research_modifier@land_doctrine = 0.1 }
+				}
+			}
+		}
+		ki_study_10_ENG_doctrinal_studies_land = {
+			allowed = { always = no }
+			research_bonus = { land_doctrine = 0.1 }
+			on_add = {
+				if = {
+					limit = { NOT = { has_country_flag = has_research_idea_ki_study_10_ENG_doctrinal_studies_land } }
+					set_country_flag = has_research_idea_ki_study_10_ENG_doctrinal_studies_land
+					add_to_variable = { research_modifier@land_doctrine = 0.1 }
+				}
+			}
+			on_remove = {
+				if = {
+					limit = { has_country_flag = has_research_idea_ki_study_10_ENG_doctrinal_studies_land }
+					clr_country_flag = has_research_idea_ki_study_10_ENG_doctrinal_studies_land
+					subtract_from_variable = { research_modifier@land_doctrine = 0.1 }
+				}
+			}
+		}
+		ki_study_10_ENG_republican_marines_marines_1 = {
+			allowed = { always = no }
+			on_add = {
+				if = {
+					limit = { NOT = { has_country_flag = has_research_idea_ki_study_10_ENG_republican_marines_marines_1 } }
+					set_country_flag = has_research_idea_ki_study_10_ENG_republican_marines_marines_1
+					add_to_variable = { research_modifier@amphibious_operations = 0.1 }
+				}
+			}
+			on_remove = {
+				if = {
+					limit = { has_country_flag = has_research_idea_ki_study_10_ENG_republican_marines_marines_1 }
+					clr_country_flag = has_research_idea_ki_study_10_ENG_republican_marines_marines_1
+					subtract_from_variable = { research_modifier@amphibious_operations = 0.1 }
+				}
+			}
+		}
+		ki_study_10_ENG_republican_marines_marines_2 = {
+			allowed = { always = no }
+			on_add = {
+				if = {
+					limit = { NOT = { has_country_flag = has_research_idea_ki_study_10_ENG_republican_marines_marines_2 } }
+					set_country_flag = has_research_idea_ki_study_10_ENG_republican_marines_marines_2
+					add_to_variable = { research_modifier@beachhead_consolidation = 0.1 }
+				}
+			}
+			on_remove = {
+				if = {
+					limit = { has_country_flag = has_research_idea_ki_study_10_ENG_republican_marines_marines_2 }
+					clr_country_flag = has_research_idea_ki_study_10_ENG_republican_marines_marines_2
+					subtract_from_variable = { research_modifier@beachhead_consolidation = 0.1 }
+				}
+			}
+		}
+		ki_study_10_ETH_Modernise_High_Command_land = {
+			allowed = { always = no }
+			research_bonus = { land_doctrine = 0.1 }
+			on_add = {
+				if = {
+					limit = { NOT = { has_country_flag = has_research_idea_ki_study_10_ETH_Modernise_High_Command_land } }
+					set_country_flag = has_research_idea_ki_study_10_ETH_Modernise_High_Command_land
+					add_to_variable = { research_modifier@land_doctrine = 0.1 }
+				}
+			}
+			on_remove = {
+				if = {
+					limit = { has_country_flag = has_research_idea_ki_study_10_ETH_Modernise_High_Command_land }
+					clr_country_flag = has_research_idea_ki_study_10_ETH_Modernise_High_Command_land
+					subtract_from_variable = { research_modifier@land_doctrine = 0.1 }
+				}
+			}
+		}
+		ki_study_10_ETH_Improve_Drilling_land = {
+			allowed = { always = no }
+			research_bonus = { land_doctrine = 0.1 }
+			on_add = {
+				if = {
+					limit = { NOT = { has_country_flag = has_research_idea_ki_study_10_ETH_Improve_Drilling_land } }
+					set_country_flag = has_research_idea_ki_study_10_ETH_Improve_Drilling_land
+					add_to_variable = { research_modifier@land_doctrine = 0.1 }
+				}
+			}
+			on_remove = {
+				if = {
+					limit = { has_country_flag = has_research_idea_ki_study_10_ETH_Improve_Drilling_land }
+					clr_country_flag = has_research_idea_ki_study_10_ETH_Improve_Drilling_land
+					subtract_from_variable = { research_modifier@land_doctrine = 0.1 }
+				}
+			}
+		}
+		ki_study_10_ETH_Advanced_Doctrine_air = {
+			allowed = { always = no }
+			research_bonus = { air_doctrine = 0.1 }
+			on_add = {
+				if = {
+					limit = { NOT = { has_country_flag = has_research_idea_ki_study_10_ETH_Advanced_Doctrine_air } }
+					set_country_flag = has_research_idea_ki_study_10_ETH_Advanced_Doctrine_air
+					add_to_variable = { research_modifier@air_doctrine = 0.1 }
+				}
+			}
+			on_remove = {
+				if = {
+					limit = { has_country_flag = has_research_idea_ki_study_10_ETH_Advanced_Doctrine_air }
+					clr_country_flag = has_research_idea_ki_study_10_ETH_Advanced_Doctrine_air
+					subtract_from_variable = { research_modifier@air_doctrine = 0.1 }
+				}
+			}
+		}
+		ki_study_10_ETH_Doctrine_II_naval = {
+			allowed = { always = no }
+			research_bonus = { naval_doctrine = 0.1 }
+			on_add = {
+				if = {
+					limit = { NOT = { has_country_flag = has_research_idea_ki_study_10_ETH_Doctrine_II_naval } }
+					set_country_flag = has_research_idea_ki_study_10_ETH_Doctrine_II_naval
+					add_to_variable = { research_modifier@naval_doctrine = 0.1 }
+				}
+			}
+			on_remove = {
+				if = {
+					limit = { has_country_flag = has_research_idea_ki_study_10_ETH_Doctrine_II_naval }
+					clr_country_flag = has_research_idea_ki_study_10_ETH_Doctrine_II_naval
+					subtract_from_variable = { research_modifier@naval_doctrine = 0.1 }
+				}
+			}
+		}
+		ki_study_10_FIN_create_the_sotakorkeakoulu_land = {
+			allowed = { always = no }
+			research_bonus = { land_doctrine = 0.1 }
+			on_add = {
+				if = {
+					limit = { NOT = { has_country_flag = has_research_idea_ki_study_10_FIN_create_the_sotakorkeakoulu_land } }
+					set_country_flag = has_research_idea_ki_study_10_FIN_create_the_sotakorkeakoulu_land
+					add_to_variable = { research_modifier@land_doctrine = 0.1 }
+				}
+			}
+			on_remove = {
+				if = {
+					limit = { has_country_flag = has_research_idea_ki_study_10_FIN_create_the_sotakorkeakoulu_land }
+					clr_country_flag = has_research_idea_ki_study_10_FIN_create_the_sotakorkeakoulu_land
+					subtract_from_variable = { research_modifier@land_doctrine = 0.1 }
+				}
+			}
+		}
+		ki_study_10_FNG_Obtain_Japanese_Instructors_land = {
+			allowed = { always = no }
+			research_bonus = { land_doctrine = 0.1 }
+			on_add = {
+				if = {
+					limit = { NOT = { has_country_flag = has_research_idea_ki_study_10_FNG_Obtain_Japanese_Instructors_land } }
+					set_country_flag = has_research_idea_ki_study_10_FNG_Obtain_Japanese_Instructors_land
+					add_to_variable = { research_modifier@land_doctrine = 0.1 }
+				}
+			}
+			on_remove = {
+				if = {
+					limit = { has_country_flag = has_research_idea_ki_study_10_FNG_Obtain_Japanese_Instructors_land }
+					clr_country_flag = has_research_idea_ki_study_10_FNG_Obtain_Japanese_Instructors_land
+					subtract_from_variable = { research_modifier@land_doctrine = 0.1 }
+				}
+			}
+		}
+		ki_study_10_FNG_Regular_River_Patrols_naval = {
+			allowed = { always = no }
+			research_bonus = { naval_doctrine = 0.1 }
+			on_add = {
+				if = {
+					limit = { NOT = { has_country_flag = has_research_idea_ki_study_10_FNG_Regular_River_Patrols_naval } }
+					set_country_flag = has_research_idea_ki_study_10_FNG_Regular_River_Patrols_naval
+					add_to_variable = { research_modifier@naval_doctrine = 0.1 }
+				}
+			}
+			on_remove = {
+				if = {
+					limit = { has_country_flag = has_research_idea_ki_study_10_FNG_Regular_River_Patrols_naval }
+					clr_country_flag = has_research_idea_ki_study_10_FNG_Regular_River_Patrols_naval
+					subtract_from_variable = { research_modifier@naval_doctrine = 0.1 }
+				}
+			}
+		}
+		ki_study_10_FNG_Shoutai_Tactics_air = {
+			allowed = { always = no }
+			research_bonus = { air_doctrine = 0.1 }
+			on_add = {
+				if = {
+					limit = { NOT = { has_country_flag = has_research_idea_ki_study_10_FNG_Shoutai_Tactics_air } }
+					set_country_flag = has_research_idea_ki_study_10_FNG_Shoutai_Tactics_air
+					add_to_variable = { research_modifier@air_doctrine = 0.1 }
+				}
+			}
+			on_remove = {
+				if = {
+					limit = { has_country_flag = has_research_idea_ki_study_10_FNG_Shoutai_Tactics_air }
+					clr_country_flag = has_research_idea_ki_study_10_FNG_Shoutai_Tactics_air
+					subtract_from_variable = { research_modifier@air_doctrine = 0.1 }
+				}
+			}
+		}
+		ki_study_10_FRA_eyes_on_the_ligne_bleue_mountaineers_1 = {
+			allowed = { always = no }
+			on_add = {
+				if = {
+					limit = { NOT = { has_country_flag = has_research_idea_ki_study_10_FRA_eyes_on_the_ligne_bleue_mountaineers_1 } }
+					set_country_flag = has_research_idea_ki_study_10_FRA_eyes_on_the_ligne_bleue_mountaineers_1
+					add_to_variable = { research_modifier@alphine_battles = 0.1 }
+				}
+			}
+			on_remove = {
+				if = {
+					limit = { has_country_flag = has_research_idea_ki_study_10_FRA_eyes_on_the_ligne_bleue_mountaineers_1 }
+					clr_country_flag = has_research_idea_ki_study_10_FRA_eyes_on_the_ligne_bleue_mountaineers_1
+					subtract_from_variable = { research_modifier@alphine_battles = 0.1 }
+				}
+			}
+		}
+		ki_study_10_FRA_eyes_on_the_ligne_bleue_mountaineers_2 = {
+			allowed = { always = no }
+			on_add = {
+				if = {
+					limit = { NOT = { has_country_flag = has_research_idea_ki_study_10_FRA_eyes_on_the_ligne_bleue_mountaineers_2 } }
+					set_country_flag = has_research_idea_ki_study_10_FRA_eyes_on_the_ligne_bleue_mountaineers_2
+					add_to_variable = { research_modifier@extreme_environment_training = 0.1 }
+				}
+			}
+			on_remove = {
+				if = {
+					limit = { has_country_flag = has_research_idea_ki_study_10_FRA_eyes_on_the_ligne_bleue_mountaineers_2 }
+					clr_country_flag = has_research_idea_ki_study_10_FRA_eyes_on_the_ligne_bleue_mountaineers_2
+					subtract_from_variable = { research_modifier@extreme_environment_training = 0.1 }
+				}
+			}
+		}
+		ki_study_10_FRA_reform_the_high_command_land = {
+			allowed = { always = no }
+			research_bonus = { land_doctrine = 0.1 }
+			on_add = {
+				if = {
+					limit = { NOT = { has_country_flag = has_research_idea_ki_study_10_FRA_reform_the_high_command_land } }
+					set_country_flag = has_research_idea_ki_study_10_FRA_reform_the_high_command_land
+					add_to_variable = { research_modifier@land_doctrine = 0.1 }
+				}
+			}
+			on_remove = {
+				if = {
+					limit = { has_country_flag = has_research_idea_ki_study_10_FRA_reform_the_high_command_land }
+					clr_country_flag = has_research_idea_ki_study_10_FRA_reform_the_high_command_land
+					subtract_from_variable = { research_modifier@land_doctrine = 0.1 }
+				}
+			}
+		}
+		ki_study_10_FRA_colonnes_de_neptune_marines_1 = {
+			allowed = { always = no }
+			on_add = {
+				if = {
+					limit = { NOT = { has_country_flag = has_research_idea_ki_study_10_FRA_colonnes_de_neptune_marines_1 } }
+					set_country_flag = has_research_idea_ki_study_10_FRA_colonnes_de_neptune_marines_1
+					add_to_variable = { research_modifier@amphibious_operations = 0.1 }
+				}
+			}
+			on_remove = {
+				if = {
+					limit = { has_country_flag = has_research_idea_ki_study_10_FRA_colonnes_de_neptune_marines_1 }
+					clr_country_flag = has_research_idea_ki_study_10_FRA_colonnes_de_neptune_marines_1
+					subtract_from_variable = { research_modifier@amphibious_operations = 0.1 }
+				}
+			}
+		}
+		ki_study_10_FRA_colonnes_de_neptune_marines_2 = {
+			allowed = { always = no }
+			on_add = {
+				if = {
+					limit = { NOT = { has_country_flag = has_research_idea_ki_study_10_FRA_colonnes_de_neptune_marines_2 } }
+					set_country_flag = has_research_idea_ki_study_10_FRA_colonnes_de_neptune_marines_2
+					add_to_variable = { research_modifier@beachhead_consolidation = 0.1 }
+				}
+			}
+			on_remove = {
+				if = {
+					limit = { has_country_flag = has_research_idea_ki_study_10_FRA_colonnes_de_neptune_marines_2 }
+					clr_country_flag = has_research_idea_ki_study_10_FRA_colonnes_de_neptune_marines_2
+					subtract_from_variable = { research_modifier@beachhead_consolidation = 0.1 }
+				}
+			}
+		}
+		ki_study_10_FRA_close_naval_coordination_naval = {
+			allowed = { always = no }
+			research_bonus = { naval_doctrine = 0.1 }
+			on_add = {
+				if = {
+					limit = { NOT = { has_country_flag = has_research_idea_ki_study_10_FRA_close_naval_coordination_naval } }
+					set_country_flag = has_research_idea_ki_study_10_FRA_close_naval_coordination_naval
+					add_to_variable = { research_modifier@naval_doctrine = 0.1 }
+				}
+			}
+			on_remove = {
+				if = {
+					limit = { has_country_flag = has_research_idea_ki_study_10_FRA_close_naval_coordination_naval }
+					clr_country_flag = has_research_idea_ki_study_10_FRA_close_naval_coordination_naval
+					subtract_from_variable = { research_modifier@naval_doctrine = 0.1 }
+				}
+			}
+		}
+		ki_study_10_FRA_groupes_de_linfanterie_de_lair_paratroopers_1 = {
+			allowed = { always = no }
+			on_add = {
+				if = {
+					limit = { NOT = { has_country_flag = has_research_idea_ki_study_10_FRA_groupes_de_linfanterie_de_lair_paratroopers_1 } }
+					set_country_flag = has_research_idea_ki_study_10_FRA_groupes_de_linfanterie_de_lair_paratroopers_1
+					add_to_variable = { research_modifier@airhead_doc = 0.1 }
+				}
+			}
+			on_remove = {
+				if = {
+					limit = { has_country_flag = has_research_idea_ki_study_10_FRA_groupes_de_linfanterie_de_lair_paratroopers_1 }
+					clr_country_flag = has_research_idea_ki_study_10_FRA_groupes_de_linfanterie_de_lair_paratroopers_1
+					subtract_from_variable = { research_modifier@airhead_doc = 0.1 }
+				}
+			}
+		}
+		ki_study_10_FRA_groupes_de_linfanterie_de_lair_paratroopers_2 = {
+			allowed = { always = no }
+			on_add = {
+				if = {
+					limit = { NOT = { has_country_flag = has_research_idea_ki_study_10_FRA_groupes_de_linfanterie_de_lair_paratroopers_2 } }
+					set_country_flag = has_research_idea_ki_study_10_FRA_groupes_de_linfanterie_de_lair_paratroopers_2
+					add_to_variable = { research_modifier@vertical_envelopment = 0.1 }
+				}
+			}
+			on_remove = {
+				if = {
+					limit = { has_country_flag = has_research_idea_ki_study_10_FRA_groupes_de_linfanterie_de_lair_paratroopers_2 }
+					clr_country_flag = has_research_idea_ki_study_10_FRA_groupes_de_linfanterie_de_lair_paratroopers_2
+					subtract_from_variable = { research_modifier@vertical_envelopment = 0.1 }
+				}
+			}
+		}
+		ki_study_10_GER_fireteam_tactics_land = {
+			allowed = { always = no }
+			research_bonus = { land_doctrine = 0.1 }
+			on_add = {
+				if = {
+					limit = { NOT = { has_country_flag = has_research_idea_ki_study_10_GER_fireteam_tactics_land } }
+					set_country_flag = has_research_idea_ki_study_10_GER_fireteam_tactics_land
+					add_to_variable = { research_modifier@land_doctrine = 0.1 }
+				}
+			}
+			on_remove = {
+				if = {
+					limit = { has_country_flag = has_research_idea_ki_study_10_GER_fireteam_tactics_land }
+					clr_country_flag = has_research_idea_ki_study_10_GER_fireteam_tactics_land
+					subtract_from_variable = { research_modifier@land_doctrine = 0.1 }
+				}
+			}
+		}
+		ki_study_10_GER_jet_technology_air = {
+			allowed = { always = no }
+			research_bonus = { air_doctrine = 0.1 }
+			on_add = {
+				if = {
+					limit = { NOT = { has_country_flag = has_research_idea_ki_study_10_GER_jet_technology_air } }
+					set_country_flag = has_research_idea_ki_study_10_GER_jet_technology_air
+					add_to_variable = { research_modifier@air_doctrine = 0.1 }
+				}
+			}
+			on_remove = {
+				if = {
+					limit = { has_country_flag = has_research_idea_ki_study_10_GER_jet_technology_air }
+					clr_country_flag = has_research_idea_ki_study_10_GER_jet_technology_air
+					subtract_from_variable = { research_modifier@air_doctrine = 0.1 }
+				}
+			}
+		}
+		ki_study_10_GER_modern_carriers_naval = {
+			allowed = { always = no }
+			research_bonus = { naval_doctrine = 0.1 }
+			on_add = {
+				if = {
+					limit = { NOT = { has_country_flag = has_research_idea_ki_study_10_GER_modern_carriers_naval } }
+					set_country_flag = has_research_idea_ki_study_10_GER_modern_carriers_naval
+					add_to_variable = { research_modifier@naval_doctrine = 0.1 }
+				}
+			}
+			on_remove = {
+				if = {
+					limit = { has_country_flag = has_research_idea_ki_study_10_GER_modern_carriers_naval }
+					clr_country_flag = has_research_idea_ki_study_10_GER_modern_carriers_naval
+					subtract_from_variable = { research_modifier@naval_doctrine = 0.1 }
+				}
+			}
+		}
+		ki_study_10_GRE_dominate_heights_air = {
+			allowed = { always = no }
+			research_bonus = { air_doctrine = 0.1 }
+			on_add = {
+				if = {
+					limit = { NOT = { has_country_flag = has_research_idea_ki_study_10_GRE_dominate_heights_air } }
+					set_country_flag = has_research_idea_ki_study_10_GRE_dominate_heights_air
+					add_to_variable = { research_modifier@air_doctrine = 0.1 }
+				}
+			}
+			on_remove = {
+				if = {
+					limit = { has_country_flag = has_research_idea_ki_study_10_GRE_dominate_heights_air }
+					clr_country_flag = has_research_idea_ki_study_10_GRE_dominate_heights_air
+					subtract_from_variable = { research_modifier@air_doctrine = 0.1 }
+				}
+			}
+		}
+		ki_study_10_GRE_navy_motto_naval = {
+			allowed = { always = no }
+			research_bonus = { naval_doctrine = 0.1 }
+			on_add = {
+				if = {
+					limit = { NOT = { has_country_flag = has_research_idea_ki_study_10_GRE_navy_motto_naval } }
+					set_country_flag = has_research_idea_ki_study_10_GRE_navy_motto_naval
+					add_to_variable = { research_modifier@naval_doctrine = 0.1 }
+				}
+			}
+			on_remove = {
+				if = {
+					limit = { has_country_flag = has_research_idea_ki_study_10_GRE_navy_motto_naval }
+					clr_country_flag = has_research_idea_ki_study_10_GRE_navy_motto_naval
+					subtract_from_variable = { research_modifier@naval_doctrine = 0.1 }
+				}
+			}
+		}
+		ki_study_10_GXC_establishment_of_the_zhongyangjun_mountaineers_1 = {
+			allowed = { always = no }
+			on_add = {
+				if = {
+					limit = { NOT = { has_country_flag = has_research_idea_ki_study_10_GXC_establishment_of_the_zhongyangjun_mountaineers_1 } }
+					set_country_flag = has_research_idea_ki_study_10_GXC_establishment_of_the_zhongyangjun_mountaineers_1
+					add_to_variable = { research_modifier@alphine_battles = 0.1 }
+				}
+			}
+			on_remove = {
+				if = {
+					limit = { has_country_flag = has_research_idea_ki_study_10_GXC_establishment_of_the_zhongyangjun_mountaineers_1 }
+					clr_country_flag = has_research_idea_ki_study_10_GXC_establishment_of_the_zhongyangjun_mountaineers_1
+					subtract_from_variable = { research_modifier@alphine_battles = 0.1 }
+				}
+			}
+		}
+		ki_study_10_GXC_establishment_of_the_zhongyangjun_mountaineers_2 = {
+			allowed = { always = no }
+			on_add = {
+				if = {
+					limit = { NOT = { has_country_flag = has_research_idea_ki_study_10_GXC_establishment_of_the_zhongyangjun_mountaineers_2 } }
+					set_country_flag = has_research_idea_ki_study_10_GXC_establishment_of_the_zhongyangjun_mountaineers_2
+					add_to_variable = { research_modifier@extreme_environment_training = 0.1 }
+				}
+			}
+			on_remove = {
+				if = {
+					limit = { has_country_flag = has_research_idea_ki_study_10_GXC_establishment_of_the_zhongyangjun_mountaineers_2 }
+					clr_country_flag = has_research_idea_ki_study_10_GXC_establishment_of_the_zhongyangjun_mountaineers_2
+					subtract_from_variable = { research_modifier@extreme_environment_training = 0.1 }
+				}
+			}
+		}
+		ki_study_10_GXC_funding_the_gui_jun_accelerated_school_land = {
+			allowed = { always = no }
+			research_bonus = { land_doctrine = 0.1 }
+			on_add = {
+				if = {
+					limit = { NOT = { has_country_flag = has_research_idea_ki_study_10_GXC_funding_the_gui_jun_accelerated_school_land } }
+					set_country_flag = has_research_idea_ki_study_10_GXC_funding_the_gui_jun_accelerated_school_land
+					add_to_variable = { research_modifier@land_doctrine = 0.1 }
+				}
+			}
+			on_remove = {
+				if = {
+					limit = { has_country_flag = has_research_idea_ki_study_10_GXC_funding_the_gui_jun_accelerated_school_land }
+					clr_country_flag = has_research_idea_ki_study_10_GXC_funding_the_gui_jun_accelerated_school_land
+					subtract_from_variable = { research_modifier@land_doctrine = 0.1 }
+				}
+			}
+		}
+		ki_study_10_GXC_the_necessary_vanguard_of_revolution_land = {
+			allowed = { always = no }
+			research_bonus = { land_doctrine = 0.1 }
+			on_add = {
+				if = {
+					limit = { NOT = { has_country_flag = has_research_idea_ki_study_10_GXC_the_necessary_vanguard_of_revolution_land } }
+					set_country_flag = has_research_idea_ki_study_10_GXC_the_necessary_vanguard_of_revolution_land
+					add_to_variable = { research_modifier@land_doctrine = 0.1 }
+				}
+			}
+			on_remove = {
+				if = {
+					limit = { has_country_flag = has_research_idea_ki_study_10_GXC_the_necessary_vanguard_of_revolution_land }
+					clr_country_flag = has_research_idea_ki_study_10_GXC_the_necessary_vanguard_of_revolution_land
+					subtract_from_variable = { research_modifier@land_doctrine = 0.1 }
+				}
+			}
+		}
+		ki_study_25_GXC_an_innovative_army_corps_land = {
+			allowed = { always = no }
+			research_bonus = { land_doctrine = 0.25 }
+			on_add = {
+				if = {
+					limit = { NOT = { has_country_flag = has_research_idea_ki_study_25_GXC_an_innovative_army_corps_land } }
+					set_country_flag = has_research_idea_ki_study_25_GXC_an_innovative_army_corps_land
+					add_to_variable = { research_modifier@land_doctrine = 0.25 }
+				}
+			}
+			on_remove = {
+				if = {
+					limit = { has_country_flag = has_research_idea_ki_study_25_GXC_an_innovative_army_corps_land }
+					clr_country_flag = has_research_idea_ki_study_25_GXC_an_innovative_army_corps_land
+					subtract_from_variable = { research_modifier@land_doctrine = 0.25 }
+				}
+			}
+		}
+		ki_study_10_GXC_airborne_special_service_paratroopers_1 = {
+			allowed = { always = no }
+			on_add = {
+				if = {
+					limit = { NOT = { has_country_flag = has_research_idea_ki_study_10_GXC_airborne_special_service_paratroopers_1 } }
+					set_country_flag = has_research_idea_ki_study_10_GXC_airborne_special_service_paratroopers_1
+					add_to_variable = { research_modifier@airhead_doc = 0.1 }
+				}
+			}
+			on_remove = {
+				if = {
+					limit = { has_country_flag = has_research_idea_ki_study_10_GXC_airborne_special_service_paratroopers_1 }
+					clr_country_flag = has_research_idea_ki_study_10_GXC_airborne_special_service_paratroopers_1
+					subtract_from_variable = { research_modifier@airhead_doc = 0.1 }
+				}
+			}
+		}
+		ki_study_10_GXC_airborne_special_service_paratroopers_2 = {
+			allowed = { always = no }
+			on_add = {
+				if = {
+					limit = { NOT = { has_country_flag = has_research_idea_ki_study_10_GXC_airborne_special_service_paratroopers_2 } }
+					set_country_flag = has_research_idea_ki_study_10_GXC_airborne_special_service_paratroopers_2
+					add_to_variable = { research_modifier@vertical_envelopment = 0.1 }
+				}
+			}
+			on_remove = {
+				if = {
+					limit = { has_country_flag = has_research_idea_ki_study_10_GXC_airborne_special_service_paratroopers_2 }
+					clr_country_flag = has_research_idea_ki_study_10_GXC_airborne_special_service_paratroopers_2
+					subtract_from_variable = { research_modifier@vertical_envelopment = 0.1 }
+				}
+			}
+		}
+		ki_study_10_GXC_centralise_air_doctrine_air = {
+			allowed = { always = no }
+			research_bonus = { air_doctrine = 0.1 }
+			on_add = {
+				if = {
+					limit = { NOT = { has_country_flag = has_research_idea_ki_study_10_GXC_centralise_air_doctrine_air } }
+					set_country_flag = has_research_idea_ki_study_10_GXC_centralise_air_doctrine_air
+					add_to_variable = { research_modifier@air_doctrine = 0.1 }
+				}
+			}
+			on_remove = {
+				if = {
+					limit = { has_country_flag = has_research_idea_ki_study_10_GXC_centralise_air_doctrine_air }
+					clr_country_flag = has_research_idea_ki_study_10_GXC_centralise_air_doctrine_air
+					subtract_from_variable = { research_modifier@air_doctrine = 0.1 }
+				}
+			}
+		}
+		ki_study_10_GXC_ingenuity_at_our_fingertips_naval = {
+			allowed = { always = no }
+			research_bonus = { naval_doctrine = 0.1 }
+			on_add = {
+				if = {
+					limit = { NOT = { has_country_flag = has_research_idea_ki_study_10_GXC_ingenuity_at_our_fingertips_naval } }
+					set_country_flag = has_research_idea_ki_study_10_GXC_ingenuity_at_our_fingertips_naval
+					add_to_variable = { research_modifier@naval_doctrine = 0.1 }
+				}
+			}
+			on_remove = {
+				if = {
+					limit = { has_country_flag = has_research_idea_ki_study_10_GXC_ingenuity_at_our_fingertips_naval }
+					clr_country_flag = has_research_idea_ki_study_10_GXC_ingenuity_at_our_fingertips_naval
+					subtract_from_variable = { research_modifier@naval_doctrine = 0.1 }
+				}
+			}
+		}
+		ki_study_10_HAI_modern_army_land = {
+			allowed = { always = no }
+			research_bonus = { land_doctrine = 0.1 }
+			on_add = {
+				if = {
+					limit = { NOT = { has_country_flag = has_research_idea_ki_study_10_HAI_modern_army_land } }
+					set_country_flag = has_research_idea_ki_study_10_HAI_modern_army_land
+					add_to_variable = { research_modifier@land_doctrine = 0.1 }
+				}
+			}
+			on_remove = {
+				if = {
+					limit = { has_country_flag = has_research_idea_ki_study_10_HAI_modern_army_land }
+					clr_country_flag = has_research_idea_ki_study_10_HAI_modern_army_land
+					subtract_from_variable = { research_modifier@land_doctrine = 0.1 }
+				}
+			}
+		}
+		ki_study_10_HAW_new_naval_tactics_naval = {
+			allowed = { always = no }
+			research_bonus = { naval_doctrine = 0.1 }
+			on_add = {
+				if = {
+					limit = { NOT = { has_country_flag = has_research_idea_ki_study_10_HAW_new_naval_tactics_naval } }
+					set_country_flag = has_research_idea_ki_study_10_HAW_new_naval_tactics_naval
+					add_to_variable = { research_modifier@naval_doctrine = 0.1 }
+				}
+			}
+			on_remove = {
+				if = {
+					limit = { has_country_flag = has_research_idea_ki_study_10_HAW_new_naval_tactics_naval }
+					clr_country_flag = has_research_idea_ki_study_10_HAW_new_naval_tactics_naval
+					subtract_from_variable = { research_modifier@naval_doctrine = 0.1 }
+				}
+			}
+		}
+		ki_study_10_HAW_paratrooper_focus_paratroopers_1 = {
+			allowed = { always = no }
+			on_add = {
+				if = {
+					limit = { NOT = { has_country_flag = has_research_idea_ki_study_10_HAW_paratrooper_focus_paratroopers_1 } }
+					set_country_flag = has_research_idea_ki_study_10_HAW_paratrooper_focus_paratroopers_1
+					add_to_variable = { research_modifier@airhead_doc = 0.1 }
+				}
+			}
+			on_remove = {
+				if = {
+					limit = { has_country_flag = has_research_idea_ki_study_10_HAW_paratrooper_focus_paratroopers_1 }
+					clr_country_flag = has_research_idea_ki_study_10_HAW_paratrooper_focus_paratroopers_1
+					subtract_from_variable = { research_modifier@airhead_doc = 0.1 }
+				}
+			}
+		}
+		ki_study_10_HAW_paratrooper_focus_paratroopers_2 = {
+			allowed = { always = no }
+			on_add = {
+				if = {
+					limit = { NOT = { has_country_flag = has_research_idea_ki_study_10_HAW_paratrooper_focus_paratroopers_2 } }
+					set_country_flag = has_research_idea_ki_study_10_HAW_paratrooper_focus_paratroopers_2
+					add_to_variable = { research_modifier@vertical_envelopment = 0.1 }
+				}
+			}
+			on_remove = {
+				if = {
+					limit = { has_country_flag = has_research_idea_ki_study_10_HAW_paratrooper_focus_paratroopers_2 }
+					clr_country_flag = has_research_idea_ki_study_10_HAW_paratrooper_focus_paratroopers_2
+					subtract_from_variable = { research_modifier@vertical_envelopment = 0.1 }
+				}
+			}
+		}
+		ki_study_10_HND_touch_the_sky_with_glory_air = {
+			allowed = { always = no }
+			research_bonus = { air_doctrine = 0.1 }
+			on_add = {
+				if = {
+					limit = { NOT = { has_country_flag = has_research_idea_ki_study_10_HND_touch_the_sky_with_glory_air } }
+					set_country_flag = has_research_idea_ki_study_10_HND_touch_the_sky_with_glory_air
+					add_to_variable = { research_modifier@air_doctrine = 0.1 }
+				}
+			}
+			on_remove = {
+				if = {
+					limit = { has_country_flag = has_research_idea_ki_study_10_HND_touch_the_sky_with_glory_air }
+					clr_country_flag = has_research_idea_ki_study_10_HND_touch_the_sky_with_glory_air
+					subtract_from_variable = { research_modifier@air_doctrine = 0.1 }
+				}
+			}
+		}
+		ki_study_10_HNN_critiquing_our_mistakes_land = {
+			allowed = { always = no }
+			research_bonus = { land_doctrine = 0.1 }
+			on_add = {
+				if = {
+					limit = { NOT = { has_country_flag = has_research_idea_ki_study_10_HNN_critiquing_our_mistakes_land } }
+					set_country_flag = has_research_idea_ki_study_10_HNN_critiquing_our_mistakes_land
+					add_to_variable = { research_modifier@land_doctrine = 0.1 }
+				}
+			}
+			on_remove = {
+				if = {
+					limit = { has_country_flag = has_research_idea_ki_study_10_HNN_critiquing_our_mistakes_land }
+					clr_country_flag = has_research_idea_ki_study_10_HNN_critiquing_our_mistakes_land
+					subtract_from_variable = { research_modifier@land_doctrine = 0.1 }
+				}
+			}
+		}
+		ki_study_25_HNN_victory_through_innovation_land = {
+			allowed = { always = no }
+			research_bonus = { land_doctrine = 0.25 }
+			on_add = {
+				if = {
+					limit = { NOT = { has_country_flag = has_research_idea_ki_study_25_HNN_victory_through_innovation_land } }
+					set_country_flag = has_research_idea_ki_study_25_HNN_victory_through_innovation_land
+					add_to_variable = { research_modifier@land_doctrine = 0.25 }
+				}
+			}
+			on_remove = {
+				if = {
+					limit = { has_country_flag = has_research_idea_ki_study_25_HNN_victory_through_innovation_land }
+					clr_country_flag = has_research_idea_ki_study_25_HNN_victory_through_innovation_land
+					subtract_from_variable = { research_modifier@land_doctrine = 0.25 }
+				}
+			}
+		}
+		ki_study_10_HON_mil_research_land = {
+			allowed = { always = no }
+			research_bonus = { land_doctrine = 0.1 }
+			on_add = {
+				if = {
+					limit = { NOT = { has_country_flag = has_research_idea_ki_study_10_HON_mil_research_land } }
+					set_country_flag = has_research_idea_ki_study_10_HON_mil_research_land
+					add_to_variable = { research_modifier@land_doctrine = 0.1 }
+				}
+			}
+			on_remove = {
+				if = {
+					limit = { has_country_flag = has_research_idea_ki_study_10_HON_mil_research_land }
+					clr_country_flag = has_research_idea_ki_study_10_HON_mil_research_land
+					subtract_from_variable = { research_modifier@land_doctrine = 0.1 }
+				}
+			}
+		}
+		ki_study_10_IRE_rotational_training_sessions_air = {
+			allowed = { always = no }
+			research_bonus = { air_doctrine = 0.1 }
+			on_add = {
+				if = {
+					limit = { NOT = { has_country_flag = has_research_idea_ki_study_10_IRE_rotational_training_sessions_air } }
+					set_country_flag = has_research_idea_ki_study_10_IRE_rotational_training_sessions_air
+					add_to_variable = { research_modifier@air_doctrine = 0.1 }
+				}
+			}
+			on_remove = {
+				if = {
+					limit = { has_country_flag = has_research_idea_ki_study_10_IRE_rotational_training_sessions_air }
+					clr_country_flag = has_research_idea_ki_study_10_IRE_rotational_training_sessions_air
+					subtract_from_variable = { research_modifier@air_doctrine = 0.1 }
+				}
+			}
+		}
+		ki_study_10_IRE_establish_naval_college_naval = {
+			allowed = { always = no }
+			research_bonus = { naval_doctrine = 0.1 }
+			on_add = {
+				if = {
+					limit = { NOT = { has_country_flag = has_research_idea_ki_study_10_IRE_establish_naval_college_naval } }
+					set_country_flag = has_research_idea_ki_study_10_IRE_establish_naval_college_naval
+					add_to_variable = { research_modifier@naval_doctrine = 0.1 }
+				}
+			}
+			on_remove = {
+				if = {
+					limit = { has_country_flag = has_research_idea_ki_study_10_IRE_establish_naval_college_naval }
+					clr_country_flag = has_research_idea_ki_study_10_IRE_establish_naval_college_naval
+					subtract_from_variable = { research_modifier@naval_doctrine = 0.1 }
+				}
+			}
+		}
+		ki_study_10_IRE_diversify_doctrines_land = {
+			allowed = { always = no }
+			research_bonus = { land_doctrine = 0.1 }
+			on_add = {
+				if = {
+					limit = { NOT = { has_country_flag = has_research_idea_ki_study_10_IRE_diversify_doctrines_land } }
+					set_country_flag = has_research_idea_ki_study_10_IRE_diversify_doctrines_land
+					add_to_variable = { research_modifier@land_doctrine = 0.1 }
+				}
+			}
+			on_remove = {
+				if = {
+					limit = { has_country_flag = has_research_idea_ki_study_10_IRE_diversify_doctrines_land }
+					clr_country_flag = has_research_idea_ki_study_10_IRE_diversify_doctrines_land
+					subtract_from_variable = { research_modifier@land_doctrine = 0.1 }
+				}
+			}
+		}
+		ki_study_15_IRE_lessons_from_eastern_front_land = {
+			allowed = { always = no }
+			research_bonus = { land_doctrine = 0.15 }
+			on_add = {
+				if = {
+					limit = { NOT = { has_country_flag = has_research_idea_ki_study_15_IRE_lessons_from_eastern_front_land } }
+					set_country_flag = has_research_idea_ki_study_15_IRE_lessons_from_eastern_front_land
+					add_to_variable = { research_modifier@land_doctrine = 0.15 }
+				}
+			}
+			on_remove = {
+				if = {
+					limit = { has_country_flag = has_research_idea_ki_study_15_IRE_lessons_from_eastern_front_land }
+					clr_country_flag = has_research_idea_ki_study_15_IRE_lessons_from_eastern_front_land
+					subtract_from_variable = { research_modifier@land_doctrine = 0.15 }
+				}
+			}
+		}
+		ki_study_15_IRE_lessons_from_eastern_front_air = {
+			allowed = { always = no }
+			research_bonus = { air_doctrine = 0.15 }
+			on_add = {
+				if = {
+					limit = { NOT = { has_country_flag = has_research_idea_ki_study_15_IRE_lessons_from_eastern_front_air } }
+					set_country_flag = has_research_idea_ki_study_15_IRE_lessons_from_eastern_front_air
+					add_to_variable = { research_modifier@air_doctrine = 0.15 }
+				}
+			}
+			on_remove = {
+				if = {
+					limit = { has_country_flag = has_research_idea_ki_study_15_IRE_lessons_from_eastern_front_air }
+					clr_country_flag = has_research_idea_ki_study_15_IRE_lessons_from_eastern_front_air
+					subtract_from_variable = { research_modifier@air_doctrine = 0.15 }
+				}
+			}
+		}
+		ki_study_10_ITA_modernize_alpini_mountaineers_1 = {
+			allowed = { always = no }
+			on_add = {
+				if = {
+					limit = { NOT = { has_country_flag = has_research_idea_ki_study_10_ITA_modernize_alpini_mountaineers_1 } }
+					set_country_flag = has_research_idea_ki_study_10_ITA_modernize_alpini_mountaineers_1
+					add_to_variable = { research_modifier@alphine_battles = 0.1 }
+				}
+			}
+			on_remove = {
+				if = {
+					limit = { has_country_flag = has_research_idea_ki_study_10_ITA_modernize_alpini_mountaineers_1 }
+					clr_country_flag = has_research_idea_ki_study_10_ITA_modernize_alpini_mountaineers_1
+					subtract_from_variable = { research_modifier@alphine_battles = 0.1 }
+				}
+			}
+		}
+		ki_study_10_ITA_modernize_alpini_mountaineers_2 = {
+			allowed = { always = no }
+			on_add = {
+				if = {
+					limit = { NOT = { has_country_flag = has_research_idea_ki_study_10_ITA_modernize_alpini_mountaineers_2 } }
+					set_country_flag = has_research_idea_ki_study_10_ITA_modernize_alpini_mountaineers_2
+					add_to_variable = { research_modifier@extreme_environment_training = 0.1 }
+				}
+			}
+			on_remove = {
+				if = {
+					limit = { has_country_flag = has_research_idea_ki_study_10_ITA_modernize_alpini_mountaineers_2 }
+					clr_country_flag = has_research_idea_ki_study_10_ITA_modernize_alpini_mountaineers_2
+					subtract_from_variable = { research_modifier@extreme_environment_training = 0.1 }
+				}
+			}
+		}
+		ki_study_10_ITA_create_paratroopers_paratroopers_1 = {
+			allowed = { always = no }
+			on_add = {
+				if = {
+					limit = { NOT = { has_country_flag = has_research_idea_ki_study_10_ITA_create_paratroopers_paratroopers_1 } }
+					set_country_flag = has_research_idea_ki_study_10_ITA_create_paratroopers_paratroopers_1
+					add_to_variable = { research_modifier@airhead_doc = 0.1 }
+				}
+			}
+			on_remove = {
+				if = {
+					limit = { has_country_flag = has_research_idea_ki_study_10_ITA_create_paratroopers_paratroopers_1 }
+					clr_country_flag = has_research_idea_ki_study_10_ITA_create_paratroopers_paratroopers_1
+					subtract_from_variable = { research_modifier@airhead_doc = 0.1 }
+				}
+			}
+		}
+		ki_study_10_ITA_create_paratroopers_paratroopers_2 = {
+			allowed = { always = no }
+			on_add = {
+				if = {
+					limit = { NOT = { has_country_flag = has_research_idea_ki_study_10_ITA_create_paratroopers_paratroopers_2 } }
+					set_country_flag = has_research_idea_ki_study_10_ITA_create_paratroopers_paratroopers_2
+					add_to_variable = { research_modifier@vertical_envelopment = 0.1 }
+				}
+			}
+			on_remove = {
+				if = {
+					limit = { has_country_flag = has_research_idea_ki_study_10_ITA_create_paratroopers_paratroopers_2 }
+					clr_country_flag = has_research_idea_ki_study_10_ITA_create_paratroopers_paratroopers_2
+					subtract_from_variable = { research_modifier@vertical_envelopment = 0.1 }
+				}
+			}
+		}
+		ki_study_10_ITA_finish_reforms_land = {
+			allowed = { always = no }
+			research_bonus = { land_doctrine = 0.1 }
+			on_add = {
+				if = {
+					limit = { NOT = { has_country_flag = has_research_idea_ki_study_10_ITA_finish_reforms_land } }
+					set_country_flag = has_research_idea_ki_study_10_ITA_finish_reforms_land
+					add_to_variable = { research_modifier@land_doctrine = 0.1 }
+				}
+			}
+			on_remove = {
+				if = {
+					limit = { has_country_flag = has_research_idea_ki_study_10_ITA_finish_reforms_land }
+					clr_country_flag = has_research_idea_ki_study_10_ITA_finish_reforms_land
+					subtract_from_variable = { research_modifier@land_doctrine = 0.1 }
+				}
+			}
+		}
+		ki_study_10_ITA_paracadutisi_paratroopers_1 = {
+			allowed = { always = no }
+			on_add = {
+				if = {
+					limit = { NOT = { has_country_flag = has_research_idea_ki_study_10_ITA_paracadutisi_paratroopers_1 } }
+					set_country_flag = has_research_idea_ki_study_10_ITA_paracadutisi_paratroopers_1
+					add_to_variable = { research_modifier@airhead_doc = 0.1 }
+				}
+			}
+			on_remove = {
+				if = {
+					limit = { has_country_flag = has_research_idea_ki_study_10_ITA_paracadutisi_paratroopers_1 }
+					clr_country_flag = has_research_idea_ki_study_10_ITA_paracadutisi_paratroopers_1
+					subtract_from_variable = { research_modifier@airhead_doc = 0.1 }
+				}
+			}
+		}
+		ki_study_10_ITA_paracadutisi_paratroopers_2 = {
+			allowed = { always = no }
+			on_add = {
+				if = {
+					limit = { NOT = { has_country_flag = has_research_idea_ki_study_10_ITA_paracadutisi_paratroopers_2 } }
+					set_country_flag = has_research_idea_ki_study_10_ITA_paracadutisi_paratroopers_2
+					add_to_variable = { research_modifier@vertical_envelopment = 0.1 }
+				}
+			}
+			on_remove = {
+				if = {
+					limit = { has_country_flag = has_research_idea_ki_study_10_ITA_paracadutisi_paratroopers_2 }
+					clr_country_flag = has_research_idea_ki_study_10_ITA_paracadutisi_paratroopers_2
+					subtract_from_variable = { research_modifier@vertical_envelopment = 0.1 }
+				}
+			}
+		}
+		ki_study_10_ITA_republican_marines_marines_1 = {
+			allowed = { always = no }
+			on_add = {
+				if = {
+					limit = { NOT = { has_country_flag = has_research_idea_ki_study_10_ITA_republican_marines_marines_1 } }
+					set_country_flag = has_research_idea_ki_study_10_ITA_republican_marines_marines_1
+					add_to_variable = { research_modifier@amphibious_operations = 0.1 }
+				}
+			}
+			on_remove = {
+				if = {
+					limit = { has_country_flag = has_research_idea_ki_study_10_ITA_republican_marines_marines_1 }
+					clr_country_flag = has_research_idea_ki_study_10_ITA_republican_marines_marines_1
+					subtract_from_variable = { research_modifier@amphibious_operations = 0.1 }
+				}
+			}
+		}
+		ki_study_10_ITA_republican_marines_marines_2 = {
+			allowed = { always = no }
+			on_add = {
+				if = {
+					limit = { NOT = { has_country_flag = has_research_idea_ki_study_10_ITA_republican_marines_marines_2 } }
+					set_country_flag = has_research_idea_ki_study_10_ITA_republican_marines_marines_2
+					add_to_variable = { research_modifier@beachhead_consolidation = 0.1 }
+				}
+			}
+			on_remove = {
+				if = {
+					limit = { has_country_flag = has_research_idea_ki_study_10_ITA_republican_marines_marines_2 }
+					clr_country_flag = has_research_idea_ki_study_10_ITA_republican_marines_marines_2
+					subtract_from_variable = { research_modifier@beachhead_consolidation = 0.1 }
+				}
+			}
+		}
+		ki_study_10_JAP_intensive_pilot_training_air = {
+			allowed = { always = no }
+			research_bonus = { air_doctrine = 0.1 }
+			on_add = {
+				if = {
+					limit = { NOT = { has_country_flag = has_research_idea_ki_study_10_JAP_intensive_pilot_training_air } }
+					set_country_flag = has_research_idea_ki_study_10_JAP_intensive_pilot_training_air
+					add_to_variable = { research_modifier@air_doctrine = 0.1 }
+				}
+			}
+			on_remove = {
+				if = {
+					limit = { has_country_flag = has_research_idea_ki_study_10_JAP_intensive_pilot_training_air }
+					clr_country_flag = has_research_idea_ki_study_10_JAP_intensive_pilot_training_air
+					subtract_from_variable = { research_modifier@air_doctrine = 0.1 }
+				}
+			}
+		}
+		ki_study_10_JAP_envolepment_tactics_land = {
+			allowed = { always = no }
+			research_bonus = { land_doctrine = 0.1 }
+			on_add = {
+				if = {
+					limit = { NOT = { has_country_flag = has_research_idea_ki_study_10_JAP_envolepment_tactics_land } }
+					set_country_flag = has_research_idea_ki_study_10_JAP_envolepment_tactics_land
+					add_to_variable = { research_modifier@land_doctrine = 0.1 }
+				}
+			}
+			on_remove = {
+				if = {
+					limit = { has_country_flag = has_research_idea_ki_study_10_JAP_envolepment_tactics_land }
+					clr_country_flag = has_research_idea_ki_study_10_JAP_envolepment_tactics_land
+					subtract_from_variable = { research_modifier@land_doctrine = 0.1 }
+				}
+			}
+		}
+		ki_study_10_JAP_naval_wargames_naval = {
+			allowed = { always = no }
+			research_bonus = { naval_doctrine = 0.1 }
+			on_add = {
+				if = {
+					limit = { NOT = { has_country_flag = has_research_idea_ki_study_10_JAP_naval_wargames_naval } }
+					set_country_flag = has_research_idea_ki_study_10_JAP_naval_wargames_naval
+					add_to_variable = { research_modifier@naval_doctrine = 0.1 }
+				}
+			}
+			on_remove = {
+				if = {
+					limit = { has_country_flag = has_research_idea_ki_study_10_JAP_naval_wargames_naval }
+					clr_country_flag = has_research_idea_ki_study_10_JAP_naval_wargames_naval
+					subtract_from_variable = { research_modifier@naval_doctrine = 0.1 }
+				}
+			}
+		}
+		ki_study_10_LEP_innovation_breeds_victory_land = {
+			allowed = { always = no }
+			research_bonus = { land_doctrine = 0.1 }
+			on_add = {
+				if = {
+					limit = { NOT = { has_country_flag = has_research_idea_ki_study_10_LEP_innovation_breeds_victory_land } }
+					set_country_flag = has_research_idea_ki_study_10_LEP_innovation_breeds_victory_land
+					add_to_variable = { research_modifier@land_doctrine = 0.1 }
+				}
+			}
+			on_remove = {
+				if = {
+					limit = { has_country_flag = has_research_idea_ki_study_10_LEP_innovation_breeds_victory_land }
+					clr_country_flag = has_research_idea_ki_study_10_LEP_innovation_breeds_victory_land
+					subtract_from_variable = { research_modifier@land_doctrine = 0.1 }
+				}
+			}
+		}
+		ki_study_10_LIT_study_infiltration_tactics_land = {
+			allowed = { always = no }
+			research_bonus = { land_doctrine = 0.1 }
+			on_add = {
+				if = {
+					limit = { NOT = { has_country_flag = has_research_idea_ki_study_10_LIT_study_infiltration_tactics_land } }
+					set_country_flag = has_research_idea_ki_study_10_LIT_study_infiltration_tactics_land
+					add_to_variable = { research_modifier@land_doctrine = 0.1 }
+				}
+			}
+			on_remove = {
+				if = {
+					limit = { has_country_flag = has_research_idea_ki_study_10_LIT_study_infiltration_tactics_land }
+					clr_country_flag = has_research_idea_ki_study_10_LIT_study_infiltration_tactics_land
+					subtract_from_variable = { research_modifier@land_doctrine = 0.1 }
+				}
+			}
+		}
+		ki_study_10_SWA_naval_expansion_naval = {
+			allowed = { always = no }
+			research_bonus = { naval_doctrine = 0.1 }
+			on_add = {
+				if = {
+					limit = { NOT = { has_country_flag = has_research_idea_ki_study_10_SWA_naval_expansion_naval } }
+					set_country_flag = has_research_idea_ki_study_10_SWA_naval_expansion_naval
+					add_to_variable = { research_modifier@naval_doctrine = 0.1 }
+				}
+			}
+			on_remove = {
+				if = {
+					limit = { has_country_flag = has_research_idea_ki_study_10_SWA_naval_expansion_naval }
+					clr_country_flag = has_research_idea_ki_study_10_SWA_naval_expansion_naval
+					subtract_from_variable = { research_modifier@naval_doctrine = 0.1 }
+				}
+			}
+		}
+		ki_study_10_SWA_german_naval_support_naval = {
+			allowed = { always = no }
+			research_bonus = { naval_doctrine = 0.1 }
+			on_add = {
+				if = {
+					limit = { NOT = { has_country_flag = has_research_idea_ki_study_10_SWA_german_naval_support_naval } }
+					set_country_flag = has_research_idea_ki_study_10_SWA_german_naval_support_naval
+					add_to_variable = { research_modifier@naval_doctrine = 0.1 }
+				}
+			}
+			on_remove = {
+				if = {
+					limit = { has_country_flag = has_research_idea_ki_study_10_SWA_german_naval_support_naval }
+					clr_country_flag = has_research_idea_ki_study_10_SWA_german_naval_support_naval
+					subtract_from_variable = { research_modifier@naval_doctrine = 0.1 }
+				}
+			}
+		}
+		ki_study_10_SWA_land_expansion_land = {
+			allowed = { always = no }
+			research_bonus = { land_doctrine = 0.1 }
+			on_add = {
+				if = {
+					limit = { NOT = { has_country_flag = has_research_idea_ki_study_10_SWA_land_expansion_land } }
+					set_country_flag = has_research_idea_ki_study_10_SWA_land_expansion_land
+					add_to_variable = { research_modifier@land_doctrine = 0.1 }
+				}
+			}
+			on_remove = {
+				if = {
+					limit = { has_country_flag = has_research_idea_ki_study_10_SWA_land_expansion_land }
+					clr_country_flag = has_research_idea_ki_study_10_SWA_land_expansion_land
+					subtract_from_variable = { research_modifier@land_doctrine = 0.1 }
+				}
+			}
+		}
+		ki_study_10_MEX_paratroopers_paratroopers_1 = {
+			allowed = { always = no }
+			on_add = {
+				if = {
+					limit = { NOT = { has_country_flag = has_research_idea_ki_study_10_MEX_paratroopers_paratroopers_1 } }
+					set_country_flag = has_research_idea_ki_study_10_MEX_paratroopers_paratroopers_1
+					add_to_variable = { research_modifier@airhead_doc = 0.1 }
+				}
+			}
+			on_remove = {
+				if = {
+					limit = { has_country_flag = has_research_idea_ki_study_10_MEX_paratroopers_paratroopers_1 }
+					clr_country_flag = has_research_idea_ki_study_10_MEX_paratroopers_paratroopers_1
+					subtract_from_variable = { research_modifier@airhead_doc = 0.1 }
+				}
+			}
+		}
+		ki_study_10_MEX_paratroopers_paratroopers_2 = {
+			allowed = { always = no }
+			on_add = {
+				if = {
+					limit = { NOT = { has_country_flag = has_research_idea_ki_study_10_MEX_paratroopers_paratroopers_2 } }
+					set_country_flag = has_research_idea_ki_study_10_MEX_paratroopers_paratroopers_2
+					add_to_variable = { research_modifier@vertical_envelopment = 0.1 }
+				}
+			}
+			on_remove = {
+				if = {
+					limit = { has_country_flag = has_research_idea_ki_study_10_MEX_paratroopers_paratroopers_2 }
+					clr_country_flag = has_research_idea_ki_study_10_MEX_paratroopers_paratroopers_2
+					subtract_from_variable = { research_modifier@vertical_envelopment = 0.1 }
+				}
+			}
+		}
+		ki_study_10_MON_modernisation_of_doctrine_land = {
+			allowed = { always = no }
+			research_bonus = { land_doctrine = 0.10 }
+			on_add = {
+				if = {
+					limit = { NOT = { has_country_flag = has_research_idea_ki_study_10_MON_modernisation_of_doctrine_land } }
+					set_country_flag = has_research_idea_ki_study_10_MON_modernisation_of_doctrine_land
+					add_to_variable = { research_modifier@land_doctrine = 0.10 }
+				}
+			}
+			on_remove = {
+				if = {
+					limit = { has_country_flag = has_research_idea_ki_study_10_MON_modernisation_of_doctrine_land }
+					clr_country_flag = has_research_idea_ki_study_10_MON_modernisation_of_doctrine_land
+					subtract_from_variable = { research_modifier@land_doctrine = 0.10 }
+				}
+			}
+		}
+		ki_study_10_NEE_Continental_Rangers_rangers_1 = {
+			allowed = { always = no }
+			on_add = {
+				if = {
+					limit = { NOT = { has_country_flag = has_research_idea_ki_study_10_NEE_Continental_Rangers_rangers_1 } }
+					set_country_flag = has_research_idea_ki_study_10_NEE_Continental_Rangers_rangers_1
+					add_to_variable = { research_modifier@survival_training = 0.1 }
+				}
+			}
+			on_remove = {
+				if = {
+					limit = { has_country_flag = has_research_idea_ki_study_10_NEE_Continental_Rangers_rangers_1 }
+					clr_country_flag = has_research_idea_ki_study_10_NEE_Continental_Rangers_rangers_1
+					subtract_from_variable = { research_modifier@survival_training = 0.1 }
+				}
+			}
+		}
+		ki_study_10_NEE_Continental_Rangers_rangers_2 = {
+			allowed = { always = no }
+			on_add = {
+				if = {
+					limit = { NOT = { has_country_flag = has_research_idea_ki_study_10_NEE_Continental_Rangers_rangers_2 } }
+					set_country_flag = has_research_idea_ki_study_10_NEE_Continental_Rangers_rangers_2
+					add_to_variable = { research_modifier@elite_forces = 0.1 }
+				}
+			}
+			on_remove = {
+				if = {
+					limit = { has_country_flag = has_research_idea_ki_study_10_NEE_Continental_Rangers_rangers_2 }
+					clr_country_flag = has_research_idea_ki_study_10_NEE_Continental_Rangers_rangers_2
+					subtract_from_variable = { research_modifier@elite_forces = 0.1 }
+				}
+			}
+		}
+		ki_study_10_NEP_specialise_the_doctrines_mountaineers_1 = {
+			allowed = { always = no }
+			on_add = {
+				if = {
+					limit = { NOT = { has_country_flag = has_research_idea_ki_study_10_NEP_specialise_the_doctrines_mountaineers_1 } }
+					set_country_flag = has_research_idea_ki_study_10_NEP_specialise_the_doctrines_mountaineers_1
+					add_to_variable = { research_modifier@alphine_battles = 0.1 }
+				}
+			}
+			on_remove = {
+				if = {
+					limit = { has_country_flag = has_research_idea_ki_study_10_NEP_specialise_the_doctrines_mountaineers_1 }
+					clr_country_flag = has_research_idea_ki_study_10_NEP_specialise_the_doctrines_mountaineers_1
+					subtract_from_variable = { research_modifier@alphine_battles = 0.1 }
+				}
+			}
+		}
+		ki_study_10_NEP_specialise_the_doctrines_mountaineers_2 = {
+			allowed = { always = no }
+			on_add = {
+				if = {
+					limit = { NOT = { has_country_flag = has_research_idea_ki_study_10_NEP_specialise_the_doctrines_mountaineers_2 } }
+					set_country_flag = has_research_idea_ki_study_10_NEP_specialise_the_doctrines_mountaineers_2
+					add_to_variable = { research_modifier@extreme_environment_training = 0.1 }
+				}
+			}
+			on_remove = {
+				if = {
+					limit = { has_country_flag = has_research_idea_ki_study_10_NEP_specialise_the_doctrines_mountaineers_2 }
+					clr_country_flag = has_research_idea_ki_study_10_NEP_specialise_the_doctrines_mountaineers_2
+					subtract_from_variable = { research_modifier@extreme_environment_training = 0.1 }
+				}
+			}
+		}
+		ki_study_20_NEP_copying_indian_tactics_land = {
+			allowed = { always = no }
+			research_bonus = { land_doctrine = 0.2 }
+			on_add = {
+				if = {
+					limit = { NOT = { has_country_flag = has_research_idea_ki_study_20_NEP_copying_indian_tactics_land } }
+					set_country_flag = has_research_idea_ki_study_20_NEP_copying_indian_tactics_land
+					add_to_variable = { research_modifier@land_doctrine = 0.2 }
+				}
+			}
+			on_remove = {
+				if = {
+					limit = { has_country_flag = has_research_idea_ki_study_20_NEP_copying_indian_tactics_land }
+					clr_country_flag = has_research_idea_ki_study_20_NEP_copying_indian_tactics_land
+					subtract_from_variable = { research_modifier@land_doctrine = 0.2 }
+				}
+			}
+		}
+		ki_study_20_NEP_training_from_foreign_advisors_land = {
+			allowed = { always = no }
+			research_bonus = { land_doctrine = 0.2 }
+			on_add = {
+				if = {
+					limit = { NOT = { has_country_flag = has_research_idea_ki_study_20_NEP_training_from_foreign_advisors_land } }
+					set_country_flag = has_research_idea_ki_study_20_NEP_training_from_foreign_advisors_land
+					add_to_variable = { research_modifier@land_doctrine = 0.2 }
+				}
+			}
+			on_remove = {
+				if = {
+					limit = { has_country_flag = has_research_idea_ki_study_20_NEP_training_from_foreign_advisors_land }
+					clr_country_flag = has_research_idea_ki_study_20_NEP_training_from_foreign_advisors_land
+					subtract_from_variable = { research_modifier@land_doctrine = 0.2 }
+				}
+			}
+		}
+		ki_study_10_NATFRA_Lessons_Second_War_land = {
+			allowed = { always = no }
+			research_bonus = { land_doctrine = 0.1 }
+			on_add = {
+				if = {
+					limit = { NOT = { has_country_flag = has_research_idea_ki_study_10_NATFRA_Lessons_Second_War_land } }
+					set_country_flag = has_research_idea_ki_study_10_NATFRA_Lessons_Second_War_land
+					add_to_variable = { research_modifier@land_doctrine = 0.1 }
+				}
+			}
+			on_remove = {
+				if = {
+					limit = { has_country_flag = has_research_idea_ki_study_10_NATFRA_Lessons_Second_War_land }
+					clr_country_flag = has_research_idea_ki_study_10_NATFRA_Lessons_Second_War_land
+					subtract_from_variable = { research_modifier@land_doctrine = 0.1 }
+				}
+			}
+		}
+		ki_study_20_NATFRA_World_Navy_naval = {
+			allowed = { always = no }
+			research_bonus = { naval_doctrine = 0.2 }
+			on_add = {
+				if = {
+					limit = { NOT = { has_country_flag = has_research_idea_ki_study_20_NATFRA_World_Navy_naval } }
+					set_country_flag = has_research_idea_ki_study_20_NATFRA_World_Navy_naval
+					add_to_variable = { research_modifier@naval_doctrine = 0.2 }
+				}
+			}
+			on_remove = {
+				if = {
+					limit = { has_country_flag = has_research_idea_ki_study_20_NATFRA_World_Navy_naval }
+					clr_country_flag = has_research_idea_ki_study_20_NATFRA_World_Navy_naval
+					subtract_from_variable = { research_modifier@naval_doctrine = 0.2 }
+				}
+			}
+		}
+		ki_study_10_NIC_a_modern_force_land = {
+			allowed = { always = no }
+			research_bonus = { land_doctrine = 0.1 }
+			on_add = {
+				if = {
+					limit = { NOT = { has_country_flag = has_research_idea_ki_study_10_NIC_a_modern_force_land } }
+					set_country_flag = has_research_idea_ki_study_10_NIC_a_modern_force_land
+					add_to_variable = { research_modifier@land_doctrine = 0.1 }
+				}
+			}
+			on_remove = {
+				if = {
+					limit = { has_country_flag = has_research_idea_ki_study_10_NIC_a_modern_force_land }
+					clr_country_flag = has_research_idea_ki_study_10_NIC_a_modern_force_land
+					subtract_from_variable = { research_modifier@land_doctrine = 0.1 }
+				}
+			}
+		}
+		ki_study_10_NIC_revolutionary_guerilla_academy_land = {
+			allowed = { always = no }
+			research_bonus = { land_doctrine = 0.1 }
+			on_add = {
+				if = {
+					limit = { NOT = { has_country_flag = has_research_idea_ki_study_10_NIC_revolutionary_guerilla_academy_land } }
+					set_country_flag = has_research_idea_ki_study_10_NIC_revolutionary_guerilla_academy_land
+					add_to_variable = { research_modifier@land_doctrine = 0.1 }
+				}
+			}
+			on_remove = {
+				if = {
+					limit = { has_country_flag = has_research_idea_ki_study_10_NIC_revolutionary_guerilla_academy_land }
+					clr_country_flag = has_research_idea_ki_study_10_NIC_revolutionary_guerilla_academy_land
+					subtract_from_variable = { research_modifier@land_doctrine = 0.1 }
+				}
+			}
+		}
+		ki_study_15_PAN_new_military_academy_land = {
+			allowed = { always = no }
+			research_bonus = { land_doctrine = 0.15 }
+			on_add = {
+				if = {
+					limit = { NOT = { has_country_flag = has_research_idea_ki_study_15_PAN_new_military_academy_land } }
+					set_country_flag = has_research_idea_ki_study_15_PAN_new_military_academy_land
+					add_to_variable = { research_modifier@land_doctrine = 0.15 }
+				}
+			}
+			on_remove = {
+				if = {
+					limit = { has_country_flag = has_research_idea_ki_study_15_PAN_new_military_academy_land }
+					clr_country_flag = has_research_idea_ki_study_15_PAN_new_military_academy_land
+					subtract_from_variable = { research_modifier@land_doctrine = 0.15 }
+				}
+			}
+		}
+		ki_study_10_POL_Marriage_to_the_Sea_naval = {
+			allowed = { always = no }
+			research_bonus = { naval_doctrine = 0.1 }
+			on_add = {
+				if = {
+					limit = { NOT = { has_country_flag = has_research_idea_ki_study_10_POL_Marriage_to_the_Sea_naval } }
+					set_country_flag = has_research_idea_ki_study_10_POL_Marriage_to_the_Sea_naval
+					add_to_variable = { research_modifier@naval_doctrine = 0.1 }
+				}
+			}
+			on_remove = {
+				if = {
+					limit = { has_country_flag = has_research_idea_ki_study_10_POL_Marriage_to_the_Sea_naval }
+					clr_country_flag = has_research_idea_ki_study_10_POL_Marriage_to_the_Sea_naval
+					subtract_from_variable = { research_modifier@naval_doctrine = 0.1 }
+				}
+			}
+		}
+		ki_study_10_POR_doctrine_reform_land = {
+			allowed = { always = no }
+			research_bonus = { land_doctrine = 0.1 }
+			on_add = {
+				if = {
+					limit = { NOT = { has_country_flag = has_research_idea_ki_study_10_POR_doctrine_reform_land } }
+					set_country_flag = has_research_idea_ki_study_10_POR_doctrine_reform_land
+					add_to_variable = { research_modifier@land_doctrine = 0.1 }
+				}
+			}
+			on_remove = {
+				if = {
+					limit = { has_country_flag = has_research_idea_ki_study_10_POR_doctrine_reform_land }
+					clr_country_flag = has_research_idea_ki_study_10_POR_doctrine_reform_land
+					subtract_from_variable = { research_modifier@land_doctrine = 0.1 }
+				}
+			}
+		}
+		ki_study_10_POR_projection_of_airpower_air = {
+			allowed = { always = no }
+			research_bonus = { air_doctrine = 0.1 }
+			on_add = {
+				if = {
+					limit = { NOT = { has_country_flag = has_research_idea_ki_study_10_POR_projection_of_airpower_air } }
+					set_country_flag = has_research_idea_ki_study_10_POR_projection_of_airpower_air
+					add_to_variable = { research_modifier@air_doctrine = 0.1 }
+				}
+			}
+			on_remove = {
+				if = {
+					limit = { has_country_flag = has_research_idea_ki_study_10_POR_projection_of_airpower_air }
+					clr_country_flag = has_research_idea_ki_study_10_POR_projection_of_airpower_air
+					subtract_from_variable = { research_modifier@air_doctrine = 0.1 }
+				}
+			}
+		}
+		ki_study_10_PRF_princes_of_the_air_air = {
+			allowed = { always = no }
+			research_bonus = { air_doctrine = 0.1 }
+			on_add = {
+				if = {
+					limit = { NOT = { has_country_flag = has_research_idea_ki_study_10_PRF_princes_of_the_air_air } }
+					set_country_flag = has_research_idea_ki_study_10_PRF_princes_of_the_air_air
+					add_to_variable = { research_modifier@air_doctrine = 0.1 }
+				}
+			}
+			on_remove = {
+				if = {
+					limit = { has_country_flag = has_research_idea_ki_study_10_PRF_princes_of_the_air_air }
+					clr_country_flag = has_research_idea_ki_study_10_PRF_princes_of_the_air_air
+					subtract_from_variable = { research_modifier@air_doctrine = 0.1 }
+				}
+			}
+		}
+		ki_study_10_PRF_conquest_of_the_beaches_marines_1 = {
+			allowed = { always = no }
+			on_add = {
+				if = {
+					limit = { NOT = { has_country_flag = has_research_idea_ki_study_10_PRF_conquest_of_the_beaches_marines_1 } }
+					set_country_flag = has_research_idea_ki_study_10_PRF_conquest_of_the_beaches_marines_1
+					add_to_variable = { research_modifier@amphibious_operations = 0.1 }
+				}
+			}
+			on_remove = {
+				if = {
+					limit = { has_country_flag = has_research_idea_ki_study_10_PRF_conquest_of_the_beaches_marines_1 }
+					clr_country_flag = has_research_idea_ki_study_10_PRF_conquest_of_the_beaches_marines_1
+					subtract_from_variable = { research_modifier@amphibious_operations = 0.1 }
+				}
+			}
+		}
+		ki_study_10_PRF_conquest_of_the_beaches_marines_2 = {
+			allowed = { always = no }
+			on_add = {
+				if = {
+					limit = { NOT = { has_country_flag = has_research_idea_ki_study_10_PRF_conquest_of_the_beaches_marines_2 } }
+					set_country_flag = has_research_idea_ki_study_10_PRF_conquest_of_the_beaches_marines_2
+					add_to_variable = { research_modifier@beachhead_consolidation = 0.1 }
+				}
+			}
+			on_remove = {
+				if = {
+					limit = { has_country_flag = has_research_idea_ki_study_10_PRF_conquest_of_the_beaches_marines_2 }
+					clr_country_flag = has_research_idea_ki_study_10_PRF_conquest_of_the_beaches_marines_2
+					subtract_from_variable = { research_modifier@beachhead_consolidation = 0.1 }
+				}
+			}
+		}
+		ki_study_10_PRU_pacific_armada_naval = {
+			allowed = { always = no }
+			research_bonus = { naval_doctrine = 0.1 }
+			on_add = {
+				if = {
+					limit = { NOT = { has_country_flag = has_research_idea_ki_study_10_PRU_pacific_armada_naval } }
+					set_country_flag = has_research_idea_ki_study_10_PRU_pacific_armada_naval
+					add_to_variable = { research_modifier@naval_doctrine = 0.1 }
+				}
+			}
+			on_remove = {
+				if = {
+					limit = { has_country_flag = has_research_idea_ki_study_10_PRU_pacific_armada_naval }
+					clr_country_flag = has_research_idea_ki_study_10_PRU_pacific_armada_naval
+					subtract_from_variable = { research_modifier@naval_doctrine = 0.1 }
+				}
+			}
+		}
+		ki_study_10_PRU_air_drills_air = {
+			allowed = { always = no }
+			research_bonus = { air_doctrine = 0.1 }
+			on_add = {
+				if = {
+					limit = { NOT = { has_country_flag = has_research_idea_ki_study_10_PRU_air_drills_air } }
+					set_country_flag = has_research_idea_ki_study_10_PRU_air_drills_air
+					add_to_variable = { research_modifier@air_doctrine = 0.1 }
+				}
+			}
+			on_remove = {
+				if = {
+					limit = { has_country_flag = has_research_idea_ki_study_10_PRU_air_drills_air }
+					clr_country_flag = has_research_idea_ki_study_10_PRU_air_drills_air
+					subtract_from_variable = { research_modifier@air_doctrine = 0.1 }
+				}
+			}
+		}
+		ki_study_10_QIE_YCP_modern_warfare_land = {
+			allowed = { always = no }
+			research_bonus = { land_doctrine = 0.1 }
+			on_add = {
+				if = {
+					limit = { NOT = { has_country_flag = has_research_idea_ki_study_10_QIE_YCP_modern_warfare_land } }
+					set_country_flag = has_research_idea_ki_study_10_QIE_YCP_modern_warfare_land
+					add_to_variable = { research_modifier@land_doctrine = 0.1 }
+				}
+			}
+			on_remove = {
+				if = {
+					limit = { has_country_flag = has_research_idea_ki_study_10_QIE_YCP_modern_warfare_land }
+					clr_country_flag = has_research_idea_ki_study_10_QIE_YCP_modern_warfare_land
+					subtract_from_variable = { research_modifier@land_doctrine = 0.1 }
+				}
+			}
+		}
+		ki_study_25_QIE_best_money_can_buy_land = {
+			allowed = { always = no }
+			research_bonus = { land_doctrine = 0.25 }
+			on_add = {
+				if = {
+					limit = { NOT = { has_country_flag = has_research_idea_ki_study_25_QIE_best_money_can_buy_land } }
+					set_country_flag = has_research_idea_ki_study_25_QIE_best_money_can_buy_land
+					add_to_variable = { research_modifier@land_doctrine = 0.25 }
+				}
+			}
+			on_remove = {
+				if = {
+					limit = { has_country_flag = has_research_idea_ki_study_25_QIE_best_money_can_buy_land }
+					clr_country_flag = has_research_idea_ki_study_25_QIE_best_money_can_buy_land
+					subtract_from_variable = { research_modifier@land_doctrine = 0.25 }
+				}
+			}
+		}
+		ki_study_10_QIE_utilising_our_connections_naval = {
+			allowed = { always = no }
+			research_bonus = { naval_doctrine = 0.10 }
+			on_add = {
+				if = {
+					limit = { NOT = { has_country_flag = has_research_idea_ki_study_10_QIE_utilising_our_connections_naval } }
+					set_country_flag = has_research_idea_ki_study_10_QIE_utilising_our_connections_naval
+					add_to_variable = { research_modifier@naval_doctrine = 0.10 }
+				}
+			}
+			on_remove = {
+				if = {
+					limit = { has_country_flag = has_research_idea_ki_study_10_QIE_utilising_our_connections_naval }
+					clr_country_flag = has_research_idea_ki_study_10_QIE_utilising_our_connections_naval
+					subtract_from_variable = { research_modifier@naval_doctrine = 0.10 }
+				}
+			}
+		}
+		ki_study_10_QIE_extend_the_80_division_plan_land = {
+			allowed = { always = no }
+			research_bonus = { land_doctrine = 0.10 }
+			on_add = {
+				if = {
+					limit = { NOT = { has_country_flag = has_research_idea_ki_study_10_QIE_extend_the_80_division_plan_land } }
+					set_country_flag = has_research_idea_ki_study_10_QIE_extend_the_80_division_plan_land
+					add_to_variable = { research_modifier@land_doctrine = 0.10 }
+				}
+			}
+			on_remove = {
+				if = {
+					limit = { has_country_flag = has_research_idea_ki_study_10_QIE_extend_the_80_division_plan_land }
+					clr_country_flag = has_research_idea_ki_study_10_QIE_extend_the_80_division_plan_land
+					subtract_from_variable = { research_modifier@land_doctrine = 0.10 }
+				}
+			}
+		}
+		ki_study_10_RAJ_continental_airforce_air = {
+			allowed = { always = no }
+			research_bonus = { air_doctrine = 0.1 }
+			on_add = {
+				if = {
+					limit = { NOT = { has_country_flag = has_research_idea_ki_study_10_RAJ_continental_airforce_air } }
+					set_country_flag = has_research_idea_ki_study_10_RAJ_continental_airforce_air
+					add_to_variable = { research_modifier@air_doctrine = 0.1 }
+				}
+			}
+			on_remove = {
+				if = {
+					limit = { has_country_flag = has_research_idea_ki_study_10_RAJ_continental_airforce_air }
+					clr_country_flag = has_research_idea_ki_study_10_RAJ_continental_airforce_air
+					subtract_from_variable = { research_modifier@air_doctrine = 0.1 }
+				}
+			}
+		}
+		ki_study_10_RAJ_prioritise_naval_assaults_marines_1 = {
+			allowed = { always = no }
+			on_add = {
+				if = {
+					limit = { NOT = { has_country_flag = has_research_idea_ki_study_10_RAJ_prioritise_naval_assaults_marines_1 } }
+					set_country_flag = has_research_idea_ki_study_10_RAJ_prioritise_naval_assaults_marines_1
+					add_to_variable = { research_modifier@amphibious_operations = 0.1 }
+				}
+			}
+			on_remove = {
+				if = {
+					limit = { has_country_flag = has_research_idea_ki_study_10_RAJ_prioritise_naval_assaults_marines_1 }
+					clr_country_flag = has_research_idea_ki_study_10_RAJ_prioritise_naval_assaults_marines_1
+					subtract_from_variable = { research_modifier@amphibious_operations = 0.1 }
+				}
+			}
+		}
+		ki_study_10_RAJ_prioritise_naval_assaults_marines_2 = {
+			allowed = { always = no }
+			on_add = {
+				if = {
+					limit = { NOT = { has_country_flag = has_research_idea_ki_study_10_RAJ_prioritise_naval_assaults_marines_2 } }
+					set_country_flag = has_research_idea_ki_study_10_RAJ_prioritise_naval_assaults_marines_2
+					add_to_variable = { research_modifier@beachhead_consolidation = 0.1 }
+				}
+			}
+			on_remove = {
+				if = {
+					limit = { has_country_flag = has_research_idea_ki_study_10_RAJ_prioritise_naval_assaults_marines_2 }
+					clr_country_flag = has_research_idea_ki_study_10_RAJ_prioritise_naval_assaults_marines_2
+					subtract_from_variable = { research_modifier@beachhead_consolidation = 0.1 }
+				}
+			}
+		}
+		ki_study_10_RUS_army_of_air_new_battlefield_support = {
+			allowed = { always = no }
+			research_bonus = { cat_battlefield_support = 0.1 }
+			on_add = {
+				if = {
+					limit = { NOT = { has_country_flag = has_research_idea_ki_study_10_RUS_army_of_air_new_battlefield_support } }
+					set_country_flag = has_research_idea_ki_study_10_RUS_army_of_air_new_battlefield_support
+					add_to_variable = { research_modifier@cat_battlefield_support = 0.1 }
+				}
+			}
+			on_remove = {
+				if = {
+					limit = { has_country_flag = has_research_idea_ki_study_10_RUS_army_of_air_new_battlefield_support }
+					clr_country_flag = has_research_idea_ki_study_10_RUS_army_of_air_new_battlefield_support
+					subtract_from_variable = { research_modifier@cat_battlefield_support = 0.1 }
+				}
+			}
+		}
+		ki_study_10_RUS_bomber_clique_new_operational_integrity = {
+			allowed = { always = no }
+			research_bonus = { cat_operational_integrity = 0.1 }
+			on_add = {
+				if = {
+					limit = { NOT = { has_country_flag = has_research_idea_ki_study_10_RUS_bomber_clique_new_operational_integrity } }
+					set_country_flag = has_research_idea_ki_study_10_RUS_bomber_clique_new_operational_integrity
+					add_to_variable = { research_modifier@cat_operational_integrity = 0.1 }
+				}
+			}
+			on_remove = {
+				if = {
+					limit = { has_country_flag = has_research_idea_ki_study_10_RUS_bomber_clique_new_operational_integrity }
+					clr_country_flag = has_research_idea_ki_study_10_RUS_bomber_clique_new_operational_integrity
+					subtract_from_variable = { research_modifier@cat_operational_integrity = 0.1 }
+				}
+			}
+		}
+		ki_study_10_RUS_bomber_clique_new_strategic_destruction = {
+			allowed = { always = no }
+			research_bonus = { cat_strategic_destruction = 0.1 }
+			on_add = {
+				if = {
+					limit = { NOT = { has_country_flag = has_research_idea_ki_study_10_RUS_bomber_clique_new_strategic_destruction } }
+					set_country_flag = has_research_idea_ki_study_10_RUS_bomber_clique_new_strategic_destruction
+					add_to_variable = { research_modifier@cat_strategic_destruction = 0.1 }
+				}
+			}
+			on_remove = {
+				if = {
+					limit = { has_country_flag = has_research_idea_ki_study_10_RUS_bomber_clique_new_strategic_destruction }
+					clr_country_flag = has_research_idea_ki_study_10_RUS_bomber_clique_new_strategic_destruction
+					subtract_from_variable = { research_modifier@cat_strategic_destruction = 0.1 }
+				}
+			}
+		}
+		ki_study_10_RUS_create_the_VDV_paratroopers_1 = {
+			allowed = { always = no }
+			on_add = {
+				if = {
+					limit = { NOT = { has_country_flag = has_research_idea_ki_study_10_RUS_create_the_VDV_paratroopers_1 } }
+					set_country_flag = has_research_idea_ki_study_10_RUS_create_the_VDV_paratroopers_1
+					add_to_variable = { research_modifier@airhead_doc = 0.1 }
+				}
+			}
+			on_remove = {
+				if = {
+					limit = { has_country_flag = has_research_idea_ki_study_10_RUS_create_the_VDV_paratroopers_1 }
+					clr_country_flag = has_research_idea_ki_study_10_RUS_create_the_VDV_paratroopers_1
+					subtract_from_variable = { research_modifier@airhead_doc = 0.1 }
+				}
+			}
+		}
+		ki_study_10_RUS_create_the_VDV_paratroopers_2 = {
+			allowed = { always = no }
+			on_add = {
+				if = {
+					limit = { NOT = { has_country_flag = has_research_idea_ki_study_10_RUS_create_the_VDV_paratroopers_2 } }
+					set_country_flag = has_research_idea_ki_study_10_RUS_create_the_VDV_paratroopers_2
+					add_to_variable = { research_modifier@vertical_envelopment = 0.1 }
+				}
+			}
+			on_remove = {
+				if = {
+					limit = { has_country_flag = has_research_idea_ki_study_10_RUS_create_the_VDV_paratroopers_2 }
+					clr_country_flag = has_research_idea_ki_study_10_RUS_create_the_VDV_paratroopers_2
+					subtract_from_variable = { research_modifier@vertical_envelopment = 0.1 }
+				}
+			}
+		}
+		ki_study_10_RUS_naval_infantry_marines_1 = {
+			allowed = { always = no }
+			on_add = {
+				if = {
+					limit = { NOT = { has_country_flag = has_research_idea_ki_study_10_RUS_naval_infantry_marines_1 } }
+					set_country_flag = has_research_idea_ki_study_10_RUS_naval_infantry_marines_1
+					add_to_variable = { research_modifier@amphibious_operations = 0.1 }
+				}
+			}
+			on_remove = {
+				if = {
+					limit = { has_country_flag = has_research_idea_ki_study_10_RUS_naval_infantry_marines_1 }
+					clr_country_flag = has_research_idea_ki_study_10_RUS_naval_infantry_marines_1
+					subtract_from_variable = { research_modifier@amphibious_operations = 0.1 }
+				}
+			}
+		}
+		ki_study_10_RUS_naval_infantry_marines_2 = {
+			allowed = { always = no }
+			on_add = {
+				if = {
+					limit = { NOT = { has_country_flag = has_research_idea_ki_study_10_RUS_naval_infantry_marines_2 } }
+					set_country_flag = has_research_idea_ki_study_10_RUS_naval_infantry_marines_2
+					add_to_variable = { research_modifier@beachhead_consolidation = 0.1 }
+				}
+			}
+			on_remove = {
+				if = {
+					limit = { has_country_flag = has_research_idea_ki_study_10_RUS_naval_infantry_marines_2 }
+					clr_country_flag = has_research_idea_ki_study_10_RUS_naval_infantry_marines_2
+					subtract_from_variable = { research_modifier@beachhead_consolidation = 0.1 }
+				}
+			}
+		}
+		ki_study_10_SAF_south_african_military_college_land = {
+			allowed = { always = no }
+			research_bonus = { land_doctrine = 0.1 }
+			on_add = {
+				if = {
+					limit = { NOT = { has_country_flag = has_research_idea_ki_study_10_SAF_south_african_military_college_land } }
+					set_country_flag = has_research_idea_ki_study_10_SAF_south_african_military_college_land
+					add_to_variable = { research_modifier@land_doctrine = 0.1 }
+				}
+			}
+			on_remove = {
+				if = {
+					limit = { has_country_flag = has_research_idea_ki_study_10_SAF_south_african_military_college_land }
+					clr_country_flag = has_research_idea_ki_study_10_SAF_south_african_military_college_land
+					subtract_from_variable = { research_modifier@land_doctrine = 0.1 }
+				}
+			}
+		}
+		ki_study_10_SER_New_Army_Tactics_land = {
+			allowed = { always = no }
+			research_bonus = { land_doctrine = 0.1 }
+			on_add = {
+				if = {
+					limit = { NOT = { has_country_flag = has_research_idea_ki_study_10_SER_New_Army_Tactics_land } }
+					set_country_flag = has_research_idea_ki_study_10_SER_New_Army_Tactics_land
+					add_to_variable = { research_modifier@land_doctrine = 0.1 }
+				}
+			}
+			on_remove = {
+				if = {
+					limit = { has_country_flag = has_research_idea_ki_study_10_SER_New_Army_Tactics_land }
+					clr_country_flag = has_research_idea_ki_study_10_SER_New_Army_Tactics_land
+					subtract_from_variable = { research_modifier@land_doctrine = 0.1 }
+				}
+			}
+		}
+		ki_study_10_SHD_purchase_convoys_naval = {
+			allowed = { always = no }
+			research_bonus = { naval_doctrine = 0.10 }
+			on_add = {
+				if = {
+					limit = { NOT = { has_country_flag = has_research_idea_ki_study_10_SHD_purchase_convoys_naval } }
+					set_country_flag = has_research_idea_ki_study_10_SHD_purchase_convoys_naval
+					add_to_variable = { research_modifier@naval_doctrine = 0.10 }
+				}
+			}
+			on_remove = {
+				if = {
+					limit = { has_country_flag = has_research_idea_ki_study_10_SHD_purchase_convoys_naval }
+					clr_country_flag = has_research_idea_ki_study_10_SHD_purchase_convoys_naval
+					subtract_from_variable = { research_modifier@naval_doctrine = 0.10 }
+				}
+			}
+		}
+		ki_study_10_SHX_joint_training_land = {
+			allowed = { always = no }
+			research_bonus = { land_doctrine = 0.10 }
+			on_add = {
+				if = {
+					limit = { NOT = { has_country_flag = has_research_idea_ki_study_10_SHX_joint_training_land } }
+					set_country_flag = has_research_idea_ki_study_10_SHX_joint_training_land
+					add_to_variable = { research_modifier@land_doctrine = 0.10 }
+				}
+			}
+			on_remove = {
+				if = {
+					limit = { has_country_flag = has_research_idea_ki_study_10_SHX_joint_training_land }
+					clr_country_flag = has_research_idea_ki_study_10_SHX_joint_training_land
+					subtract_from_variable = { research_modifier@land_doctrine = 0.10 }
+				}
+			}
+		}
+		ki_study_10_SHX_renovate_military_academies_land = {
+			allowed = { always = no }
+			research_bonus = { land_doctrine = 0.10 }
+			on_add = {
+				if = {
+					limit = { NOT = { has_country_flag = has_research_idea_ki_study_10_SHX_renovate_military_academies_land } }
+					set_country_flag = has_research_idea_ki_study_10_SHX_renovate_military_academies_land
+					add_to_variable = { research_modifier@land_doctrine = 0.10 }
+				}
+			}
+			on_remove = {
+				if = {
+					limit = { has_country_flag = has_research_idea_ki_study_10_SHX_renovate_military_academies_land }
+					clr_country_flag = has_research_idea_ki_study_10_SHX_renovate_military_academies_land
+					subtract_from_variable = { research_modifier@land_doctrine = 0.10 }
+				}
+			}
+		}
+		ki_study_10_SHX_future_of_war_land = {
+			allowed = { always = no }
+			research_bonus = { land_doctrine = 0.10 }
+			on_add = {
+				if = {
+					limit = { NOT = { has_country_flag = has_research_idea_ki_study_10_SHX_future_of_war_land } }
+					set_country_flag = has_research_idea_ki_study_10_SHX_future_of_war_land
+					add_to_variable = { research_modifier@land_doctrine = 0.10 }
+				}
+			}
+			on_remove = {
+				if = {
+					limit = { has_country_flag = has_research_idea_ki_study_10_SHX_future_of_war_land }
+					clr_country_flag = has_research_idea_ki_study_10_SHX_future_of_war_land
+					subtract_from_variable = { research_modifier@land_doctrine = 0.10 }
+				}
+			}
+		}
+		ki_study_10_SIC_naval_drilling_naval = {
+			allowed = { always = no }
+			research_bonus = { naval_doctrine = 0.1 }
+			on_add = {
+				if = {
+					limit = { NOT = { has_country_flag = has_research_idea_ki_study_10_SIC_naval_drilling_naval } }
+					set_country_flag = has_research_idea_ki_study_10_SIC_naval_drilling_naval
+					add_to_variable = { research_modifier@naval_doctrine = 0.1 }
+				}
+			}
+			on_remove = {
+				if = {
+					limit = { has_country_flag = has_research_idea_ki_study_10_SIC_naval_drilling_naval }
+					clr_country_flag = has_research_idea_ki_study_10_SIC_naval_drilling_naval
+					subtract_from_variable = { research_modifier@naval_doctrine = 0.1 }
+				}
+			}
+		}
+		ki_study_10_SOM_controlofnearbyseas_naval = {
+			allowed = { always = no }
+			research_bonus = { naval_doctrine = 0.1 }
+			on_add = {
+				if = {
+					limit = { NOT = { has_country_flag = has_research_idea_ki_study_10_SOM_controlofnearbyseas_naval } }
+					set_country_flag = has_research_idea_ki_study_10_SOM_controlofnearbyseas_naval
+					add_to_variable = { research_modifier@naval_doctrine = 0.1 }
+				}
+			}
+			on_remove = {
+				if = {
+					limit = { has_country_flag = has_research_idea_ki_study_10_SOM_controlofnearbyseas_naval }
+					clr_country_flag = has_research_idea_ki_study_10_SOM_controlofnearbyseas_naval
+					subtract_from_variable = { research_modifier@naval_doctrine = 0.1 }
+				}
+			}
+		}
+		ki_study_10_SOM_airdoc_air = {
+			allowed = { always = no }
+			research_bonus = { air_doctrine = 0.1 }
+			on_add = {
+				if = {
+					limit = { NOT = { has_country_flag = has_research_idea_ki_study_10_SOM_airdoc_air } }
+					set_country_flag = has_research_idea_ki_study_10_SOM_airdoc_air
+					add_to_variable = { research_modifier@air_doctrine = 0.1 }
+				}
+			}
+			on_remove = {
+				if = {
+					limit = { has_country_flag = has_research_idea_ki_study_10_SOM_airdoc_air }
+					clr_country_flag = has_research_idea_ki_study_10_SOM_airdoc_air
+					subtract_from_variable = { research_modifier@air_doctrine = 0.1 }
+				}
+			}
+		}
+		ki_study_10_SRD_naval_hit_and_run_tactics_naval = {
+			allowed = { always = no }
+			research_bonus = { naval_doctrine = 0.1 }
+			on_add = {
+				if = {
+					limit = { NOT = { has_country_flag = has_research_idea_ki_study_10_SRD_naval_hit_and_run_tactics_naval } }
+					set_country_flag = has_research_idea_ki_study_10_SRD_naval_hit_and_run_tactics_naval
+					add_to_variable = { research_modifier@naval_doctrine = 0.1 }
+				}
+			}
+			on_remove = {
+				if = {
+					limit = { has_country_flag = has_research_idea_ki_study_10_SRD_naval_hit_and_run_tactics_naval }
+					clr_country_flag = has_research_idea_ki_study_10_SRD_naval_hit_and_run_tactics_naval
+					subtract_from_variable = { research_modifier@naval_doctrine = 0.1 }
+				}
+			}
+		}
+		ki_study_10_SRD_train_the_aerial_cavalry_air = {
+			allowed = { always = no }
+			research_bonus = { air_doctrine = 0.1 }
+			on_add = {
+				if = {
+					limit = { NOT = { has_country_flag = has_research_idea_ki_study_10_SRD_train_the_aerial_cavalry_air } }
+					set_country_flag = has_research_idea_ki_study_10_SRD_train_the_aerial_cavalry_air
+					add_to_variable = { research_modifier@air_doctrine = 0.1 }
+				}
+			}
+			on_remove = {
+				if = {
+					limit = { has_country_flag = has_research_idea_ki_study_10_SRD_train_the_aerial_cavalry_air }
+					clr_country_flag = has_research_idea_ki_study_10_SRD_train_the_aerial_cavalry_air
+					subtract_from_variable = { research_modifier@air_doctrine = 0.1 }
+				}
+			}
+		}
+		ki_study_10_SRD_hire_veteran_instructors_land = {
+			allowed = { always = no }
+			research_bonus = { land_doctrine = 0.1 }
+			on_add = {
+				if = {
+					limit = { NOT = { has_country_flag = has_research_idea_ki_study_10_SRD_hire_veteran_instructors_land } }
+					set_country_flag = has_research_idea_ki_study_10_SRD_hire_veteran_instructors_land
+					add_to_variable = { research_modifier@land_doctrine = 0.1 }
+				}
+			}
+			on_remove = {
+				if = {
+					limit = { has_country_flag = has_research_idea_ki_study_10_SRD_hire_veteran_instructors_land }
+					clr_country_flag = has_research_idea_ki_study_10_SRD_hire_veteran_instructors_land
+					subtract_from_variable = { research_modifier@land_doctrine = 0.1 }
+				}
+			}
+		}
+		ki_study_10_SRI_brigate_marine_marines_1 = {
+			allowed = { always = no }
+			on_add = {
+				if = {
+					limit = { NOT = { has_country_flag = has_research_idea_ki_study_10_SRI_brigate_marine_marines_1 } }
+					set_country_flag = has_research_idea_ki_study_10_SRI_brigate_marine_marines_1
+					add_to_variable = { research_modifier@amphibious_operations = 0.1 }
+				}
+			}
+			on_remove = {
+				if = {
+					limit = { has_country_flag = has_research_idea_ki_study_10_SRI_brigate_marine_marines_1 }
+					clr_country_flag = has_research_idea_ki_study_10_SRI_brigate_marine_marines_1
+					subtract_from_variable = { research_modifier@amphibious_operations = 0.1 }
+				}
+			}
+		}
+		ki_study_10_SRI_brigate_marine_marines_2 = {
+			allowed = { always = no }
+			on_add = {
+				if = {
+					limit = { NOT = { has_country_flag = has_research_idea_ki_study_10_SRI_brigate_marine_marines_2 } }
+					set_country_flag = has_research_idea_ki_study_10_SRI_brigate_marine_marines_2
+					add_to_variable = { research_modifier@beachhead_consolidation = 0.1 }
+				}
+			}
+			on_remove = {
+				if = {
+					limit = { has_country_flag = has_research_idea_ki_study_10_SRI_brigate_marine_marines_2 }
+					clr_country_flag = has_research_idea_ki_study_10_SRI_brigate_marine_marines_2
+					subtract_from_variable = { research_modifier@beachhead_consolidation = 0.1 }
+				}
+			}
+		}
+		ki_study_10_SRI_alpini_rossi_mountaineers_1 = {
+			allowed = { always = no }
+			on_add = {
+				if = {
+					limit = { NOT = { has_country_flag = has_research_idea_ki_study_10_SRI_alpini_rossi_mountaineers_1 } }
+					set_country_flag = has_research_idea_ki_study_10_SRI_alpini_rossi_mountaineers_1
+					add_to_variable = { research_modifier@alphine_battles = 0.1 }
+				}
+			}
+			on_remove = {
+				if = {
+					limit = { has_country_flag = has_research_idea_ki_study_10_SRI_alpini_rossi_mountaineers_1 }
+					clr_country_flag = has_research_idea_ki_study_10_SRI_alpini_rossi_mountaineers_1
+					subtract_from_variable = { research_modifier@alphine_battles = 0.1 }
+				}
+			}
+		}
+		ki_study_10_SRI_alpini_rossi_mountaineers_2 = {
+			allowed = { always = no }
+			on_add = {
+				if = {
+					limit = { NOT = { has_country_flag = has_research_idea_ki_study_10_SRI_alpini_rossi_mountaineers_2 } }
+					set_country_flag = has_research_idea_ki_study_10_SRI_alpini_rossi_mountaineers_2
+					add_to_variable = { research_modifier@extreme_environment_training = 0.1 }
+				}
+			}
+			on_remove = {
+				if = {
+					limit = { has_country_flag = has_research_idea_ki_study_10_SRI_alpini_rossi_mountaineers_2 }
+					clr_country_flag = has_research_idea_ki_study_10_SRI_alpini_rossi_mountaineers_2
+					subtract_from_variable = { research_modifier@extreme_environment_training = 0.1 }
+				}
+			}
+		}
+		ki_study_10_SRI_carabinieri_del_cielo_paratroopers_1 = {
+			allowed = { always = no }
+			on_add = {
+				if = {
+					limit = { NOT = { has_country_flag = has_research_idea_ki_study_10_SRI_carabinieri_del_cielo_paratroopers_1 } }
+					set_country_flag = has_research_idea_ki_study_10_SRI_carabinieri_del_cielo_paratroopers_1
+					add_to_variable = { research_modifier@airhead_doc = 0.1 }
+				}
+			}
+			on_remove = {
+				if = {
+					limit = { has_country_flag = has_research_idea_ki_study_10_SRI_carabinieri_del_cielo_paratroopers_1 }
+					clr_country_flag = has_research_idea_ki_study_10_SRI_carabinieri_del_cielo_paratroopers_1
+					subtract_from_variable = { research_modifier@airhead_doc = 0.1 }
+				}
+			}
+		}
+		ki_study_10_SRI_carabinieri_del_cielo_paratroopers_2 = {
+			allowed = { always = no }
+			on_add = {
+				if = {
+					limit = { NOT = { has_country_flag = has_research_idea_ki_study_10_SRI_carabinieri_del_cielo_paratroopers_2 } }
+					set_country_flag = has_research_idea_ki_study_10_SRI_carabinieri_del_cielo_paratroopers_2
+					add_to_variable = { research_modifier@vertical_envelopment = 0.1 }
+				}
+			}
+			on_remove = {
+				if = {
+					limit = { has_country_flag = has_research_idea_ki_study_10_SRI_carabinieri_del_cielo_paratroopers_2 }
+					clr_country_flag = has_research_idea_ki_study_10_SRI_carabinieri_del_cielo_paratroopers_2
+					subtract_from_variable = { research_modifier@vertical_envelopment = 0.1 }
+				}
+			}
+		}
+		ki_study_10_SWI_new_tactics_air = {
+			allowed = { always = no }
+			research_bonus = { air_doctrine = 0.1 }
+			on_add = {
+				if = {
+					limit = { NOT = { has_country_flag = has_research_idea_ki_study_10_SWI_new_tactics_air } }
+					set_country_flag = has_research_idea_ki_study_10_SWI_new_tactics_air
+					add_to_variable = { research_modifier@air_doctrine = 0.1 }
+				}
+			}
+			on_remove = {
+				if = {
+					limit = { has_country_flag = has_research_idea_ki_study_10_SWI_new_tactics_air }
+					clr_country_flag = has_research_idea_ki_study_10_SWI_new_tactics_air
+					subtract_from_variable = { research_modifier@air_doctrine = 0.1 }
+				}
+			}
+		}
+		ki_study_10_TRK_studying_caucasus_tactics_mountaineers_1 = {
+			allowed = { always = no }
+			on_add = {
+				if = {
+					limit = { NOT = { has_country_flag = has_research_idea_ki_study_10_TRK_studying_caucasus_tactics_mountaineers_1 } }
+					set_country_flag = has_research_idea_ki_study_10_TRK_studying_caucasus_tactics_mountaineers_1
+					add_to_variable = { research_modifier@alphine_battles = 0.1 }
+				}
+			}
+			on_remove = {
+				if = {
+					limit = { has_country_flag = has_research_idea_ki_study_10_TRK_studying_caucasus_tactics_mountaineers_1 }
+					clr_country_flag = has_research_idea_ki_study_10_TRK_studying_caucasus_tactics_mountaineers_1
+					subtract_from_variable = { research_modifier@alphine_battles = 0.1 }
+				}
+			}
+		}
+		ki_study_10_TRK_studying_caucasus_tactics_mountaineers_2 = {
+			allowed = { always = no }
+			on_add = {
+				if = {
+					limit = { NOT = { has_country_flag = has_research_idea_ki_study_10_TRK_studying_caucasus_tactics_mountaineers_2 } }
+					set_country_flag = has_research_idea_ki_study_10_TRK_studying_caucasus_tactics_mountaineers_2
+					add_to_variable = { research_modifier@extreme_environment_training = 0.1 }
+				}
+			}
+			on_remove = {
+				if = {
+					limit = { has_country_flag = has_research_idea_ki_study_10_TRK_studying_caucasus_tactics_mountaineers_2 }
+					clr_country_flag = has_research_idea_ki_study_10_TRK_studying_caucasus_tactics_mountaineers_2
+					subtract_from_variable = { research_modifier@extreme_environment_training = 0.1 }
+				}
+			}
+		}
+		ki_study_10_CHN_master_of_the_east_continent_focus_mountaineers_1 = {
+			allowed = { always = no }
+			on_add = {
+				if = {
+					limit = { NOT = { has_country_flag = has_research_idea_ki_study_10_CHN_master_of_the_east_continent_focus_mountaineers_1 } }
+					set_country_flag = has_research_idea_ki_study_10_CHN_master_of_the_east_continent_focus_mountaineers_1
+					add_to_variable = { research_modifier@alphine_battles = 0.1 }
+				}
+			}
+			on_remove = {
+				if = {
+					limit = { has_country_flag = has_research_idea_ki_study_10_CHN_master_of_the_east_continent_focus_mountaineers_1 }
+					clr_country_flag = has_research_idea_ki_study_10_CHN_master_of_the_east_continent_focus_mountaineers_1
+					subtract_from_variable = { research_modifier@alphine_battles = 0.1 }
+				}
+			}
+		}
+		ki_study_10_CHN_master_of_the_east_continent_focus_mountaineers_2 = {
+			allowed = { always = no }
+			on_add = {
+				if = {
+					limit = { NOT = { has_country_flag = has_research_idea_ki_study_10_CHN_master_of_the_east_continent_focus_mountaineers_2 } }
+					set_country_flag = has_research_idea_ki_study_10_CHN_master_of_the_east_continent_focus_mountaineers_2
+					add_to_variable = { research_modifier@extreme_environment_training = 0.1 }
+				}
+			}
+			on_remove = {
+				if = {
+					limit = { has_country_flag = has_research_idea_ki_study_10_CHN_master_of_the_east_continent_focus_mountaineers_2 }
+					clr_country_flag = has_research_idea_ki_study_10_CHN_master_of_the_east_continent_focus_mountaineers_2
+					subtract_from_variable = { research_modifier@extreme_environment_training = 0.1 }
+				}
+			}
+		}
+		ki_study_10_USA_take_the_fight_abroad_land = {
+			allowed = { always = no }
+			research_bonus = { land_doctrine = 0.1 }
+			on_add = {
+				if = {
+					limit = { NOT = { has_country_flag = has_research_idea_ki_study_10_USA_take_the_fight_abroad_land } }
+					set_country_flag = has_research_idea_ki_study_10_USA_take_the_fight_abroad_land
+					add_to_variable = { research_modifier@land_doctrine = 0.1 }
+				}
+			}
+			on_remove = {
+				if = {
+					limit = { has_country_flag = has_research_idea_ki_study_10_USA_take_the_fight_abroad_land }
+					clr_country_flag = has_research_idea_ki_study_10_USA_take_the_fight_abroad_land
+					subtract_from_variable = { research_modifier@land_doctrine = 0.1 }
+				}
+			}
+		}
+		ki_study_10_VIN_Doctrine_Effort_naval = {
+			allowed = { always = no }
+			research_bonus = { naval_doctrine = 0.1 }
+			on_add = {
+				if = {
+					limit = { NOT = { has_country_flag = has_research_idea_ki_study_10_VIN_Doctrine_Effort_naval } }
+					set_country_flag = has_research_idea_ki_study_10_VIN_Doctrine_Effort_naval
+					add_to_variable = { research_modifier@naval_doctrine = 0.1 }
+				}
+			}
+			on_remove = {
+				if = {
+					limit = { has_country_flag = has_research_idea_ki_study_10_VIN_Doctrine_Effort_naval }
+					clr_country_flag = has_research_idea_ki_study_10_VIN_Doctrine_Effort_naval
+					subtract_from_variable = { research_modifier@naval_doctrine = 0.1 }
+				}
+			}
+		}
+		ki_study_20_VIN_Doctrine_Effort_naval = {
+			allowed = { always = no }
+			research_bonus = { naval_doctrine = 0.2 }
+			on_add = {
+				if = {
+					limit = { NOT = { has_country_flag = has_research_idea_ki_study_20_VIN_Doctrine_Effort_naval } }
+					set_country_flag = has_research_idea_ki_study_20_VIN_Doctrine_Effort_naval
+					add_to_variable = { research_modifier@naval_doctrine = 0.2 }
+				}
+			}
+			on_remove = {
+				if = {
+					limit = { has_country_flag = has_research_idea_ki_study_20_VIN_Doctrine_Effort_naval }
+					clr_country_flag = has_research_idea_ki_study_20_VIN_Doctrine_Effort_naval
+					subtract_from_variable = { research_modifier@naval_doctrine = 0.2 }
+				}
+			}
+		}
+		ki_study_10_WCA_caf_schools_air = {
+			allowed = { always = no }
+			research_bonus = { air_doctrine = 0.1 }
+			on_add = {
+				if = {
+					limit = { NOT = { has_country_flag = has_research_idea_ki_study_10_WCA_caf_schools_air } }
+					set_country_flag = has_research_idea_ki_study_10_WCA_caf_schools_air
+					add_to_variable = { research_modifier@air_doctrine = 0.1 }
+				}
+			}
+			on_remove = {
+				if = {
+					limit = { has_country_flag = has_research_idea_ki_study_10_WCA_caf_schools_air }
+					clr_country_flag = has_research_idea_ki_study_10_WCA_caf_schools_air
+					subtract_from_variable = { research_modifier@air_doctrine = 0.1 }
+				}
+			}
+		}
+		ki_study_10_WCA_professionalize_continental_army_land = {
+			allowed = { always = no }
+			research_bonus = { land_doctrine = 0.1 }
+			on_add = {
+				if = {
+					limit = { NOT = { has_country_flag = has_research_idea_ki_study_10_WCA_professionalize_continental_army_land } }
+					set_country_flag = has_research_idea_ki_study_10_WCA_professionalize_continental_army_land
+					add_to_variable = { research_modifier@land_doctrine = 0.1 }
+				}
+			}
+			on_remove = {
+				if = {
+					limit = { has_country_flag = has_research_idea_ki_study_10_WCA_professionalize_continental_army_land }
+					clr_country_flag = has_research_idea_ki_study_10_WCA_professionalize_continental_army_land
+					subtract_from_variable = { research_modifier@land_doctrine = 0.1 }
+				}
+			}
+		}
+		ki_study_10_WCA_states_red_guards_land = {
+			allowed = { always = no }
+			research_bonus = { land_doctrine = 0.1 }
+			on_add = {
+				if = {
+					limit = { NOT = { has_country_flag = has_research_idea_ki_study_10_WCA_states_red_guards_land } }
+					set_country_flag = has_research_idea_ki_study_10_WCA_states_red_guards_land
+					add_to_variable = { research_modifier@land_doctrine = 0.1 }
+				}
+			}
+			on_remove = {
+				if = {
+					limit = { has_country_flag = has_research_idea_ki_study_10_WCA_states_red_guards_land }
+					clr_country_flag = has_research_idea_ki_study_10_WCA_states_red_guards_land
+					subtract_from_variable = { research_modifier@land_doctrine = 0.1 }
+				}
+			}
+		}
+		ki_study_10_WCA_navy_of_new_age_naval = {
+			allowed = { always = no }
+			research_bonus = { naval_doctrine = 0.1 }
+			on_add = {
+				if = {
+					limit = { NOT = { has_country_flag = has_research_idea_ki_study_10_WCA_navy_of_new_age_naval } }
+					set_country_flag = has_research_idea_ki_study_10_WCA_navy_of_new_age_naval
+					add_to_variable = { research_modifier@naval_doctrine = 0.1 }
+				}
+			}
+			on_remove = {
+				if = {
+					limit = { has_country_flag = has_research_idea_ki_study_10_WCA_navy_of_new_age_naval }
+					clr_country_flag = has_research_idea_ki_study_10_WCA_navy_of_new_age_naval
+					subtract_from_variable = { research_modifier@naval_doctrine = 0.1 }
+				}
+			}
+		}
+		ki_study_10_WIF_entente_doctrine_naval = {
+			allowed = { always = no }
+			research_bonus = { naval_doctrine = 0.1 }
+			on_add = {
+				if = {
+					limit = { NOT = { has_country_flag = has_research_idea_ki_study_10_WIF_entente_doctrine_naval } }
+					set_country_flag = has_research_idea_ki_study_10_WIF_entente_doctrine_naval
+					add_to_variable = { research_modifier@naval_doctrine = 0.1 }
+				}
+			}
+			on_remove = {
+				if = {
+					limit = { has_country_flag = has_research_idea_ki_study_10_WIF_entente_doctrine_naval }
+					clr_country_flag = has_research_idea_ki_study_10_WIF_entente_doctrine_naval
+					subtract_from_variable = { research_modifier@naval_doctrine = 0.1 }
+				}
+			}
+		}
+		ki_study_20_WIF_entente_doctrine_naval = {
+			allowed = { always = no }
+			research_bonus = { naval_doctrine = 0.2 }
+			on_add = {
+				if = {
+					limit = { NOT = { has_country_flag = has_research_idea_ki_study_20_WIF_entente_doctrine_naval } }
+					set_country_flag = has_research_idea_ki_study_20_WIF_entente_doctrine_naval
+					add_to_variable = { research_modifier@naval_doctrine = 0.2 }
+				}
+			}
+			on_remove = {
+				if = {
+					limit = { has_country_flag = has_research_idea_ki_study_20_WIF_entente_doctrine_naval }
+					clr_country_flag = has_research_idea_ki_study_20_WIF_entente_doctrine_naval
+					subtract_from_variable = { research_modifier@naval_doctrine = 0.2 }
+				}
+			}
+		}
+		ki_study_10_WIF_naval_academy_naval = {
+			allowed = { always = no }
+			research_bonus = { naval_doctrine = 0.1 }
+			on_add = {
+				if = {
+					limit = { NOT = { has_country_flag = has_research_idea_ki_study_10_WIF_naval_academy_naval } }
+					set_country_flag = has_research_idea_ki_study_10_WIF_naval_academy_naval
+					add_to_variable = { research_modifier@naval_doctrine = 0.1 }
+				}
+			}
+			on_remove = {
+				if = {
+					limit = { has_country_flag = has_research_idea_ki_study_10_WIF_naval_academy_naval }
+					clr_country_flag = has_research_idea_ki_study_10_WIF_naval_academy_naval
+					subtract_from_variable = { research_modifier@naval_doctrine = 0.1 }
+				}
+			}
+		}
+		ki_study_20_WIF_naval_academy_naval = {
+			allowed = { always = no }
+			research_bonus = { naval_doctrine = 0.2 }
+			on_add = {
+				if = {
+					limit = { NOT = { has_country_flag = has_research_idea_ki_study_20_WIF_naval_academy_naval } }
+					set_country_flag = has_research_idea_ki_study_20_WIF_naval_academy_naval
+					add_to_variable = { research_modifier@naval_doctrine = 0.2 }
+				}
+			}
+			on_remove = {
+				if = {
+					limit = { has_country_flag = has_research_idea_ki_study_20_WIF_naval_academy_naval }
+					clr_country_flag = has_research_idea_ki_study_20_WIF_naval_academy_naval
+					subtract_from_variable = { research_modifier@naval_doctrine = 0.2 }
+				}
+			}
+		}
+		ki_study_10_XSM_leading_charge_land = {
+			allowed = { always = no }
+			research_bonus = { land_doctrine = 0.1 }
+			on_add = {
+				if = {
+					limit = { NOT = { has_country_flag = has_research_idea_ki_study_10_XSM_leading_charge_land } }
+					set_country_flag = has_research_idea_ki_study_10_XSM_leading_charge_land
+					add_to_variable = { research_modifier@land_doctrine = 0.1 }
+				}
+			}
+			on_remove = {
+				if = {
+					limit = { has_country_flag = has_research_idea_ki_study_10_XSM_leading_charge_land }
+					clr_country_flag = has_research_idea_ki_study_10_XSM_leading_charge_land
+					subtract_from_variable = { research_modifier@land_doctrine = 0.1 }
+				}
+			}
+		}
+		ki_study_10_YUN_the_huguojuns_bureaucracy_mountaineers_1 = {
+			allowed = { always = no }
+			on_add = {
+				if = {
+					limit = { NOT = { has_country_flag = has_research_idea_ki_study_10_YUN_the_huguojuns_bureaucracy_mountaineers_1 } }
+					set_country_flag = has_research_idea_ki_study_10_YUN_the_huguojuns_bureaucracy_mountaineers_1
+					add_to_variable = { research_modifier@alphine_battles = 0.1 }
+				}
+			}
+			on_remove = {
+				if = {
+					limit = { has_country_flag = has_research_idea_ki_study_10_YUN_the_huguojuns_bureaucracy_mountaineers_1 }
+					clr_country_flag = has_research_idea_ki_study_10_YUN_the_huguojuns_bureaucracy_mountaineers_1
+					subtract_from_variable = { research_modifier@alphine_battles = 0.1 }
+				}
+			}
+		}
+		ki_study_10_YUN_the_huguojuns_bureaucracy_mountaineers_2 = {
+			allowed = { always = no }
+			on_add = {
+				if = {
+					limit = { NOT = { has_country_flag = has_research_idea_ki_study_10_YUN_the_huguojuns_bureaucracy_mountaineers_2 } }
+					set_country_flag = has_research_idea_ki_study_10_YUN_the_huguojuns_bureaucracy_mountaineers_2
+					add_to_variable = { research_modifier@extreme_environment_training = 0.1 }
+				}
+			}
+			on_remove = {
+				if = {
+					limit = { has_country_flag = has_research_idea_ki_study_10_YUN_the_huguojuns_bureaucracy_mountaineers_2 }
+					clr_country_flag = has_research_idea_ki_study_10_YUN_the_huguojuns_bureaucracy_mountaineers_2
+					subtract_from_variable = { research_modifier@extreme_environment_training = 0.1 }
+				}
+			}
+		}
+		ki_study_10_YUN_yunnans_most_premier_caste_land = {
+			allowed = { always = no }
+			research_bonus = { land_doctrine = 0.10 }
+			on_add = {
+				if = {
+					limit = { NOT = { has_country_flag = has_research_idea_ki_study_10_YUN_yunnans_most_premier_caste_land } }
+					set_country_flag = has_research_idea_ki_study_10_YUN_yunnans_most_premier_caste_land
+					add_to_variable = { research_modifier@land_doctrine = 0.10 }
+				}
+			}
+			on_remove = {
+				if = {
+					limit = { has_country_flag = has_research_idea_ki_study_10_YUN_yunnans_most_premier_caste_land }
+					clr_country_flag = has_research_idea_ki_study_10_YUN_yunnans_most_premier_caste_land
+					subtract_from_variable = { research_modifier@land_doctrine = 0.10 }
+				}
+			}
+		}
+		ki_study_10_YUN_acquiring_expertise_air = {
+			allowed = { always = no }
+			research_bonus = { air_doctrine = 0.10 }
+			on_add = {
+				if = {
+					limit = { NOT = { has_country_flag = has_research_idea_ki_study_10_YUN_acquiring_expertise_air } }
+					set_country_flag = has_research_idea_ki_study_10_YUN_acquiring_expertise_air
+					add_to_variable = { research_modifier@air_doctrine = 0.10 }
+				}
+			}
+			on_remove = {
+				if = {
+					limit = { has_country_flag = has_research_idea_ki_study_10_YUN_acquiring_expertise_air }
+					clr_country_flag = has_research_idea_ki_study_10_YUN_acquiring_expertise_air
+					subtract_from_variable = { research_modifier@air_doctrine = 0.10 }
+				}
+			}
+		}
+		ki_study_10_YUN_acquiring_expertise_naval = {
+			allowed = { always = no }
+			research_bonus = { naval_doctrine = 0.10 }
+			on_add = {
+				if = {
+					limit = { NOT = { has_country_flag = has_research_idea_ki_study_10_YUN_acquiring_expertise_naval } }
+					set_country_flag = has_research_idea_ki_study_10_YUN_acquiring_expertise_naval
+					add_to_variable = { research_modifier@naval_doctrine = 0.10 }
+				}
+			}
+			on_remove = {
+				if = {
+					limit = { has_country_flag = has_research_idea_ki_study_10_YUN_acquiring_expertise_naval }
+					clr_country_flag = has_research_idea_ki_study_10_YUN_acquiring_expertise_naval
+					subtract_from_variable = { research_modifier@naval_doctrine = 0.10 }
+				}
+			}
+		}
+		ki_study_10_YUN_unified_air_doctrine_cohesion_air = {
+			allowed = { always = no }
+			research_bonus = { air_doctrine = 0.10 }
+			on_add = {
+				if = {
+					limit = { NOT = { has_country_flag = has_research_idea_ki_study_10_YUN_unified_air_doctrine_cohesion_air } }
+					set_country_flag = has_research_idea_ki_study_10_YUN_unified_air_doctrine_cohesion_air
+					add_to_variable = { research_modifier@air_doctrine = 0.10 }
+				}
+			}
+			on_remove = {
+				if = {
+					limit = { has_country_flag = has_research_idea_ki_study_10_YUN_unified_air_doctrine_cohesion_air }
+					clr_country_flag = has_research_idea_ki_study_10_YUN_unified_air_doctrine_cohesion_air
+					subtract_from_variable = { research_modifier@air_doctrine = 0.10 }
+				}
+			}
+		}
+		ki_study_10_russia_flavour_events_165_t_mountaineers_1 = {
+			allowed = { always = no }
+			on_add = {
+				if = {
+					limit = { NOT = { has_country_flag = has_research_idea_ki_study_10_russia_flavour_events_165_t_mountaineers_1 } }
+					set_country_flag = has_research_idea_ki_study_10_russia_flavour_events_165_t_mountaineers_1
+					add_to_variable = { research_modifier@alphine_battles = 0.1 }
+				}
+			}
+			on_remove = {
+				if = {
+					limit = { has_country_flag = has_research_idea_ki_study_10_russia_flavour_events_165_t_mountaineers_1 }
+					clr_country_flag = has_research_idea_ki_study_10_russia_flavour_events_165_t_mountaineers_1
+					subtract_from_variable = { research_modifier@alphine_battles = 0.1 }
+				}
+			}
+		}
+		ki_study_10_russia_flavour_events_165_t_mountaineers_2 = {
+			allowed = { always = no }
+			on_add = {
+				if = {
+					limit = { NOT = { has_country_flag = has_research_idea_ki_study_10_russia_flavour_events_165_t_mountaineers_2 } }
+					set_country_flag = has_research_idea_ki_study_10_russia_flavour_events_165_t_mountaineers_2
+					add_to_variable = { research_modifier@extreme_environment_training = 0.1 }
+				}
+			}
+			on_remove = {
+				if = {
+					limit = { has_country_flag = has_research_idea_ki_study_10_russia_flavour_events_165_t_mountaineers_2 }
+					clr_country_flag = has_research_idea_ki_study_10_russia_flavour_events_165_t_mountaineers_2
+					subtract_from_variable = { research_modifier@extreme_environment_training = 0.1 }
+				}
+			}
+		}
+	}
+}

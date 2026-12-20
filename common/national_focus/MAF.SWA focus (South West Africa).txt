@@ -722,12 +722,7 @@ focus_tree = {
 		completion_reward = {
 			log = "[GetLogRoot]: Focus Completed SWA_naval_expansion"
 			add_one_random_dockyard = yes
-			add_mastery_bonus = {
-				name = SWA_naval_expansion
-				bonus = 0.1
-				days = 365
-				folder = naval
-			}
+			add_timed_idea = { idea = ki_study_10_SWA_naval_expansion_naval days = 365 }
 		}
 		search_filters = {
 			FOCUS_FILTER_INDUSTRY
@@ -777,12 +772,7 @@ focus_tree = {
 
 		completion_reward = {
 			log = "[GetLogRoot]: Focus Completed SWA_german_naval_support"
-			add_mastery_bonus = {
-				name = SWA_german_naval_support
-				bonus = 0.1
-				days = 365
-				folder = naval
-			}
+			add_timed_idea = { idea = ki_study_10_SWA_german_naval_support_naval days = 365 }
 			add_offsite_building = { type = dockyard level = 1 }
 		}
 		search_filters = {
@@ -941,12 +931,7 @@ focus_tree = {
 			log = "[GetLogRoot]: Focus Completed SWA_land_expansion"
 			add_offsite_building = { type = arms_factory level = 1 }
 			add_offsite_building = { type = industrial_complex level = 1 }
-			add_mastery_bonus = {
-				name = SWA_land_expansion
-				bonus = 0.1
-				days = 365
-				folder = land
-			}
+			add_timed_idea = { idea = ki_study_10_SWA_land_expansion_land days = 365 }
 		}
 		search_filters = {
 			FOCUS_FILTER_INDUSTRY

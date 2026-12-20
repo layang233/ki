@@ -20879,34 +20879,50 @@ instant_effect = {
 	set_variable = { global.tech_cost@extreme_environment_training = 180 }
 	set_variable = { global.tech_date@extreme_environment_training = 1936 }
 	add_to_array = { global.tech_categories@extreme_environment_training = token:land_doctrine }
+	# Single-tech category for KR special forces studies.
+	add_to_array = { global.tech_categories@extreme_environment_training = token:extreme_environment_training }
 
 	set_variable = { global.tech_cost@survival_training = 180 }
 	set_variable = { global.tech_date@survival_training = 1936 }
 	add_to_array = { global.tech_categories@survival_training = token:land_doctrine }
+	# Single-tech category for KR special forces studies.
+	add_to_array = { global.tech_categories@survival_training = token:survival_training }
 
 	set_variable = { global.tech_cost@elite_forces = 180 }
 	set_variable = { global.tech_date@elite_forces = 1936 }
 	add_to_array = { global.tech_categories@elite_forces = token:land_doctrine }
+	# Single-tech category for KR special forces studies.
+	add_to_array = { global.tech_categories@elite_forces = token:elite_forces }
 
 	set_variable = { global.tech_cost@airhead_doc = 180 }
 	set_variable = { global.tech_date@airhead_doc = 1936 }
 	add_to_array = { global.tech_categories@airhead_doc = token:land_doctrine }
+	# Single-tech category for KR special forces studies.
+	add_to_array = { global.tech_categories@airhead_doc = token:airhead_doc }
 
 	set_variable = { global.tech_cost@vertical_envelopment = 180 }
 	set_variable = { global.tech_date@vertical_envelopment = 1936 }
 	add_to_array = { global.tech_categories@vertical_envelopment = token:land_doctrine }
+	# Single-tech category for KR special forces studies.
+	add_to_array = { global.tech_categories@vertical_envelopment = token:vertical_envelopment }
 
 	set_variable = { global.tech_cost@alphine_battles = 180 }
 	set_variable = { global.tech_date@alphine_battles = 1936 }
 	add_to_array = { global.tech_categories@alphine_battles = token:land_doctrine }
+	# Single-tech category for KR special forces studies.
+	add_to_array = { global.tech_categories@alphine_battles = token:alphine_battles }
 
 	set_variable = { global.tech_cost@amphibious_operations = 180 }
 	set_variable = { global.tech_date@amphibious_operations = 1936 }
 	add_to_array = { global.tech_categories@amphibious_operations = token:land_doctrine }
+	# Single-tech category for KR special forces studies.
+	add_to_array = { global.tech_categories@amphibious_operations = token:amphibious_operations }
 
 	set_variable = { global.tech_cost@beachhead_consolidation = 180 }
 	set_variable = { global.tech_date@beachhead_consolidation = 1936 }
 	add_to_array = { global.tech_categories@beachhead_consolidation = token:land_doctrine }
+	# Single-tech category for KR special forces studies.
+	add_to_array = { global.tech_categories@beachhead_consolidation = token:beachhead_consolidation }
 
 	set_variable = { global.tech_cost@operational_landings = 180 }
 	set_variable = { global.tech_date@operational_landings = 1936 }

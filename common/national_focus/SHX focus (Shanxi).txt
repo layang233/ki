@@ -4947,12 +4947,7 @@ focus_tree = {## Early Game Tree
 		}
 		completion_reward = {
 			log = "[GetLogRoot]: Focus Completed SHX_joint_training"
-			add_mastery_bonus = {
-				name = SHX_joint_training
-				bonus = 0.10
-				days = 365
-				folder = land
-			}
+			add_timed_idea = { idea = ki_study_10_SHX_joint_training_land days = 365 }
 		}
 		search_filters = { FOCUS_FILTER_ARMY_BONUS }
 	}
@@ -6512,12 +6507,7 @@ focus_tree = {## Early Game Tree
 		completion_reward = {
 			log = "[GetLogRoot]: Focus Completed SHX_renovate_military_academies"
 			army_experience = 25
-			add_mastery_bonus = {
-				name = SHX_renovate_military_academies
-				bonus = 0.10
-				days = 365
-				folder = land
-			}
+			add_timed_idea = { idea = ki_study_10_SHX_renovate_military_academies_land days = 365 }
 			if = {
 				limit = { has_completed_focus = SHX_expand_the_xiang_jun }
 				SHX_upgrade_xiang_jun_model_spirit_effect = yes
@@ -6713,12 +6703,7 @@ focus_tree = {## Early Game Tree
 			every_unit_leader = {
 				add_attack = 1
 			}
-			add_mastery_bonus = {
-				name = SHX_future_of_war
-				bonus = 0.10
-				days = 365
-				folder = land
-			}
+			add_timed_idea = { idea = ki_study_10_SHX_future_of_war_land days = 365 }
 		}
 		search_filters = { FOCUS_FILTER_ARMY_BONUS }
 	}

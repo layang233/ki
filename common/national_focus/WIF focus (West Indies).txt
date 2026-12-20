@@ -1508,20 +1508,10 @@ focus_tree = {
 					uses = 1
 					category = naval_doctrine
 				}
-				add_mastery_bonus = {
-					name = WIF_entente_doctrine
-					bonus = 0.1
-					days = 365
-					folder = naval
-				}
+				add_timed_idea = { idea = ki_study_10_WIF_entente_doctrine_naval days = 365 }
 			}
 			else = {
-				add_mastery_bonus = {
-					name = WIF_entente_doctrine
-					bonus = 0.2
-					days = 240
-					folder = naval
-				}
+				add_timed_idea = { idea = ki_study_20_WIF_entente_doctrine_naval days = 240 }
 			}
 		}
 		search_filters = { FOCUS_FILTER_RESEARCH }
@@ -1828,20 +1818,10 @@ focus_tree = {
 					uses = 1
 					category = naval_doctrine
 				}
-				add_mastery_bonus = {
-					name = WIF_naval_academy
-					bonus = 0.1
-					days = 365
-					folder = naval
-				}
+				add_timed_idea = { idea = ki_study_10_WIF_naval_academy_naval days = 365 }
 			}
 			else = {
-				add_mastery_bonus = {
-					name = WIF_naval_academy
-					bonus = 0.2
-					days = 240
-					folder = naval
-				}
+				add_timed_idea = { idea = ki_study_20_WIF_naval_academy_naval days = 240 }
 			}
 		}
 		search_filters = { FOCUS_FILTER_NAVY_BONUS FOCUS_FILTER_RESEARCH }

@@ -2251,12 +2251,7 @@ focus_tree = {
 		completion_reward = {
 			log = "[GetLogRoot]: Focus Completed CENmil_border_exercises"
 			army_experience = 25
-			add_mastery_bonus = {
-				name = CENmil_border_exercises
-				bonus = 0.1
-				days = 365
-				folder = land
-			}
+			add_timed_idea = { idea = ki_study_10_CENmil_border_exercises_land days = 365 }
 		}
 		search_filters = { FOCUS_FILTER_ARMY_XP FOCUS_FILTER_RESEARCH }
 	}
@@ -2644,12 +2639,7 @@ focus_tree = {
 			custom_effect_tooltip = tooltip_white_line
 			enable_tech_jungle_warfare = yes
 			custom_effect_tooltip = tooltip_white_line
-			add_mastery_bonus = {
-				name = CENmil_adapt_terrain
-				bonus = 0.1
-				days = 365
-				folder = land
-			}
+			add_timed_idea = { idea = ki_study_10_CENmil_adapt_terrain_land days = 365 }
 		}
 		search_filters = { FOCUS_FILTER_ARMY_BONUS }
 	}
@@ -2869,12 +2859,7 @@ focus_tree = {
 			add_war_support = 0.2
 			add_ideas = CENmil_powerful_military
 			custom_effect_tooltip = tooltip_white_line
-			add_mastery_bonus = {
-				name = CENmil_military_with_a_state
-				bonus = 0.1
-				days = 365
-				folder = land
-			}
+			add_timed_idea = { idea = ki_study_10_CENmil_military_with_a_state_land days = 365 }
 		}
 		search_filters = { FOCUS_FILTER_WAR_SUPPORT FOCUS_FILTER_ARMY_BONUS }
 	}
@@ -3507,12 +3492,7 @@ focus_tree = {
 				add_idea = CENmil_air_officers2
 				remove_idea = CENmil_air_officers
 			}
-			add_mastery_bonus = {
-				name = CENmil_protecc_sky
-				bonus = 0.15
-				days = 365
-				folder = air
-			}
+			add_timed_idea = { idea = ki_study_15_CENmil_protecc_sky_air days = 365 }
 		}
 		search_filters = { FOCUS_FILTER_AIR_XP FOCUS_FILTER_WAR_SUPPORT FOCUS_FILTER_RESEARCH FOCUS_FILTER_AIRFORCE_BONUS }
 	}
@@ -4235,12 +4215,7 @@ focus_tree = {
 				add_idea = CENmil_naval_officers2
 				remove_idea = CENmil_naval_officers
 			}
-			add_mastery_bonus = {
-				name = CENmil_dual_sea_protecc
-				bonus = 0.15
-				days = 365
-				folder = naval
-			}
+			add_timed_idea = { idea = ki_study_15_CENmil_dual_sea_protecc_naval days = 365 }
 		}
 		search_filters = { FOCUS_FILTER_NAVY_XP FOCUS_FILTER_NAVY_BONUS FOCUS_FILTER_RESEARCH FOCUS_FILTER_WAR_SUPPORT }
 	}

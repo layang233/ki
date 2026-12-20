@@ -1715,12 +1715,7 @@ focus_tree = {
 
 		completion_reward = {
 			log = "[GetLogRoot]: Focus Completed SHD_purchase_convoys"
-			add_mastery_bonus = {
-				name = SHD_purchase_convoys
-				bonus = 0.10
-				days = 365
-				folder = naval
-			}
+			add_timed_idea = { idea = ki_study_10_SHD_purchase_convoys_naval days = 365 }
 			add_equipment_to_stockpile = {
 				type = convoy_1
 				amount = 50

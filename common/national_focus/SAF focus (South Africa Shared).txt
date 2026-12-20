@@ -2197,12 +2197,7 @@ shared_focus = {
 	completion_reward = {
 		log = "[GetLogRoot]: Focus Completed SAF_south_african_military_college"
 		army_experience = 10
-		add_mastery_bonus = {
-			name = SAF_south_african_military_college
-			bonus = 0.1
-			days = 365
-			folder = land
-		}
+		add_timed_idea = { idea = ki_study_10_SAF_south_african_military_college_land days = 365 }
 	}
 }
 

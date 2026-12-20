@@ -2315,12 +2315,7 @@ focus_tree = {
 		completion_reward = {
 			log = "[GetLogRoot]: Focus Completed SWI_new_tactics"
 			air_experience = 25
-			add_mastery_bonus = {
-				name = SWI_new_tactics
-				bonus = 0.1
-				days = 365
-				folder = air
-			}
+			add_timed_idea = { idea = ki_study_10_SWI_new_tactics_air days = 365 }
 		}
 		search_filters = { FOCUS_FILTER_RESEARCH }
 	}

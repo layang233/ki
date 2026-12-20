@@ -1912,12 +1912,7 @@ focus_tree = {
 		completion_reward = {
 			log = "[GetLogRoot]: Focus Completed HAW_new_naval_tactics"
 			navy_experience = 50
-			add_mastery_bonus = {
-				name = HAW_new_naval_tactics
-				bonus = 0.1
-				days = 365
-				folder = naval
-			}
+			add_timed_idea = { idea = ki_study_10_HAW_new_naval_tactics_naval days = 365 }
 		}
 		search_filters = { FOCUS_FILTER_NAVY_XP FOCUS_FILTER_NAVY_BONUS FOCUS_FILTER_RESEARCH }
 	}
@@ -2471,22 +2466,12 @@ focus_tree = {
 				if = {
 					limit = {
 						OR = {
-							has_doctrine = paratroopers_1
-							has_doctrine = paratroopers_2
+							has_tech = airhead_doc
+							has_tech = vertical_envelopment
 						}
 					}
-					add_mastery_bonus = {
-						name = HAW_paratrooper_focus
-						bonus = 0.1
-						days = 365
-						sub_doctrine = paratroopers_1
-					}
-					add_mastery_bonus = {
-						name = HAW_paratrooper_focus
-						bonus = 0.1
-						days = 365
-						sub_doctrine = paratroopers_2
-					}
+					add_timed_idea = { idea = ki_study_10_HAW_paratrooper_focus_paratroopers_1 days = 365 }
+					add_timed_idea = { idea = ki_study_10_HAW_paratrooper_focus_paratroopers_2 days = 365 }
 				}
 				else = {
 					add_doctrine_cost_reduction = {
@@ -2502,8 +2487,8 @@ focus_tree = {
 				limit = {
 					has_dlc_aat = yes
 					OR = {
-						has_doctrine = paratroopers_1
-						has_doctrine = paratroopers_2
+						has_tech = airhead_doc
+						has_tech = vertical_envelopment
 					}
 				}
 				custom_override_tooltip = {

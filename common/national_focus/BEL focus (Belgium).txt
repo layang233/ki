@@ -3400,12 +3400,7 @@ shared_focus = {
 		log = "[GetLogRoot]: Focus Completed BEL_Joint_Doctrine_Developement"
 		army_experience = 25
 		air_experience = 25
-		add_mastery_bonus = {
-			name = BEL_Joint_Doctrine_Developement
-			bonus = 0.1
-			days = 365
-			folder = land
-		}
+		add_timed_idea = { idea = ki_study_10_BEL_Joint_Doctrine_Developement_land days = 365 }
 	}
 	search_filters = { FOCUS_FILTER_RESEARCH }
 }
@@ -5110,12 +5105,7 @@ shared_focus = {
 		navy_experience = 25
 		add_ideas = BEL_Royal_Naval_Academy
 		custom_effect_tooltip = tooltip_white_line
-		add_mastery_bonus = {
-			name = BEL_Naval_Officer_Academy
-			bonus = 0.1
-			days = 365
-			folder = naval
-		}
+		add_timed_idea = { idea = ki_study_10_BEL_Naval_Officer_Academy_naval days = 365 }
 	}
 }
 

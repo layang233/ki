@@ -257,12 +257,7 @@ focus_tree = {
 		ai_will_do = { factor = 2 }
 		completion_reward = {
 			log = "[GetLogRoot]: Focus Completed CHL_airdoc2"
-			add_mastery_bonus = {
-				name = CHL_airdoc2
-				bonus = 0.1
-				days = 365
-				folder = air
-			}
+			add_timed_idea = { idea = ki_study_10_CHL_airdoc2_air days = 365 }
 		}
 		search_filters = { FOCUS_FILTER_RESEARCH }
 	}
@@ -629,12 +624,7 @@ focus_tree = {
 		ai_will_do = { factor = 2 }
 		completion_reward = {
 			log = "[GetLogRoot]: Focus Completed CHL_highseas2"
-			add_mastery_bonus = {
-				name = CHL_highseas2
-				bonus = 0.1
-				days = 365
-				folder = naval
-			}
+			add_timed_idea = { idea = ki_study_10_CHL_highseas2_naval days = 365 }
 		}
 		search_filters = { FOCUS_FILTER_RESEARCH }
 	}
@@ -1180,12 +1170,7 @@ focus_tree = {
 		completion_reward = {
 			log = "[GetLogRoot]: Focus Completed CHL_doctrine_offense"
 			army_experience = 25
-			add_mastery_bonus = {
-				name = CHL_doctrine_offense
-				bonus = 0.1
-				days = 365
-				folder = land
-			}
+			add_timed_idea = { idea = ki_study_10_CHL_doctrine_offense_land days = 365 }
 		}
 		search_filters = { FOCUS_FILTER_RESEARCH }
 	}

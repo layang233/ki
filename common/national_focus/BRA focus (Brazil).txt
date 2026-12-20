@@ -206,12 +206,7 @@ shared_focus = {
 	completion_reward = {
 		log = "[GetLogRoot]: Focus Completed BRA_doctrine_bonus"
 		army_experience = 15
-		add_mastery_bonus = {
-			name = BRA_doctrine_usa
-			bonus = 0.1
-			days = 365
-			folder = land
-		}
+		add_timed_idea = { idea = ki_study_10_BRA_doctrine_usa_land days = 365 }
 	}
 	search_filters = { FOCUS_FILTER_ARMY_BONUS FOCUS_FILTER_ARMY_XP FOCUS_FILTER_RESEARCH }
 }
@@ -1752,12 +1747,7 @@ shared_focus = {
 	ai_will_do = { factor = 1 }
 	completion_reward = {
 		log = "[GetLogRoot]: Focus Completed BRA_further_hvy_doctrine"
-		add_mastery_bonus = {
-			name = BRA_further_hvy_doctrine
-			bonus = 0.1
-			days = 365
-			folder = naval
-		}
+		add_timed_idea = { idea = ki_study_10_BRA_further_hvy_doctrine_naval days = 365 }
 		hidden_effect = {
 			country_event = { id = brazil_events.214 days = 90 }
 		}

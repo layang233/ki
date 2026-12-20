@@ -4309,22 +4309,12 @@ focus_tree = {
 				if = {
 					limit = {
 						OR = {
-							has_doctrine = paratroopers_1
-							has_doctrine = paratroopers_2
+							has_tech = airhead_doc
+							has_tech = vertical_envelopment
 						}
 					}
-					add_mastery_bonus = {
-						name = MEX_paratroopers
-						bonus = 0.1
-						days = 365
-						sub_doctrine = paratroopers_1
-					}
-					add_mastery_bonus = {
-						name = MEX_paratroopers
-						bonus = 0.1
-						days = 365
-						sub_doctrine = paratroopers_2
-					}
+					add_timed_idea = { idea = ki_study_10_MEX_paratroopers_paratroopers_1 days = 365 }
+					add_timed_idea = { idea = ki_study_10_MEX_paratroopers_paratroopers_2 days = 365 }
 				}
 				else = {
 					add_doctrine_cost_reduction = {

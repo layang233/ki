@@ -4392,12 +4392,7 @@ focus_tree = {
 			log = "[GetLogRoot]: Focus Completed GRE_dominate_heights"
 			air_experience = 50
 			custom_effect_tooltip = tooltip_white_line
-			add_mastery_bonus = {
-				name = GRE_dominate_heights
-				bonus = 0.1
-				days = 365
-				folder = air
-			}
+			add_timed_idea = { idea = ki_study_10_GRE_dominate_heights_air days = 365 }
 		}
 		search_filters = { FOCUS_FILTER_AIR_XP FOCUS_FILTER_RESEARCH FOCUS_FILTER_AIRFORCE_BONUS }
 	}
@@ -4881,12 +4876,7 @@ focus_tree = {
 					}
 				}
 			}
-			add_mastery_bonus = {
-				name = GRE_navy_motto
-				bonus = 0.1
-				days = 365
-				folder = naval
-			}
+			add_timed_idea = { idea = ki_study_10_GRE_navy_motto_naval days = 365 }
 		}
 		search_filters = { FOCUS_FILTER_NAVY_BONUS FOCUS_FILTER_INDUSTRY }
 	}

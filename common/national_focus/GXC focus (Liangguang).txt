@@ -1904,22 +1904,12 @@ focus_tree = {
 				if = {
 					limit = {
 						OR = {
-							has_doctrine = mountaineers_1
-							has_doctrine = mountaineers_2
+							has_tech = alphine_battles
+							has_tech = extreme_environment_training
 						}
 					}
-					add_mastery_bonus = {
-						name = GXC_establishment_of_the_zhongyangjun
-						bonus = 0.1
-						days = 365
-						sub_doctrine = mountaineers_1
-					}
-					add_mastery_bonus = {
-						name = GXC_establishment_of_the_zhongyangjun
-						bonus = 0.1
-						days = 365
-						sub_doctrine = mountaineers_2
-					}
+					add_timed_idea = { idea = ki_study_10_GXC_establishment_of_the_zhongyangjun_mountaineers_1 days = 365 }
+					add_timed_idea = { idea = ki_study_10_GXC_establishment_of_the_zhongyangjun_mountaineers_2 days = 365 }
 				}
 				else = {
 					add_doctrine_cost_reduction = {
@@ -7482,12 +7472,7 @@ focus_tree = {
 			GXC_YGF_large_effect = yes
 			army_experience = 20
 			add_war_support = 0.05
-			add_mastery_bonus = {
-				name = GXC_funding_the_gui_jun_accelerated_school
-				bonus = 0.1
-				days = 365
-				folder = land
-			}
+			add_timed_idea = { idea = ki_study_10_GXC_funding_the_gui_jun_accelerated_school_land days = 365 }
 		}
 		search_filters = { FOCUS_FILTER_ARMY_BONUS FOCUS_FILTER_WAR_SUPPORT }
 	}
@@ -10540,12 +10525,7 @@ focus_tree = {
 			log = "[GetLogRoot]: Focus Completed GXC_the_necessary_vanguard_of_revolution"
 			hidden_effect = { country_event = { id = GXC.endgame.263 days = 3 } }
 			army_experience = 35
-			add_mastery_bonus = {
-				name = GXC_the_necessary_vanguard_of_revolution
-				bonus = 0.1
-				days = 365
-				folder = land
-			}
+			add_timed_idea = { idea = ki_study_10_GXC_the_necessary_vanguard_of_revolution_land days = 365 }
 			every_character = {
 				limit = {
 					is_army_leader = yes
@@ -18238,12 +18218,7 @@ focus_tree = {
 			add_to_array = { research_bonus_categories@var:b = token:support_tech }
 			register_research_bonus = yes
 			army_experience = 20
-			add_mastery_bonus = {
-				name = GXC_an_innovative_army_corps
-				bonus = 0.25
-				days = 180
-				folder = land
-			}
+			add_timed_idea = { idea = ki_study_25_GXC_an_innovative_army_corps_land days = 180 }
 			hidden_effect = {
 				country_event = { id = GXC.lategame.020 days = 21 }
 			}
@@ -19380,22 +19355,12 @@ focus_tree = {
 				if = {
 					limit = {
 						OR = {
-							has_doctrine = paratroopers_1
-							has_doctrine = paratroopers_2
+							has_tech = airhead_doc
+							has_tech = vertical_envelopment
 						}
 					}
-					add_mastery_bonus = {
-						name = GXC_airborne_special_service
-						bonus = 0.1
-						days = 365
-						sub_doctrine = paratroopers_1
-					}
-					add_mastery_bonus = {
-						name = GXC_airborne_special_service
-						bonus = 0.1
-						days = 365
-						sub_doctrine = paratroopers_2
-					}
+					add_timed_idea = { idea = ki_study_10_GXC_airborne_special_service_paratroopers_1 days = 365 }
+					add_timed_idea = { idea = ki_study_10_GXC_airborne_special_service_paratroopers_2 days = 365 }
 				}
 				else = {
 					add_doctrine_cost_reduction = {
@@ -19533,12 +19498,7 @@ focus_tree = {
 		completion_reward = {
 			log = "[GetLogRoot]: Focus Completed GXC_centralise_air_doctrine"
 			air_experience = 30
-			add_mastery_bonus = {
-				name = GXC_centralise_air_doctrine
-				bonus = 0.1
-				days = 365
-				folder = air
-			}
+			add_timed_idea = { idea = ki_study_10_GXC_centralise_air_doctrine_air days = 365 }
 		}
 		search_filters = { FOCUS_FILTER_AIRFORCE_BONUS FOCUS_FILTER_AIR_XP }
 	}
@@ -19815,12 +19775,7 @@ focus_tree = {
 		}
 		completion_reward = {
 			log = "[GetLogRoot]: Focus Completed GXC_ingenuity_at_our_fingertips"
-			add_mastery_bonus = {
-				name = GXC_ingenuity_at_our_fingertips
-				bonus = 0.1
-				days = 365
-				folder = naval
-			}
+			add_timed_idea = { idea = ki_study_10_GXC_ingenuity_at_our_fingertips_naval days = 365 }
 						effect_tooltip = { add_tech_bonus = {
 				name = GXC_ingenuity_at_our_fingertips
 				bonus = 1

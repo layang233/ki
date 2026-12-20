@@ -2597,12 +2597,7 @@ focus_tree = {
 		}
 		completion_reward = {
 			log = "[GetLogRoot]: Focus Completed WCA_caf_schools"
-			add_mastery_bonus = {
-				name = WCA_caf_schools
-				bonus = 0.1
-				days = 365
-				folder = air
-			}
+			add_timed_idea = { idea = ki_study_10_WCA_caf_schools_air days = 365 }
 			add_ace = {
 				name = "Thomas"
 				surname = "McGuire"
@@ -2975,12 +2970,7 @@ focus_tree = {
 			custom_effect_tooltip = tooltip_white_line
 			add_ideas = WCA_continental_red_army_1
 			custom_effect_tooltip = tooltip_white_line
-			add_mastery_bonus = {
-				name = WCA_professionalize_continental_army
-				bonus = 0.1
-				days = 365
-				folder = land
-			}
+			add_timed_idea = { idea = ki_study_10_WCA_professionalize_continental_army_land days = 365 }
 		}
 		search_filters = { FOCUS_FILTER_RESEARCH FOCUS_FILTER_ARMY_BONUS }
 	}
@@ -3102,12 +3092,7 @@ focus_tree = {
 			custom_effect_tooltip = tooltip_white_line
 			add_ideas = WCA_continental_red_guards_1
 			custom_effect_tooltip = tooltip_white_line
-			add_mastery_bonus = {
-				name = WCA_states_red_guards
-				bonus = 0.1
-				days = 365
-				folder = land
-			}
+			add_timed_idea = { idea = ki_study_10_WCA_states_red_guards_land days = 365 }
 			custom_effect_tooltip = tooltip_white_line
 			custom_effect_tooltip = WCA_states_red_guards_tooltip
 			hidden_effect = {
@@ -3986,12 +3971,7 @@ focus_tree = {
 				}
 			}
 			custom_effect_tooltip = tooltip_white_line
-			add_mastery_bonus = {
-				name = WCA_navy_of_new_age
-				bonus = 0.1
-				days = 365
-				folder = naval
-			}
+			add_timed_idea = { idea = ki_study_10_WCA_navy_of_new_age_naval days = 365 }
 			custom_effect_tooltip = tooltip_white_line
 			add_breakthrough_progress = {
 				specialization = specialization_naval

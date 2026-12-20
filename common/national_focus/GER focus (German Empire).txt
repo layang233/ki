@@ -19350,12 +19350,7 @@ focus_tree = {
 			add_to_array = { research_bonus_categories@var:b = token:infantry_weapons }
 			register_research_bonus = yes
 			custom_effect_tooltip = tooltip_white_line
-			add_mastery_bonus = {
-				name = GER_fireteam_tactics
-				bonus = 0.1
-				days = 365
-				folder = land
-			}
+			add_timed_idea = { idea = ki_study_10_GER_fireteam_tactics_land days = 365 }
 		}
 		search_filters = { FOCUS_FILTER_ARMY_XP FOCUS_FILTER_RESEARCH }
 	}
@@ -19393,12 +19388,7 @@ focus_tree = {
 			add_to_array = { research_bonus_categories@var:b = token:jet_technology }
 			register_research_bonus = yes
 			custom_effect_tooltip = tooltip_white_line
-			add_mastery_bonus = {
-				name = GER_jet_technology
-				bonus = 0.1
-				days = 365
-				folder = air
-			}
+			add_timed_idea = { idea = ki_study_10_GER_jet_technology_air days = 365 }
 		}
 		search_filters = { FOCUS_FILTER_RESEARCH }
 	}
@@ -19479,12 +19469,7 @@ focus_tree = {
 			add_to_array = { research_bonus_categories@var:b = token:cv_tech }
 			register_research_bonus = yes
 			custom_effect_tooltip = tooltip_white_line
-			add_mastery_bonus = {
-				name = GER_modern_carriers
-				bonus = 0.1
-				days = 365
-				folder = naval
-			}
+			add_timed_idea = { idea = ki_study_10_GER_modern_carriers_naval days = 365 }
 		}
 		search_filters = { FOCUS_FILTER_RESEARCH }
 	}

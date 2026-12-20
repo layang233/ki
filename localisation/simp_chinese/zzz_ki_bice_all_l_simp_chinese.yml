@@ -11819,7 +11819,7 @@
  domestminster_fish:0 "Fisheries Minister"
  domestminster_health:0 "Minister of Pensions and National Health"
  domestminster_industry:0 "Minister for Commerce"
- domestminster_science:0 "Minister for Innovation"
+ domestminster_science:0 "改革部长"
  domestminster_xeno:0 "Xenophobe"
  dont_defend_FROM:0 "Don't defend §Y[From.GetAdjective]§! borders"
  dont_defend_FROM_TT:0 "will not defend §Y[From.GetAdjective]§! borders."

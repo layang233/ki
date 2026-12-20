@@ -3135,12 +3135,7 @@ focus_tree = {
 		completion_reward = {
 			log = "[GetLogRoot]: Focus Completed LEP_innovation_breeds_victory"
 			army_experience = 25
-			add_mastery_bonus = {
-				name = LEP_innovation_breeds_victory
-				bonus = 0.1
-				days = 365
-				folder = land
-			}
+			add_timed_idea = { idea = ki_study_10_LEP_innovation_breeds_victory_land days = 365 }
 			if = {
 				limit = { has_idea = LEP_eliteheer_3 }
 				swap_ideas = {

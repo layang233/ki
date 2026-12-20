@@ -2426,12 +2426,7 @@ focus_tree = {
 			log = "[GetLogRoot]: Focus Completed COS_Funds_for_the_Officer_Academy"
 			add_ideas = COS_renovated_bellavista
 			custom_effect_tooltip = tooltip_white_line
-			add_mastery_bonus = {
-				name = COS_Funds_for_the_Officer_Academy
-				bonus = 0.1
-				days = 365
-				folder = land
-			}
+			add_timed_idea = { idea = ki_study_10_COS_Funds_for_the_Officer_Academy_land days = 365 }
 		}
 		search_filters = { FOCUS_FILTER_ARMY_BONUS FOCUS_FILTER_RESEARCH }
 	}

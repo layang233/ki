@@ -33,9 +33,9 @@ on_actions = {
 				set_global_flag = ki_bice_intel_arrays_loaded
 				GER = {
 					load_oob = zz_ki_bice_intel_array_generation
+					create_agency_array = yes
+					zz_ki_bice_intel_upgrade_array_topup = yes
 				}
-				create_agency_array = yes
-				zz_ki_bice_intel_upgrade_array_topup = yes
 			}
 		}
 	}
@@ -68,9 +68,9 @@ on_actions = {
 				set_global_flag = ki_bice_intel_arrays_loaded
 				GER = {
 					load_oob = zz_ki_bice_intel_array_generation
+					create_agency_array = yes
+					zz_ki_bice_intel_upgrade_array_topup = yes
 				}
-				create_agency_array = yes
-				zz_ki_bice_intel_upgrade_array_topup = yes
 			}
 		}
 	}

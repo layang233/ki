@@ -2472,22 +2472,12 @@ focus_tree = {
 				if = {
 					limit = {
 						OR = {
-							has_doctrine = mountaineers_1
-							has_doctrine = mountaineers_2
+							has_tech = alphine_battles
+							has_tech = extreme_environment_training
 						}
 					}
-					add_mastery_bonus = {
-						name = ITA_modernize_alpini
-						bonus = 0.1
-						days = 365
-						sub_doctrine = mountaineers_1
-					}
-					add_mastery_bonus = {
-						name = ITA_modernize_alpini
-						bonus = 0.1
-						days = 365
-						sub_doctrine = mountaineers_2
-					}
+					add_timed_idea = { idea = ki_study_10_ITA_modernize_alpini_mountaineers_1 days = 365 }
+					add_timed_idea = { idea = ki_study_10_ITA_modernize_alpini_mountaineers_2 days = 365 }
 				}
 				else = {
 					add_doctrine_cost_reduction = {
@@ -2561,22 +2551,12 @@ focus_tree = {
 				if = {
 					limit = {
 						OR = {
-							has_doctrine = paratroopers_1
-							has_doctrine = paratroopers_2
+							has_tech = airhead_doc
+							has_tech = vertical_envelopment
 						}
 					}
-					add_mastery_bonus = {
-						name = ITA_create_paratroopers
-						bonus = 0.1
-						days = 365
-						sub_doctrine = paratroopers_1
-					}
-					add_mastery_bonus = {
-						name = ITA_create_paratroopers
-						bonus = 0.1
-						days = 365
-						sub_doctrine = paratroopers_2
-					}
+					add_timed_idea = { idea = ki_study_10_ITA_create_paratroopers_paratroopers_1 days = 365 }
+					add_timed_idea = { idea = ki_study_10_ITA_create_paratroopers_paratroopers_2 days = 365 }
 				}
 				else = {
 					add_doctrine_cost_reduction = {
@@ -3005,12 +2985,7 @@ focus_tree = {
 			log = "[GetLogRoot]: Focus Completed ITA_finish_reforms"
 			army_experience = 50
 			custom_effect_tooltip = tooltip_white_line
-			add_mastery_bonus = {
-				name = ITA_finish_reforms
-				bonus = 0.1
-				days = 365
-				folder = land
-			}
+			add_timed_idea = { idea = ki_study_10_ITA_finish_reforms_land days = 365 }
 			custom_effect_tooltip = tooltip_white_line
 			if = {
 				limit = { has_completed_focus = ITA_italian_armored_cars }
@@ -3586,22 +3561,12 @@ focus_tree = {
 				if = {
 					limit = {
 						OR = {
-							has_doctrine = paratroopers_1
-							has_doctrine = paratroopers_2
+							has_tech = airhead_doc
+							has_tech = vertical_envelopment
 						}
 					}
-					add_mastery_bonus = {
-						name = ITA_paracadutisi
-						bonus = 0.1
-						days = 365
-						sub_doctrine = paratroopers_1
-					}
-					add_mastery_bonus = {
-						name = ITA_paracadutisi
-						bonus = 0.1
-						days = 365
-						sub_doctrine = paratroopers_2
-					}
+					add_timed_idea = { idea = ki_study_10_ITA_paracadutisi_paratroopers_1 days = 365 }
+					add_timed_idea = { idea = ki_study_10_ITA_paracadutisi_paratroopers_2 days = 365 }
 				}
 				else = {
 					add_doctrine_cost_reduction = {
@@ -3631,8 +3596,8 @@ focus_tree = {
 				limit = {
 					has_dlc_aat = yes
 					OR = {
-						has_doctrine = paratroopers_1
-						has_doctrine = paratroopers_2
+						has_tech = airhead_doc
+						has_tech = vertical_envelopment
 					}
 				}
 				custom_override_tooltip = {
@@ -3929,22 +3894,12 @@ focus_tree = {
 					if = {
 						limit = {
 							OR = {
-								has_doctrine = marines_1
-								has_doctrine = marines_2
+								has_tech = amphibious_operations
+								has_tech = beachhead_consolidation
 							}
 						}
-						add_mastery_bonus = {
-							name = ITA_republican_marines
-							bonus = 0.1
-							days = 365
-							sub_doctrine = marines_1
-						}
-						add_mastery_bonus = {
-							name = ITA_republican_marines
-							bonus = 0.1
-							days = 365
-							sub_doctrine = marines_2
-						}
+						add_timed_idea = { idea = ki_study_10_ITA_republican_marines_marines_1 days = 365 }
+						add_timed_idea = { idea = ki_study_10_ITA_republican_marines_marines_2 days = 365 }
 					}
 					else = {
 						add_doctrine_cost_reduction = {
@@ -3982,8 +3937,8 @@ focus_tree = {
 			if = {
 				limit = {
 					OR = {
-						has_doctrine = marines_1
-						has_doctrine = marines_2
+						has_tech = amphibious_operations
+						has_tech = beachhead_consolidation
 					}
 				}
 				custom_override_tooltip = {

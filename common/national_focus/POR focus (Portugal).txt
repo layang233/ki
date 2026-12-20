@@ -2485,12 +2485,7 @@ focus_tree = {
 				uses = 1
 				category = land_doctrine
 			}
-			add_mastery_bonus = {
-				name = POR_doctrine_reform
-				bonus = 0.1
-				days = 365
-				folder = land
-			}
+			add_timed_idea = { idea = ki_study_10_POR_doctrine_reform_land days = 365 }
 		}
 		search_filters = { FOCUS_FILTER_RESEARCH }
 	}
@@ -2918,12 +2913,7 @@ focus_tree = {
 				uses = 1
 				category = air_doctrine
 			}
-			add_mastery_bonus = {
-				name = POR_projection_of_airpower
-				bonus = 0.1
-				days = 365
-				folder = air
-			}
+			add_timed_idea = { idea = ki_study_10_POR_projection_of_airpower_air days = 365 }
 		}
 		search_filters = { FOCUS_FILTER_RESEARCH }
 	}

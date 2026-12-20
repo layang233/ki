@@ -2879,12 +2879,7 @@ focus_tree = {
 		completion_reward = {
 			log = "[GetLogRoot]: Focus Completed CENdem_joint_comman_leaders"
 			army_experience = 50
-			add_mastery_bonus = {
-				name = CENdem_joint_comman_leaders
-				bonus = 0.15
-				days = 365
-				folder = land
-			}
+			add_timed_idea = { idea = ki_study_15_CENdem_joint_comman_leaders_land days = 365 }
 		}
 		search_filters = { FOCUS_FILTER_ARMY_XP FOCUS_FILTER_RESEARCH }
 	}
@@ -3398,12 +3393,7 @@ focus_tree = {
 				add_idea = CENdem_combine_arms
 				remove_idea = CENdem_mobile_army_2
 			}
-			add_mastery_bonus = {
-				name = CENdem_combined_arms_training
-				bonus = 0.1
-				days = 365
-				folder = air
-			}
+			add_timed_idea = { idea = ki_study_10_CENdem_combined_arms_training_air days = 365 }
 		}
 		search_filters = { FOCUS_FILTER_ARMY_BONUS FOCUS_FILTER_RESEARCH }
 	}
@@ -3682,12 +3672,7 @@ focus_tree = {
 				add_idea = CENdem_republican_armies_4
 				remove_idea = CENdem_republican_armies_3
 			}
-			add_mastery_bonus = {
-				name = CENdem_a_most_loyal_army_to_the_confederation
-				bonus = 0.1
-				days = 365
-				folder = land
-			}
+			add_timed_idea = { idea = ki_study_10_CENdem_a_most_loyal_army_to_the_confederation_land days = 365 }
 		}
 		search_filters = { FOCUS_FILTER_ARMY_BONUS }
 	}
@@ -4337,12 +4322,7 @@ focus_tree = {
 				progress = 0.4
 			}
 			custom_effect_tooltip = tooltip_white_line
-			add_mastery_bonus = {
-				name = CENdem_flagship_designs
-				bonus = 0.15
-				days = 365
-				folder = naval
-			}
+			add_timed_idea = { idea = ki_study_15_CENdem_flagship_designs_naval days = 365 }
 		}
 		search_filters = { FOCUS_FILTER_NAVY_BONUS FOCUS_FILTER_RESEARCH }
 	}
@@ -4644,12 +4624,7 @@ focus_tree = {
 				remove_idea = CENcem_prestigious_pilots
 				add_idea = CENcem_well_trained_pilots
 			}
-			add_mastery_bonus = {
-				name = CENdem_dogfight_training
-				bonus = 0.15
-				days = 365
-				folder = air
-			}
+			add_timed_idea = { idea = ki_study_15_CENdem_dogfight_training_air days = 365 }
 		}
 		search_filters = { FOCUS_FILTER_AIRFORCE_BONUS }
 	}

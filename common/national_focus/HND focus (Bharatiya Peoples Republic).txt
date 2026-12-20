@@ -2187,12 +2187,7 @@ focus_tree = {
 				remove_idea = HND_fightercasnavalbomber_idea
 				add_idea = HND_rule_the_skies_idea
 			}
-			add_mastery_bonus = {
-				name = HND_touch_the_sky_with_glory
-				bonus = 0.1
-				days = 365
-				folder = air
-			}
+			add_timed_idea = { idea = ki_study_10_HND_touch_the_sky_with_glory_air days = 365 }
 		}
 		search_filters = { FOCUS_FILTER_AIRFORCE_BONUS }
 	}

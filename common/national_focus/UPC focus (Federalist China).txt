@@ -1971,22 +1971,12 @@ shared_focus = {
 			if = {
 				limit = {
 					OR = {
-						has_doctrine = mountaineers_1
-						has_doctrine = mountaineers_2
+						has_tech = alphine_battles
+						has_tech = extreme_environment_training
 					}
 				}
-				add_mastery_bonus = {
-					name = CHN_master_of_the_east_continent_focus
-					bonus = 0.1
-					days = 365
-					sub_doctrine = mountaineers_1
-				}
-				add_mastery_bonus = {
-					name = CHN_master_of_the_east_continent_focus
-					bonus = 0.1
-					days = 365
-					sub_doctrine = mountaineers_2
-				}
+				add_timed_idea = { idea = ki_study_10_CHN_master_of_the_east_continent_focus_mountaineers_1 days = 365 }
+				add_timed_idea = { idea = ki_study_10_CHN_master_of_the_east_continent_focus_mountaineers_2 days = 365 }
 			}
 			else = {
 				add_doctrine_cost_reduction = {

@@ -3512,12 +3512,7 @@ focus_tree = {
 		completion_reward = {
 			log = "[GetLogRoot]: Focus Completed APG_take_the_fight_abroad"
 			add_war_support = 0.05
-			add_mastery_bonus = {
-				name = APG_take_the_fight_abroad
-				bonus = 0.1
-				days = 365
-				folder = land
-			}
+			add_timed_idea = { idea = ki_study_10_APG_take_the_fight_abroad_land days = 365 }
 			hidden_effect = {
 				country_event = { id = united_states_events.650 days = 35 } #USA Trials
 				country_event = { id = united_states_events.652 days = 45 } #ACC Trials

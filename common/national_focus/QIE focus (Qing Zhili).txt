@@ -1988,12 +1988,7 @@ focus_tree = {
 		completion_reward = {
 			log = "[GetLogRoot]: Focus Completed QIE_utilising_our_connections"
 			custom_effect_tooltip = QIE_utilising_our_connections_tooltip
-			add_mastery_bonus = {
-				name = QIE_utilising_our_connections
-				bonus = 0.10
-				days = 365
-				folder = naval
-			}
+			add_timed_idea = { idea = ki_study_10_QIE_utilising_our_connections_naval days = 365 }
 			add_tech_bonus = {
 				name = QIE_utilising_our_connections
 				bonus = 1
@@ -2328,12 +2323,7 @@ focus_tree = {
 		completion_reward = {
 			log = "[GetLogRoot]: Focus Completed QIE_extend_the_80_division_plan"
 			china_add_research_slots = yes
-			add_mastery_bonus = {
-				name = QIE_extend_the_80_division_plan
-				bonus = 0.10
-				days = 365
-				folder = land
-			}
+			add_timed_idea = { idea = ki_study_10_QIE_extend_the_80_division_plan_land days = 365 }
 			add_timed_idea = {
 				idea = QIE_80_division_plan
 				days = 180

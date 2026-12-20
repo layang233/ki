@@ -4417,22 +4417,12 @@ focus_tree = {
 				if = {
 					limit = {
 						OR = {
-							has_doctrine = mountaineers_1
-							has_doctrine = mountaineers_2
+							has_tech = alphine_battles
+							has_tech = extreme_environment_training
 						}
 					}
-					add_mastery_bonus = {
-						name = YUN_the_huguojuns_bureaucracy
-						bonus = 0.1
-						days = 365
-						sub_doctrine = mountaineers_1
-					}
-					add_mastery_bonus = {
-						name = YUN_the_huguojuns_bureaucracy
-						bonus = 0.1
-						days = 365
-						sub_doctrine = mountaineers_2
-					}
+					add_timed_idea = { idea = ki_study_10_YUN_the_huguojuns_bureaucracy_mountaineers_1 days = 365 }
+					add_timed_idea = { idea = ki_study_10_YUN_the_huguojuns_bureaucracy_mountaineers_2 days = 365 }
 				}
 				else = {
 					add_doctrine_cost_reduction = {
@@ -4974,12 +4964,7 @@ focus_tree = {
 				}
 				gain_xp = 500
 			}
-			add_mastery_bonus = {
-				name = YUN_yunnans_most_premier_caste
-				bonus = 0.10
-				days = 365
-				folder = land
-			}
+			add_timed_idea = { idea = ki_study_10_YUN_yunnans_most_premier_caste_land days = 365 }
 			hidden_effect = {
 				if = {
 					limit = { china_is_aligned_with_kmt = no }
@@ -7039,18 +7024,8 @@ focus_tree = {
 				remove_idea = YUN_the_lightning_school_idea
 				add_idea = YUN_republic_of_china_navy_level_2
 			}
-			add_mastery_bonus = {
-				name = YUN_acquiring_expertise
-				bonus = 0.10
-				days = 365
-				folder = air
-			}
-			add_mastery_bonus = {
-				name = YUN_acquiring_expertise
-				bonus = 0.10
-				days = 365
-				folder = naval
-			}
+			add_timed_idea = { idea = ki_study_10_YUN_acquiring_expertise_air days = 365 }
+			add_timed_idea = { idea = ki_study_10_YUN_acquiring_expertise_naval days = 365 }
 			add_tech_bonus = {
 				name = YUN_acquiring_expertise
 				bonus = 1
@@ -7680,12 +7655,7 @@ focus_tree = {
 				remove_idea = YUN_republic_of_china_air_force_level_2
 				add_idea = YUN_republic_of_china_air_force_level_3
 			}
-			add_mastery_bonus = {
-				name = YUN_unified_air_doctrine_cohesion
-				bonus = 0.10
-				days = 365
-				folder = air
-			}
+			add_timed_idea = { idea = ki_study_10_YUN_unified_air_doctrine_cohesion_air days = 365 }
 			air_experience = 25
 		}
 		search_filters = { FOCUS_FILTER_AIRFORCE_BONUS }

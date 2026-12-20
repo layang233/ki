@@ -6163,12 +6163,7 @@ focus_tree = {
 		search_filters = { FOCUS_FILTER_RESEARCH }
 		completion_reward = {
 			log = "[GetLogRoot]: Focus Completed NATFRA_Lessons_Second_War"
-			add_mastery_bonus = {
-				name = NATFRA_Lessons_Second_War
-				bonus = 0.1
-				days = 365
-				folder = land
-			}
+			add_timed_idea = { idea = ki_study_10_NATFRA_Lessons_Second_War_land days = 365 }
 		}
 	}
 
@@ -6256,12 +6251,7 @@ focus_tree = {
 		search_filters = { FOCUS_FILTER_RESEARCH }
 		completion_reward = {
 			log = "[GetLogRoot]: Focus Completed NATFRA_World_Navy"
-			add_mastery_bonus = {
-				name = NATFRA_World_Navy
-				bonus = 0.2
-				days = 240
-				folder = naval
-			}
+			add_timed_idea = { idea = ki_study_20_NATFRA_World_Navy_naval days = 240 }
 		}
 	}
 

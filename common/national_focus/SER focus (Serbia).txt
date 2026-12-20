@@ -7180,12 +7180,7 @@ focus_tree = {
 				category = land_doctrine
 			}
 			custom_effect_tooltip = tooltip_white_line
-			add_mastery_bonus = {
-				name = SER_New_Army_Tactics
-				bonus = 0.1
-				days = 365
-				folder = land
-			}
+			add_timed_idea = { idea = ki_study_10_SER_New_Army_Tactics_land days = 365 }
 		}
 	}
 

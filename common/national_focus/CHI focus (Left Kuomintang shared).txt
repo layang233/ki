@@ -817,12 +817,7 @@ focus_tree = {
 			every_unit_leader = {
 				add_attack = 1
 			}
-			add_mastery_bonus = {
-				name = CHI_encirclement_tactics
-				bonus = 0.1
-				days = 365
-				folder = land
-			}
+			add_timed_idea = { idea = ki_study_10_CHI_encirclement_tactics_land days = 365 }
 		}
 		search_filters = { FOCUS_FILTER_ARMY_BONUS }
 	}
@@ -1370,12 +1365,7 @@ focus_tree = {
 		completion_reward = {
 			log = "[GetLogRoot]: Focus Completed CHI_force_concentration"
 			army_experience = 50
-			add_mastery_bonus = {
-				name = CHI_force_concentration
-				bonus = 0.25
-				days = 180
-				folder = land
-			}
+			add_timed_idea = { idea = ki_study_25_CHI_force_concentration_land days = 180 }
 						effect_tooltip = { add_tech_bonus = {
 				name = CHI_force_concentration
 				bonus = 1
@@ -1480,12 +1470,7 @@ focus_tree = {
 					producer = FRA
 				}
 			}
-			add_mastery_bonus = {
-				name = CHI_study_european_air
-				bonus = 0.1
-				days = 365
-				folder = air
-			}
+			add_timed_idea = { idea = ki_study_10_CHI_study_european_air_air days = 365 }
 			if = {
 				limit = { has_dlc_aat = no }
 				custom_effect_tooltip = available_designer
@@ -4365,12 +4350,7 @@ focus_tree = {
 		completion_reward = {
 			log = "[GetLogRoot]: Focus Completed CHI_encourage_doctrine_of_initiative"
 			air_experience = 30
-			add_mastery_bonus = {
-				name = CHI_encourage_doctrine_of_initiative
-				bonus = 0.10
-				days = 365
-				folder = air
-			}
+			add_timed_idea = { idea = ki_study_10_CHI_encourage_doctrine_of_initiative_air days = 365 }
 		}
 		search_filters = { FOCUS_FILTER_AIRFORCE_BONUS }
 	}
@@ -6028,12 +6008,7 @@ focus_tree = {
 		}
 		completion_reward = {
 			log = "[GetLogRoot]: Focus Completed CHI_new_navy_new_traditions"
-			add_mastery_bonus = {
-				name = CHI_new_navy_new_traditions
-				bonus = 0.10
-				days = 365
-				folder = naval
-			}
+			add_timed_idea = { idea = ki_study_10_CHI_new_navy_new_traditions_naval days = 365 }
 		}
 		search_filters = { FOCUS_FILTER_NAVY_BONUS }
 	}

@@ -302,12 +302,7 @@ focus_tree = {
 		completion_reward = {
 			log = "[GetLogRoot]: Focus Completed ACC_protecting_Columbia"
 			add_war_support = 0.05
-			add_mastery_bonus = {
-				name = ACC_protecting_Columbia
-				bonus = 0.1
-				days = 365
-				folder = land
-			}
+			add_timed_idea = { idea = ki_study_10_ACC_protecting_Columbia_land days = 365 }
 			hidden_effect = {
 				country_event = { id = united_states_events.627 days = 70 } #Pentagon Construction
 				country_event = { id = united_states_events.651 days = 35 } #AUS Trials

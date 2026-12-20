@@ -5669,12 +5669,7 @@ focus_tree = {
 				HNN_hunanese_high_command_KMT_out_of_supply_factor = -0.05
 				tooltip = out_of_supply_factor_tooltip
 			}
-			add_mastery_bonus = {
-				name = HNN_critiquing_our_mistakes
-				bonus = 0.1
-				days = 365
-				folder = land
-			}
+			add_timed_idea = { idea = ki_study_10_HNN_critiquing_our_mistakes_land days = 365 }
 			hidden_effect = {
 				country_event = { id = hunan_military_events.3 days = 3 }
 			}
@@ -6306,12 +6301,7 @@ focus_tree = {
 				tooltip = production_lack_of_resource_penalty_factor_tooltip
 			}
 			army_experience = 25
-			add_mastery_bonus = {
-				name = HNN_victory_through_innovation
-				bonus = 0.25
-				days = 180
-				folder = land
-			}
+			add_timed_idea = { idea = ki_study_25_HNN_victory_through_innovation_land days = 180 }
 		}
 		search_filters = { FOCUS_FILTER_ARMY_BONUS FOCUS_FILTER_RESEARCH }
 	}

@@ -3225,20 +3225,10 @@ focus_tree = {
 					uses = 1
 					category = naval_doctrine
 				}
-				add_mastery_bonus = {
-					name = VIN_Doctrine_Effort
-					bonus = 0.1
-					days = 365
-					folder = naval
-				}
+				add_timed_idea = { idea = ki_study_10_VIN_Doctrine_Effort_naval days = 365 }
 			}
 			else = {
-				add_mastery_bonus = {
-					name = VIN_Doctrine_Effort
-					bonus = 0.2
-					days = 240
-					folder = naval
-				}
+				add_timed_idea = { idea = ki_study_20_VIN_Doctrine_Effort_naval days = 240 }
 			}
 		}
 		search_filters = { FOCUS_FILTER_RESEARCH }

@@ -3642,22 +3642,12 @@ focus_tree = {
 				if = {
 					limit = {
 						OR = {
-							has_doctrine = mountaineers_1
-							has_doctrine = mountaineers_2
+							has_tech = alphine_battles
+							has_tech = extreme_environment_training
 						}
 					}
-					add_mastery_bonus = {
-						name = FRA_eyes_on_the_ligne_bleue
-						bonus = 0.1
-						days = 365
-						sub_doctrine = mountaineers_1
-					}
-					add_mastery_bonus = {
-						name = FRA_eyes_on_the_ligne_bleue
-						bonus = 0.1
-						days = 365
-						sub_doctrine = mountaineers_2
-					}
+					add_timed_idea = { idea = ki_study_10_FRA_eyes_on_the_ligne_bleue_mountaineers_1 days = 365 }
+					add_timed_idea = { idea = ki_study_10_FRA_eyes_on_the_ligne_bleue_mountaineers_2 days = 365 }
 				}
 				else = {
 					add_doctrine_cost_reduction = {
@@ -3749,12 +3739,7 @@ focus_tree = {
 				tooltip = land_doctrine_cost_factor_tooltip
 			}
 			custom_effect_tooltip = tooltip_white_line
-			add_mastery_bonus = {
-				name = FRA_reform_the_high_command
-				bonus = 0.1
-				days = 365
-				folder = land
-			}
+			add_timed_idea = { idea = ki_study_10_FRA_reform_the_high_command_land days = 365 }
 			custom_effect_tooltip = tooltip_white_line
 			enable_tactic_masterful_blitz = yes
 		}
@@ -6950,22 +6935,12 @@ focus_tree = {
 				if = {
 					limit = {
 						OR = {
-							has_doctrine = marines_1
-							has_doctrine = marines_2
+							has_tech = amphibious_operations
+							has_tech = beachhead_consolidation
 						}
 					}
-					add_mastery_bonus = {
-						name = FRA_colonnes_de_neptune
-						bonus = 0.1
-						days = 365
-						sub_doctrine = marines_1
-					}
-					add_mastery_bonus = {
-						name = FRA_colonnes_de_neptune
-						bonus = 0.1
-						days = 365
-						sub_doctrine = marines_2
-					}
+					add_timed_idea = { idea = ki_study_10_FRA_colonnes_de_neptune_marines_1 days = 365 }
+					add_timed_idea = { idea = ki_study_10_FRA_colonnes_de_neptune_marines_2 days = 365 }
 				}
 				else = {
 					add_doctrine_cost_reduction = {
@@ -6997,8 +6972,8 @@ focus_tree = {
 				limit = {
 					has_dlc_aat = yes
 					OR = {
-						has_doctrine = marines_1
-						has_doctrine = marines_2
+						has_tech = amphibious_operations
+						has_tech = beachhead_consolidation
 					}
 				}
 				custom_override_tooltip = {
@@ -7123,12 +7098,7 @@ focus_tree = {
 				tooltip = strike_force_movement_org_loss_tooltip
 			}
 			custom_effect_tooltip = tooltip_white_line
-			add_mastery_bonus = {
-				name = FRA_close_naval_coordination
-				bonus = 0.1
-				days = 365
-				folder = naval
-			}
+			add_timed_idea = { idea = ki_study_10_FRA_close_naval_coordination_naval days = 365 }
 		}
 	}
 
@@ -8470,22 +8440,12 @@ focus_tree = {
 				if = {
 					limit = {
 						OR = {
-							has_doctrine = paratroopers_1
-							has_doctrine = paratroopers_2
+							has_tech = airhead_doc
+							has_tech = vertical_envelopment
 						}
 					}
-					add_mastery_bonus = {
-						name = FRA_groupes_de_linfanterie_de_lair
-						bonus = 0.1
-						days = 365
-						sub_doctrine = paratroopers_1
-					}
-					add_mastery_bonus = {
-						name = FRA_groupes_de_linfanterie_de_lair
-						bonus = 0.1
-						days = 365
-						sub_doctrine = paratroopers_2
-					}
+					add_timed_idea = { idea = ki_study_10_FRA_groupes_de_linfanterie_de_lair_paratroopers_1 days = 365 }
+					add_timed_idea = { idea = ki_study_10_FRA_groupes_de_linfanterie_de_lair_paratroopers_2 days = 365 }
 				}
 				else = {
 					add_doctrine_cost_reduction = {
@@ -8514,8 +8474,8 @@ focus_tree = {
 			if = {
 				limit = {
 					OR = {
-						has_doctrine = paratroopers_1
-						has_doctrine = paratroopers_2
+						has_tech = airhead_doc
+						has_tech = vertical_envelopment
 					}
 				}
 				custom_override_tooltip = {

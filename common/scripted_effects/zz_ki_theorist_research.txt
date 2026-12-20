@@ -1,0 +1,63 @@
+# KR assigns bonuses by trait rather than by advisor token. Only apply the change since the last refresh.
+ki_refresh_theorist_research = {
+	if = {
+		limit = { NOT = { check_variable = { ki_last_cat_mobile_warfare = modifier@ki_new_mobile_warfare_research_speed } } }
+		subtract_from_variable = { research_modifier@cat_mobile_warfare = ki_last_cat_mobile_warfare }
+		set_variable = { ki_last_cat_mobile_warfare = modifier@ki_new_mobile_warfare_research_speed }
+		add_to_variable = { research_modifier@cat_mobile_warfare = ki_last_cat_mobile_warfare }
+	}
+	if = {
+		limit = { NOT = { check_variable = { ki_last_cat_superior_firepower = modifier@ki_superior_firepower_research_speed } } }
+		subtract_from_variable = { research_modifier@cat_superior_firepower = ki_last_cat_superior_firepower }
+		set_variable = { ki_last_cat_superior_firepower = modifier@ki_superior_firepower_research_speed }
+		add_to_variable = { research_modifier@cat_superior_firepower = ki_last_cat_superior_firepower }
+	}
+	if = {
+		limit = { NOT = { check_variable = { ki_last_cat_mass_assault = modifier@ki_mass_assault_research_speed } } }
+		subtract_from_variable = { research_modifier@cat_mass_assault = ki_last_cat_mass_assault }
+		set_variable = { ki_last_cat_mass_assault = modifier@ki_mass_assault_research_speed }
+		add_to_variable = { research_modifier@cat_mass_assault = ki_last_cat_mass_assault }
+	}
+	if = {
+		limit = { NOT = { check_variable = { ki_last_cat_grand_battle_plan = modifier@ki_grand_battleplan_research_speed } } }
+		subtract_from_variable = { research_modifier@cat_grand_battle_plan = ki_last_cat_grand_battle_plan }
+		set_variable = { ki_last_cat_grand_battle_plan = modifier@ki_grand_battleplan_research_speed }
+		add_to_variable = { research_modifier@cat_grand_battle_plan = ki_last_cat_grand_battle_plan }
+	}
+	if = {
+		limit = { NOT = { check_variable = { ki_last_cat_strategic_destruction = modifier@ki_new_strategic_destruction_research_speed } } }
+		subtract_from_variable = { research_modifier@cat_strategic_destruction = ki_last_cat_strategic_destruction }
+		set_variable = { ki_last_cat_strategic_destruction = modifier@ki_new_strategic_destruction_research_speed }
+		add_to_variable = { research_modifier@cat_strategic_destruction = ki_last_cat_strategic_destruction }
+	}
+	if = {
+		limit = { NOT = { check_variable = { ki_last_cat_operational_integrity = modifier@ki_new_operational_integrity_research_speed } } }
+		subtract_from_variable = { research_modifier@cat_operational_integrity = ki_last_cat_operational_integrity }
+		set_variable = { ki_last_cat_operational_integrity = modifier@ki_new_operational_integrity_research_speed }
+		add_to_variable = { research_modifier@cat_operational_integrity = ki_last_cat_operational_integrity }
+	}
+	if = {
+		limit = { NOT = { check_variable = { ki_last_cat_battlefield_support = modifier@ki_new_battlefield_support_research_speed } } }
+		subtract_from_variable = { research_modifier@cat_battlefield_support = ki_last_cat_battlefield_support }
+		set_variable = { ki_last_cat_battlefield_support = modifier@ki_new_battlefield_support_research_speed }
+		add_to_variable = { research_modifier@cat_battlefield_support = ki_last_cat_battlefield_support }
+	}
+	if = {
+		limit = { NOT = { check_variable = { ki_last_naval_doctrine_trade_interdiction = modifier@ki_new_convoy_raiding_research_speed } } }
+		subtract_from_variable = { research_modifier@naval_doctrine_trade_interdiction = ki_last_naval_doctrine_trade_interdiction }
+		set_variable = { ki_last_naval_doctrine_trade_interdiction = modifier@ki_new_convoy_raiding_research_speed }
+		add_to_variable = { research_modifier@naval_doctrine_trade_interdiction = ki_last_naval_doctrine_trade_interdiction }
+	}
+	if = {
+		limit = { NOT = { check_variable = { ki_last_naval_doctrine_fleet_in_being = modifier@ki_new_fleet_in_being_research_speed } } }
+		subtract_from_variable = { research_modifier@naval_doctrine_fleet_in_being = ki_last_naval_doctrine_fleet_in_being }
+		set_variable = { ki_last_naval_doctrine_fleet_in_being = modifier@ki_new_fleet_in_being_research_speed }
+		add_to_variable = { research_modifier@naval_doctrine_fleet_in_being = ki_last_naval_doctrine_fleet_in_being }
+	}
+	if = {
+		limit = { NOT = { check_variable = { ki_last_naval_doctrine_carrier = modifier@ki_new_base_strike_research_speed } } }
+		subtract_from_variable = { research_modifier@naval_doctrine_carrier = ki_last_naval_doctrine_carrier }
+		set_variable = { ki_last_naval_doctrine_carrier = modifier@ki_new_base_strike_research_speed }
+		add_to_variable = { research_modifier@naval_doctrine_carrier = ki_last_naval_doctrine_carrier }
+	}
+}

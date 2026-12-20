@@ -4662,12 +4662,7 @@ focus_tree = {
 					add_idea = IRE_air_3
 				}
 			}
-			add_mastery_bonus = {
-				name = IRE_rotational_training_sessions
-				bonus = 0.1
-				days = 365
-				folder = air
-			}
+			add_timed_idea = { idea = ki_study_10_IRE_rotational_training_sessions_air days = 365 }
 		}
 		search_filters = { FOCUS_FILTER_AIRFORCE_BONUS }
 	}
@@ -5092,12 +5087,7 @@ focus_tree = {
 					add_idea = IRE_navy_3
 				}
 			}
-			add_mastery_bonus = {
-				name = IRE_establish_naval_college
-				bonus = 0.1
-				days = 365
-				folder = naval
-			}
+			add_timed_idea = { idea = ki_study_10_IRE_establish_naval_college_naval days = 365 }
 			custom_effect_tooltip = tooltip_white_line
 			135 = {
 				add_extra_state_shared_building_slots = 2
@@ -7170,12 +7160,7 @@ focus_tree = {
 				custom_effect_tooltip = IRE_gateway_bonuses_tt
 				air_experience = 30
 				navy_experience = 30
-				add_mastery_bonus = {
-					name = IRE_diversify_doctrines
-					bonus = 0.1
-					days = 365
-					folder = land
-				}
+				add_timed_idea = { idea = ki_study_10_IRE_diversify_doctrines_land days = 365 }
 			}
 		}
 		search_filters = { FOCUS_FILTER_ARMY_XP FOCUS_FILTER_ARMY_BONUS }
@@ -8902,18 +8887,8 @@ focus_tree = {
 			custom_effect_tooltip = tooltip_white_line
 			army_experience = 25
 			air_experience = 25
-			add_mastery_bonus = {
-				name = IRE_lessons_from_eastern_front
-				bonus = 0.15
-				days = 240
-				folder = land
-			}
-			add_mastery_bonus = {
-				name = IRE_lessons_from_eastern_front
-				bonus = 0.15
-				days = 240
-				folder = air
-			}
+			add_timed_idea = { idea = ki_study_15_IRE_lessons_from_eastern_front_land days = 240 }
+			add_timed_idea = { idea = ki_study_15_IRE_lessons_from_eastern_front_air days = 240 }
 		}
 		search_filters = { FOCUS_FILTER_ARMY_BONUS }
 	}

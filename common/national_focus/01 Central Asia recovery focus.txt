@@ -718,12 +718,7 @@ shared_focus = {
 			}
 		}
 		else = {
-			add_mastery_bonus = {
-				name = CA_prepare_the_next_generation
-				bonus = 0.1
-				days = 365
-				folder = land
-			}
+			add_timed_idea = { idea = ki_study_10_CA_prepare_the_next_generation_land days = 365 }
 		}
 		if = {
 			limit = { has_idea = central_asia_new_generals_academy }

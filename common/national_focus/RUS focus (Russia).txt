@@ -24694,12 +24694,7 @@ focus_tree = {
 				category = air_doctrine
 			}
 			custom_effect_tooltip = tooltip_white_line
-			add_mastery_bonus = {
-				name = RUS_army_of_air
-				bonus = 0.1
-				days = 365
-				grand_doctrine = new_battlefield_support
-			}
+			add_timed_idea = { idea = ki_study_10_RUS_army_of_air_new_battlefield_support days = 365 }
 			if = {
 				limit = { RUS_savinkov = yes }
 				custom_effect_tooltip = tooltip_white_line
@@ -24902,20 +24897,10 @@ focus_tree = {
 			custom_effect_tooltip = tooltip_white_line
 			if = {
 				limit = { has_tech = force_rotation }
-				add_mastery_bonus = {
-					name = RUS_bomber_clique
-					bonus = 0.1
-					days = 365
-					grand_doctrine = new_operational_integrity
-				}
+				add_timed_idea = { idea = ki_study_10_RUS_bomber_clique_new_operational_integrity days = 365 }
 			}
 			else = {
-				add_mastery_bonus = {
-					name = RUS_bomber_clique
-					bonus = 0.1
-					days = 365
-					grand_doctrine = new_strategic_destruction
-				}
+				add_timed_idea = { idea = ki_study_10_RUS_bomber_clique_new_strategic_destruction days = 365 }
 			}
 			if = {
 				limit = { RUS_savinkov = yes }
@@ -24991,18 +24976,8 @@ focus_tree = {
 					uses = 1
 					category = special_forces_doctrine
 				}
-				add_mastery_bonus = {
-					name = RUS_create_the_VDV
-					bonus = 0.1
-					days = 365
-					sub_doctrine = paratroopers_1
-				}
-				add_mastery_bonus = {
-					name = RUS_create_the_VDV
-					bonus = 0.1
-					days = 365
-					sub_doctrine = paratroopers_2
-				}
+				add_timed_idea = { idea = ki_study_10_RUS_create_the_VDV_paratroopers_1 days = 365 }
+				add_timed_idea = { idea = ki_study_10_RUS_create_the_VDV_paratroopers_2 days = 365 }
 			}
 			custom_override_tooltip = {
 				tooltip = {
@@ -25655,22 +25630,12 @@ focus_tree = {
 				if = {
 					limit = {
 						OR = {
-							has_doctrine = marines_1
-							has_doctrine = marines_2
+							has_tech = amphibious_operations
+							has_tech = beachhead_consolidation
 						}
 					}
-					add_mastery_bonus = {
-						name = RUS_naval_infantry
-						bonus = 0.1
-						days = 365
-						sub_doctrine = marines_1
-					}
-					add_mastery_bonus = {
-						name = RUS_naval_infantry
-						bonus = 0.1
-						days = 365
-						sub_doctrine = marines_2
-					}
+					add_timed_idea = { idea = ki_study_10_RUS_naval_infantry_marines_1 days = 365 }
+					add_timed_idea = { idea = ki_study_10_RUS_naval_infantry_marines_2 days = 365 }
 				}
 				else = {
 					add_doctrine_cost_reduction = {

@@ -4292,12 +4292,7 @@ focus_tree = {
 			log = "[GetLogRoot]: Focus Completed JAP_intensive_pilot_training"
 			add_to_variable = { JAP_compled_mil_focuses = 1 }
 			air_experience = 35
-			add_mastery_bonus = {
-				name = JAP_intensive_pilot_training
-				bonus = 0.1
-				days = 365
-				folder = air
-			}
+			add_timed_idea = { idea = ki_study_10_JAP_intensive_pilot_training_air days = 365 }
 			if = {
 				limit = { has_completed_focus = JAP_long_war_doctrine }
 				swap_ideas = {
@@ -4889,12 +4884,7 @@ focus_tree = {
 		completion_reward = {
 			log = "[GetLogRoot]: Focus Completed JAP_envolepment_tactics"
 			add_to_variable = { JAP_compled_mil_focuses = 1 }
-			add_mastery_bonus = {
-				name = JAP_envolepment_tactics
-				bonus = 0.1
-				days = 365
-				folder = land
-			}
+			add_timed_idea = { idea = ki_study_10_JAP_envolepment_tactics_land days = 365 }
 		}
 		search_filters = { FOCUS_FILTER_RESEARCH FOCUS_FILTER_ARMY_BONUS }
 	}
@@ -5557,12 +5547,7 @@ focus_tree = {
 			set_variable = { research_bonus_uses@var:b = 1 }
 			add_to_array = { research_bonus_categories@var:b = token:naval_mines }
 			register_research_bonus = yes
-			add_mastery_bonus = {
-				name = JAP_naval_wargames
-				bonus = 0.1
-				days = 365
-				folder = naval
-			}
+			add_timed_idea = { idea = ki_study_10_JAP_naval_wargames_naval days = 365 }
 		}
 		search_filters = { FOCUS_FILTER_RESEARCH FOCUS_FILTER_NAVY_XP }
 	}

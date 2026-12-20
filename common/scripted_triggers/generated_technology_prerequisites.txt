@@ -1,0 +1,1955 @@
+v_tech_trm_special_deep_wading_eng = {
+	has_country_flag = ENG_armor_techs
+	OR = {
+		original_tag = ENG
+		original_tag = CAN
+		original_tag = AST
+	}
+}
+
+v_tech_trm_special_duplex_drive_eng = {
+	has_country_flag = ENG_armor_techs
+	OR = {
+		original_tag = ENG
+		original_tag = CAN
+		original_tag = AST
+	}
+}
+
+v_tech_trm_special_cupola_eng = {
+	has_country_flag = ENG_armor_techs
+}
+
+v_tech_trm_armour_construction_welded_eng = {
+	has_country_flag = ENG_armor_techs
+}
+
+v_tech_trm_armour_construction_cast_partial_eng = {
+	has_country_flag = ENG_armor_techs
+}
+
+v_tech_trm_armour_construction_cast_round_eng = {
+	has_country_flag = ENG_armor_techs
+}
+
+v_tech_trm_armour_construction_cast_eng = {
+	has_country_flag = ENG_armor_techs
+}
+
+v_tech_trm_armour_construction_cast_improved_eng = {
+	has_country_flag = ENG_armor_techs
+}
+
+v_tech_trm_ergonomics_improved_eng = {
+	has_country_flag = ENG_armor_techs
+	OR = {
+		original_tag = ENG
+		original_tag = CAN
+		original_tag = AST
+		original_tag = SAF
+	}
+}
+
+v_tech_trm_armour_design_light_sloped_eng = {
+	has_country_flag = ENG_armor_techs
+}
+
+v_tech_trm_armour_design_sloped_eng = {
+	has_country_flag = ENG_armor_techs
+}
+
+v_tech_trm_armour_design_sloped_high_eng = {
+	has_country_flag = ENG_armor_techs
+}
+
+v_tech_trm_tank_construction_streamlined_eng = {
+	has_country_flag = ENG_armor_techs
+	OR = {
+		original_tag = ENG
+	}
+}
+
+v_tech_trm_suspension_christie_eng = {
+	has_country_flag = ENG_armor_techs
+}
+
+v_tech_trm_suspension_christie_improved_eng = {
+	has_country_flag = ENG_armor_techs
+}
+
+v_tech_trm_suspension_torsion_eng = {
+	has_country_flag = ENG_armor_techs
+}
+
+v_tech_trm_suspension_horstmann_modified_eng = {
+	has_country_flag = ENG_armor_techs
+}
+
+v_tech_trm_suspension_vss_vertical_eng = {
+	has_country_flag = ENG_armor_techs
+}
+
+v_tech_trm_transmission_double_differential_eng = {
+	has_country_flag = ENG_armor_techs
+}
+
+v_tech_trm_transmission_xelectrical_eng = {
+	has_country_flag = ENG_armor_techs
+}
+
+v_tech_trm_gearbox_standard_eng = {
+	has_country_flag = ENG_armor_techs
+}
+
+v_tech_trm_gearbox_advanced_eng = {
+	has_country_flag = ENG_armor_techs
+}
+
+v_tech_trm_engine_gasoline_basic_eng = {
+	has_country_flag = ENG_armor_techs
+}
+
+v_tech_trm_engine_gasoline_interwar_eng = {
+	has_country_flag = ENG_armor_techs
+}
+
+v_tech_trm_engine_gasoline_improved_eng = {
+	has_country_flag = ENG_armor_techs
+}
+
+v_tech_trm_engine_gasoline_advanced_eng = {
+	has_country_flag = ENG_armor_techs
+}
+
+v_tech_trm_engine_diesel_basic_eng = {
+	has_country_flag = ENG_armor_techs
+}
+
+v_tech_trm_engine_diesel_interwar_eng = {
+	has_country_flag = ENG_armor_techs
+}
+
+v_tech_trm_engine_diesel_improved_eng = {
+	has_country_flag = ENG_armor_techs
+}
+
+v_tech_trm_engine_diesel_advanced_eng = {
+	has_country_flag = ENG_armor_techs
+}
+
+v_tech_trm_armour_construction_cast_round_fra = {
+	has_country_flag = FRA_armor_techs
+}
+
+v_tech_trm_armour_construction_cast_improved_fra = {
+	has_country_flag = FRA_armor_techs
+}
+
+v_tech_trm_armour_design_rounded_fra = {
+	has_country_flag = FRA_armor_techs
+}
+
+v_tech_trm_armour_design_sloped_fra = {
+	has_country_flag = FRA_armor_techs
+}
+
+v_tech_trm_armour_design_sloped_high_fra = {
+	has_country_flag = FRA_armor_techs
+}
+
+v_tech_trm_suspension_christie_fra = {
+	has_country_flag = FRA_armor_techs
+}
+
+v_tech_trm_suspension_christie_improved_fra = {
+	has_country_flag = FRA_armor_techs
+}
+
+v_tech_trm_suspension_torsion_fra = {
+	has_country_flag = FRA_armor_techs
+}
+
+v_tech_trm_gearbox_advanced_fra = {
+	has_country_flag = FRA_armor_techs
+}
+
+v_tech_trm_engine_gasoline_basic_fra = {
+	has_country_flag = FRA_armor_techs
+}
+
+v_tech_trm_engine_gasoline_interwar_fra = {
+	has_country_flag = FRA_armor_techs
+}
+
+v_tech_trm_engine_gasoline_improved_fra = {
+	has_country_flag = FRA_armor_techs
+}
+
+v_tech_trm_engine_gasoline_advanced_fra = {
+	has_country_flag = FRA_armor_techs
+}
+
+v_tech_trm_engine_diesel_interwar_fra = {
+	has_country_flag = FRA_armor_techs
+}
+
+v_tech_trm_engine_diesel_improved_fra = {
+	has_country_flag = FRA_armor_techs
+}
+
+v_tech_trm_engine_diesel_advanced_fra = {
+	has_country_flag = FRA_armor_techs
+}
+
+v_tech_trm_special_schwimmpanzer_ger = {
+	has_country_flag = GER_armor_techs
+}
+
+v_tech_trm_special_tauchpanzer_ger = {
+	has_country_flag = GER_armor_techs
+}
+
+v_tech_trm_special_schurzen_ger = {
+	has_country_flag = GER_armor_techs
+}
+
+v_tech_trm_special_zimmerit_ger = {
+	has_country_flag = GER_armor_techs
+}
+
+v_tech_trm_armour_construction_cast_partial_ger = {
+	has_country_flag = GER_armor_techs
+}
+
+v_tech_trm_armour_construction_cast_round_ger = {
+	has_country_flag = GER_armor_techs
+}
+
+v_tech_trm_armour_construction_cast_ger = {
+	has_country_flag = GER_armor_techs
+}
+
+v_tech_trm_armour_construction_cast_improved_ger = {
+	has_country_flag = GER_armor_techs
+}
+
+v_tech_trm_armour_design_partial_sloped_ger = {
+	has_country_flag = GER_armor_techs
+}
+
+v_tech_trm_armour_design_sloped_ger = {
+	has_country_flag = GER_armor_techs
+}
+
+v_tech_trm_tank_construction_standard_ger = {
+	has_country_flag = GER_armor_techs
+}
+
+v_tech_trm_tank_construction_resource_ger = {
+	has_country_flag = GER_armor_techs
+}
+
+v_tech_trm_tank_construction_fast_ger = {
+	has_country_flag = GER_armor_techs
+}
+
+v_tech_trm_suspension_torsion_ger = {
+	has_country_flag = GER_armor_techs
+}
+
+v_tech_trm_suspension_torsion_double_ger = {
+	has_country_flag = GER_armor_techs
+}
+
+v_tech_trm_transmission_double_differential_ger = {
+	has_country_flag = GER_armor_techs
+}
+
+v_tech_trm_transmission_xelectrical_ger = {
+	has_country_flag = GER_armor_techs
+}
+
+v_tech_trm_transmission_twin_transmission_ger = {
+	has_country_flag = GER_armor_techs
+}
+
+v_tech_trm_gearbox_advanced_ger = {
+	has_country_flag = GER_armor_techs
+}
+
+v_tech_trm_engine_gasoline_basic_ger = {
+	has_country_flag = GER_armor_techs
+}
+
+v_tech_trm_engine_gasoline_interwar_ger = {
+	has_country_flag = GER_armor_techs
+}
+
+v_tech_trm_engine_gasoline_improved_ger = {
+	has_country_flag = GER_armor_techs
+}
+
+v_tech_trm_engine_gasoline_advanced_ger = {
+	has_country_flag = GER_armor_techs
+}
+
+v_tech_trm_engine_diesel_basic_ger = {
+	has_country_flag = GER_armor_techs
+}
+
+v_tech_trm_engine_diesel_interwar_ger = {
+	has_country_flag = GER_armor_techs
+}
+
+v_tech_trm_engine_diesel_improved_ger = {
+	has_country_flag = GER_armor_techs
+}
+
+v_tech_trm_engine_diesel_advanced_ger = {
+	has_country_flag = GER_armor_techs
+}
+
+v_tech_trm_special_cupola_ita = {
+	has_country_flag = ITA_armor_techs
+}
+
+v_tech_trm_armour_construction_welded_ita = {
+	has_country_flag = ITA_armor_techs
+}
+
+v_tech_trm_armour_construction_cast_partial_ita = {
+	has_country_flag = ITA_armor_techs
+}
+
+v_tech_trm_armour_construction_cast_round_ita = {
+	has_country_flag = ITA_armor_techs
+}
+
+v_tech_trm_armour_construction_cast_ita = {
+	has_country_flag = ITA_armor_techs
+}
+
+v_tech_trm_armour_construction_cast_improved_ita = {
+	has_country_flag = ITA_armor_techs
+}
+
+v_tech_trm_armour_design_sloped_ita = {
+	has_country_flag = ITA_armor_techs
+}
+
+v_tech_trm_armour_design_sloped_high_ita = {
+	has_country_flag = ITA_armor_techs
+}
+
+v_tech_trm_tank_construction_fast_ita = {
+	has_country_flag = ITA_armor_techs
+}
+
+v_tech_trm_suspension_christie_ita = {
+	has_country_flag = ITA_armor_techs
+}
+
+v_tech_trm_suspension_christie_improved_ita = {
+	has_country_flag = ITA_armor_techs
+}
+
+v_tech_trm_suspension_torsion_ita = {
+	has_country_flag = ITA_armor_techs
+}
+
+v_tech_trm_transmission_twin_transmission_ita = {
+	has_country_flag = ITA_armor_techs
+}
+
+v_tech_trm_transmission_differential_ita = {
+	has_country_flag = ITA_armor_techs
+}
+
+v_tech_trm_gearbox_standard_ita = {
+	has_country_flag = ITA_armor_techs
+}
+
+v_tech_trm_gearbox_advanced_ita = {
+	has_country_flag = ITA_armor_techs
+}
+
+v_tech_trm_engine_gasoline_basic_ita = {
+	has_country_flag = ITA_armor_techs
+}
+
+v_tech_trm_engine_gasoline_interwar_ita = {
+	has_country_flag = ITA_armor_techs
+}
+
+v_tech_trm_engine_gasoline_improved_ita = {
+	has_country_flag = ITA_armor_techs
+}
+
+v_tech_trm_engine_gasoline_advanced_ita = {
+	has_country_flag = ITA_armor_techs
+}
+
+v_tech_trm_engine_diesel_basic_ita = {
+	has_country_flag = ITA_armor_techs
+}
+
+v_tech_trm_engine_diesel_interwar_ita = {
+	has_country_flag = ITA_armor_techs
+}
+
+v_tech_trm_engine_diesel_improved_ita = {
+	has_country_flag = ITA_armor_techs
+}
+
+v_tech_trm_engine_diesel_advanced_ita = {
+	has_country_flag = ITA_armor_techs
+}
+
+v_tech_trm_armour_construction_welded_jap = {
+	has_country_flag = JAP_armor_techs
+}
+
+v_tech_trm_armour_construction_cast_partial_jap = {
+	has_country_flag = JAP_armor_techs
+}
+
+v_tech_trm_armour_construction_cast_round_jap = {
+	has_country_flag = JAP_armor_techs
+}
+
+v_tech_trm_armour_construction_cast_jap = {
+	has_country_flag = JAP_armor_techs
+}
+
+v_tech_trm_armour_construction_cast_improved_jap = {
+	has_country_flag = JAP_armor_techs
+}
+
+v_tech_trm_armour_design_partial_sloped_jap = {
+	has_country_flag = JAP_armor_techs
+}
+
+v_tech_trm_armour_design_sloped_jap = {
+	has_country_flag = JAP_armor_techs
+}
+
+v_tech_trm_armour_design_sloped_high_jap = {
+	has_country_flag = JAP_armor_techs
+}
+
+v_tech_trm_tank_construction_fast_jap = {
+	has_country_flag = JAP_armor_techs
+}
+
+v_tech_trm_suspension_christie_jap = {
+	has_country_flag = JAP_armor_techs
+}
+
+v_tech_trm_suspension_torsion_jap = {
+	has_country_flag = JAP_armor_techs
+}
+
+v_tech_trm_transmission_differential_jap = {
+	has_country_flag = JAP_armor_techs
+}
+
+v_tech_trm_gearbox_standard_jap = {
+	has_country_flag = JAP_armor_techs
+}
+
+v_tech_trm_gearbox_advanced_jap = {
+	has_country_flag = JAP_armor_techs
+}
+
+v_tech_trm_engine_gasoline_basic_jap = {
+	has_country_flag = JAP_armor_techs
+}
+
+v_tech_trm_engine_gasoline_interwar_jap = {
+	has_country_flag = JAP_armor_techs
+}
+
+v_tech_trm_engine_gasoline_improved_jap = {
+	has_country_flag = JAP_armor_techs
+}
+
+v_tech_trm_engine_gasoline_advanced_jap = {
+	has_country_flag = JAP_armor_techs
+}
+
+v_tech_trm_engine_diesel_interwar_jap = {
+	has_country_flag = JAP_armor_techs
+}
+
+v_tech_trm_engine_diesel_improved_jap = {
+	has_country_flag = JAP_armor_techs
+}
+
+v_tech_trm_engine_diesel_advanced_jap = {
+	has_country_flag = JAP_armor_techs
+}
+
+v_tech_trm_armour_construction_welded_cze = {
+	has_country_flag = CZE_armor_techs
+}
+
+v_tech_trm_armour_construction_cast_partial_cze = {
+	has_country_flag = CZE_armor_techs
+}
+
+v_tech_trm_armour_construction_cast_round_cze = {
+	has_country_flag = CZE_armor_techs
+}
+
+v_tech_trm_armour_construction_cast_cze = {
+	has_country_flag = CZE_armor_techs
+}
+
+v_tech_trm_armour_construction_cast_improved_cze = {
+	has_country_flag = CZE_armor_techs
+}
+
+v_tech_trm_armour_design_partial_sloped_cze = {
+	has_country_flag = CZE_armor_techs
+}
+
+v_tech_trm_armour_design_sloped_cze = {
+	has_country_flag = CZE_armor_techs
+}
+
+v_tech_trm_tank_construction_standard_cze = {
+	has_country_flag = CZE_armor_techs
+}
+
+v_tech_trm_suspension_torsion_cze = {
+	has_country_flag = CZE_armor_techs
+}
+
+v_tech_trm_transmission_differential_cze = {
+	has_country_flag = CZE_armor_techs
+}
+
+v_tech_trm_transmission_twin_transmission_cze = {
+	has_country_flag = CZE_armor_techs
+}
+
+v_tech_trm_gearbox_advanced_cze = {
+	has_country_flag = CZE_armor_techs
+}
+
+v_tech_trm_engine_gasoline_basic_cze = {
+	has_country_flag = CZE_armor_techs
+}
+
+v_tech_trm_engine_gasoline_interwar_cze = {
+	has_country_flag = CZE_armor_techs
+}
+
+v_tech_trm_engine_gasoline_improved_cze = {
+	has_country_flag = CZE_armor_techs
+}
+
+v_tech_trm_engine_gasoline_advanced_cze = {
+	has_country_flag = CZE_armor_techs
+}
+
+v_tech_trm_engine_diesel_basic_cze = {
+	has_country_flag = CZE_armor_techs
+}
+
+v_tech_trm_engine_diesel_interwar_cze = {
+	has_country_flag = CZE_armor_techs
+}
+
+v_tech_trm_engine_diesel_improved_cze = {
+	has_country_flag = CZE_armor_techs
+}
+
+v_tech_trm_engine_diesel_advanced_cze = {
+	has_country_flag = CZE_armor_techs
+}
+
+v_tech_trm_armour_construction_welded_hun = {
+	has_country_flag = HUN_armor_techs
+}
+
+v_tech_trm_armour_construction_cast_partial_hun = {
+	has_country_flag = HUN_armor_techs
+}
+
+v_tech_trm_armour_construction_cast_round_hun = {
+	has_country_flag = HUN_armor_techs
+}
+
+v_tech_trm_armour_construction_cast_hun = {
+	has_country_flag = HUN_armor_techs
+}
+
+v_tech_trm_armour_construction_cast_improved_hun = {
+	has_country_flag = HUN_armor_techs
+}
+
+v_tech_trm_armour_design_partial_sloped_hun = {
+	has_country_flag = HUN_armor_techs
+}
+
+v_tech_trm_armour_design_sloped_hun = {
+	has_country_flag = HUN_armor_techs
+}
+
+v_tech_trm_suspension_torsion_hun = {
+	has_country_flag = HUN_armor_techs
+}
+
+v_tech_trm_transmission_differential_hun = {
+	has_country_flag = HUN_armor_techs
+}
+
+v_tech_trm_transmission_twin_transmission_hun = {
+	has_country_flag = HUN_armor_techs
+}
+
+v_tech_trm_gearbox_standard_hun = {
+	has_country_flag = HUN_armor_techs
+}
+
+v_tech_trm_gearbox_advanced_hun = {
+	has_country_flag = HUN_armor_techs
+}
+
+v_tech_trm_engine_gasoline_basic_hun = {
+	has_country_flag = HUN_armor_techs
+}
+
+v_tech_trm_engine_gasoline_interwar_hun = {
+	has_country_flag = HUN_armor_techs
+}
+
+v_tech_trm_engine_gasoline_improved_hun = {
+	has_country_flag = HUN_armor_techs
+}
+
+v_tech_trm_engine_gasoline_advanced_hun = {
+	has_country_flag = HUN_armor_techs
+}
+
+v_tech_trm_engine_diesel_basic_hun = {
+	has_country_flag = HUN_armor_techs
+}
+
+v_tech_trm_engine_diesel_interwar_hun = {
+	has_country_flag = HUN_armor_techs
+}
+
+v_tech_trm_engine_diesel_improved_hun = {
+	has_country_flag = HUN_armor_techs
+}
+
+v_tech_trm_engine_diesel_advanced_hun = {
+	has_country_flag = HUN_armor_techs
+}
+
+v_tech_trm_special_cupola_pol = {
+	has_country_flag = POL_armor_techs
+}
+
+v_tech_trm_armour_construction_welded_pol = {
+	has_country_flag = POL_armor_techs
+}
+
+v_tech_trm_armour_construction_cast_partial_pol = {
+	has_country_flag = POL_armor_techs
+}
+
+v_tech_trm_armour_construction_cast_round_pol = {
+	has_country_flag = POL_armor_techs
+}
+
+v_tech_trm_armour_construction_cast_pol = {
+	has_country_flag = POL_armor_techs
+}
+
+v_tech_trm_armour_construction_cast_improved_pol = {
+	has_country_flag = POL_armor_techs
+}
+
+v_tech_trm_armour_design_partial_sloped_pol = {
+	has_country_flag = POL_armor_techs
+}
+
+v_tech_trm_armour_design_sloped_pol = {
+	has_country_flag = POL_armor_techs
+}
+
+v_tech_trm_suspension_christie_pol = {
+	has_country_flag = POL_armor_techs
+}
+
+v_tech_trm_suspension_torsion_pol = {
+	has_country_flag = POL_armor_techs
+}
+
+v_tech_trm_transmission_differential_pol = {
+	has_country_flag = POL_armor_techs
+}
+
+v_tech_trm_transmission_twin_transmission_pol = {
+	has_country_flag = POL_armor_techs
+}
+
+v_tech_trm_gearbox_standard_pol = {
+	has_country_flag = POL_armor_techs
+}
+
+v_tech_trm_gearbox_advanced_pol = {
+	has_country_flag = POL_armor_techs
+}
+
+v_tech_trm_engine_gasoline_basic_pol = {
+	has_country_flag = POL_armor_techs
+}
+
+v_tech_trm_engine_gasoline_interwar_pol = {
+	has_country_flag = POL_armor_techs
+}
+
+v_tech_trm_engine_gasoline_improved_pol = {
+	has_country_flag = POL_armor_techs
+}
+
+v_tech_trm_engine_gasoline_advanced_pol = {
+	has_country_flag = POL_armor_techs
+}
+
+v_tech_trm_engine_diesel_basic_pol = {
+	has_country_flag = POL_armor_techs
+}
+
+v_tech_trm_engine_diesel_interwar_pol = {
+	has_country_flag = POL_armor_techs
+}
+
+v_tech_trm_engine_diesel_improved_pol = {
+	has_country_flag = POL_armor_techs
+}
+
+v_tech_trm_engine_diesel_advanced_pol = {
+	has_country_flag = POL_armor_techs
+}
+
+v_tech_trm_special_cupola_swe = {
+	has_country_flag = SWE_armor_techs
+}
+
+v_tech_trm_armour_construction_cast_partial_swe = {
+	has_country_flag = SWE_armor_techs
+}
+
+v_tech_trm_armour_construction_cast_round_swe = {
+	has_country_flag = SWE_armor_techs
+}
+
+v_tech_trm_armour_construction_cast_swe = {
+	has_country_flag = SWE_armor_techs
+}
+
+v_tech_trm_armour_construction_cast_improved_swe = {
+	has_country_flag = SWE_armor_techs
+}
+
+v_tech_trm_armour_design_partial_sloped_swe = {
+	has_country_flag = SWE_armor_techs
+}
+
+v_tech_trm_armour_design_sloped_swe = {
+	has_country_flag = SWE_armor_techs
+}
+
+v_tech_trm_suspension_torsion_swe = {
+	has_country_flag = SWE_armor_techs
+}
+
+v_tech_trm_transmission_differential_swe = {
+	has_country_flag = SWE_armor_techs
+}
+
+v_tech_trm_transmission_twin_transmission_swe = {
+	has_country_flag = SWE_armor_techs
+}
+
+v_tech_trm_gearbox_standard_swe = {
+	has_country_flag = SWE_armor_techs
+}
+
+v_tech_trm_gearbox_advanced_swe = {
+	has_country_flag = SWE_armor_techs
+}
+
+v_tech_trm_engine_gasoline_basic_swe = {
+	has_country_flag = SWE_armor_techs
+}
+
+v_tech_trm_engine_gasoline_interwar_swe = {
+	has_country_flag = SWE_armor_techs
+}
+
+v_tech_trm_engine_gasoline_improved_swe = {
+	has_country_flag = SWE_armor_techs
+}
+
+v_tech_trm_engine_gasoline_advanced_swe = {
+	has_country_flag = SWE_armor_techs
+}
+
+v_tech_trm_engine_diesel_basic_swe = {
+	has_country_flag = SWE_armor_techs
+}
+
+v_tech_trm_engine_diesel_interwar_swe = {
+	has_country_flag = SWE_armor_techs
+}
+
+v_tech_trm_engine_diesel_improved_swe = {
+	has_country_flag = SWE_armor_techs
+}
+
+v_tech_trm_engine_diesel_advanced_swe = {
+	has_country_flag = SWE_armor_techs
+}
+
+v_tech_trm_special_cupola_sov = {
+	has_country_flag = SOV_armor_techs
+}
+
+v_tech_trm_armour_construction_cast_partial_sov = {
+	has_country_flag = SOV_armor_techs
+}
+
+v_tech_trm_armour_construction_cast_round_sov = {
+	has_country_flag = SOV_armor_techs
+}
+
+v_tech_trm_armour_construction_cast_sov = {
+	has_country_flag = SOV_armor_techs
+}
+
+v_tech_trm_armour_construction_cast_improved_sov = {
+	has_country_flag = SOV_armor_techs
+}
+
+v_tech_trm_ergonomics_standard_sov = {
+	has_country_flag = SOV_armor_techs
+}
+
+v_tech_trm_armour_design_sloped_sov = {
+	has_country_flag = SOV_armor_techs
+}
+
+v_tech_trm_armour_design_sloped_heavy_sov = {
+	has_country_flag = SOV_armor_techs
+}
+
+v_tech_trm_armour_design_sloped_pike_sov = {
+	has_country_flag = SOV_armor_techs
+}
+
+v_tech_trm_tank_construction_fast_sov = {
+	has_country_flag = SOV_armor_techs
+}
+
+v_tech_trm_special_simple_construction_sov = {
+	has_country_flag = SOV_armor_techs
+}
+
+v_tech_trm_suspension_christie_improved_sov = {
+	has_country_flag = SOV_armor_techs
+}
+
+v_tech_trm_suspension_torsion_sov = {
+	has_country_flag = SOV_armor_techs
+}
+
+v_tech_trm_suspension_torsion_double_sov = {
+	has_country_flag = SOV_armor_techs
+}
+
+v_tech_trm_transmission_twin_transmission_sov = {
+	has_country_flag = SOV_armor_techs
+}
+
+v_tech_trm_transmission_differential_sov = {
+	has_country_flag = SOV_armor_techs
+}
+
+v_tech_trm_gearbox_standard_sov = {
+	has_country_flag = SOV_armor_techs
+}
+
+v_tech_trm_gearbox_advanced_sov = {
+	has_country_flag = SOV_armor_techs
+}
+
+v_tech_trm_engine_gasoline_basic_sov = {
+	has_country_flag = SOV_armor_techs
+}
+
+v_tech_trm_engine_gasoline_improved_sov = {
+	has_country_flag = SOV_armor_techs
+}
+
+v_tech_trm_engine_gasoline_advanced_sov = {
+	has_country_flag = SOV_armor_techs
+}
+
+v_tech_trm_engine_diesel_interwar_sov = {
+	has_country_flag = SOV_armor_techs
+}
+
+v_tech_trm_engine_diesel_improved_sov = {
+	has_country_flag = SOV_armor_techs
+}
+
+v_tech_trm_engine_diesel_advanced_sov = {
+	has_country_flag = SOV_armor_techs
+}
+
+v_tech_trm_engine_diesel_advanced_late_sov = {
+	has_country_flag = SOV_armor_techs
+}
+
+v_tech_trm_special_deep_wading_usa = {
+	has_country_flag = USA_armor_techs
+}
+
+v_tech_trm_special_duplex_drive_usa = {
+	has_country_flag = USA_armor_techs
+}
+
+v_tech_trm_armour_construction_welded_usa = {
+	has_country_flag = USA_armor_techs
+}
+
+v_tech_trm_armour_construction_cast_partial_usa = {
+	has_country_flag = USA_armor_techs
+}
+
+v_tech_trm_armour_construction_cast_round_usa = {
+	has_country_flag = USA_armor_techs
+}
+
+v_tech_trm_armour_construction_cast_usa = {
+	has_country_flag = USA_armor_techs
+}
+
+v_tech_trm_armour_construction_cast_improved_usa = {
+	has_country_flag = USA_armor_techs
+}
+
+v_tech_trm_ergonomics_improved_usa = {
+	has_country_flag = USA_armor_techs
+}
+
+v_tech_trm_armour_design_partial_sloped_usa = {
+	has_country_flag = USA_armor_techs
+}
+
+v_tech_trm_armour_design_sloped_usa = {
+	has_country_flag = USA_armor_techs
+}
+
+v_tech_trm_armour_design_sloped_high_usa = {
+	has_country_flag = USA_armor_techs
+}
+
+v_tech_trm_tank_construction_streamlined_usa = {
+	has_country_flag = USA_armor_techs
+}
+
+v_tech_trm_suspension_christie_improved_usa = {
+	has_country_flag = USA_armor_techs
+}
+
+v_tech_trm_suspension_torsion_usa = {
+	has_country_flag = USA_armor_techs
+}
+
+v_tech_trm_suspension_vss_horizontal_usa = {
+	has_country_flag = USA_armor_techs
+}
+
+v_tech_trm_transmission_double_differential_usa = {
+	has_country_flag = USA_armor_techs
+}
+
+v_tech_trm_transmission_xelectrical_usa = {
+	has_country_flag = USA_armor_techs
+}
+
+v_tech_trm_gearbox_standard_usa = {
+	has_country_flag = USA_armor_techs
+}
+
+v_tech_trm_gearbox_advanced_usa = {
+	has_country_flag = USA_armor_techs
+}
+
+v_tech_trm_engine_gasoline_basic_usa = {
+	has_country_flag = USA_armor_techs
+}
+
+v_tech_trm_engine_gasoline_interwar_usa = {
+	has_country_flag = USA_armor_techs
+}
+
+v_tech_trm_engine_gasoline_improved_usa = {
+	has_country_flag = USA_armor_techs
+}
+
+v_tech_trm_engine_gasoline_advanced_usa = {
+	has_country_flag = USA_armor_techs
+}
+
+v_tech_trm_engine_diesel_basic_usa = {
+	has_country_flag = USA_armor_techs
+}
+
+v_tech_trm_engine_diesel_interwar_usa = {
+	has_country_flag = USA_armor_techs
+}
+
+v_tech_trm_engine_diesel_improved_usa = {
+	has_country_flag = USA_armor_techs
+}
+
+v_tech_trm_engine_diesel_advanced_usa = {
+	has_country_flag = USA_armor_techs
+}
+
+v_tech_trm_engine_radial_basic_usa = {
+	OR = {
+		has_country_flag = USA_armor_techs
+		original_tag = CAN
+	}
+}
+
+v_tech_trm_engine_radial_interwar_usa = {
+	OR = {
+		has_country_flag = USA_armor_techs
+		original_tag = CAN
+	}
+}
+
+v_tech_trm_engine_radial_improved_usa = {
+	OR = {
+		has_country_flag = USA_armor_techs
+		original_tag = CAN
+	}
+}
+
+v_tech_trm_engine_radial_advanced_usa = {
+	OR = {
+		has_country_flag = USA_armor_techs
+		original_tag = CAN
+	}
+}
+
+v_hfdf_tech = {
+	NOT = {
+		has_dlc = "La Resistance"
+	}
+}
+
+v_hfdf_tech2 = {
+	NOT = {
+		has_dlc = "La Resistance"
+	}
+}
+
+v_hfdf_tech3 = {
+	NOT = {
+		has_dlc = "La Resistance"
+	}
+}
+
+v_hfdf_tech_lar = {
+	has_dlc = "La Resistance"
+}
+
+v_hfdf_tech2_lar = {
+	has_dlc = "La Resistance"
+}
+
+v_hfdf_tech3_lar = {
+	has_dlc = "La Resistance"
+}
+
+v_basic_encryption = {
+	NOT = {
+		has_dlc = "La Resistance"
+	}
+}
+
+v_improved_encryption = {
+	NOT = {
+		has_dlc = "La Resistance"
+	}
+}
+
+v_advanced_encryption = {
+	NOT = {
+		has_dlc = "La Resistance"
+	}
+}
+
+v_basic_decryption = {
+	NOT = {
+		has_dlc = "La Resistance"
+	}
+}
+
+v_improved_decryption = {
+	NOT = {
+		has_dlc = "La Resistance"
+	}
+}
+
+v_advanced_decryption = {
+	NOT = {
+		has_dlc = "La Resistance"
+	}
+}
+
+v_basic_encryption_lar = {
+	has_dlc = "La Resistance"
+}
+
+v_improved_encryption_lar = {
+	has_dlc = "La Resistance"
+}
+
+v_advanced_encryption_lar = {
+	has_dlc = "La Resistance"
+}
+
+v_basic_decryption_lar = {
+	has_dlc = "La Resistance"
+}
+
+v_improved_decryption_lar = {
+	has_dlc = "La Resistance"
+}
+
+v_advanced_decryption_lar = {
+	has_dlc = "La Resistance"
+}
+
+v_multi_charge_gun_concepts = {
+	has_dlc = Gotterdammerung
+}
+
+v_tech_air_engine_motorjet = {
+	original_tag = ITA
+}
+
+v_tech_hawker_hector_scout_equipment_1 = {
+	has_dlc = "La Resistance"
+}
+
+v_tech_avro_anson_scout_equipment_1 = {
+	has_dlc = "La Resistance"
+}
+
+v_tech_mosquito_scout_equipment_1 = {
+	has_dlc = "La Resistance"
+}
+
+v_tech_spitfire_scout_equipment_1 = {
+	has_dlc = "La Resistance"
+}
+
+v_tech_mosquito_scout_equipment_2 = {
+	has_dlc = "La Resistance"
+}
+
+v_tech_spitfire_scout_equipment_2 = {
+	has_dlc = "La Resistance"
+}
+
+v_tech_mosquito_scout_equipment_3 = {
+	has_dlc = "La Resistance"
+}
+
+v_tech_hawker_audax_scout_equipment_1 = {
+	has_dlc = "La Resistance"
+}
+
+v_tech_bloch_131_scout_equipment_1 = {
+	has_dlc = "La Resistance"
+}
+
+v_tech_potez_637_scout_equipment_1 = {
+	has_dlc = "La Resistance"
+}
+
+v_tech_bloch_174_scout_equipment_1 = {
+	has_dlc = "La Resistance"
+}
+
+v_tech_fra_lockheed_p38_scout_equipment_1 = {
+	has_dlc = "La Resistance"
+}
+
+v_tech_fra_lockheed_p38_scout_equipment_2 = {
+	has_dlc = "La Resistance"
+}
+
+v_tech_fra_northamerican_p51_scout_equipment_1 = {
+	has_dlc = "La Resistance"
+}
+
+v_tech_mureaux_113_scout_equipment_1 = {
+	has_dlc = "La Resistance"
+}
+
+v_tech_mureaux_115_scout_equipment_1 = {
+	has_dlc = "La Resistance"
+}
+
+v_tech_he_70_scout_equipment_1 = {
+	has_dlc = "La Resistance"
+}
+
+v_tech_hs_126_scout_equipment_1 = {
+	has_dlc = "La Resistance"
+}
+
+v_tech_do_17_scout_equipment_1 = {
+	has_dlc = "La Resistance"
+}
+
+v_tech_ju_86_scout_equipment_1 = {
+	has_dlc = "La Resistance"
+}
+
+v_tech_fw_189_scout_equipment_1 = {
+	has_dlc = "La Resistance"
+}
+
+v_tech_ju_88_d_scout_equipment_1 = {
+	has_dlc = "La Resistance"
+}
+
+v_tech_ju_88_t_scout_equipment_1 = {
+	has_dlc = "La Resistance"
+}
+
+v_tech_he_46_scout_equipment_1 = {
+	has_dlc = "La Resistance"
+}
+
+v_amphibious_mechanized_infantry = {
+	NOT = {
+		tag = USA
+	}
+}
+
+v_amphibious_mechanized_infantry_2 = {
+	NOT = {
+		tag = USA
+	}
+}
+
+v_tech_ca331_night_fighter_equipment_1 = {
+	has_dlc = "La Resistance"
+}
+
+v_tech_ca309_scout_equipment_1 = {
+	has_dlc = "La Resistance"
+}
+
+v_tech_ca310_scout_equipment_1 = {
+	has_dlc = "La Resistance"
+}
+
+v_tech_ca313_scout_equipment_1 = {
+	has_dlc = "La Resistance"
+}
+
+v_tech_ca331_scout_equipment_1 = {
+	has_dlc = "La Resistance"
+}
+
+v_tech_re2003_scout_equipment_1 = {
+	has_dlc = "La Resistance"
+}
+
+v_tech_ca111_scout_equipment_1 = {
+	has_dlc = "La Resistance"
+}
+
+v_tech_mitsubishi_t92_scout_equipment_1 = {
+	has_dlc = "La Resistance"
+}
+
+v_tech_mitsubishi_ki_15_scout_equipment_1 = {
+	has_dlc = "La Resistance"
+}
+
+v_tech_mitsubishi_ki_15_scout_equipment_2 = {
+	has_dlc = "La Resistance"
+}
+
+v_tech_mitsubishi_ki_46_scout_equipment_1 = {
+	has_dlc = "La Resistance"
+}
+
+v_tech_yokosuka_d4y_scout_equipment_1 = {
+	has_dlc = "La Resistance"
+}
+
+v_tech_mitsubishi_ki_46_scout_equipment_2 = {
+	has_dlc = "La Resistance"
+}
+
+v_tech_nakajima_c6n_scout_equipment_1 = {
+	has_dlc = "La Resistance"
+}
+
+v_mtg_floating_dock = {
+	has_dlc = "No Step Back"
+}
+
+v_sp_support_ship = {
+	has_dlc = "No Compromise, No Surrender"
+}
+
+v_sp_improved_support_ship = {
+	has_dlc = "No Compromise, No Surrender"
+}
+
+v_sp_repair_ship = {
+	has_dlc = "No Compromise, No Surrender"
+}
+
+v_sp_improved_repair_ship = {
+	has_dlc = "No Compromise, No Surrender"
+}
+
+v_sp_multi_product_supply_ships = {
+	has_dlc = Gotterdammerung
+}
+
+v_sp_standard_tenshioned_replenishment_alongside_method = {
+	has_dlc = Gotterdammerung
+}
+
+v_tech_r_5_scout_equipment_2 = {
+	has_dlc = "La Resistance"
+}
+
+v_tech_r_10_scout_equipment_1 = {
+	has_dlc = "La Resistance"
+}
+
+v_tech_pe_2_scout_equipment_1 = {
+	has_dlc = "La Resistance"
+}
+
+v_tech_tu_2_scout_equipment_1 = {
+	has_dlc = "La Resistance"
+}
+
+v_tech_tu_2_scout_equipment_2 = {
+	has_dlc = "La Resistance"
+}
+
+v_tech_r_5_scout_equipment_1 = {
+	has_dlc = "La Resistance"
+}
+
+v_tech_r_6_scout_equipment_1 = {
+	has_dlc = "La Resistance"
+}
+
+v_tech_trm_light_tank_chassis_eng_vickers_e_1 = {
+	OR = {
+		original_tag = ENG
+		original_tag = CAN
+		original_tag = AST
+		original_tag = SAF
+	}
+}
+
+v_tech_trm_amph_tank_chassis_eng_vickers_l1e2_1 = {
+	OR = {
+		original_tag = ENG
+		original_tag = CAN
+		original_tag = AST
+		original_tag = SAF
+		original_tag = RAJ
+	}
+}
+
+v_tech_trm_amph_tank_chassis_eng_vickers_l1e3_1 = {
+	OR = {
+		original_tag = ENG
+		original_tag = CAN
+		original_tag = AST
+		original_tag = SAF
+		original_tag = RAJ
+	}
+}
+
+v_tech_trm_para_tank_chassis_eng_tetrarch_1 = {
+	OR = {
+		original_tag = ENG
+		original_tag = CAN
+	}
+}
+
+v_tech_trm_para_tank_chassis_eng_mk8_1 = {
+	OR = {
+		original_tag = ENG
+		original_tag = CAN
+	}
+}
+
+v_tech_trm_cavalry_tank_chassis_eng_mk1_1 = {
+	OR = {
+		original_tag = ENG
+		original_tag = CAN
+		original_tag = AST
+		original_tag = SAF
+	}
+}
+
+v_tech_trm_cavalry_tank_chassis_eng_mk2_1 = {
+	OR = {
+		original_tag = ENG
+		original_tag = CAN
+		original_tag = AST
+		original_tag = SAF
+	}
+}
+
+v_tech_trm_cavalry_tank_chassis_eng_mk3_1 = {
+	OR = {
+		original_tag = ENG
+		original_tag = CAN
+		original_tag = AST
+		original_tag = SAF
+	}
+}
+
+v_tech_trm_cavalry_tank_chassis_eng_mk4_1 = {
+	OR = {
+		original_tag = ENG
+		original_tag = CAN
+		original_tag = AST
+		original_tag = SAF
+	}
+}
+
+v_tech_trm_cavalry_tank_chassis_eng_mk5_1 = {
+	OR = {
+		original_tag = ENG
+		original_tag = CAN
+		original_tag = AST
+		original_tag = SAF
+	}
+}
+
+v_tech_trm_cavalry_tank_chassis_eng_mk6_1 = {
+	OR = {
+		original_tag = ENG
+		original_tag = CAN
+		original_tag = AST
+		original_tag = SAF
+	}
+}
+
+v_tech_trm_cavalry_tank_eng_mk6_turret_2 = {
+	OR = {
+		original_tag = ENG
+		original_tag = CAN
+		original_tag = AST
+		original_tag = SAF
+	}
+}
+
+v_tech_trm_cavalry_tank_eng_mk6_aa_open_1 = {
+	OR = {
+		original_tag = ENG
+		original_tag = CAN
+		original_tag = AST
+		original_tag = SAF
+	}
+}
+
+v_tech_trm_cavalry_tank_eng_mk6_aa_1 = {
+	OR = {
+		original_tag = ENG
+		original_tag = CAN
+		original_tag = AST
+		original_tag = SAF
+	}
+}
+
+v_tech_trm_medium_tank_chassis_eng_mk7_1 = {
+	AND = {
+		OR = {
+			original_tag = ENG
+			original_tag = CAN
+		}
+		OR = {
+			original_tag = ENG
+			original_tag = CAN
+			original_tag = AST
+			original_tag = SAF
+		}
+	}
+}
+
+v_tech_trm_medium_tank_chassis_eng_mk8_1 = {
+	AND = {
+		OR = {
+			original_tag = ENG
+			original_tag = CAN
+		}
+		OR = {
+			original_tag = ENG
+			original_tag = CAN
+			original_tag = AST
+			original_tag = SAF
+		}
+	}
+}
+
+v_tech_trm_medium_tank_eng_mk8_aa_1 = {
+	AND = {
+		OR = {
+			original_tag = ENG
+			original_tag = CAN
+		}
+		OR = {
+			original_tag = ENG
+			original_tag = CAN
+			original_tag = AST
+			original_tag = SAF
+		}
+	}
+}
+
+v_tech_trm_medium_tank_chassis_eng_mk8_2 = {
+	AND = {
+		OR = {
+			original_tag = ENG
+			original_tag = CAN
+		}
+		OR = {
+			original_tag = ENG
+			original_tag = CAN
+			original_tag = AST
+			original_tag = SAF
+		}
+	}
+}
+
+v_tech_trm_medium_tank_chassis_eng_mk8_3 = {
+	AND = {
+		OR = {
+			original_tag = ENG
+			original_tag = CAN
+		}
+		OR = {
+			original_tag = ENG
+			original_tag = CAN
+			original_tag = AST
+			original_tag = SAF
+		}
+	}
+}
+
+v_tech_trm_medium_tank_chassis_eng_comet_1 = {
+	AND = {
+		original_tag = ENG
+		OR = {
+			original_tag = ENG
+			original_tag = CAN
+		}
+		OR = {
+			original_tag = ENG
+			original_tag = CAN
+			original_tag = AST
+			original_tag = SAF
+		}
+	}
+}
+
+v_tech_trm_medium_advanced_tank_chassis_eng_centurion_1 = {
+	AND = {
+		original_tag = ENG
+		OR = {
+			original_tag = ENG
+			original_tag = CAN
+		}
+		OR = {
+			original_tag = ENG
+			original_tag = CAN
+			original_tag = AST
+			original_tag = SAF
+		}
+	}
+}
+
+v_tech_trm_medium_advanced_tank_eng_centurion_turret_2 = {
+	AND = {
+		original_tag = ENG
+		OR = {
+			original_tag = ENG
+			original_tag = CAN
+		}
+		OR = {
+			original_tag = ENG
+			original_tag = CAN
+			original_tag = AST
+			original_tag = SAF
+		}
+	}
+}
+
+v_tech_trm_infantry_tank_chassis_eng_vickers_medium_1 = {
+	original_tag = ENG
+}
+
+v_tech_trm_infantry_tank_chassis_eng_matilda1_1 = {
+	original_tag = ENG
+}
+
+v_tech_trm_infantry_tank_chassis_eng_matilda2_1 = {
+	original_tag = ENG
+}
+
+v_tech_trm_infantry_tank_chassis_eng_valentine_1 = {
+	OR = {
+		original_tag = ENG
+		original_tag = CAN
+		original_tag = AST
+	}
+}
+
+v_tech_trm_infantry_tank_chassis_eng_valentine_2 = {
+	OR = {
+		original_tag = ENG
+		original_tag = CAN
+		original_tag = AST
+	}
+}
+
+v_tech_trm_infantry_tank_eng_valentine_superstructure_1 = {
+	OR = {
+		original_tag = ENG
+		original_tag = CAN
+		original_tag = AST
+	}
+}
+
+v_tech_trm_infantry_tank_eng_valentine_superstructure_open_1 = {
+	OR = {
+		original_tag = ENG
+		original_tag = CAN
+		original_tag = AST
+	}
+}
+
+v_tech_trm_infantry_tank_chassis_eng_valentine_3 = {
+	OR = {
+		original_tag = ENG
+		original_tag = CAN
+		original_tag = AST
+	}
+}
+
+v_tech_trm_infantry_tank_eng_valentine_turret_4 = {
+	OR = {
+		original_tag = ENG
+		original_tag = CAN
+		original_tag = AST
+	}
+}
+
+v_tech_trm_heavy_tank_chassis_eng_independent_1 = {
+	original_tag = ENG
+}
+
+v_tech_trm_heavy_tank_chassis_eng_churchill_1 = {
+	original_tag = ENG
+}
+
+v_tech_trm_heavy_tank_eng_churchill_casemate_1 = {
+	original_tag = ENG
+}
+
+v_tech_trm_heavy_tank_chassis_eng_churchill_2 = {
+	original_tag = ENG
+}
+
+v_tech_trm_heavy_tank_chassis_eng_churchill_3 = {
+	original_tag = ENG
+}
+
+v_tech_trm_heavy_tank_chassis_eng_churchill_4 = {
+	original_tag = ENG
+}
+
+v_tech_trm_heavy_tank_chassis_eng_excelsior_1 = {
+	original_tag = ENG
+}
+
+v_tech_trm_heavy_tank_eng_exelsior_turret_2 = {
+	original_tag = ENG
+}
+
+v_tech_trm_superheavy_tank_chassis_eng_tortoise_1 = {
+	original_tag = ENG
+}
+
+v_tech_trm_medium_tank_usa_m4_turret_4 = {
+	OR = {
+		original_tag = ENG
+		original_tag = CAN
+	}
+}
+
+v_tech_trm_medium_tank_usa_m4_turret_open_3 = {
+	OR = {
+		original_tag = ENG
+		original_tag = CAN
+	}
+}
+
+v_tech_trm_medium_tank_chassis_ast_ac1_1 = {
+	original_tag = AST
+}
+
+v_tech_trm_medium_tank_chassis_ast_ac3_1 = {
+	original_tag = AST
+}
+
+v_tech_trm_medium_tank_chassis_ast_ac4_1 = {
+	original_tag = AST
+}
+
+v_tech_trm_medium_tank_chassis_usa_ram_1 = {
+	original_tag = CAN
+}
+
+v_tech_trm_medium_tank_usa_grizzly_superstructure_open_1 = {
+	original_tag = CAN
+}
+
+v_tech_trm_medium_tank_chassis_usa_grizzly_1 = {
+	original_tag = CAN
+}
+
+v_tech_trm_medium_tank_usa_grizzly_aa_1 = {
+	original_tag = CAN
+}
+
+v_tech_trm_weapon_c_eng_40_2pdr = {
+	OR = {
+		original_tag = ENG
+		original_tag = CAN
+		original_tag = AST
+		original_tag = SAF
+	}
+}
+
+v_tech_trm_weapon_c_eng_57_6pdr_mk3 = {
+	OR = {
+		original_tag = ENG
+		original_tag = CAN
+		original_tag = SAF
+		original_tag = AST
+	}
+}
+
+v_tech_trm_weapon_c_eng_57_6pdr_mk5 = {
+	OR = {
+		original_tag = ENG
+		original_tag = CAN
+		original_tag = SAF
+		original_tag = AST
+	}
+}
+
+v_tech_trm_weapon_c_eng_75_mk5 = {
+	AND = {
+		OR = {
+			original_tag = ENG
+			original_tag = CAN
+			original_tag = AST
+		}
+		OR = {
+			original_tag = ENG
+			original_tag = CAN
+			original_tag = SAF
+			original_tag = AST
+		}
+	}
+}
+
+v_tech_trm_weapon_c_eng_76_20cwt = {
+	OR = {
+		original_tag = ENG
+		original_tag = CAN
+		original_tag = AST
+	}
+}
+
+v_tech_trm_weapon_c_eng_76_17pdr = {
+	OR = {
+		original_tag = ENG
+		original_tag = CAN
+		original_tag = AST
+	}
+}
+
+v_tech_trm_weapon_c_eng_76_mk2 = {
+	OR = {
+		original_tag = ENG
+		original_tag = CAN
+		original_tag = AST
+	}
+}
+
+v_tech_trm_weapon_c_eng_84_20pdr = {
+	AND = {
+		original_tag = ENG
+		OR = {
+			original_tag = ENG
+			original_tag = CAN
+			original_tag = AST
+		}
+	}
+}
+
+v_tech_trm_weapon_c_eng_94_32pdr = {
+	AND = {
+		original_tag = ENG
+		OR = {
+			original_tag = ENG
+			original_tag = CAN
+			original_tag = AST
+		}
+	}
+}
+
+v_tech_trm_weapon_c_eng_95_how = {
+	OR = {
+		original_tag = ENG
+		original_tag = CAN
+		original_tag = AST
+	}
+}
+
+v_tech_trm_weapon_art_eng_88_25pdr = {
+	OR = {
+		original_tag = ENG
+		original_tag = CAN
+		original_tag = AST
+	}
+}
+
+v_tech_trm_weapon_c_eng_88_25pdr = {
+	original_tag = AST
+}
+
+v_tech_trm_weapon_aa_ac_eng_20_oerlikon = {
+	OR = {
+		original_tag = ENG
+		original_tag = CAN
+		original_tag = AST
+		original_tag = SAF
+	}
+}
+
+v_tech_trm_weapon_aa_ac_eng_20_polsten = {
+	OR = {
+		original_tag = ENG
+		original_tag = CAN
+		original_tag = AST
+		original_tag = SAF
+	}
+}
+
+v_tech_trm_weapon_aa_ac_eng_40_bofors = {
+	OR = {
+		original_tag = ENG
+		original_tag = CAN
+		original_tag = AST
+		original_tag = SAF
+	}
+}
+
+v_tech_trm_ammo_eng_ap_small = {
+	OR = {
+		original_tag = ENG
+		original_tag = CAN
+		original_tag = AST
+		original_tag = SAF
+	}
+}
+
+v_tech_trm_ammo_eng_apds = {
+	OR = {
+		original_tag = ENG
+		original_tag = CAN
+		original_tag = AST
+		original_tag = SAF
+	}
+}
+
+v_tech_trm_ammo_eng_heat = {
+	OR = {
+		original_tag = ENG
+		original_tag = CAN
+		original_tag = AST
+	}
+}
+
+v_tech_trm_weapon_c_usa_75_m2_can = {
+	original_tag = CAN
+}
+
+v_tech_trm_weapon_c_usa_75_m3_can = {
+	original_tag = CAN
+}
+
+v_tech_douglas_o46_scout_equipment_1 = {
+	has_dlc = "La Resistance"
+}
+
+v_tech_beechcraft_f2_scout_equipment_1 = {
+	has_dlc = "La Resistance"
+}
+
+v_tech_douglas_a20_scout_equipment_1 = {
+	has_dlc = "La Resistance"
+}
+
+v_tech_lockheed_p38_scout_equipment_1 = {
+	has_dlc = "La Resistance"
+}
+
+v_tech_lockheed_p38_scout_equipment_2 = {
+	has_dlc = "La Resistance"
+}
+
+v_tech_northamerican_p51_scout_equipment_1 = {
+	has_dlc = "La Resistance"
+}
+
+v_tech_northrop_p61_scout_equipment_1 = {
+	has_dlc = "La Resistance"
+}

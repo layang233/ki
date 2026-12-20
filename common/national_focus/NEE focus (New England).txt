@@ -564,22 +564,12 @@ focus_tree = {
 					limit = {
 						has_dlc_ncns = yes
 						OR = {
-							has_doctrine = rangers_1
-							has_doctrine = rangers_2
+							has_tech = survival_training
+							has_tech = elite_forces
 						}
 					}
-					add_mastery_bonus = {
-						name = NEE_Continental_Rangers
-						bonus = 0.1
-						days = 365
-						sub_doctrine = rangers_1
-					}
-					add_mastery_bonus = {
-						name = NEE_Continental_Rangers
-						bonus = 0.1
-						days = 365
-						sub_doctrine = rangers_2
-					}
+					add_timed_idea = { idea = ki_study_10_NEE_Continental_Rangers_rangers_1 days = 365 }
+					add_timed_idea = { idea = ki_study_10_NEE_Continental_Rangers_rangers_2 days = 365 }
 				}
 				else = {
 					add_doctrine_cost_reduction = {

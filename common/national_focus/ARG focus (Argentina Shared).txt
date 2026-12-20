@@ -4006,12 +4006,7 @@ shared_focus = {
 			ARG_interservice_rivalry_towards_army = yes
 		}
 		army_experience = 25
-		add_mastery_bonus = {
-			name = ARG_Modern_Doctrine_II
-			bonus = 0.1
-			days = 365
-			folder = land
-		}
+		add_timed_idea = { idea = ki_study_10_ARG_Modern_Doctrine_II_land days = 365 }
 	}
 	search_filters = { FOCUS_FILTER_ARMY_BONUS }
 }
@@ -4301,12 +4296,7 @@ shared_focus = {
 	completion_reward = {
 		log = "[GetLogRoot]: Focus Completed ARG_War_Experience"
 		air_experience = 25
-		add_mastery_bonus = {
-			name = ARG_War_Experience
-			bonus = 0.1
-			days = 365
-			folder = air
-		}
+		add_timed_idea = { idea = ki_study_10_ARG_War_Experience_air days = 365 }
 	}
 	search_filters = { FOCUS_FILTER_AIRFORCE_BONUS }
 }
@@ -5221,12 +5211,7 @@ shared_focus = {
 		}
 		custom_effect_tooltip = ARG_increase_navy_influence_tt
 		navy_experience = 25
-		add_mastery_bonus = {
-			name = ARG_Fleet_Movements
-			bonus = 0.1
-			days = 365
-			folder = naval
-		}
+		add_timed_idea = { idea = ki_study_10_ARG_Fleet_Movements_naval days = 365 }
 	}
 	search_filters = { FOCUS_FILTER_NAVY_BONUS }
 }

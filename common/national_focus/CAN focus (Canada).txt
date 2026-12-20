@@ -1796,12 +1796,7 @@ focus_tree = {
 			air_experience = 15
 			add_ideas = CAN_air_training_plan_idea
 			custom_effect_tooltip = tooltip_white_line
-			add_mastery_bonus = {
-				name = CAN_imperial_air_training_plan
-				bonus = 0.1
-				days = 365
-				folder = air
-			}
+			add_timed_idea = { idea = ki_study_10_CAN_imperial_air_training_plan_air days = 365 }
 			custom_effect_tooltip = tooltip_white_line
 			country_event = entente_events.210
 		}
@@ -2598,12 +2593,7 @@ focus_tree = {
 			add_ideas = CAN_exile_admiralty_idea
 			custom_effect_tooltip = tooltip_white_line
 			navy_experience = 25
-			add_mastery_bonus = {
-				name = CAN_deal_with_admiralty
-				bonus = 0.1
-				days = 365
-				folder = naval
-			}
+			add_timed_idea = { idea = ki_study_10_CAN_deal_with_admiralty_naval days = 365 }
 		}
 		search_filters = { FOCUS_FILTER_NAVY_BONUS FOCUS_FILTER_RESEARCH }
 	}
@@ -2741,12 +2731,7 @@ focus_tree = {
 		completion_reward = {
 			log = "[GetLogRoot]: Focus Completed CAN_new_officers"
 			navy_experience = 25
-			add_mastery_bonus = {
-				name = CAN_new_officers
-				bonus = 0.1
-				days = 365
-				folder = naval
-			}
+			add_timed_idea = { idea = ki_study_10_CAN_new_officers_naval days = 365 }
 		}
 		search_filters = { FOCUS_FILTER_RESEARCH }
 	}
@@ -4205,12 +4190,7 @@ focus_tree = {
 		completion_reward = {
 			log = "[GetLogRoot]: Focus Completed CAN_new_warfare"
 			army_experience = 30
-			add_mastery_bonus = {
-				name = CAN_new_warfare
-				bonus = 0.1
-				days = 365
-				folder = land
-			}
+			add_timed_idea = { idea = ki_study_10_CAN_new_warfare_land days = 365 }
 		}
 		search_filters = { FOCUS_FILTER_RESEARCH }
 	}

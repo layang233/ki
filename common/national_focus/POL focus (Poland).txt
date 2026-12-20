@@ -7585,12 +7585,7 @@ focus_tree = {
 		completion_reward = {
 			log = "[GetLogRoot]: Focus Completed POL_Marriage_to_the_Sea"
 			add_stability = 0.1
-			add_mastery_bonus = {
-				name = POL_Marriage_to_the_Sea
-				bonus = 0.1
-				days = 365
-				folder = naval
-			}
+			add_timed_idea = { idea = ki_study_10_POL_Marriage_to_the_Sea_naval days = 365 }
 		}
 		search_filters = { FOCUS_FILTER_RESEARCH FOCUS_FILTER_STABILITY }
 	}

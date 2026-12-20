@@ -1712,12 +1712,7 @@ focus_tree = {
 		completion_reward = {
 			log = "[GetLogRoot]: Focus Completed SOM_controlofnearbyseas"
 			navy_experience = 15
-			add_mastery_bonus = {
-				name = SOM_controlofnearbyseas
-				bonus = 0.1
-				days = 365
-				folder = naval
-			}
+			add_timed_idea = { idea = ki_study_10_SOM_controlofnearbyseas_naval days = 365 }
 		}
 		search_filters = { FOCUS_FILTER_RESEARCH }
 	}
@@ -1945,12 +1940,7 @@ focus_tree = {
 		completion_reward = {
 			log = "[GetLogRoot]: Focus Completed SOM_airdoc"
 			air_experience = 15
-			add_mastery_bonus = {
-				name = SOM_airdoc
-				bonus = 0.1
-				days = 365
-				folder = air
-			}
+			add_timed_idea = { idea = ki_study_10_SOM_airdoc_air days = 365 }
 		}
 		search_filters = { FOCUS_FILTER_RESEARCH }
 	}

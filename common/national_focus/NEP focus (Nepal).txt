@@ -1440,22 +1440,12 @@ focus_tree = {
 				if = {
 					limit = {
 						OR = {
-							has_doctrine = mountaineers_1
-							has_doctrine = mountaineers_2
+							has_tech = alphine_battles
+							has_tech = extreme_environment_training
 						}
 					}
-					add_mastery_bonus = {
-						name = NEP_specialise_the_doctrines
-						bonus = 0.1
-						days = 365
-						sub_doctrine = mountaineers_1
-					}
-					add_mastery_bonus = {
-						name = NEP_specialise_the_doctrines
-						bonus = 0.1
-						days = 365
-						sub_doctrine = mountaineers_2
-					}
+					add_timed_idea = { idea = ki_study_10_NEP_specialise_the_doctrines_mountaineers_1 days = 365 }
+					add_timed_idea = { idea = ki_study_10_NEP_specialise_the_doctrines_mountaineers_2 days = 365 }
 				}
 				else = {
 					add_doctrine_cost_reduction = {
@@ -1698,12 +1688,7 @@ focus_tree = {
 		completion_reward = {
 			log = "[GetLogRoot]: Focus Completed NEP_copying_indian_tactics"
 			army_experience = 25
-			add_mastery_bonus = {
-				name = NEP_copying_indian_tactics
-				bonus = 0.2
-				days = 365
-				folder = land
-			}
+			add_timed_idea = { idea = ki_study_20_NEP_copying_indian_tactics_land days = 365 }
 		}
 		search_filters = { FOCUS_FILTER_RESEARCH FOCUS_FILTER_ARMY_XP }
 	}
@@ -1889,12 +1874,7 @@ focus_tree = {
 			add_command_power = 25
 			every_army_leader = { add_attack = 1 }
 			army_experience = 25
-			add_mastery_bonus = {
-				name = NEP_training_from_foreign_advisors
-				bonus = 0.2
-				days = 365
-				folder = land
-			}
+			add_timed_idea = { idea = ki_study_20_NEP_training_from_foreign_advisors_land days = 365 }
 		}
 		search_filters = { FOCUS_FILTER_RESEARCH FOCUS_FILTER_ARMY_XP FOCUS_FILTER_ARMY_BONUS }
 	}

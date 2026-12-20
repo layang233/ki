@@ -832,20 +832,10 @@ focus_tree = {
 			}
 			else_if = {
 				limit = { has_tech = superior_firepower }
-				add_mastery_bonus = {
-					name = BUL_rusev_reform_plan
-					bonus = 0.15
-					days = 365
-					grand_doctrine = superior_firepower
-				}
+				add_timed_idea = { idea = ki_study_15_BUL_rusev_reform_plan_superior_firepower days = 365 }
 			}
 			else = {
-				add_mastery_bonus = {
-					name = BUL_rusev_reform_plan
-					bonus = 0.1
-					days = 365
-					folder = land
-				}
+				add_timed_idea = { idea = ki_study_10_BUL_rusev_reform_plan_land days = 365 }
 			}
 			custom_effect_tooltip = tooltip_white_line
 			custom_effect_tooltip = available_theorist

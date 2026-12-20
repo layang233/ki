@@ -1980,12 +1980,7 @@ shared_focus = {
 		log = "[GetLogRoot]: Focus Completed PAN_new_military_academy"
 		add_research_slot_until_five = yes
 		custom_effect_tooltip = tooltip_white_line
-		add_mastery_bonus = {
-			name = PAN_new_military_academy
-			bonus = 0.15
-			days = 365
-			folder = land
-		}
+		add_timed_idea = { idea = ki_study_15_PAN_new_military_academy_land days = 365 }
 	}
 	search_filters = { FOCUS_FILTER_RESEARCH }
 }

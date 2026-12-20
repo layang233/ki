@@ -1267,12 +1267,7 @@ focus_tree = {
 		completion_reward = {
 			log = "[GetLogRoot]: Focus Completed XSM_leading_charge"
 			army_experience = 50
-			add_mastery_bonus = {
-				name = XSM_leading_charge
-				bonus = 0.1
-				days = 365
-				folder = land
-			}
+			add_timed_idea = { idea = ki_study_10_XSM_leading_charge_land days = 365 }
 		}
 		search_filters = { FOCUS_FILTER_ARMY_XP FOCUS_FILTER_RESEARCH }
 	}

@@ -3080,12 +3080,7 @@ focus_tree = {
 		prerequisite = { focus = ANQ_nanjing_naval_yard }
 		completion_reward = {
 			log = "[GetLogRoot]: Focus Completed ANQ_naval_officer_training"
-			add_mastery_bonus = {
-				name = ANQ_naval_officer_training
-				bonus = 0.1
-				days = 365
-				folder = naval
-			}
+			add_timed_idea = { idea = ki_study_10_ANQ_naval_officer_training_naval days = 365 }
 			navy_experience = 25
 		}
 		search_filters = {
@@ -3147,12 +3142,7 @@ focus_tree = {
 		prerequisite = { focus = ANQ_air_naval_command }
 		completion_reward = {
 			log = "[GetLogRoot]: Focus Completed ANQ_nanjing_air_corps"
-			add_mastery_bonus = {
-				name = ANQ_nanjing_air_corps
-				bonus = 0.1
-				days = 365
-				folder = air
-			}
+			add_timed_idea = { idea = ki_study_10_ANQ_nanjing_air_corps_air days = 365 }
 
 			613 = {
 				add_extra_state_shared_building_slots = 1
@@ -3365,12 +3355,7 @@ focus_tree = {
 		}
 		completion_reward = {
 			log = "[GetLogRoot]: Focus Completed ANQ_chinese_drill_standards"
-			add_mastery_bonus = {
-				name = ANQ_chinese_drill_standards
-				bonus = 0.1
-				days = 365
-				folder = land
-			}
+			add_timed_idea = { idea = ki_study_10_ANQ_chinese_drill_standards_land days = 365 }
 			army_experience = 50
 		}
 		search_filters = {

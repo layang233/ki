@@ -2057,12 +2057,7 @@ focus_tree = {
 			set_variable = { research_bonus_uses@var:b = 2 }
 			add_to_array = { research_bonus_categories@var:b = token:artillery }
 			register_research_bonus = yes
-			add_mastery_bonus = {
-				name = QIE_YCP_modern_warfare
-				bonus = 0.1
-				days = 365
-				folder = land
-			}
+			add_timed_idea = { idea = ki_study_10_QIE_YCP_modern_warfare_land days = 365 }
 			if = {
 				limit = { has_idea = QIE_cult_of_progress_idea }
 				hidden_effect = {
@@ -2628,12 +2623,7 @@ focus_tree = {
 					popularity = 0.03
 				}
 			}
-			add_mastery_bonus = {
-				name = QIE_best_money_can_buy
-				bonus = 0.25
-				days = 180
-				folder = land
-			}
+			add_timed_idea = { idea = ki_study_25_QIE_best_money_can_buy_land days = 180 }
 			effect_tooltip = {
 				swap_ideas = {
 					remove_idea = QIE_revival_of_the_new_army_level1

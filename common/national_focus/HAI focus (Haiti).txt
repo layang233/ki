@@ -4029,12 +4029,7 @@ focus_tree = {
 
 		completion_reward = {
 			log = "[GetLogRoot]: Focus Completed HAI_modern_army"
-			add_mastery_bonus = {
-				name = HAI_modern_army
-				bonus = 0.1
-				days = 365
-				folder = land
-			}
+			add_timed_idea = { idea = ki_study_10_HAI_modern_army_land days = 365 }
 						effect_tooltip = { add_tech_bonus = {
 				name = HAI_modern_army
 				uses = 1

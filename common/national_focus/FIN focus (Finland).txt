@@ -4565,12 +4565,7 @@ focus_tree = {
 		completion_reward = {
 			log = "[GetLogRoot]: Focus Completed FIN_create_the_sotakorkeakoulu"
 			add_research_slot_until_five = yes
-			add_mastery_bonus = {
-				name = FIN_create_the_sotakorkeakoulu
-				bonus = 0.1
-				days = 365
-				folder = land
-			}
+			add_timed_idea = { idea = ki_study_10_FIN_create_the_sotakorkeakoulu_land days = 365 }
 		}
 		search_filters = { FOCUS_FILTER_RESEARCH }
 	}
