@@ -828,10 +828,10 @@ focus_tree = {
 			army_experience = 10
 			if = {
 				limit = { has_land_grand_doctrine = no }
-				set_grand_doctrine = superior_firepower
+				ki_grant_superior_firepower = yes
 			}
 			else_if = {
-				limit = { has_doctrine = superior_firepower }
+				limit = { has_tech = superior_firepower }
 				add_mastery_bonus = {
 					name = BUL_rusev_reform_plan
 					bonus = 0.15

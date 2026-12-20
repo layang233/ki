@@ -1738,7 +1738,7 @@ focus_tree = {
 			if = {
 				limit = { has_land_grand_doctrine = no }
 				custom_effect_tooltip = tooltip_white_line
-				set_grand_doctrine = grand_battleplan
+				ki_grant_methodical_battle = yes
 			}
 		}
 		search_filters = { FOCUS_FILTER_RESEARCH }
@@ -1760,8 +1760,8 @@ focus_tree = {
 		completion_reward = {
 			log = "[GetLogRoot]: Focus Completed VIN_Infiltration_Tactics"
 			if = {
-				limit = { NOT = { has_subdoctrine_in_track = operations } }
-				set_sub_doctrine = infiltration_tactics
+				limit = { NOT = { has_tech = recon_training_doc } }
+				ki_grant_recon_training_doc = yes
 			}
 			else = {
 				add_daily_mastery = {
@@ -1898,7 +1898,7 @@ focus_tree = {
 			if = {
 				limit = { has_land_grand_doctrine = no }
 				custom_effect_tooltip = tooltip_white_line
-				set_grand_doctrine = mass_assault
+				ki_grant_mass_assault = yes
 			}
 		}
 		search_filters = { FOCUS_FILTER_RESEARCH }
@@ -2291,8 +2291,8 @@ focus_tree = {
 		completion_reward = {
 			log = "[GetLogRoot]: Focus Completed VIN_Guerilla_Tactics"
 			if = {
-				limit = { NOT = { has_subdoctrine_in_track = operations } }
-				set_sub_doctrine = guerilla_war
+				limit = { NOT = { has_tech = mobile_training_doc } }
+				ki_grant_mobile_training_doc = yes
 			}
 			else = {
 				add_daily_mastery = {
@@ -3215,7 +3215,7 @@ focus_tree = {
 			log = "[GetLogRoot]: Focus Completed VIN_Doctrine_Effort"
 			if = {
 				limit = { has_naval_grand_doctrine = no }
-				set_grand_doctrine = new_convoy_raiding
+				ki_grant_nrm_trade_interdiction = yes
 			}
 			else_if = {
 				limit = { has_all_naval_subdoctrines_in_track = no }

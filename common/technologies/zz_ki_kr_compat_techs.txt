@@ -87,7 +87,7 @@ technologies = {
 			factor = 1
 			modifier = {
 				factor = 5
-				has_doctrine = new_strategic_destruction
+				has_tech = air_superiority
 			}
 			modifier = {
 				factor = 5

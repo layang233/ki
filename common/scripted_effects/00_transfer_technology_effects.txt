@@ -1,0 +1,1100 @@
+### Transfer Technology
+### Written by wyandotte
+### Automated by Dr_Njitram
+#
+# How to use:
+#
+#	TAG = { transfer_technology = yes }
+#
+# As it uses 'PREV', you need to make sure the previous TAG is the one you transfer from
+# And the TAG you transfer *to* is the scope in which the effect is called.
+#
+# For example, an event fires for a given country that wants to transfer techs to ENG
+# In an event option:
+#
+# ENG = { transfer_technology = yes }
+#
+# If a third country should be the source of the techs:
+# FRA = {
+#	ENG = { transfer_technology = yes }
+# }
+
+transfer_technology = {
+	transfer_special_projects = yes
+	transfer_technologies = yes
+	transfer_doctrines = yes
+}
+
+transfer_technology_without_doctrines = {
+	transfer_special_projects = yes
+	transfer_technologies = yes
+}
+
+transfer_doctrines = {
+	hidden_effect = {
+		for_each_loop = {
+			array = PREV.researched_techs
+			value = technology
+			if = {
+				limit = {
+					ki_is_doctrine_technology = yes
+					NOT = { has_tech = var:technology }
+					if = {
+						limit = {
+							OR = {
+								check_variable = { technology = token:MG_support_infantry_doctrine }
+							}
+						}
+						ki_can_adopt_MG_support_infantry_doctrine_branch = yes
+					}
+					if = {
+						limit = {
+							OR = {
+								check_variable = { technology = token:Infantry_support_MG_doctrine }
+							}
+						}
+						ki_can_adopt_Infantry_support_MG_doctrine_branch = yes
+					}
+					if = {
+						limit = {
+							OR = {
+								check_variable = { technology = token:blitzkrieg }
+								check_variable = { technology = token:firebrigades }
+								check_variable = { technology = token:kampfgruppe }
+								check_variable = { technology = token:modern_blitzkrieg }
+							}
+						}
+						ki_can_adopt_blitzkrieg_branch = yes
+					}
+					if = {
+						limit = {
+							OR = {
+								check_variable = { technology = token:armored_spearhead }
+								check_variable = { technology = token:mobile_warfare }
+								check_variable = { technology = token:schwerpunk }
+							}
+						}
+						ki_can_adopt_armored_spearhead_branch = yes
+					}
+					if = {
+						limit = {
+							OR = {
+								check_variable = { technology = token:mobile_infantry }
+								check_variable = { technology = token:mass_motorization }
+								check_variable = { technology = token:mechanised_offensive }
+							}
+						}
+						ki_can_adopt_mobile_infantry_branch = yes
+					}
+					if = {
+						limit = {
+							OR = {
+								check_variable = { technology = token:superior_firepower }
+								check_variable = { technology = token:intergrated_support }
+								check_variable = { technology = token:regimental_combat_teams }
+								check_variable = { technology = token:centralized_fire_control }
+								check_variable = { technology = token:forward_observers }
+								check_variable = { technology = token:advanced_firebases }
+							}
+						}
+						ki_can_adopt_superior_firepower_branch = yes
+					}
+					if = {
+						limit = {
+							OR = {
+								check_variable = { technology = token:breakthrough_priority }
+							}
+						}
+						ki_can_adopt_breakthrough_priority_branch = yes
+					}
+					if = {
+						limit = {
+							OR = {
+								check_variable = { technology = token:shock_and_awe }
+							}
+						}
+						ki_can_adopt_shock_and_awe_branch = yes
+					}
+					if = {
+						limit = {
+							OR = {
+								check_variable = { technology = token:mass_assault }
+								check_variable = { technology = token:continuous_offensive }
+								check_variable = { technology = token:peoples_army }
+								check_variable = { technology = token:vast_offensives }
+								check_variable = { technology = token:pocket_defence }
+							}
+						}
+						ki_can_adopt_mass_assault_branch = yes
+					}
+					if = {
+						limit = {
+							OR = {
+								check_variable = { technology = token:large_front_offensive }
+							}
+						}
+						ki_can_adopt_large_front_offensive_branch = yes
+					}
+					if = {
+						limit = {
+							OR = {
+								check_variable = { technology = token:human_infantry_offensive }
+							}
+						}
+						ki_can_adopt_human_infantry_offensive_branch = yes
+					}
+					if = {
+						limit = {
+							OR = {
+								check_variable = { technology = token:operational_concentration }
+							}
+						}
+						ki_can_adopt_operational_concentration_branch = yes
+					}
+					if = {
+						limit = {
+							OR = {
+								check_variable = { technology = token:flood_the_gap }
+							}
+						}
+						ki_can_adopt_flood_the_gap_branch = yes
+					}
+					if = {
+						limit = {
+							OR = {
+								check_variable = { technology = token:methodical_battle }
+								check_variable = { technology = token:c3i_theory }
+								check_variable = { technology = token:grand_battle_plan }
+								check_variable = { technology = token:large_front_operations }
+								check_variable = { technology = token:flexiable_armour }
+							}
+						}
+						ki_can_adopt_methodical_battle_branch = yes
+					}
+					if = {
+						limit = {
+							OR = {
+								check_variable = { technology = token:mechanized_wave }
+							}
+						}
+						ki_can_adopt_mechanized_wave_branch = yes
+					}
+					if = {
+						limit = {
+							OR = {
+								check_variable = { technology = token:strategic_counterattack }
+							}
+						}
+						ki_can_adopt_strategic_counterattack_branch = yes
+					}
+					if = {
+						limit = {
+							OR = {
+								check_variable = { technology = token:dispersed_support }
+							}
+						}
+						ki_can_adopt_dispersed_support_branch = yes
+					}
+					if = {
+						limit = {
+							OR = {
+								check_variable = { technology = token:assault_concentration }
+							}
+						}
+						ki_can_adopt_assault_concentration_branch = yes
+					}
+					if = {
+						limit = {
+							OR = {
+								check_variable = { technology = token:assault_operations }
+								check_variable = { technology = token:grand_assault }
+								check_variable = { technology = token:central_planning }
+								check_variable = { technology = token:infiltration_assault }
+								check_variable = { technology = token:armored_operations }
+							}
+						}
+						ki_can_adopt_assault_operations_branch = yes
+					}
+					if = {
+						limit = {
+							OR = {
+								check_variable = { technology = token:branch_interoperation }
+								check_variable = { technology = token:assault_breakthrough }
+							}
+						}
+						ki_can_adopt_branch_interoperation_branch = yes
+					}
+					if = {
+						limit = {
+							OR = {
+								check_variable = { technology = token:night_assault_tactics }
+								check_variable = { technology = token:infiltration_in_depth }
+							}
+						}
+						ki_can_adopt_night_assault_tactics_branch = yes
+					}
+					if = {
+						limit = {
+							OR = {
+								check_variable = { technology = token:guerilla_warfare }
+								check_variable = { technology = token:nd_conscription }
+								check_variable = { technology = token:werwolf_guerillas }
+								check_variable = { technology = token:ambush_tactics }
+								check_variable = { technology = token:human_wave_offensive }
+								check_variable = { technology = token:unconventional_warfare }
+								check_variable = { technology = token:local_knowledge }
+							}
+						}
+						ki_can_adopt_guerilla_warfare_branch = yes
+					}
+					if = {
+						limit = {
+							OR = {
+								check_variable = { technology = token:defence_in_depth }
+								check_variable = { technology = token:trench_warfare }
+								check_variable = { technology = token:home_defense }
+								check_variable = { technology = token:tactical_control }
+								check_variable = { technology = token:impassible_line }
+							}
+						}
+						ki_can_adopt_defence_in_depth_branch = yes
+					}
+					if = {
+						limit = {
+							OR = {
+								check_variable = { technology = token:prepared_defense }
+								check_variable = { technology = token:overwhelming_firepower }
+								check_variable = { technology = token:combined_arms }
+								check_variable = { technology = token:delay }
+								check_variable = { technology = token:mobile_defence }
+							}
+						}
+						ki_can_adopt_prepared_defense_branch = yes
+					}
+					if = {
+						limit = {
+							OR = {
+								check_variable = { technology = token:elastic_defence }
+								check_variable = { technology = token:backhand_blow }
+								check_variable = { technology = token:tactical_withdrawal }
+								check_variable = { technology = token:mobile_armor }
+								check_variable = { technology = token:strongpoint_focus }
+							}
+						}
+						ki_can_adopt_elastic_defence_branch = yes
+					}
+					if = {
+						limit = {
+							OR = {
+								check_variable = { technology = token:attritional_containment }
+								check_variable = { technology = token:air_land_battle }
+								check_variable = { technology = token:concentrated_fire_plans }
+								check_variable = { technology = token:volkssturm }
+								check_variable = { technology = token:deep_operations }
+							}
+						}
+						ki_can_adopt_attritional_containment_branch = yes
+					}
+					if = {
+						limit = {
+							OR = {
+								check_variable = { technology = token:advanced_special_forces }
+								check_variable = { technology = token:extreme_environment_training }
+							}
+						}
+						ki_can_adopt_advanced_special_forces_branch = yes
+					}
+					if = {
+						limit = {
+							OR = {
+								check_variable = { technology = token:improved_special_forces }
+								check_variable = { technology = token:survival_training }
+							}
+						}
+						ki_can_adopt_improved_special_forces_branch = yes
+					}
+					if = {
+						limit = {
+							OR = {
+								check_variable = { technology = token:nrm_destroyer_fleet_operations }
+							}
+						}
+						ki_can_adopt_nrm_destroyer_fleet_operations_branch = yes
+					}
+					if = {
+						limit = {
+							OR = {
+								check_variable = { technology = token:nrm_destroyer_patrol_operations }
+							}
+						}
+						ki_can_adopt_nrm_destroyer_patrol_operations_branch = yes
+					}
+					if = {
+						limit = {
+							OR = {
+								check_variable = { technology = token:nrm_submarine_offensive_operations }
+								check_variable = { technology = token:nrm_submarine_raiding_improved }
+							}
+						}
+						ki_can_adopt_nrm_submarine_offensive_operations_branch = yes
+					}
+					if = {
+						limit = {
+							OR = {
+								check_variable = { technology = token:nrm_submarine_fleet_operations }
+								check_variable = { technology = token:nrm_submarine_scouting }
+							}
+						}
+						ki_can_adopt_nrm_submarine_fleet_operations_branch = yes
+					}
+					if = {
+						limit = {
+							OR = {
+								check_variable = { technology = token:nrm_decisive_battle }
+								check_variable = { technology = token:nrm_db_offensive_tactics }
+								check_variable = { technology = token:nrm_db_battleline_tactics }
+								check_variable = { technology = token:nrm_db_cruiser_torpedo }
+								check_variable = { technology = token:nrm_db_combined_carrier }
+								check_variable = { technology = token:nrm_db_heavy_scouting }
+								check_variable = { technology = token:nrm_db_forward_operations }
+								check_variable = { technology = token:nrm_db_grand_battlefleet }
+							}
+						}
+						ki_can_adopt_nrm_decisive_battle_branch = yes
+					}
+					if = {
+						limit = {
+							OR = {
+								check_variable = { technology = token:nrm_fleet_in_being }
+								check_variable = { technology = token:nrm_fib_defensive_formation }
+								check_variable = { technology = token:nrm_fib_flexible_operations }
+								check_variable = { technology = token:nrm_fib_modern_battlefleet }
+							}
+						}
+						ki_can_adopt_nrm_fleet_in_being_branch = yes
+					}
+					if = {
+						limit = {
+							OR = {
+								check_variable = { technology = token:nrm_fib_power_projection }
+								check_variable = { technology = token:nrm_fib_forward_basing }
+								check_variable = { technology = token:nrm_fib_fast_carrier_tf }
+							}
+						}
+						ki_can_adopt_nrm_fib_power_projection_branch = yes
+					}
+					if = {
+						limit = {
+							OR = {
+								check_variable = { technology = token:nrm_fib_sealane_defence }
+								check_variable = { technology = token:nrm_fib_patrol_operation }
+								check_variable = { technology = token:nrm_fib_floating_fortress }
+							}
+						}
+						ki_can_adopt_nrm_fib_sealane_defence_branch = yes
+					}
+					if = {
+						limit = {
+							OR = {
+								check_variable = { technology = token:nrm_trade_interdiction }
+								check_variable = { technology = token:nrm_ti_raider_patrols }
+								check_variable = { technology = token:nrm_ti_capital_raiders }
+								check_variable = { technology = token:nrm_ti_extended_range }
+								check_variable = { technology = token:nrm_ti_combined_raiding }
+								check_variable = { technology = token:nrm_ti_carrier_raiding }
+							}
+						}
+						ki_can_adopt_nrm_trade_interdiction_branch = yes
+					}
+					if = {
+						limit = {
+							OR = {
+								check_variable = { technology = token:nrm_carrier_independent }
+							}
+						}
+						ki_can_adopt_nrm_carrier_independent_branch = yes
+					}
+					if = {
+						limit = {
+							OR = {
+								check_variable = { technology = token:nrm_carrier_integrated }
+							}
+						}
+						ki_can_adopt_nrm_carrier_integrated_branch = yes
+					}
+					if = {
+						limit = {
+							OR = {
+								check_variable = { technology = token:nrm_carrier_offensive }
+							}
+						}
+						ki_can_adopt_nrm_carrier_offensive_branch = yes
+					}
+					if = {
+						limit = {
+							OR = {
+								check_variable = { technology = token:nrm_carrier_scouting }
+							}
+						}
+						ki_can_adopt_nrm_carrier_scouting_branch = yes
+					}
+					if = {
+						limit = {
+							OR = {
+								check_variable = { technology = token:nrm_carrier_defensive }
+							}
+						}
+						ki_can_adopt_nrm_carrier_defensive_branch = yes
+					}
+					if = {
+						limit = {
+							OR = {
+								check_variable = { technology = token:nrm_carrier_taskforce }
+							}
+						}
+						ki_can_adopt_nrm_carrier_taskforce_branch = yes
+					}
+					if = {
+						limit = {
+							OR = {
+								check_variable = { technology = token:nrm_carrier_support }
+							}
+						}
+						ki_can_adopt_nrm_carrier_support_branch = yes
+					}
+					if = {
+						limit = {
+							OR = {
+								check_variable = { technology = token:air_superiority }
+								check_variable = { technology = token:infrastructure_destruction }
+								check_variable = { technology = token:home_defence }
+								check_variable = { technology = token:naval_strike_tactics }
+								check_variable = { technology = token:multialtitude_flying }
+								check_variable = { technology = token:logistical_bombing }
+								check_variable = { technology = token:flying_fortress }
+								check_variable = { technology = token:offensive_formations }
+								check_variable = { technology = token:mass_destruction }
+							}
+						}
+						ki_can_adopt_air_superiority_branch = yes
+					}
+					if = {
+						limit = {
+							OR = {
+								check_variable = { technology = token:fighter_sweeps }
+							}
+						}
+						ki_can_adopt_fighter_sweeps_branch = yes
+					}
+					if = {
+						limit = {
+							OR = {
+								check_variable = { technology = token:dogfighting_experience }
+							}
+						}
+						ki_can_adopt_dogfighting_experience_branch = yes
+					}
+					if = {
+						limit = {
+							OR = {
+								check_variable = { technology = token:night_bombing }
+								check_variable = { technology = token:massed_bomber_formations }
+							}
+						}
+						ki_can_adopt_night_bombing_branch = yes
+					}
+					if = {
+						limit = {
+							OR = {
+								check_variable = { technology = token:day_bombing }
+								check_variable = { technology = token:air_offense }
+							}
+						}
+						ki_can_adopt_day_bombing_branch = yes
+					}
+					if = {
+						limit = {
+							OR = {
+								check_variable = { technology = token:formation_flying }
+								check_variable = { technology = token:dive_bombing }
+								check_variable = { technology = token:direct_ground_support }
+								check_variable = { technology = token:hunt_and_destroy }
+								check_variable = { technology = token:combat_unit_destruction }
+								check_variable = { technology = token:battlefield_support }
+								check_variable = { technology = token:keypoint_bombing }
+								check_variable = { technology = token:ground_support_integration }
+								check_variable = { technology = token:naval_strike_torpedo_tactics }
+								check_variable = { technology = token:strategic_destruction }
+								check_variable = { technology = token:forward_interception }
+							}
+						}
+						ki_can_adopt_formation_flying_branch = yes
+					}
+					if = {
+						limit = {
+							OR = {
+								check_variable = { technology = token:formation_fighting }
+							}
+						}
+						ki_can_adopt_formation_fighting_branch = yes
+					}
+					if = {
+						limit = {
+							OR = {
+								check_variable = { technology = token:fighter_ace_initiative }
+							}
+						}
+						ki_can_adopt_fighter_ace_initiative_branch = yes
+					}
+					if = {
+						limit = {
+							OR = {
+								check_variable = { technology = token:force_rotation }
+								check_variable = { technology = token:fighter_baiting }
+								check_variable = { technology = token:low_echelon_support }
+								check_variable = { technology = token:dispersed_fighting }
+								check_variable = { technology = token:operational_destruction }
+								check_variable = { technology = token:fighter_veteran_initiative }
+								check_variable = { technology = token:naval_strike_torpedo_tactics_oi }
+								check_variable = { technology = token:cas_veteran_initiative }
+								check_variable = { technology = token:carousel_bombing }
+								check_variable = { technology = token:infiltration_bombing }
+								check_variable = { technology = token:air_skirmish }
+								check_variable = { technology = token:high_level_bombing }
+							}
+						}
+						ki_can_adopt_force_rotation_branch = yes
+					}
+				}
+				set_technology = { var:technology = 1 popup = no }
+			}
+		}
+	}
+}
+
+transfer_technologies = {
+	#inherit_technology = PREV #DO NOT USE THIS
+	for_each_loop = {
+		array = PREV.researched_techs
+		value = technology
+		if = {
+			limit = {
+				ki_is_doctrine_technology = no
+				NOT = { has_tech = var:technology }
+				# Account for industry techs
+				if = {
+					limit = { check_variable = { technology = token:flexible_line } }
+					NOT = { has_tech = streamlined_line }
+				}
+				else_if = {
+					limit = { check_variable = { technology = token:streamlined_line } }
+					NOT = { has_tech = flexible_line }
+				}
+				else_if = {
+					limit = {
+						OR = {
+							check_variable = { technology = token:concentrated_industry }
+							check_variable = { technology = token:concentrated_industry2 }
+							check_variable = { technology = token:concentrated_industry3 }
+							check_variable = { technology = token:concentrated_industry4 }
+							check_variable = { technology = token:concentrated_industry5 }
+						}
+					}
+					NOT = { has_tech = dispersed_industry }
+				}
+				else_if = {
+					limit = {
+						OR = {
+							check_variable = { technology = token:dispersed_industry }
+							check_variable = { technology = token:dispersed_industry2 }
+							check_variable = { technology = token:dispersed_industry3 }
+							check_variable = { technology = token:dispersed_industry4 }
+							check_variable = { technology = token:dispersed_industry5 }
+						}
+					}
+					NOT = { has_tech = concentrated_industry }
+				}
+			}
+			set_technology = { var:technology = 1 popup = no }
+		}
+	}
+}
+
+transfer_special_projects = {
+	hidden_effect = {
+		####################
+		### air_projects ###
+		####################
+		if = {
+			limit = {
+				PREV = { is_special_project_completed = sp:sp_air_bouncing_bomb }
+				NOT = { is_special_project_completed = sp:sp_air_bouncing_bomb }
+			}
+			complete_special_project = sp:sp_air_bouncing_bomb
+		}
+		if = {
+			limit = {
+				PREV = { is_special_project_completed = sp:sp_air_earthshaker_bomb }
+				NOT = { is_special_project_completed = sp:sp_air_earthshaker_bomb }
+			}
+			complete_special_project = sp:sp_air_earthshaker_bomb
+		}
+		if = {
+			limit = {
+				PREV = { is_special_project_completed = sp:sp_air_intercontinental_bomber }
+				NOT = { is_special_project_completed = sp:sp_air_intercontinental_bomber }
+			}
+			complete_special_project = sp:sp_air_intercontinental_bomber
+		}
+		if = {
+			limit = {
+				PREV = { is_special_project_completed = sp:sp_air_mothership_aircraft }
+				NOT = { is_special_project_completed = sp:sp_air_mothership_aircraft }
+			}
+			complete_special_project = sp:sp_air_mothership_aircraft
+		}
+		if = {
+			limit = {
+				PREV = { is_special_project_completed = sp:sp_air_jet_engine }
+				NOT = { is_special_project_completed = sp:sp_air_jet_engine }
+			}
+			complete_special_project = sp:sp_air_jet_engine
+		}
+		if = {
+			limit = {
+				PREV = { is_special_project_completed = sp:sp_air_axial_jet_engine }
+				NOT = { is_special_project_completed = sp:sp_air_axial_jet_engine }
+			}
+			complete_special_project = sp:sp_air_axial_jet_engine
+		}
+		if = {
+			limit = {
+				PREV = { is_special_project_completed = sp:sp_air_supersonic_jet }
+				NOT = { is_special_project_completed = sp:sp_air_supersonic_jet }
+			}
+			complete_special_project = sp:sp_air_supersonic_jet
+		}
+		if = {
+			limit = {
+				PREV = { is_special_project_completed = sp:sp_air_helicopter }
+				NOT = { is_special_project_completed = sp:sp_air_helicopter }
+			}
+			complete_special_project = sp:sp_air_helicopter
+		}
+
+		#####################
+		### land_projects ###
+		#####################
+		if = {
+			limit = {
+				PREV = { is_special_project_completed = sp:sp_land_flamethrower_tank }
+				NOT = { is_special_project_completed = sp:sp_land_flamethrower_tank }
+			}
+			complete_special_project = sp:sp_land_flamethrower_tank
+		}
+		if = {
+			limit = {
+				PREV = { is_special_project_completed = sp:sp_land_military_engineering_vehicles }
+				NOT = { is_special_project_completed = sp:sp_land_military_engineering_vehicles }
+			}
+			complete_special_project = sp:sp_land_military_engineering_vehicles
+		}
+		if = {
+			limit = {
+				PREV = { is_special_project_completed = sp:sp_land_land_cruiser }
+				NOT = { is_special_project_completed = sp:sp_land_land_cruiser }
+			}
+			complete_special_project = sp:sp_land_land_cruiser
+		}
+		if = {
+			limit = {
+				PREV = { is_special_project_completed = sp:sp_land_super_heavy_howitzer }
+				NOT = { is_special_project_completed = sp:sp_land_super_heavy_howitzer }
+			}
+			complete_special_project = sp:sp_land_super_heavy_howitzer
+		}
+		if = {
+			limit = {
+				PREV = { is_special_project_completed = sp:sp_land_self_propelled_super_heavy_howitzer }
+				NOT = { is_special_project_completed = sp:sp_land_self_propelled_super_heavy_howitzer }
+			}
+			complete_special_project = sp:sp_land_self_propelled_super_heavy_howitzer
+		}
+		if = {
+			limit = {
+				PREV = { is_special_project_completed = sp:sp_land_super_heavy_railway_gun }
+				NOT = { is_special_project_completed = sp:sp_land_super_heavy_railway_gun }
+			}
+			complete_special_project = sp:sp_land_super_heavy_railway_gun
+		}
+		if = {
+			limit = {
+				PREV = { is_special_project_completed = sp:sp_land_multi_charge_large_caliber_gun }
+				NOT = { is_special_project_completed = sp:sp_land_multi_charge_large_caliber_gun }
+			}
+			complete_special_project = sp:sp_land_multi_charge_large_caliber_gun
+		}
+		if = {
+			limit = {
+				PREV = { is_special_project_completed = sp:sp_land_stronghold_network }
+				NOT = { is_special_project_completed = sp:sp_land_stronghold_network }
+			}
+			complete_special_project = sp:sp_land_stronghold_network
+		}
+		if = {
+			limit = {
+				PREV = { is_special_project_completed = sp:sp_land_large_caliber_kinetic_energy_sabot }
+				NOT = { is_special_project_completed = sp:sp_land_large_caliber_kinetic_energy_sabot }
+			}
+			complete_special_project = sp:sp_land_large_caliber_kinetic_energy_sabot
+		}
+
+		######################
+		### naval_projects ###
+		######################
+		if = {
+			limit = {
+				PREV = { is_special_project_completed = sp:sp_naval_cruiser_submarine }
+				NOT = { is_special_project_completed = sp:sp_naval_cruiser_submarine }
+			}
+			complete_special_project = sp:sp_naval_cruiser_submarine
+		}
+		if = {
+			limit = {
+				PREV = { is_special_project_completed = sp:sp_naval_fleet_submarine }
+				NOT = { is_special_project_completed = sp:sp_naval_fleet_submarine }
+			}
+			complete_special_project = sp:sp_naval_fleet_submarine
+		}
+		if = {
+			limit = {
+				PREV = { is_special_project_completed = sp:sp_naval_nuclear_submarine }
+				NOT = { is_special_project_completed = sp:sp_naval_nuclear_submarine }
+			}
+			complete_special_project = sp:sp_naval_nuclear_submarine
+		}
+		if = {
+			limit = {
+				PREV = { is_special_project_completed = sp:sp_naval_rocket_launching_submarine }
+				NOT = { is_special_project_completed = sp:sp_naval_rocket_launching_submarine }
+			}
+			complete_special_project = sp:sp_naval_rocket_launching_submarine
+		}
+		if = {
+			limit = {
+				PREV = { is_special_project_completed = sp:sp_naval_nuclear_missile_submarine }
+				NOT = { is_special_project_completed = sp:sp_naval_nuclear_missile_submarine }
+			}
+			complete_special_project = sp:sp_naval_nuclear_missile_submarine
+		}
+		if = {
+			limit = {
+				PREV = { is_special_project_completed = sp:sp_naval_nuclear_torpedo }
+				NOT = { is_special_project_completed = sp:sp_naval_nuclear_torpedo }
+			}
+			complete_special_project = sp:sp_naval_nuclear_torpedo
+		}
+		if = {
+			limit = {
+				PREV = { is_special_project_completed = sp:sp_naval_midget_submarine }
+				NOT = { is_special_project_completed = sp:sp_naval_midget_submarine }
+			}
+			complete_special_project = sp:sp_naval_midget_submarine
+		}
+		if = {
+			limit = {
+				PREV = { is_special_project_completed = sp:sp_naval_aip_engine }
+				NOT = { is_special_project_completed = sp:sp_naval_aip_engine }
+			}
+			complete_special_project = sp:sp_naval_aip_engine
+		}
+		if = {
+			limit = {
+				PREV = { is_special_project_completed = sp:sp_naval_anechoic_tiles }
+				NOT = { is_special_project_completed = sp:sp_naval_anechoic_tiles }
+			}
+			complete_special_project = sp:sp_naval_anechoic_tiles
+		}
+		if = {
+			limit = {
+				PREV = { is_special_project_completed = sp:sp_naval_submarine_carrier }
+				NOT = { is_special_project_completed = sp:sp_naval_submarine_carrier }
+			}
+			complete_special_project = sp:sp_naval_submarine_carrier
+		}
+		if = {
+			limit = {
+				PREV = { is_special_project_completed = sp:sp_naval_torpedo_cruiser }
+				NOT = { is_special_project_completed = sp:sp_naval_torpedo_cruiser }
+			}
+			complete_special_project = sp:sp_naval_torpedo_cruiser
+		}
+		if = {
+			limit = {
+				PREV = { is_special_project_completed = sp:sp_naval_super_heavy_battleship }
+				NOT = { is_special_project_completed = sp:sp_naval_super_heavy_battleship }
+			}
+			complete_special_project = sp:sp_naval_super_heavy_battleship
+		}
+		if = {
+			limit = {
+				PREV = { is_special_project_completed = sp:sp_naval_modern_battleship }
+				NOT = { is_special_project_completed = sp:sp_naval_modern_battleship }
+			}
+			complete_special_project = sp:sp_naval_modern_battleship
+		}
+		if = {
+			limit = {
+				PREV = { is_special_project_completed = sp:sp_naval_modern_carrier }
+				NOT = { is_special_project_completed = sp:sp_naval_modern_carrier }
+			}
+			complete_special_project = sp:sp_naval_modern_carrier
+		}
+		if = {
+			limit = {
+				PREV = { is_special_project_completed = sp:sp_naval_ice_carrier }
+				NOT = { is_special_project_completed = sp:sp_naval_ice_carrier }
+			}
+			complete_special_project = sp:sp_naval_ice_carrier
+		}
+		if = {
+			limit = {
+				PREV = { is_special_project_completed = sp:sp_naval_underway_replenishment }
+				NOT = { is_special_project_completed = sp:sp_naval_underway_replenishment }
+			}
+			complete_special_project = sp:sp_naval_underway_replenishment
+		}
+		if = {
+			limit = {
+				PREV = { is_special_project_completed = sp:sp_naval_proximity_fuze }
+				NOT = { is_special_project_completed = sp:sp_naval_proximity_fuze }
+			}
+			complete_special_project = sp:sp_naval_proximity_fuze
+		}
+		if = {
+			limit = {
+				PREV = { is_special_project_completed = sp:sp_naval_support_ships }
+				NOT = { is_special_project_completed = sp:sp_naval_support_ships }
+			}
+			complete_special_project = sp:sp_naval_support_ships
+		}
+		if = {
+			limit = {
+				PREV = { is_special_project_completed = sp:sp_naval_escort_carrier }
+				NOT = { is_special_project_completed = sp:sp_naval_escort_carrier }
+			}
+			complete_special_project = sp:sp_naval_escort_carrier
+		}
+
+		#########################
+		### naval_projects_kr ###
+		#########################
+		if = {
+			limit = {
+				PREV = { is_special_project_completed = sp:sp_naval_armoured_cruiser }
+				NOT = { is_special_project_completed = sp:sp_naval_armoured_cruiser }
+			}
+			complete_special_project = sp:sp_naval_armoured_cruiser
+		}
+
+		########################
+		### nuclear_projects ###
+		########################
+		if = {
+			limit = {
+				PREV = { is_special_project_completed = sp:sp_nuclear_reactor }
+				NOT = { is_special_project_completed = sp:sp_nuclear_reactor }
+			}
+			complete_special_project = sp:sp_nuclear_reactor
+		}
+		if = {
+			limit = {
+				PREV = { is_special_project_completed = sp:sp_commercial_nuclear_reactor }
+				NOT = { is_special_project_completed = sp:sp_commercial_nuclear_reactor }
+			}
+			complete_special_project = sp:sp_commercial_nuclear_reactor
+		}
+		if = {
+			limit = {
+				PREV = { is_special_project_completed = sp:sp_nuclear_engines }
+				NOT = { is_special_project_completed = sp:sp_nuclear_engines }
+			}
+			complete_special_project = sp:sp_nuclear_engines
+		}
+		if = {
+			limit = {
+				PREV = { is_special_project_completed = sp:sp_nuclear_bomb }
+				NOT = { is_special_project_completed = sp:sp_nuclear_bomb }
+			}
+			complete_special_project = sp:sp_nuclear_bomb
+		}
+		if = {
+			limit = {
+				PREV = { is_special_project_completed = sp:sp_thermo_nuclear_bomb }
+				NOT = { is_special_project_completed = sp:sp_thermo_nuclear_bomb }
+			}
+			complete_special_project = sp:sp_thermo_nuclear_bomb
+		}
+		if = {
+			limit = {
+				PREV = { is_special_project_completed = sp:sp_nuclear_warheads }
+				NOT = { is_special_project_completed = sp:sp_nuclear_warheads }
+			}
+			complete_special_project = sp:sp_nuclear_warheads
+		}
+
+		######################
+		### radar_projects ###
+		######################
+		if = {
+			limit = {
+				PREV = { is_special_project_completed = sp:sp_air_radar }
+				NOT = { is_special_project_completed = sp:sp_air_radar }
+			}
+			complete_special_project = sp:sp_air_radar
+		}
+
+		#######################
+		### rocket_projects ###
+		#######################
+		if = {
+			limit = {
+				PREV = { is_special_project_completed = sp:sp_rockets_flying_bomb }
+				NOT = { is_special_project_completed = sp:sp_rockets_flying_bomb }
+			}
+			complete_special_project = sp:sp_rockets_flying_bomb
+		}
+		if = {
+			limit = {
+				PREV = { is_special_project_completed = sp:sp_rockets_ballistic_missile }
+				NOT = { is_special_project_completed = sp:sp_rockets_ballistic_missile }
+			}
+			complete_special_project = sp:sp_rockets_ballistic_missile
+		}
+		if = {
+			limit = {
+				PREV = { is_special_project_completed = sp:sp_rockets_medium_range_ballistic_missile }
+				NOT = { is_special_project_completed = sp:sp_rockets_medium_range_ballistic_missile }
+			}
+			complete_special_project = sp:sp_rockets_medium_range_ballistic_missile
+		}
+		if = {
+			limit = {
+				PREV = { is_special_project_completed = sp:sp_rockets_long_range_ballistic_missile }
+				NOT = { is_special_project_completed = sp:sp_rockets_long_range_ballistic_missile }
+			}
+			complete_special_project = sp:sp_rockets_long_range_ballistic_missile
+		}
+		if = {
+			limit = {
+				PREV = { is_special_project_completed = sp:sp_rockets_ground_to_air_missile }
+				NOT = { is_special_project_completed = sp:sp_rockets_ground_to_air_missile }
+			}
+			complete_special_project = sp:sp_rockets_ground_to_air_missile
+		}
+		if = {
+			limit = {
+				PREV = { is_special_project_completed = sp:sp_rocket_interceptor }
+				NOT = { is_special_project_completed = sp:sp_rocket_interceptor }
+			}
+			complete_special_project = sp:sp_rocket_interceptor
+		}
+	}
+}
+
+ki_grant_methodical_battle = {
+	if = {
+		limit = {
+			NOT = { has_tech = methodical_battle }
+			ki_can_adopt_methodical_battle_branch = yes
+		}
+		set_technology = { methodical_battle = 1 popup = no }
+	}
+}
+
+ki_grant_brigade_hq = {
+	if = {
+		limit = {
+			NOT = { has_tech = brigade_hq }
+		}
+		set_technology = { brigade_hq = 1 popup = no }
+	}
+}
+
+ki_grant_mobile_training_doc = {
+	if = {
+		limit = {
+			NOT = { has_tech = mobile_training_doc }
+		}
+		set_technology = { mobile_training_doc = 1 popup = no }
+	}
+}
+
+ki_grant_artillery_training_doc = {
+	if = {
+		limit = {
+			NOT = { has_tech = artillery_training_doc }
+		}
+		set_technology = { artillery_training_doc = 1 popup = no }
+	}
+}
+
+ki_grant_superior_firepower = {
+	if = {
+		limit = {
+			NOT = { has_tech = superior_firepower }
+			ki_can_adopt_superior_firepower_branch = yes
+		}
+		set_technology = { superior_firepower = 1 popup = no }
+	}
+}
+
+ki_grant_infantry_training_doc = {
+	if = {
+		limit = {
+			NOT = { has_tech = infantry_training_doc }
+		}
+		set_technology = { infantry_training_doc = 1 popup = no }
+	}
+}
+
+ki_grant_formation_flying = {
+	if = {
+		limit = {
+			NOT = { has_tech = formation_flying }
+			ki_can_adopt_formation_flying_branch = yes
+		}
+		set_technology = { formation_flying = 1 popup = no }
+	}
+}
+
+ki_grant_recon_training_doc = {
+	if = {
+		limit = {
+			NOT = { has_tech = recon_training_doc }
+		}
+		set_technology = { recon_training_doc = 1 popup = no }
+	}
+}
+
+ki_grant_mass_assault = {
+	if = {
+		limit = {
+			NOT = { has_tech = mass_assault }
+			ki_can_adopt_mass_assault_branch = yes
+		}
+		set_technology = { mass_assault = 1 popup = no }
+	}
+}
+
+
+
+ki_grant_nrm_trade_interdiction = {
+	if = {
+		limit = {
+			NOT = { has_tech = nrm_trade_interdiction }
+			ki_can_adopt_nrm_trade_interdiction_branch = yes
+		}
+		set_technology = { nrm_trade_interdiction = 1 popup = no }
+	}
+}

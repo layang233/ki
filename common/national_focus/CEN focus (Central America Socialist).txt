@@ -2097,17 +2097,17 @@ focus_tree = {
 			}
 			if = {
 				limit = { has_land_grand_doctrine = no }
-				set_grand_doctrine = grand_battleplan
-				set_sub_doctrine = large_unit_tactics
+				ki_grant_methodical_battle = yes
+				ki_grant_brigade_hq = yes
 			}
 			else = {
 				if = {
-					limit = { has_subdoctrine_in_track = infantry }
+					limit = { OR = { has_tech = infantry_training_doc has_tech = infantry_command_doc } }
 					army_experience = 30
 				}
 				else = {
 					army_experience = 15
-					set_sub_doctrine = large_unit_tactics
+					ki_grant_brigade_hq = yes
 				}
 			}
 			add_daily_mastery = {
@@ -2453,28 +2453,28 @@ focus_tree = {
 			log = "[GetLogRoot]: Focus Completed CEN_evolving_guerilla"
 			if = {
 				limit = { has_land_grand_doctrine = no }
-				set_grand_doctrine = grand_battleplan
+				ki_grant_methodical_battle = yes
 				if = {
 					limit = { has_dlc_ncns = yes }
-					set_sub_doctrine = peoples_war
+					ki_grant_infantry_training_doc = yes
 				}
 				else = {
-					set_sub_doctrine = large_unit_tactics
+					ki_grant_brigade_hq = yes
 				}
 			}
 			else = {
 				if = {
-					limit = { has_subdoctrine_in_track = infantry }
+					limit = { OR = { has_tech = infantry_training_doc has_tech = infantry_command_doc } }
 					army_experience = 30
 				}
 				else = {
 					army_experience = 15
 					if = {
 						limit = { has_dlc_ncns = yes }
-						set_sub_doctrine = peoples_war
+						ki_grant_infantry_training_doc = yes
 					}
 					else = {
-						set_sub_doctrine = large_unit_tactics
+						ki_grant_brigade_hq = yes
 					}
 				}
 			}
@@ -2734,7 +2734,7 @@ focus_tree = {
 			}
 			if = {
 				limit = { has_air_grand_doctrine = no }
-				set_grand_doctrine = new_battlefield_support
+				ki_grant_formation_flying = yes
 			}
 			else = {
 				air_experience = 30

@@ -1045,8 +1045,8 @@ focus_tree = {
 			log = "[GetLogRoot]: Focus Completed FOP_foreign_doctrine_assistance"
 			if = {
 				limit = {
-					NOT = { has_subdoctrine_in_track = infantry }
-					NOT = { has_subdoctrine_in_track = operations }
+					NOT = { OR = { has_tech = infantry_training_doc has_tech = infantry_command_doc } }
+					NOT = { OR = { has_tech = brigade_hq has_tech = supreme_hq } }
 				}
 				add_doctrine_cost_reduction = {
 					name = FOP_foreign_doctrine_assistance
@@ -1056,7 +1056,7 @@ focus_tree = {
 				}
 			}
 			else_if = {
-				limit = { NOT = { has_subdoctrine_in_track = infantry } }
+				limit = { NOT = { OR = { has_tech = infantry_training_doc has_tech = infantry_command_doc } } }
 				add_daily_mastery = {
 					name = FOP_foreign_doctrine_assistance
 					amount = 1
@@ -1065,7 +1065,7 @@ focus_tree = {
 				}
 			}
 			else_if = {
-				limit = { NOT = { has_subdoctrine_in_track = operations } }
+				limit = { NOT = { OR = { has_tech = brigade_hq has_tech = supreme_hq } } }
 				add_daily_mastery = {
 					name = FOP_foreign_doctrine_assistance
 					amount = 1

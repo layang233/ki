@@ -3972,10 +3972,10 @@ JAP_long_war_cat = { #Long War decisions
 			}
 			count_triggers = {
 				amount = 3
-				has_subdoctrine_in_track = infantry
-				has_subdoctrine_in_track = combat_support
-				has_subdoctrine_in_track = armor
-				has_subdoctrine_in_track = operations
+				OR = { has_tech = infantry_training_doc has_tech = infantry_command_doc }
+				OR = { has_tech = artillery_training_doc has_tech = artillery_command_doc }
+				OR = { has_tech = armor_training_doc has_tech = armor_command_doc }
+				OR = { has_tech = brigade_hq has_tech = supreme_hq }
 			}
 		}
 
@@ -4032,10 +4032,10 @@ JAP_long_war_cat = { #Long War decisions
 			}
 			count_triggers = {
 				amount = 2
-				has_mastery = { amount = 200 track = infantry }
-				has_mastery = { amount = 200 track = combat_support }
-				has_mastery = { amount = 200 track = armor }
-				has_mastery = { amount = 200 track = operations }
+				has_tech = infantry_command_doc
+				has_tech = artillery_command_doc
+				has_tech = armor_command_doc
+				has_tech = corps_hq
 			}
 		}
 

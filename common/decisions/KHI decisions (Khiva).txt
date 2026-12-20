@@ -1668,7 +1668,7 @@ KHI_smuggling_decisions = {
 				add_idea = KHI_smuggle_training_2
 			}
 			if = {
-				limit = { NOT = { has_subdoctrine_in_track = operations } }
+				limit = { NOT = { OR = { has_tech = brigade_hq has_tech = supreme_hq } } }
 				add_doctrine_cost_reduction = {
 					name = KHI_study_manuver_doctrine
 					cost_reduction = 0.5
@@ -1723,7 +1723,7 @@ KHI_smuggling_decisions = {
 				add_idea = KHI_smuggle_training_2
 			}
 			if = {
-				limit = { NOT = { has_subdoctrine_in_track = infantry } }
+				limit = { NOT = { OR = { has_tech = infantry_training_doc has_tech = infantry_command_doc } } }
 				add_doctrine_cost_reduction = {
 					name = KHI_study_traditional_doctrine
 					cost_reduction = 0.5

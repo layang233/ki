@@ -940,7 +940,7 @@ focus_tree = {
 		y = 2
 
 		available = {
-			has_subdoctrine_in_track = capital_ships
+			OR = { has_tech = nrm_battlefleet_concentration has_tech = nrm_fleet_coordination }
 		}
 		prerequisite = {
 			focus = GEA_grand_fleet
@@ -1076,7 +1076,7 @@ focus_tree = {
 		y = 2
 
 		available = {
-			has_subdoctrine_in_track = screens
+			OR = { has_tech = nrm_destroyer_support has_tech = nrm_destroyer_advanced_tactics }
 		}
 		prerequisite = {
 			focus = GEA_grand_fleet
@@ -1359,7 +1359,7 @@ focus_tree = {
 		y = 2
 
 		available = {
-			has_subdoctrine_in_track = carriers
+			OR = { has_tech = nrm_carrier_experiments has_tech = nrm_carrier_operations_advanced }
 		}
 		prerequisite = {
 			focus = GEA_grand_fleet

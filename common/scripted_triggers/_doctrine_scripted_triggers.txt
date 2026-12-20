@@ -1,0 +1,2030 @@
+has_land_grand_doctrine = {
+	OR = { has_tech = blitzkrieg has_tech = superior_firepower has_tech = methodical_battle has_tech = assault_operations has_tech = mass_assault has_tech = guerilla_warfare }
+}
+
+has_all_land_subdoctrines_in_track = {
+	OR = { has_tech = infantry_training_doc has_tech = infantry_command_doc }
+	OR = { has_tech = artillery_training_doc has_tech = artillery_command_doc }
+	OR = { has_tech = armor_training_doc has_tech = armor_command_doc }
+	OR = { has_tech = brigade_hq has_tech = supreme_hq }
+}
+
+has_completed_all_land_subdoctrine_tracks = {
+	has_tech = infantry_command_doc
+	has_tech = artillery_command_doc
+	has_tech = armor_command_doc
+	has_tech = supreme_hq
+}
+
+has_naval_grand_doctrine = {
+	OR = { has_tech = nrm_decisive_battle has_tech = nrm_fleet_in_being has_tech = nrm_trade_interdiction }
+}
+
+has_all_naval_subdoctrines_in_track = {
+	OR = { has_tech = nrm_battlefleet_concentration has_tech = nrm_fleet_coordination }
+	OR = { has_tech = nrm_carrier_experiments has_tech = nrm_carrier_operations_advanced }
+	OR = { has_tech = nrm_destroyer_support has_tech = nrm_destroyer_advanced_tactics }
+	OR = { has_tech = nrm_submarine_tactics_early has_tech = nrm_submarine_tactics_advanced }
+}
+
+has_completed_all_naval_subdoctrine_tracks = {
+	has_tech = nrm_fleet_coordination
+	has_tech = nrm_carrier_operations_advanced
+	has_tech = nrm_destroyer_advanced_tactics
+	has_tech = nrm_submarine_tactics_advanced
+}
+
+has_air_grand_doctrine = {
+	OR = { has_tech = air_superiority has_tech = formation_flying has_tech = force_rotation }
+}
+
+has_all_air_subdoctrines_in_track = {
+	OR = { has_tech = fighter_sweeps has_tech = formation_fighting has_tech = forward_interception has_tech = multialtitude_flying has_tech = fighter_ace_initiative has_tech = fighter_veteran_initiative }
+	OR = { has_tech = night_bombing has_tech = day_bombing has_tech = keypoint_bombing has_tech = high_level_bombing has_tech = mass_destruction has_tech = strategic_destruction has_tech = high_level_bombing }
+	OR = { has_tech = logistical_bombing has_tech = combat_unit_destruction has_tech = operational_destruction has_tech = offensive_formations has_tech = battlefield_support has_tech = infiltration_bombing }
+	OR = { has_tech = dive_bombing has_tech = hunt_and_destroy has_tech = low_echelon_support has_tech = direct_ground_support has_tech = ground_support_integration has_tech = cas_veteran_initiative }
+}
+
+has_completed_all_air_subdoctrine_tracks = {
+	OR = { has_tech = multialtitude_flying has_tech = fighter_ace_initiative has_tech = fighter_veteran_initiative }
+	OR = { has_tech = mass_destruction has_tech = strategic_destruction has_tech = high_level_bombing }
+	OR = { has_tech = offensive_formations has_tech = battlefield_support has_tech = infiltration_bombing }
+	OR = { has_tech = direct_ground_support has_tech = ground_support_integration has_tech = cas_veteran_initiative }
+}
+
+# KR iterates PREV.researched_techs with the variable technology.
+ki_is_doctrine_technology = {
+	OR = {
+		check_variable = { technology = token:ww1_infantry }
+		check_variable = { technology = token:infantry_charge }
+		check_variable = { technology = token:small_unit_raids }
+		check_variable = { technology = token:night_patrols }
+		check_variable = { technology = token:dispersed_infantry_attacks }
+		check_variable = { technology = token:infiltration_attacks }
+		check_variable = { technology = token:stormtroopers }
+		check_variable = { technology = token:complex_trench_systems }
+		check_variable = { technology = token:offensive_trenches }
+		check_variable = { technology = token:defensive_trenches }
+		check_variable = { technology = token:reserve_trenches }
+		check_variable = { technology = token:communication_trenches }
+		check_variable = { technology = token:logistics_trenches }
+		check_variable = { technology = token:barbed_wire }
+		check_variable = { technology = token:pillboxes }
+		check_variable = { technology = token:sniper_pits }
+		check_variable = { technology = token:nomans_land_saps }
+		check_variable = { technology = token:tunnel_mines }
+		check_variable = { technology = token:fortress_trenches }
+		check_variable = { technology = token:basic_MG_defences }
+		check_variable = { technology = token:multiple_MG_nests }
+		check_variable = { technology = token:enfilade_MG_fire_fields }
+		check_variable = { technology = token:infantry_MG_coordination }
+		check_variable = { technology = token:MG_support_infantry_doctrine }
+		check_variable = { technology = token:Infantry_support_MG_doctrine }
+		check_variable = { technology = token:ww1_artillery }
+		check_variable = { technology = token:artillery_concentration }
+		check_variable = { technology = token:offensive_prep_fire }
+		check_variable = { technology = token:continuous_fire }
+		check_variable = { technology = token:harassment_fire }
+		check_variable = { technology = token:rear_area_bombardment }
+		check_variable = { technology = token:dummy_barrage }
+		check_variable = { technology = token:standing_barrage }
+		check_variable = { technology = token:box_barrage }
+		check_variable = { technology = token:block_barrage }
+		check_variable = { technology = token:creeping_barrage }
+		check_variable = { technology = token:rolling_barrage }
+		check_variable = { technology = token:artillery_observers }
+		check_variable = { technology = token:balloon_observers }
+		check_variable = { technology = token:aircraft_observers }
+		check_variable = { technology = token:foot_runners }
+		check_variable = { technology = token:carrier_pidgeons }
+		check_variable = { technology = token:telephone_communications }
+		check_variable = { technology = token:mobile_doctrines }
+		check_variable = { technology = token:cavalry_charges }
+		check_variable = { technology = token:cavalry_dismounting }
+		check_variable = { technology = token:cavalry_exploitation }
+		check_variable = { technology = token:armor_support }
+		check_variable = { technology = token:infantry_tank_coordination }
+		check_variable = { technology = token:infantry_tank_artillery_coordination }
+		check_variable = { technology = token:anti_tank_traps }
+		check_variable = { technology = token:infantry_AT_defences }
+		check_variable = { technology = token:armored_car_recon }
+		check_variable = { technology = token:motorcycle_liaison }
+		check_variable = { technology = token:staff_officer_vehicles }
+		check_variable = { technology = token:ww1_battlefield_support }
+		check_variable = { technology = token:battlefield_commissions }
+		check_variable = { technology = token:weather_reporting }
+		check_variable = { technology = token:terrain_mapping }
+		check_variable = { technology = token:camouflage_positions }
+		check_variable = { technology = token:AA_positions }
+		check_variable = { technology = token:first_aid_stations }
+		check_variable = { technology = token:WW1_air_power }
+		check_variable = { technology = token:WW1_air_survey }
+		check_variable = { technology = token:WW1_air_control }
+		check_variable = { technology = token:WW1_air_bomb }
+		check_variable = { technology = token:WW1_air_naval }
+		check_variable = { technology = token:WW1_air_ground }
+		check_variable = { technology = token:blitzkrieg }
+		check_variable = { technology = token:firebrigades }
+		check_variable = { technology = token:armored_spearhead }
+		check_variable = { technology = token:mobile_warfare }
+		check_variable = { technology = token:schwerpunk }
+		check_variable = { technology = token:mobile_infantry }
+		check_variable = { technology = token:mass_motorization }
+		check_variable = { technology = token:mechanised_offensive }
+		check_variable = { technology = token:kampfgruppe }
+		check_variable = { technology = token:modern_blitzkrieg }
+		check_variable = { technology = token:superior_firepower }
+		check_variable = { technology = token:intergrated_support }
+		check_variable = { technology = token:regimental_combat_teams }
+		check_variable = { technology = token:centralized_fire_control }
+		check_variable = { technology = token:forward_observers }
+		check_variable = { technology = token:advanced_firebases }
+		check_variable = { technology = token:breakthrough_priority }
+		check_variable = { technology = token:shock_and_awe }
+		check_variable = { technology = token:mass_assault }
+		check_variable = { technology = token:continuous_offensive }
+		check_variable = { technology = token:peoples_army }
+		check_variable = { technology = token:large_front_offensive }
+		check_variable = { technology = token:human_infantry_offensive }
+		check_variable = { technology = token:vast_offensives }
+		check_variable = { technology = token:pocket_defence }
+		check_variable = { technology = token:operational_concentration }
+		check_variable = { technology = token:flood_the_gap }
+		check_variable = { technology = token:methodical_battle }
+		check_variable = { technology = token:c3i_theory }
+		check_variable = { technology = token:grand_battle_plan }
+		check_variable = { technology = token:mechanized_wave }
+		check_variable = { technology = token:strategic_counterattack }
+		check_variable = { technology = token:large_front_operations }
+		check_variable = { technology = token:dispersed_support }
+		check_variable = { technology = token:assault_concentration }
+		check_variable = { technology = token:flexiable_armour }
+		check_variable = { technology = token:assault_operations }
+		check_variable = { technology = token:grand_assault }
+		check_variable = { technology = token:central_planning }
+		check_variable = { technology = token:infiltration_assault }
+		check_variable = { technology = token:armored_operations }
+		check_variable = { technology = token:branch_interoperation }
+		check_variable = { technology = token:assault_breakthrough }
+		check_variable = { technology = token:night_assault_tactics }
+		check_variable = { technology = token:infiltration_in_depth }
+		check_variable = { technology = token:guerilla_warfare }
+		check_variable = { technology = token:nd_conscription }
+		check_variable = { technology = token:werwolf_guerillas }
+		check_variable = { technology = token:ambush_tactics }
+		check_variable = { technology = token:human_wave_offensive }
+		check_variable = { technology = token:unconventional_warfare }
+		check_variable = { technology = token:local_knowledge }
+		check_variable = { technology = token:defence_in_depth }
+		check_variable = { technology = token:trench_warfare }
+		check_variable = { technology = token:home_defense }
+		check_variable = { technology = token:tactical_control }
+		check_variable = { technology = token:impassible_line }
+		check_variable = { technology = token:prepared_defense }
+		check_variable = { technology = token:overwhelming_firepower }
+		check_variable = { technology = token:combined_arms }
+		check_variable = { technology = token:delay }
+		check_variable = { technology = token:mobile_defence }
+		check_variable = { technology = token:elastic_defence }
+		check_variable = { technology = token:backhand_blow }
+		check_variable = { technology = token:tactical_withdrawal }
+		check_variable = { technology = token:mobile_armor }
+		check_variable = { technology = token:strongpoint_focus }
+		check_variable = { technology = token:attritional_containment }
+		check_variable = { technology = token:air_land_battle }
+		check_variable = { technology = token:concentrated_fire_plans }
+		check_variable = { technology = token:volkssturm }
+		check_variable = { technology = token:deep_operations }
+		check_variable = { technology = token:interservice_hq }
+		check_variable = { technology = token:brigade_hq }
+		check_variable = { technology = token:corps_hq }
+		check_variable = { technology = token:army_hq }
+		check_variable = { technology = token:army_group_hq }
+		check_variable = { technology = token:supreme_hq }
+		check_variable = { technology = token:operational_support }
+		check_variable = { technology = token:license_equipment }
+		check_variable = { technology = token:adaptive_equipment }
+		check_variable = { technology = token:medicine_doctrine }
+		check_variable = { technology = token:combat_medicine }
+		check_variable = { technology = token:medical_evacuation }
+		check_variable = { technology = token:pilot_rescue }
+		check_variable = { technology = token:strategic_redeployment }
+		check_variable = { technology = token:strategic_redeployment2 }
+		check_variable = { technology = token:supply_transportation_doc }
+		check_variable = { technology = token:supply_organisation_doc }
+		check_variable = { technology = token:logistical_warfare }
+		check_variable = { technology = token:brigade_doctrine }
+		check_variable = { technology = token:infantry_training_doc }
+		check_variable = { technology = token:infantry_command_doc }
+		check_variable = { technology = token:mobile_training_doc }
+		check_variable = { technology = token:mobile_command_doc }
+		check_variable = { technology = token:recon_training_doc }
+		check_variable = { technology = token:recon_command_doc }
+		check_variable = { technology = token:improved_combined_doc }
+		check_variable = { technology = token:armor_training_doc }
+		check_variable = { technology = token:armor_command_doc }
+		check_variable = { technology = token:artillery_training_doc }
+		check_variable = { technology = token:artillery_command_doc }
+		check_variable = { technology = token:tech_special_forces }
+		check_variable = { technology = token:advanced_special_forces }
+		check_variable = { technology = token:improved_special_forces }
+		check_variable = { technology = token:extreme_environment_training }
+		check_variable = { technology = token:survival_training }
+		check_variable = { technology = token:elite_forces }
+		check_variable = { technology = token:airhead_doc }
+		check_variable = { technology = token:vertical_envelopment }
+		check_variable = { technology = token:alphine_battles }
+		check_variable = { technology = token:amphibious_operations }
+		check_variable = { technology = token:beachhead_consolidation }
+		check_variable = { technology = token:operational_landings }
+		check_variable = { technology = token:nrm_pre_ww1_naval_doctrine }
+		check_variable = { technology = token:nrm_mahanian_concepts }
+		check_variable = { technology = token:nrm_jeune_ecole_concepts }
+		check_variable = { technology = token:nrm_commerce_warfare }
+		check_variable = { technology = token:nrm_battlefleet_concentration }
+		check_variable = { technology = token:nrm_scouting_force }
+		check_variable = { technology = token:nrm_fleet_formation }
+		check_variable = { technology = token:nrm_fleet_coordination }
+		check_variable = { technology = token:nrm_cruiser_warfare }
+		check_variable = { technology = token:nrm_cruiser_battleline_support }
+		check_variable = { technology = token:nrm_cruiser_flotilla_leader }
+		check_variable = { technology = token:nrm_independent_cruiser_operation }
+		check_variable = { technology = token:nrm_cruiser_patrols }
+		check_variable = { technology = token:nrm_destroyer_support }
+		check_variable = { technology = token:nrm_destroyer_screen }
+		check_variable = { technology = token:nrm_destroyer_torpedo_tactics }
+		check_variable = { technology = token:nrm_independent_destroyer_operation }
+		check_variable = { technology = token:nrm_destroyer_fleet_operations }
+		check_variable = { technology = token:nrm_destroyer_patrol_operations }
+		check_variable = { technology = token:nrm_destroyer_screen_improved }
+		check_variable = { technology = token:nrm_destroyer_asw_tactics }
+		check_variable = { technology = token:nrm_destroyer_torpedo_advanced }
+		check_variable = { technology = token:nrm_destroyer_aa_escort }
+		check_variable = { technology = token:nrm_destroyer_hunter_killer }
+		check_variable = { technology = token:nrm_destroyer_advanced_tactics }
+		check_variable = { technology = token:nrm_trade_protection }
+		check_variable = { technology = token:nrm_escort_patrols }
+		check_variable = { technology = token:nrm_convoy_sailing }
+		check_variable = { technology = token:nrm_carrier_convoy }
+		check_variable = { technology = token:nrm_integrated_convoy_defence }
+		check_variable = { technology = token:nrm_submarine_tactics_early }
+		check_variable = { technology = token:nrm_submarine_raiding }
+		check_variable = { technology = token:nrm_submarine_torpedo_tactics }
+		check_variable = { technology = token:nrm_submarine_offensive_operations }
+		check_variable = { technology = token:nrm_submarine_fleet_operations }
+		check_variable = { technology = token:nrm_submarine_raiding_improved }
+		check_variable = { technology = token:nrm_submarine_scouting }
+		check_variable = { technology = token:nrm_submarine_tactics_improved }
+		check_variable = { technology = token:nrm_submarine_torpedo_improved }
+		check_variable = { technology = token:nrm_submarine_unrestricted }
+		check_variable = { technology = token:nrm_submarine_long_range }
+		check_variable = { technology = token:nrm_submarine_evasion }
+		check_variable = { technology = token:nrm_submarine_wolfpack }
+		check_variable = { technology = token:nrm_submarine_tactics_advanced }
+		check_variable = { technology = token:nrm_decisive_battle }
+		check_variable = { technology = token:nrm_db_offensive_tactics }
+		check_variable = { technology = token:nrm_db_battleline_tactics }
+		check_variable = { technology = token:nrm_db_cruiser_torpedo }
+		check_variable = { technology = token:nrm_db_combined_carrier }
+		check_variable = { technology = token:nrm_db_heavy_scouting }
+		check_variable = { technology = token:nrm_db_forward_operations }
+		check_variable = { technology = token:nrm_db_grand_battlefleet }
+		check_variable = { technology = token:nrm_fleet_in_being }
+		check_variable = { technology = token:nrm_fib_power_projection }
+		check_variable = { technology = token:nrm_fib_sealane_defence }
+		check_variable = { technology = token:nrm_fib_forward_basing }
+		check_variable = { technology = token:nrm_fib_patrol_operation }
+		check_variable = { technology = token:nrm_fib_fast_carrier_tf }
+		check_variable = { technology = token:nrm_fib_floating_fortress }
+		check_variable = { technology = token:nrm_fib_defensive_formation }
+		check_variable = { technology = token:nrm_fib_flexible_operations }
+		check_variable = { technology = token:nrm_fib_modern_battlefleet }
+		check_variable = { technology = token:nrm_trade_interdiction }
+		check_variable = { technology = token:nrm_ti_raider_patrols }
+		check_variable = { technology = token:nrm_ti_capital_raiders }
+		check_variable = { technology = token:nrm_ti_extended_range }
+		check_variable = { technology = token:nrm_ti_combined_raiding }
+		check_variable = { technology = token:nrm_ti_carrier_raiding }
+		check_variable = { technology = token:nrm_mine_warfare }
+		check_variable = { technology = token:nrm_mine_warfare_2 }
+		check_variable = { technology = token:nrm_fleet_train }
+		check_variable = { technology = token:nrm_replenishment_sea }
+		check_variable = { technology = token:nrm_replenishment_underway }
+		check_variable = { technology = token:nrm_naval_aviation }
+		check_variable = { technology = token:nrm_carrier_experiments }
+		check_variable = { technology = token:nrm_carrier_independent }
+		check_variable = { technology = token:nrm_carrier_integrated }
+		check_variable = { technology = token:nrm_carrier_development }
+		check_variable = { technology = token:nrm_carrier_offensive }
+		check_variable = { technology = token:nrm_carrier_scouting }
+		check_variable = { technology = token:nrm_carrier_defensive }
+		check_variable = { technology = token:nrm_carrier_operations }
+		check_variable = { technology = token:nrm_carrier_taskforce }
+		check_variable = { technology = token:nrm_carrier_support }
+		check_variable = { technology = token:nrm_carrier_strike }
+		check_variable = { technology = token:nrm_carrier_defence }
+		check_variable = { technology = token:nrm_carrier_operations_advanced }
+		check_variable = { technology = token:nrm_carrier_deck_operations }
+		check_variable = { technology = token:nrm_carrier_deck_park }
+		check_variable = { technology = token:nrm_carrier_deck_advanced }
+		check_variable = { technology = token:air_superiority }
+		check_variable = { technology = token:infrastructure_destruction }
+		check_variable = { technology = token:home_defence }
+		check_variable = { technology = token:naval_strike_tactics }
+		check_variable = { technology = token:fighter_sweeps }
+		check_variable = { technology = token:dogfighting_experience }
+		check_variable = { technology = token:multialtitude_flying }
+		check_variable = { technology = token:logistical_bombing }
+		check_variable = { technology = token:night_bombing }
+		check_variable = { technology = token:day_bombing }
+		check_variable = { technology = token:massed_bomber_formations }
+		check_variable = { technology = token:air_offense }
+		check_variable = { technology = token:flying_fortress }
+		check_variable = { technology = token:offensive_formations }
+		check_variable = { technology = token:mass_destruction }
+		check_variable = { technology = token:formation_flying }
+		check_variable = { technology = token:dive_bombing }
+		check_variable = { technology = token:direct_ground_support }
+		check_variable = { technology = token:formation_fighting }
+		check_variable = { technology = token:fighter_ace_initiative }
+		check_variable = { technology = token:hunt_and_destroy }
+		check_variable = { technology = token:combat_unit_destruction }
+		check_variable = { technology = token:battlefield_support }
+		check_variable = { technology = token:keypoint_bombing }
+		check_variable = { technology = token:ground_support_integration }
+		check_variable = { technology = token:naval_strike_torpedo_tactics }
+		check_variable = { technology = token:strategic_destruction }
+		check_variable = { technology = token:forward_interception }
+		check_variable = { technology = token:force_rotation }
+		check_variable = { technology = token:fighter_baiting }
+		check_variable = { technology = token:low_echelon_support }
+		check_variable = { technology = token:dispersed_fighting }
+		check_variable = { technology = token:operational_destruction }
+		check_variable = { technology = token:fighter_veteran_initiative }
+		check_variable = { technology = token:naval_strike_torpedo_tactics_oi }
+		check_variable = { technology = token:cas_veteran_initiative }
+		check_variable = { technology = token:carousel_bombing }
+		check_variable = { technology = token:infiltration_bombing }
+		check_variable = { technology = token:air_skirmish }
+		check_variable = { technology = token:high_level_bombing }
+	}
+}
+
+ki_can_adopt_MG_support_infantry_doctrine_branch = {
+	NOT = {
+		OR = {
+			has_tech = Infantry_support_MG_doctrine
+		}
+	}
+}
+
+ki_can_adopt_Infantry_support_MG_doctrine_branch = {
+	NOT = {
+		OR = {
+			has_tech = MG_support_infantry_doctrine
+		}
+	}
+}
+
+ki_can_adopt_blitzkrieg_branch = {
+	NOT = {
+		OR = {
+			has_tech = advanced_firebases
+			has_tech = ambush_tactics
+			has_tech = armored_operations
+			has_tech = assault_breakthrough
+			has_tech = assault_concentration
+			has_tech = assault_operations
+			has_tech = branch_interoperation
+			has_tech = breakthrough_priority
+			has_tech = c3i_theory
+			has_tech = central_planning
+			has_tech = centralized_fire_control
+			has_tech = continuous_offensive
+			has_tech = dispersed_support
+			has_tech = flexiable_armour
+			has_tech = flood_the_gap
+			has_tech = forward_observers
+			has_tech = grand_assault
+			has_tech = grand_battle_plan
+			has_tech = guerilla_warfare
+			has_tech = human_infantry_offensive
+			has_tech = human_wave_offensive
+			has_tech = infiltration_assault
+			has_tech = infiltration_in_depth
+			has_tech = intergrated_support
+			has_tech = large_front_offensive
+			has_tech = large_front_operations
+			has_tech = local_knowledge
+			has_tech = mass_assault
+			has_tech = mechanized_wave
+			has_tech = methodical_battle
+			has_tech = nd_conscription
+			has_tech = night_assault_tactics
+			has_tech = operational_concentration
+			has_tech = peoples_army
+			has_tech = pocket_defence
+			has_tech = regimental_combat_teams
+			has_tech = shock_and_awe
+			has_tech = strategic_counterattack
+			has_tech = superior_firepower
+			has_tech = unconventional_warfare
+			has_tech = vast_offensives
+			has_tech = werwolf_guerillas
+		}
+	}
+}
+
+ki_can_adopt_armored_spearhead_branch = {
+	NOT = {
+		OR = {
+			has_tech = advanced_firebases
+			has_tech = ambush_tactics
+			has_tech = armored_operations
+			has_tech = assault_breakthrough
+			has_tech = assault_concentration
+			has_tech = assault_operations
+			has_tech = branch_interoperation
+			has_tech = breakthrough_priority
+			has_tech = c3i_theory
+			has_tech = central_planning
+			has_tech = centralized_fire_control
+			has_tech = continuous_offensive
+			has_tech = dispersed_support
+			has_tech = flexiable_armour
+			has_tech = flood_the_gap
+			has_tech = forward_observers
+			has_tech = grand_assault
+			has_tech = grand_battle_plan
+			has_tech = guerilla_warfare
+			has_tech = human_infantry_offensive
+			has_tech = human_wave_offensive
+			has_tech = infiltration_assault
+			has_tech = infiltration_in_depth
+			has_tech = intergrated_support
+			has_tech = large_front_offensive
+			has_tech = large_front_operations
+			has_tech = local_knowledge
+			has_tech = mass_assault
+			has_tech = mass_motorization
+			has_tech = mechanised_offensive
+			has_tech = mechanized_wave
+			has_tech = methodical_battle
+			has_tech = mobile_infantry
+			has_tech = nd_conscription
+			has_tech = night_assault_tactics
+			has_tech = operational_concentration
+			has_tech = peoples_army
+			has_tech = pocket_defence
+			has_tech = regimental_combat_teams
+			has_tech = shock_and_awe
+			has_tech = strategic_counterattack
+			has_tech = superior_firepower
+			has_tech = unconventional_warfare
+			has_tech = vast_offensives
+			has_tech = werwolf_guerillas
+		}
+	}
+}
+
+ki_can_adopt_mobile_infantry_branch = {
+	NOT = {
+		OR = {
+			has_tech = advanced_firebases
+			has_tech = ambush_tactics
+			has_tech = armored_operations
+			has_tech = armored_spearhead
+			has_tech = assault_breakthrough
+			has_tech = assault_concentration
+			has_tech = assault_operations
+			has_tech = branch_interoperation
+			has_tech = breakthrough_priority
+			has_tech = c3i_theory
+			has_tech = central_planning
+			has_tech = centralized_fire_control
+			has_tech = continuous_offensive
+			has_tech = dispersed_support
+			has_tech = flexiable_armour
+			has_tech = flood_the_gap
+			has_tech = forward_observers
+			has_tech = grand_assault
+			has_tech = grand_battle_plan
+			has_tech = guerilla_warfare
+			has_tech = human_infantry_offensive
+			has_tech = human_wave_offensive
+			has_tech = infiltration_assault
+			has_tech = infiltration_in_depth
+			has_tech = intergrated_support
+			has_tech = large_front_offensive
+			has_tech = large_front_operations
+			has_tech = local_knowledge
+			has_tech = mass_assault
+			has_tech = mechanized_wave
+			has_tech = methodical_battle
+			has_tech = mobile_warfare
+			has_tech = nd_conscription
+			has_tech = night_assault_tactics
+			has_tech = operational_concentration
+			has_tech = peoples_army
+			has_tech = pocket_defence
+			has_tech = regimental_combat_teams
+			has_tech = schwerpunk
+			has_tech = shock_and_awe
+			has_tech = strategic_counterattack
+			has_tech = superior_firepower
+			has_tech = unconventional_warfare
+			has_tech = vast_offensives
+			has_tech = werwolf_guerillas
+		}
+	}
+}
+
+ki_can_adopt_superior_firepower_branch = {
+	NOT = {
+		OR = {
+			has_tech = ambush_tactics
+			has_tech = armored_operations
+			has_tech = armored_spearhead
+			has_tech = assault_breakthrough
+			has_tech = assault_concentration
+			has_tech = assault_operations
+			has_tech = blitzkrieg
+			has_tech = branch_interoperation
+			has_tech = c3i_theory
+			has_tech = central_planning
+			has_tech = continuous_offensive
+			has_tech = dispersed_support
+			has_tech = firebrigades
+			has_tech = flexiable_armour
+			has_tech = flood_the_gap
+			has_tech = grand_assault
+			has_tech = grand_battle_plan
+			has_tech = guerilla_warfare
+			has_tech = human_infantry_offensive
+			has_tech = human_wave_offensive
+			has_tech = infiltration_assault
+			has_tech = infiltration_in_depth
+			has_tech = kampfgruppe
+			has_tech = large_front_offensive
+			has_tech = large_front_operations
+			has_tech = local_knowledge
+			has_tech = mass_assault
+			has_tech = mass_motorization
+			has_tech = mechanised_offensive
+			has_tech = mechanized_wave
+			has_tech = methodical_battle
+			has_tech = mobile_infantry
+			has_tech = mobile_warfare
+			has_tech = modern_blitzkrieg
+			has_tech = nd_conscription
+			has_tech = night_assault_tactics
+			has_tech = operational_concentration
+			has_tech = peoples_army
+			has_tech = pocket_defence
+			has_tech = schwerpunk
+			has_tech = strategic_counterattack
+			has_tech = unconventional_warfare
+			has_tech = vast_offensives
+			has_tech = werwolf_guerillas
+		}
+	}
+}
+
+ki_can_adopt_breakthrough_priority_branch = {
+	NOT = {
+		OR = {
+			has_tech = ambush_tactics
+			has_tech = armored_operations
+			has_tech = armored_spearhead
+			has_tech = assault_breakthrough
+			has_tech = assault_concentration
+			has_tech = assault_operations
+			has_tech = blitzkrieg
+			has_tech = branch_interoperation
+			has_tech = c3i_theory
+			has_tech = central_planning
+			has_tech = continuous_offensive
+			has_tech = dispersed_support
+			has_tech = firebrigades
+			has_tech = flexiable_armour
+			has_tech = flood_the_gap
+			has_tech = grand_assault
+			has_tech = grand_battle_plan
+			has_tech = guerilla_warfare
+			has_tech = human_infantry_offensive
+			has_tech = human_wave_offensive
+			has_tech = infiltration_assault
+			has_tech = infiltration_in_depth
+			has_tech = kampfgruppe
+			has_tech = large_front_offensive
+			has_tech = large_front_operations
+			has_tech = local_knowledge
+			has_tech = mass_assault
+			has_tech = mass_motorization
+			has_tech = mechanised_offensive
+			has_tech = mechanized_wave
+			has_tech = methodical_battle
+			has_tech = mobile_infantry
+			has_tech = mobile_warfare
+			has_tech = modern_blitzkrieg
+			has_tech = nd_conscription
+			has_tech = night_assault_tactics
+			has_tech = operational_concentration
+			has_tech = peoples_army
+			has_tech = pocket_defence
+			has_tech = schwerpunk
+			has_tech = shock_and_awe
+			has_tech = strategic_counterattack
+			has_tech = unconventional_warfare
+			has_tech = vast_offensives
+			has_tech = werwolf_guerillas
+		}
+	}
+}
+
+ki_can_adopt_shock_and_awe_branch = {
+	NOT = {
+		OR = {
+			has_tech = ambush_tactics
+			has_tech = armored_operations
+			has_tech = armored_spearhead
+			has_tech = assault_breakthrough
+			has_tech = assault_concentration
+			has_tech = assault_operations
+			has_tech = blitzkrieg
+			has_tech = branch_interoperation
+			has_tech = breakthrough_priority
+			has_tech = c3i_theory
+			has_tech = central_planning
+			has_tech = continuous_offensive
+			has_tech = dispersed_support
+			has_tech = firebrigades
+			has_tech = flexiable_armour
+			has_tech = flood_the_gap
+			has_tech = grand_assault
+			has_tech = grand_battle_plan
+			has_tech = guerilla_warfare
+			has_tech = human_infantry_offensive
+			has_tech = human_wave_offensive
+			has_tech = infiltration_assault
+			has_tech = infiltration_in_depth
+			has_tech = kampfgruppe
+			has_tech = large_front_offensive
+			has_tech = large_front_operations
+			has_tech = local_knowledge
+			has_tech = mass_assault
+			has_tech = mass_motorization
+			has_tech = mechanised_offensive
+			has_tech = mechanized_wave
+			has_tech = methodical_battle
+			has_tech = mobile_infantry
+			has_tech = mobile_warfare
+			has_tech = modern_blitzkrieg
+			has_tech = nd_conscription
+			has_tech = night_assault_tactics
+			has_tech = operational_concentration
+			has_tech = peoples_army
+			has_tech = pocket_defence
+			has_tech = schwerpunk
+			has_tech = strategic_counterattack
+			has_tech = unconventional_warfare
+			has_tech = vast_offensives
+			has_tech = werwolf_guerillas
+		}
+	}
+}
+
+ki_can_adopt_mass_assault_branch = {
+	NOT = {
+		OR = {
+			has_tech = advanced_firebases
+			has_tech = ambush_tactics
+			has_tech = armored_operations
+			has_tech = armored_spearhead
+			has_tech = assault_breakthrough
+			has_tech = assault_concentration
+			has_tech = assault_operations
+			has_tech = blitzkrieg
+			has_tech = branch_interoperation
+			has_tech = breakthrough_priority
+			has_tech = c3i_theory
+			has_tech = central_planning
+			has_tech = centralized_fire_control
+			has_tech = dispersed_support
+			has_tech = firebrigades
+			has_tech = flexiable_armour
+			has_tech = forward_observers
+			has_tech = grand_assault
+			has_tech = grand_battle_plan
+			has_tech = guerilla_warfare
+			has_tech = human_wave_offensive
+			has_tech = infiltration_assault
+			has_tech = infiltration_in_depth
+			has_tech = intergrated_support
+			has_tech = kampfgruppe
+			has_tech = large_front_operations
+			has_tech = local_knowledge
+			has_tech = mass_motorization
+			has_tech = mechanised_offensive
+			has_tech = mechanized_wave
+			has_tech = methodical_battle
+			has_tech = mobile_infantry
+			has_tech = mobile_warfare
+			has_tech = modern_blitzkrieg
+			has_tech = nd_conscription
+			has_tech = night_assault_tactics
+			has_tech = regimental_combat_teams
+			has_tech = schwerpunk
+			has_tech = shock_and_awe
+			has_tech = strategic_counterattack
+			has_tech = superior_firepower
+			has_tech = unconventional_warfare
+			has_tech = werwolf_guerillas
+		}
+	}
+}
+
+ki_can_adopt_large_front_offensive_branch = {
+	NOT = {
+		OR = {
+			has_tech = advanced_firebases
+			has_tech = ambush_tactics
+			has_tech = armored_operations
+			has_tech = armored_spearhead
+			has_tech = assault_breakthrough
+			has_tech = assault_concentration
+			has_tech = assault_operations
+			has_tech = blitzkrieg
+			has_tech = branch_interoperation
+			has_tech = breakthrough_priority
+			has_tech = c3i_theory
+			has_tech = central_planning
+			has_tech = centralized_fire_control
+			has_tech = dispersed_support
+			has_tech = firebrigades
+			has_tech = flexiable_armour
+			has_tech = forward_observers
+			has_tech = grand_assault
+			has_tech = grand_battle_plan
+			has_tech = guerilla_warfare
+			has_tech = human_infantry_offensive
+			has_tech = human_wave_offensive
+			has_tech = infiltration_assault
+			has_tech = infiltration_in_depth
+			has_tech = intergrated_support
+			has_tech = kampfgruppe
+			has_tech = large_front_operations
+			has_tech = local_knowledge
+			has_tech = mass_motorization
+			has_tech = mechanised_offensive
+			has_tech = mechanized_wave
+			has_tech = methodical_battle
+			has_tech = mobile_infantry
+			has_tech = mobile_warfare
+			has_tech = modern_blitzkrieg
+			has_tech = nd_conscription
+			has_tech = night_assault_tactics
+			has_tech = regimental_combat_teams
+			has_tech = schwerpunk
+			has_tech = shock_and_awe
+			has_tech = strategic_counterattack
+			has_tech = superior_firepower
+			has_tech = unconventional_warfare
+			has_tech = werwolf_guerillas
+		}
+	}
+}
+
+ki_can_adopt_human_infantry_offensive_branch = {
+	NOT = {
+		OR = {
+			has_tech = advanced_firebases
+			has_tech = ambush_tactics
+			has_tech = armored_operations
+			has_tech = armored_spearhead
+			has_tech = assault_breakthrough
+			has_tech = assault_concentration
+			has_tech = assault_operations
+			has_tech = blitzkrieg
+			has_tech = branch_interoperation
+			has_tech = breakthrough_priority
+			has_tech = c3i_theory
+			has_tech = central_planning
+			has_tech = centralized_fire_control
+			has_tech = dispersed_support
+			has_tech = firebrigades
+			has_tech = flexiable_armour
+			has_tech = forward_observers
+			has_tech = grand_assault
+			has_tech = grand_battle_plan
+			has_tech = guerilla_warfare
+			has_tech = human_wave_offensive
+			has_tech = infiltration_assault
+			has_tech = infiltration_in_depth
+			has_tech = intergrated_support
+			has_tech = kampfgruppe
+			has_tech = large_front_offensive
+			has_tech = large_front_operations
+			has_tech = local_knowledge
+			has_tech = mass_motorization
+			has_tech = mechanised_offensive
+			has_tech = mechanized_wave
+			has_tech = methodical_battle
+			has_tech = mobile_infantry
+			has_tech = mobile_warfare
+			has_tech = modern_blitzkrieg
+			has_tech = nd_conscription
+			has_tech = night_assault_tactics
+			has_tech = regimental_combat_teams
+			has_tech = schwerpunk
+			has_tech = shock_and_awe
+			has_tech = strategic_counterattack
+			has_tech = superior_firepower
+			has_tech = unconventional_warfare
+			has_tech = werwolf_guerillas
+		}
+	}
+}
+
+ki_can_adopt_operational_concentration_branch = {
+	NOT = {
+		OR = {
+			has_tech = advanced_firebases
+			has_tech = ambush_tactics
+			has_tech = armored_operations
+			has_tech = armored_spearhead
+			has_tech = assault_breakthrough
+			has_tech = assault_concentration
+			has_tech = assault_operations
+			has_tech = blitzkrieg
+			has_tech = branch_interoperation
+			has_tech = breakthrough_priority
+			has_tech = c3i_theory
+			has_tech = central_planning
+			has_tech = centralized_fire_control
+			has_tech = dispersed_support
+			has_tech = firebrigades
+			has_tech = flexiable_armour
+			has_tech = flood_the_gap
+			has_tech = forward_observers
+			has_tech = grand_assault
+			has_tech = grand_battle_plan
+			has_tech = guerilla_warfare
+			has_tech = human_wave_offensive
+			has_tech = infiltration_assault
+			has_tech = infiltration_in_depth
+			has_tech = intergrated_support
+			has_tech = kampfgruppe
+			has_tech = large_front_operations
+			has_tech = local_knowledge
+			has_tech = mass_motorization
+			has_tech = mechanised_offensive
+			has_tech = mechanized_wave
+			has_tech = methodical_battle
+			has_tech = mobile_infantry
+			has_tech = mobile_warfare
+			has_tech = modern_blitzkrieg
+			has_tech = nd_conscription
+			has_tech = night_assault_tactics
+			has_tech = regimental_combat_teams
+			has_tech = schwerpunk
+			has_tech = shock_and_awe
+			has_tech = strategic_counterattack
+			has_tech = superior_firepower
+			has_tech = unconventional_warfare
+			has_tech = werwolf_guerillas
+		}
+	}
+}
+
+ki_can_adopt_flood_the_gap_branch = {
+	NOT = {
+		OR = {
+			has_tech = advanced_firebases
+			has_tech = ambush_tactics
+			has_tech = armored_operations
+			has_tech = armored_spearhead
+			has_tech = assault_breakthrough
+			has_tech = assault_concentration
+			has_tech = assault_operations
+			has_tech = blitzkrieg
+			has_tech = branch_interoperation
+			has_tech = breakthrough_priority
+			has_tech = c3i_theory
+			has_tech = central_planning
+			has_tech = centralized_fire_control
+			has_tech = dispersed_support
+			has_tech = firebrigades
+			has_tech = flexiable_armour
+			has_tech = forward_observers
+			has_tech = grand_assault
+			has_tech = grand_battle_plan
+			has_tech = guerilla_warfare
+			has_tech = human_wave_offensive
+			has_tech = infiltration_assault
+			has_tech = infiltration_in_depth
+			has_tech = intergrated_support
+			has_tech = kampfgruppe
+			has_tech = large_front_operations
+			has_tech = local_knowledge
+			has_tech = mass_motorization
+			has_tech = mechanised_offensive
+			has_tech = mechanized_wave
+			has_tech = methodical_battle
+			has_tech = mobile_infantry
+			has_tech = mobile_warfare
+			has_tech = modern_blitzkrieg
+			has_tech = nd_conscription
+			has_tech = night_assault_tactics
+			has_tech = operational_concentration
+			has_tech = regimental_combat_teams
+			has_tech = schwerpunk
+			has_tech = shock_and_awe
+			has_tech = strategic_counterattack
+			has_tech = superior_firepower
+			has_tech = unconventional_warfare
+			has_tech = werwolf_guerillas
+		}
+	}
+}
+
+ki_can_adopt_methodical_battle_branch = {
+	NOT = {
+		OR = {
+			has_tech = advanced_firebases
+			has_tech = ambush_tactics
+			has_tech = armored_operations
+			has_tech = armored_spearhead
+			has_tech = assault_breakthrough
+			has_tech = assault_operations
+			has_tech = blitzkrieg
+			has_tech = branch_interoperation
+			has_tech = breakthrough_priority
+			has_tech = central_planning
+			has_tech = centralized_fire_control
+			has_tech = continuous_offensive
+			has_tech = firebrigades
+			has_tech = flood_the_gap
+			has_tech = forward_observers
+			has_tech = grand_assault
+			has_tech = guerilla_warfare
+			has_tech = human_infantry_offensive
+			has_tech = human_wave_offensive
+			has_tech = infiltration_assault
+			has_tech = infiltration_in_depth
+			has_tech = intergrated_support
+			has_tech = kampfgruppe
+			has_tech = large_front_offensive
+			has_tech = local_knowledge
+			has_tech = mass_assault
+			has_tech = mass_motorization
+			has_tech = mechanised_offensive
+			has_tech = mobile_infantry
+			has_tech = mobile_warfare
+			has_tech = modern_blitzkrieg
+			has_tech = nd_conscription
+			has_tech = night_assault_tactics
+			has_tech = operational_concentration
+			has_tech = peoples_army
+			has_tech = pocket_defence
+			has_tech = regimental_combat_teams
+			has_tech = schwerpunk
+			has_tech = shock_and_awe
+			has_tech = superior_firepower
+			has_tech = unconventional_warfare
+			has_tech = vast_offensives
+			has_tech = werwolf_guerillas
+		}
+	}
+}
+
+ki_can_adopt_mechanized_wave_branch = {
+	NOT = {
+		OR = {
+			has_tech = advanced_firebases
+			has_tech = ambush_tactics
+			has_tech = armored_operations
+			has_tech = armored_spearhead
+			has_tech = assault_breakthrough
+			has_tech = assault_operations
+			has_tech = blitzkrieg
+			has_tech = branch_interoperation
+			has_tech = breakthrough_priority
+			has_tech = central_planning
+			has_tech = centralized_fire_control
+			has_tech = continuous_offensive
+			has_tech = firebrigades
+			has_tech = flood_the_gap
+			has_tech = forward_observers
+			has_tech = grand_assault
+			has_tech = guerilla_warfare
+			has_tech = human_infantry_offensive
+			has_tech = human_wave_offensive
+			has_tech = infiltration_assault
+			has_tech = infiltration_in_depth
+			has_tech = intergrated_support
+			has_tech = kampfgruppe
+			has_tech = large_front_offensive
+			has_tech = local_knowledge
+			has_tech = mass_assault
+			has_tech = mass_motorization
+			has_tech = mechanised_offensive
+			has_tech = mobile_infantry
+			has_tech = mobile_warfare
+			has_tech = modern_blitzkrieg
+			has_tech = nd_conscription
+			has_tech = night_assault_tactics
+			has_tech = operational_concentration
+			has_tech = peoples_army
+			has_tech = pocket_defence
+			has_tech = regimental_combat_teams
+			has_tech = schwerpunk
+			has_tech = shock_and_awe
+			has_tech = strategic_counterattack
+			has_tech = superior_firepower
+			has_tech = unconventional_warfare
+			has_tech = vast_offensives
+			has_tech = werwolf_guerillas
+		}
+	}
+}
+
+ki_can_adopt_strategic_counterattack_branch = {
+	NOT = {
+		OR = {
+			has_tech = advanced_firebases
+			has_tech = ambush_tactics
+			has_tech = armored_operations
+			has_tech = armored_spearhead
+			has_tech = assault_breakthrough
+			has_tech = assault_operations
+			has_tech = blitzkrieg
+			has_tech = branch_interoperation
+			has_tech = breakthrough_priority
+			has_tech = central_planning
+			has_tech = centralized_fire_control
+			has_tech = continuous_offensive
+			has_tech = firebrigades
+			has_tech = flood_the_gap
+			has_tech = forward_observers
+			has_tech = grand_assault
+			has_tech = guerilla_warfare
+			has_tech = human_infantry_offensive
+			has_tech = human_wave_offensive
+			has_tech = infiltration_assault
+			has_tech = infiltration_in_depth
+			has_tech = intergrated_support
+			has_tech = kampfgruppe
+			has_tech = large_front_offensive
+			has_tech = local_knowledge
+			has_tech = mass_assault
+			has_tech = mass_motorization
+			has_tech = mechanised_offensive
+			has_tech = mechanized_wave
+			has_tech = mobile_infantry
+			has_tech = mobile_warfare
+			has_tech = modern_blitzkrieg
+			has_tech = nd_conscription
+			has_tech = night_assault_tactics
+			has_tech = operational_concentration
+			has_tech = peoples_army
+			has_tech = pocket_defence
+			has_tech = regimental_combat_teams
+			has_tech = schwerpunk
+			has_tech = shock_and_awe
+			has_tech = superior_firepower
+			has_tech = unconventional_warfare
+			has_tech = vast_offensives
+			has_tech = werwolf_guerillas
+		}
+	}
+}
+
+ki_can_adopt_dispersed_support_branch = {
+	NOT = {
+		OR = {
+			has_tech = advanced_firebases
+			has_tech = ambush_tactics
+			has_tech = armored_operations
+			has_tech = armored_spearhead
+			has_tech = assault_breakthrough
+			has_tech = assault_concentration
+			has_tech = assault_operations
+			has_tech = blitzkrieg
+			has_tech = branch_interoperation
+			has_tech = breakthrough_priority
+			has_tech = central_planning
+			has_tech = centralized_fire_control
+			has_tech = continuous_offensive
+			has_tech = firebrigades
+			has_tech = flood_the_gap
+			has_tech = forward_observers
+			has_tech = grand_assault
+			has_tech = guerilla_warfare
+			has_tech = human_infantry_offensive
+			has_tech = human_wave_offensive
+			has_tech = infiltration_assault
+			has_tech = infiltration_in_depth
+			has_tech = intergrated_support
+			has_tech = kampfgruppe
+			has_tech = large_front_offensive
+			has_tech = local_knowledge
+			has_tech = mass_assault
+			has_tech = mass_motorization
+			has_tech = mechanised_offensive
+			has_tech = mobile_infantry
+			has_tech = mobile_warfare
+			has_tech = modern_blitzkrieg
+			has_tech = nd_conscription
+			has_tech = night_assault_tactics
+			has_tech = operational_concentration
+			has_tech = peoples_army
+			has_tech = pocket_defence
+			has_tech = regimental_combat_teams
+			has_tech = schwerpunk
+			has_tech = shock_and_awe
+			has_tech = superior_firepower
+			has_tech = unconventional_warfare
+			has_tech = vast_offensives
+			has_tech = werwolf_guerillas
+		}
+	}
+}
+
+ki_can_adopt_assault_concentration_branch = {
+	NOT = {
+		OR = {
+			has_tech = advanced_firebases
+			has_tech = ambush_tactics
+			has_tech = armored_operations
+			has_tech = armored_spearhead
+			has_tech = assault_breakthrough
+			has_tech = assault_operations
+			has_tech = blitzkrieg
+			has_tech = branch_interoperation
+			has_tech = breakthrough_priority
+			has_tech = central_planning
+			has_tech = centralized_fire_control
+			has_tech = continuous_offensive
+			has_tech = dispersed_support
+			has_tech = firebrigades
+			has_tech = flood_the_gap
+			has_tech = forward_observers
+			has_tech = grand_assault
+			has_tech = guerilla_warfare
+			has_tech = human_infantry_offensive
+			has_tech = human_wave_offensive
+			has_tech = infiltration_assault
+			has_tech = infiltration_in_depth
+			has_tech = intergrated_support
+			has_tech = kampfgruppe
+			has_tech = large_front_offensive
+			has_tech = local_knowledge
+			has_tech = mass_assault
+			has_tech = mass_motorization
+			has_tech = mechanised_offensive
+			has_tech = mobile_infantry
+			has_tech = mobile_warfare
+			has_tech = modern_blitzkrieg
+			has_tech = nd_conscription
+			has_tech = night_assault_tactics
+			has_tech = operational_concentration
+			has_tech = peoples_army
+			has_tech = pocket_defence
+			has_tech = regimental_combat_teams
+			has_tech = schwerpunk
+			has_tech = shock_and_awe
+			has_tech = superior_firepower
+			has_tech = unconventional_warfare
+			has_tech = vast_offensives
+			has_tech = werwolf_guerillas
+		}
+	}
+}
+
+ki_can_adopt_assault_operations_branch = {
+	NOT = {
+		OR = {
+			has_tech = advanced_firebases
+			has_tech = ambush_tactics
+			has_tech = armored_spearhead
+			has_tech = assault_concentration
+			has_tech = blitzkrieg
+			has_tech = breakthrough_priority
+			has_tech = c3i_theory
+			has_tech = centralized_fire_control
+			has_tech = continuous_offensive
+			has_tech = dispersed_support
+			has_tech = firebrigades
+			has_tech = flexiable_armour
+			has_tech = flood_the_gap
+			has_tech = forward_observers
+			has_tech = grand_battle_plan
+			has_tech = guerilla_warfare
+			has_tech = human_infantry_offensive
+			has_tech = human_wave_offensive
+			has_tech = intergrated_support
+			has_tech = kampfgruppe
+			has_tech = large_front_offensive
+			has_tech = large_front_operations
+			has_tech = local_knowledge
+			has_tech = mass_assault
+			has_tech = mass_motorization
+			has_tech = mechanised_offensive
+			has_tech = mechanized_wave
+			has_tech = methodical_battle
+			has_tech = mobile_infantry
+			has_tech = mobile_warfare
+			has_tech = modern_blitzkrieg
+			has_tech = nd_conscription
+			has_tech = operational_concentration
+			has_tech = peoples_army
+			has_tech = pocket_defence
+			has_tech = regimental_combat_teams
+			has_tech = schwerpunk
+			has_tech = shock_and_awe
+			has_tech = strategic_counterattack
+			has_tech = superior_firepower
+			has_tech = unconventional_warfare
+			has_tech = vast_offensives
+			has_tech = werwolf_guerillas
+		}
+	}
+}
+
+ki_can_adopt_branch_interoperation_branch = {
+	NOT = {
+		OR = {
+			has_tech = advanced_firebases
+			has_tech = ambush_tactics
+			has_tech = armored_spearhead
+			has_tech = assault_concentration
+			has_tech = blitzkrieg
+			has_tech = breakthrough_priority
+			has_tech = c3i_theory
+			has_tech = centralized_fire_control
+			has_tech = continuous_offensive
+			has_tech = dispersed_support
+			has_tech = firebrigades
+			has_tech = flexiable_armour
+			has_tech = flood_the_gap
+			has_tech = forward_observers
+			has_tech = grand_battle_plan
+			has_tech = guerilla_warfare
+			has_tech = human_infantry_offensive
+			has_tech = human_wave_offensive
+			has_tech = infiltration_in_depth
+			has_tech = intergrated_support
+			has_tech = kampfgruppe
+			has_tech = large_front_offensive
+			has_tech = large_front_operations
+			has_tech = local_knowledge
+			has_tech = mass_assault
+			has_tech = mass_motorization
+			has_tech = mechanised_offensive
+			has_tech = mechanized_wave
+			has_tech = methodical_battle
+			has_tech = mobile_infantry
+			has_tech = mobile_warfare
+			has_tech = modern_blitzkrieg
+			has_tech = nd_conscription
+			has_tech = night_assault_tactics
+			has_tech = operational_concentration
+			has_tech = peoples_army
+			has_tech = pocket_defence
+			has_tech = regimental_combat_teams
+			has_tech = schwerpunk
+			has_tech = shock_and_awe
+			has_tech = strategic_counterattack
+			has_tech = superior_firepower
+			has_tech = unconventional_warfare
+			has_tech = vast_offensives
+			has_tech = werwolf_guerillas
+		}
+	}
+}
+
+ki_can_adopt_night_assault_tactics_branch = {
+	NOT = {
+		OR = {
+			has_tech = advanced_firebases
+			has_tech = ambush_tactics
+			has_tech = armored_spearhead
+			has_tech = assault_breakthrough
+			has_tech = assault_concentration
+			has_tech = blitzkrieg
+			has_tech = branch_interoperation
+			has_tech = breakthrough_priority
+			has_tech = c3i_theory
+			has_tech = centralized_fire_control
+			has_tech = continuous_offensive
+			has_tech = dispersed_support
+			has_tech = firebrigades
+			has_tech = flexiable_armour
+			has_tech = flood_the_gap
+			has_tech = forward_observers
+			has_tech = grand_battle_plan
+			has_tech = guerilla_warfare
+			has_tech = human_infantry_offensive
+			has_tech = human_wave_offensive
+			has_tech = intergrated_support
+			has_tech = kampfgruppe
+			has_tech = large_front_offensive
+			has_tech = large_front_operations
+			has_tech = local_knowledge
+			has_tech = mass_assault
+			has_tech = mass_motorization
+			has_tech = mechanised_offensive
+			has_tech = mechanized_wave
+			has_tech = methodical_battle
+			has_tech = mobile_infantry
+			has_tech = mobile_warfare
+			has_tech = modern_blitzkrieg
+			has_tech = nd_conscription
+			has_tech = operational_concentration
+			has_tech = peoples_army
+			has_tech = pocket_defence
+			has_tech = regimental_combat_teams
+			has_tech = schwerpunk
+			has_tech = shock_and_awe
+			has_tech = strategic_counterattack
+			has_tech = superior_firepower
+			has_tech = unconventional_warfare
+			has_tech = vast_offensives
+			has_tech = werwolf_guerillas
+		}
+	}
+}
+
+ki_can_adopt_guerilla_warfare_branch = {
+	NOT = {
+		OR = {
+			has_tech = advanced_firebases
+			has_tech = armored_operations
+			has_tech = armored_spearhead
+			has_tech = assault_breakthrough
+			has_tech = assault_concentration
+			has_tech = assault_operations
+			has_tech = blitzkrieg
+			has_tech = branch_interoperation
+			has_tech = breakthrough_priority
+			has_tech = c3i_theory
+			has_tech = central_planning
+			has_tech = centralized_fire_control
+			has_tech = continuous_offensive
+			has_tech = dispersed_support
+			has_tech = firebrigades
+			has_tech = flexiable_armour
+			has_tech = flood_the_gap
+			has_tech = forward_observers
+			has_tech = grand_assault
+			has_tech = grand_battle_plan
+			has_tech = human_infantry_offensive
+			has_tech = infiltration_assault
+			has_tech = infiltration_in_depth
+			has_tech = intergrated_support
+			has_tech = kampfgruppe
+			has_tech = large_front_offensive
+			has_tech = large_front_operations
+			has_tech = mass_assault
+			has_tech = mass_motorization
+			has_tech = mechanised_offensive
+			has_tech = mechanized_wave
+			has_tech = methodical_battle
+			has_tech = mobile_infantry
+			has_tech = mobile_warfare
+			has_tech = modern_blitzkrieg
+			has_tech = night_assault_tactics
+			has_tech = operational_concentration
+			has_tech = peoples_army
+			has_tech = pocket_defence
+			has_tech = regimental_combat_teams
+			has_tech = schwerpunk
+			has_tech = shock_and_awe
+			has_tech = strategic_counterattack
+			has_tech = superior_firepower
+			has_tech = vast_offensives
+		}
+	}
+}
+
+ki_can_adopt_defence_in_depth_branch = {
+	NOT = {
+		OR = {
+			has_tech = air_land_battle
+			has_tech = attritional_containment
+			has_tech = backhand_blow
+			has_tech = combined_arms
+			has_tech = concentrated_fire_plans
+			has_tech = deep_operations
+			has_tech = delay
+			has_tech = elastic_defence
+			has_tech = mobile_armor
+			has_tech = mobile_defence
+			has_tech = overwhelming_firepower
+			has_tech = prepared_defense
+			has_tech = strongpoint_focus
+			has_tech = tactical_withdrawal
+			has_tech = volkssturm
+		}
+	}
+}
+
+ki_can_adopt_prepared_defense_branch = {
+	NOT = {
+		OR = {
+			has_tech = air_land_battle
+			has_tech = attritional_containment
+			has_tech = backhand_blow
+			has_tech = concentrated_fire_plans
+			has_tech = deep_operations
+			has_tech = defence_in_depth
+			has_tech = elastic_defence
+			has_tech = home_defense
+			has_tech = impassible_line
+			has_tech = mobile_armor
+			has_tech = strongpoint_focus
+			has_tech = tactical_control
+			has_tech = tactical_withdrawal
+			has_tech = trench_warfare
+			has_tech = volkssturm
+		}
+	}
+}
+
+ki_can_adopt_elastic_defence_branch = {
+	NOT = {
+		OR = {
+			has_tech = air_land_battle
+			has_tech = attritional_containment
+			has_tech = combined_arms
+			has_tech = concentrated_fire_plans
+			has_tech = deep_operations
+			has_tech = defence_in_depth
+			has_tech = delay
+			has_tech = home_defense
+			has_tech = impassible_line
+			has_tech = mobile_defence
+			has_tech = overwhelming_firepower
+			has_tech = prepared_defense
+			has_tech = tactical_control
+			has_tech = trench_warfare
+			has_tech = volkssturm
+		}
+	}
+}
+
+ki_can_adopt_attritional_containment_branch = {
+	NOT = {
+		OR = {
+			has_tech = backhand_blow
+			has_tech = combined_arms
+			has_tech = defence_in_depth
+			has_tech = delay
+			has_tech = elastic_defence
+			has_tech = home_defense
+			has_tech = impassible_line
+			has_tech = mobile_armor
+			has_tech = mobile_defence
+			has_tech = overwhelming_firepower
+			has_tech = prepared_defense
+			has_tech = strongpoint_focus
+			has_tech = tactical_control
+			has_tech = tactical_withdrawal
+			has_tech = trench_warfare
+		}
+	}
+}
+
+ki_can_adopt_advanced_special_forces_branch = {
+	NOT = {
+		OR = {
+			has_tech = improved_special_forces
+			has_tech = survival_training
+		}
+	}
+}
+
+ki_can_adopt_improved_special_forces_branch = {
+	NOT = {
+		OR = {
+			has_tech = advanced_special_forces
+			has_tech = extreme_environment_training
+		}
+	}
+}
+
+ki_can_adopt_nrm_destroyer_fleet_operations_branch = {
+	NOT = {
+		OR = {
+			has_tech = nrm_destroyer_patrol_operations
+		}
+	}
+}
+
+ki_can_adopt_nrm_destroyer_patrol_operations_branch = {
+	NOT = {
+		OR = {
+			has_tech = nrm_destroyer_fleet_operations
+		}
+	}
+}
+
+ki_can_adopt_nrm_submarine_offensive_operations_branch = {
+	NOT = {
+		OR = {
+			has_tech = nrm_submarine_fleet_operations
+			has_tech = nrm_submarine_scouting
+		}
+	}
+}
+
+ki_can_adopt_nrm_submarine_fleet_operations_branch = {
+	NOT = {
+		OR = {
+			has_tech = nrm_submarine_offensive_operations
+			has_tech = nrm_submarine_raiding_improved
+		}
+	}
+}
+
+ki_can_adopt_nrm_decisive_battle_branch = {
+	NOT = {
+		OR = {
+			has_tech = nrm_fib_defensive_formation
+			has_tech = nrm_fib_fast_carrier_tf
+			has_tech = nrm_fib_flexible_operations
+			has_tech = nrm_fib_floating_fortress
+			has_tech = nrm_fib_forward_basing
+			has_tech = nrm_fib_modern_battlefleet
+			has_tech = nrm_fib_patrol_operation
+			has_tech = nrm_fib_power_projection
+			has_tech = nrm_fib_sealane_defence
+			has_tech = nrm_fleet_in_being
+			has_tech = nrm_ti_capital_raiders
+			has_tech = nrm_ti_carrier_raiding
+			has_tech = nrm_ti_combined_raiding
+			has_tech = nrm_ti_extended_range
+			has_tech = nrm_ti_raider_patrols
+			has_tech = nrm_trade_interdiction
+		}
+	}
+}
+
+ki_can_adopt_nrm_fleet_in_being_branch = {
+	NOT = {
+		OR = {
+			has_tech = nrm_db_battleline_tactics
+			has_tech = nrm_db_combined_carrier
+			has_tech = nrm_db_cruiser_torpedo
+			has_tech = nrm_db_forward_operations
+			has_tech = nrm_db_grand_battlefleet
+			has_tech = nrm_db_heavy_scouting
+			has_tech = nrm_db_offensive_tactics
+			has_tech = nrm_decisive_battle
+			has_tech = nrm_ti_capital_raiders
+			has_tech = nrm_ti_carrier_raiding
+			has_tech = nrm_ti_combined_raiding
+			has_tech = nrm_ti_extended_range
+			has_tech = nrm_ti_raider_patrols
+			has_tech = nrm_trade_interdiction
+		}
+	}
+}
+
+ki_can_adopt_nrm_fib_power_projection_branch = {
+	NOT = {
+		OR = {
+			has_tech = nrm_db_battleline_tactics
+			has_tech = nrm_db_combined_carrier
+			has_tech = nrm_db_cruiser_torpedo
+			has_tech = nrm_db_forward_operations
+			has_tech = nrm_db_grand_battlefleet
+			has_tech = nrm_db_heavy_scouting
+			has_tech = nrm_db_offensive_tactics
+			has_tech = nrm_decisive_battle
+			has_tech = nrm_fib_floating_fortress
+			has_tech = nrm_fib_patrol_operation
+			has_tech = nrm_fib_sealane_defence
+			has_tech = nrm_ti_capital_raiders
+			has_tech = nrm_ti_carrier_raiding
+			has_tech = nrm_ti_combined_raiding
+			has_tech = nrm_ti_extended_range
+			has_tech = nrm_ti_raider_patrols
+			has_tech = nrm_trade_interdiction
+		}
+	}
+}
+
+ki_can_adopt_nrm_fib_sealane_defence_branch = {
+	NOT = {
+		OR = {
+			has_tech = nrm_db_battleline_tactics
+			has_tech = nrm_db_combined_carrier
+			has_tech = nrm_db_cruiser_torpedo
+			has_tech = nrm_db_forward_operations
+			has_tech = nrm_db_grand_battlefleet
+			has_tech = nrm_db_heavy_scouting
+			has_tech = nrm_db_offensive_tactics
+			has_tech = nrm_decisive_battle
+			has_tech = nrm_fib_fast_carrier_tf
+			has_tech = nrm_fib_forward_basing
+			has_tech = nrm_fib_power_projection
+			has_tech = nrm_ti_capital_raiders
+			has_tech = nrm_ti_carrier_raiding
+			has_tech = nrm_ti_combined_raiding
+			has_tech = nrm_ti_extended_range
+			has_tech = nrm_ti_raider_patrols
+			has_tech = nrm_trade_interdiction
+		}
+	}
+}
+
+ki_can_adopt_nrm_trade_interdiction_branch = {
+	NOT = {
+		OR = {
+			has_tech = nrm_db_battleline_tactics
+			has_tech = nrm_db_combined_carrier
+			has_tech = nrm_db_cruiser_torpedo
+			has_tech = nrm_db_forward_operations
+			has_tech = nrm_db_grand_battlefleet
+			has_tech = nrm_db_heavy_scouting
+			has_tech = nrm_db_offensive_tactics
+			has_tech = nrm_decisive_battle
+			has_tech = nrm_fib_defensive_formation
+			has_tech = nrm_fib_fast_carrier_tf
+			has_tech = nrm_fib_flexible_operations
+			has_tech = nrm_fib_floating_fortress
+			has_tech = nrm_fib_forward_basing
+			has_tech = nrm_fib_modern_battlefleet
+			has_tech = nrm_fib_patrol_operation
+			has_tech = nrm_fib_power_projection
+			has_tech = nrm_fib_sealane_defence
+			has_tech = nrm_fleet_in_being
+		}
+	}
+}
+
+ki_can_adopt_nrm_carrier_independent_branch = {
+	NOT = {
+		OR = {
+			has_tech = nrm_carrier_integrated
+		}
+	}
+}
+
+ki_can_adopt_nrm_carrier_integrated_branch = {
+	NOT = {
+		OR = {
+			has_tech = nrm_carrier_independent
+		}
+	}
+}
+
+ki_can_adopt_nrm_carrier_offensive_branch = {
+	NOT = {
+		OR = {
+			has_tech = nrm_carrier_defensive
+			has_tech = nrm_carrier_scouting
+		}
+	}
+}
+
+ki_can_adopt_nrm_carrier_scouting_branch = {
+	NOT = {
+		OR = {
+			has_tech = nrm_carrier_defensive
+			has_tech = nrm_carrier_offensive
+		}
+	}
+}
+
+ki_can_adopt_nrm_carrier_defensive_branch = {
+	NOT = {
+		OR = {
+			has_tech = nrm_carrier_offensive
+			has_tech = nrm_carrier_scouting
+		}
+	}
+}
+
+ki_can_adopt_nrm_carrier_taskforce_branch = {
+	NOT = {
+		OR = {
+			has_tech = nrm_carrier_support
+		}
+	}
+}
+
+ki_can_adopt_nrm_carrier_support_branch = {
+	NOT = {
+		OR = {
+			has_tech = nrm_carrier_taskforce
+		}
+	}
+}
+
+ki_can_adopt_air_superiority_branch = {
+	NOT = {
+		OR = {
+			has_tech = air_skirmish
+			has_tech = battlefield_support
+			has_tech = carousel_bombing
+			has_tech = cas_veteran_initiative
+			has_tech = combat_unit_destruction
+			has_tech = direct_ground_support
+			has_tech = dispersed_fighting
+			has_tech = dive_bombing
+			has_tech = fighter_ace_initiative
+			has_tech = fighter_baiting
+			has_tech = fighter_veteran_initiative
+			has_tech = force_rotation
+			has_tech = formation_fighting
+			has_tech = formation_flying
+			has_tech = forward_interception
+			has_tech = ground_support_integration
+			has_tech = high_level_bombing
+			has_tech = hunt_and_destroy
+			has_tech = infiltration_bombing
+			has_tech = keypoint_bombing
+			has_tech = low_echelon_support
+			has_tech = naval_strike_torpedo_tactics
+			has_tech = naval_strike_torpedo_tactics_oi
+			has_tech = operational_destruction
+			has_tech = strategic_destruction
+		}
+	}
+}
+
+ki_can_adopt_fighter_sweeps_branch = {
+	NOT = {
+		OR = {
+			has_tech = air_skirmish
+			has_tech = battlefield_support
+			has_tech = carousel_bombing
+			has_tech = cas_veteran_initiative
+			has_tech = combat_unit_destruction
+			has_tech = direct_ground_support
+			has_tech = dispersed_fighting
+			has_tech = dive_bombing
+			has_tech = dogfighting_experience
+			has_tech = fighter_ace_initiative
+			has_tech = fighter_baiting
+			has_tech = fighter_veteran_initiative
+			has_tech = force_rotation
+			has_tech = formation_fighting
+			has_tech = formation_flying
+			has_tech = forward_interception
+			has_tech = ground_support_integration
+			has_tech = high_level_bombing
+			has_tech = hunt_and_destroy
+			has_tech = infiltration_bombing
+			has_tech = keypoint_bombing
+			has_tech = low_echelon_support
+			has_tech = naval_strike_torpedo_tactics
+			has_tech = naval_strike_torpedo_tactics_oi
+			has_tech = operational_destruction
+			has_tech = strategic_destruction
+		}
+	}
+}
+
+ki_can_adopt_dogfighting_experience_branch = {
+	NOT = {
+		OR = {
+			has_tech = air_skirmish
+			has_tech = battlefield_support
+			has_tech = carousel_bombing
+			has_tech = cas_veteran_initiative
+			has_tech = combat_unit_destruction
+			has_tech = direct_ground_support
+			has_tech = dispersed_fighting
+			has_tech = dive_bombing
+			has_tech = fighter_ace_initiative
+			has_tech = fighter_baiting
+			has_tech = fighter_sweeps
+			has_tech = fighter_veteran_initiative
+			has_tech = force_rotation
+			has_tech = formation_fighting
+			has_tech = formation_flying
+			has_tech = forward_interception
+			has_tech = ground_support_integration
+			has_tech = high_level_bombing
+			has_tech = hunt_and_destroy
+			has_tech = infiltration_bombing
+			has_tech = keypoint_bombing
+			has_tech = low_echelon_support
+			has_tech = naval_strike_torpedo_tactics
+			has_tech = naval_strike_torpedo_tactics_oi
+			has_tech = operational_destruction
+			has_tech = strategic_destruction
+		}
+	}
+}
+
+ki_can_adopt_night_bombing_branch = {
+	NOT = {
+		OR = {
+			has_tech = air_offense
+			has_tech = air_skirmish
+			has_tech = battlefield_support
+			has_tech = carousel_bombing
+			has_tech = cas_veteran_initiative
+			has_tech = combat_unit_destruction
+			has_tech = day_bombing
+			has_tech = direct_ground_support
+			has_tech = dispersed_fighting
+			has_tech = dive_bombing
+			has_tech = fighter_ace_initiative
+			has_tech = fighter_baiting
+			has_tech = fighter_veteran_initiative
+			has_tech = force_rotation
+			has_tech = formation_fighting
+			has_tech = formation_flying
+			has_tech = forward_interception
+			has_tech = ground_support_integration
+			has_tech = high_level_bombing
+			has_tech = hunt_and_destroy
+			has_tech = infiltration_bombing
+			has_tech = keypoint_bombing
+			has_tech = low_echelon_support
+			has_tech = naval_strike_torpedo_tactics
+			has_tech = naval_strike_torpedo_tactics_oi
+			has_tech = operational_destruction
+			has_tech = strategic_destruction
+		}
+	}
+}
+
+ki_can_adopt_day_bombing_branch = {
+	NOT = {
+		OR = {
+			has_tech = air_skirmish
+			has_tech = battlefield_support
+			has_tech = carousel_bombing
+			has_tech = cas_veteran_initiative
+			has_tech = combat_unit_destruction
+			has_tech = direct_ground_support
+			has_tech = dispersed_fighting
+			has_tech = dive_bombing
+			has_tech = fighter_ace_initiative
+			has_tech = fighter_baiting
+			has_tech = fighter_veteran_initiative
+			has_tech = force_rotation
+			has_tech = formation_fighting
+			has_tech = formation_flying
+			has_tech = forward_interception
+			has_tech = ground_support_integration
+			has_tech = high_level_bombing
+			has_tech = hunt_and_destroy
+			has_tech = infiltration_bombing
+			has_tech = keypoint_bombing
+			has_tech = low_echelon_support
+			has_tech = massed_bomber_formations
+			has_tech = naval_strike_torpedo_tactics
+			has_tech = naval_strike_torpedo_tactics_oi
+			has_tech = night_bombing
+			has_tech = operational_destruction
+			has_tech = strategic_destruction
+		}
+	}
+}
+
+ki_can_adopt_formation_flying_branch = {
+	NOT = {
+		OR = {
+			has_tech = air_offense
+			has_tech = air_skirmish
+			has_tech = air_superiority
+			has_tech = carousel_bombing
+			has_tech = cas_veteran_initiative
+			has_tech = day_bombing
+			has_tech = dispersed_fighting
+			has_tech = dogfighting_experience
+			has_tech = fighter_baiting
+			has_tech = fighter_sweeps
+			has_tech = fighter_veteran_initiative
+			has_tech = flying_fortress
+			has_tech = force_rotation
+			has_tech = high_level_bombing
+			has_tech = home_defence
+			has_tech = infiltration_bombing
+			has_tech = infrastructure_destruction
+			has_tech = logistical_bombing
+			has_tech = low_echelon_support
+			has_tech = mass_destruction
+			has_tech = massed_bomber_formations
+			has_tech = multialtitude_flying
+			has_tech = naval_strike_tactics
+			has_tech = naval_strike_torpedo_tactics_oi
+			has_tech = night_bombing
+			has_tech = offensive_formations
+			has_tech = operational_destruction
+		}
+	}
+}
+
+ki_can_adopt_formation_fighting_branch = {
+	NOT = {
+		OR = {
+			has_tech = air_offense
+			has_tech = air_skirmish
+			has_tech = air_superiority
+			has_tech = carousel_bombing
+			has_tech = cas_veteran_initiative
+			has_tech = day_bombing
+			has_tech = dispersed_fighting
+			has_tech = dogfighting_experience
+			has_tech = fighter_ace_initiative
+			has_tech = fighter_baiting
+			has_tech = fighter_sweeps
+			has_tech = fighter_veteran_initiative
+			has_tech = flying_fortress
+			has_tech = force_rotation
+			has_tech = high_level_bombing
+			has_tech = home_defence
+			has_tech = infiltration_bombing
+			has_tech = infrastructure_destruction
+			has_tech = logistical_bombing
+			has_tech = low_echelon_support
+			has_tech = mass_destruction
+			has_tech = massed_bomber_formations
+			has_tech = multialtitude_flying
+			has_tech = naval_strike_tactics
+			has_tech = naval_strike_torpedo_tactics_oi
+			has_tech = night_bombing
+			has_tech = offensive_formations
+			has_tech = operational_destruction
+		}
+	}
+}
+
+ki_can_adopt_fighter_ace_initiative_branch = {
+	NOT = {
+		OR = {
+			has_tech = air_offense
+			has_tech = air_skirmish
+			has_tech = air_superiority
+			has_tech = carousel_bombing
+			has_tech = cas_veteran_initiative
+			has_tech = day_bombing
+			has_tech = dispersed_fighting
+			has_tech = dogfighting_experience
+			has_tech = fighter_baiting
+			has_tech = fighter_sweeps
+			has_tech = fighter_veteran_initiative
+			has_tech = flying_fortress
+			has_tech = force_rotation
+			has_tech = formation_fighting
+			has_tech = high_level_bombing
+			has_tech = home_defence
+			has_tech = infiltration_bombing
+			has_tech = infrastructure_destruction
+			has_tech = logistical_bombing
+			has_tech = low_echelon_support
+			has_tech = mass_destruction
+			has_tech = massed_bomber_formations
+			has_tech = multialtitude_flying
+			has_tech = naval_strike_tactics
+			has_tech = naval_strike_torpedo_tactics_oi
+			has_tech = night_bombing
+			has_tech = offensive_formations
+			has_tech = operational_destruction
+		}
+	}
+}
+
+ki_can_adopt_force_rotation_branch = {
+	NOT = {
+		OR = {
+			has_tech = air_offense
+			has_tech = air_superiority
+			has_tech = battlefield_support
+			has_tech = combat_unit_destruction
+			has_tech = day_bombing
+			has_tech = direct_ground_support
+			has_tech = dive_bombing
+			has_tech = dogfighting_experience
+			has_tech = fighter_ace_initiative
+			has_tech = fighter_sweeps
+			has_tech = flying_fortress
+			has_tech = formation_fighting
+			has_tech = formation_flying
+			has_tech = forward_interception
+			has_tech = ground_support_integration
+			has_tech = home_defence
+			has_tech = hunt_and_destroy
+			has_tech = infrastructure_destruction
+			has_tech = keypoint_bombing
+			has_tech = logistical_bombing
+			has_tech = mass_destruction
+			has_tech = massed_bomber_formations
+			has_tech = multialtitude_flying
+			has_tech = naval_strike_tactics
+			has_tech = naval_strike_torpedo_tactics
+			has_tech = night_bombing
+			has_tech = offensive_formations
+			has_tech = strategic_destruction
+		}
+	}
+}

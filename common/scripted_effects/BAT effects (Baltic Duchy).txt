@@ -7,34 +7,34 @@ BAT_calculate_doctrine_disparity = {
 			add_to_temp_variable = { BAT_doctrine_progress = 1 }
 		}
 		if = {
-			limit = { has_subdoctrine_in_track = infantry }
+			limit = { OR = { has_tech = infantry_training_doc has_tech = infantry_command_doc } }
 			add_to_temp_variable = { BAT_doctrine_progress = 1 }
 			if = {
-				limit = { has_completed_track = infantry }
+				limit = { has_tech = infantry_command_doc }
 				add_to_temp_variable = { BAT_doctrine_progress = 1 }
 			}
 		}
 		if = {
-			limit = { has_subdoctrine_in_track = combat_support }
+			limit = { OR = { has_tech = artillery_training_doc has_tech = artillery_command_doc } }
 			add_to_temp_variable = { BAT_doctrine_progress = 1 }
 			if = {
-				limit = { has_completed_track = combat_support }
+				limit = { has_tech = artillery_command_doc }
 				add_to_temp_variable = { BAT_doctrine_progress = 1 }
 			}
 		}
 		if = {
-			limit = { has_subdoctrine_in_track = armor }
+			limit = { OR = { has_tech = armor_training_doc has_tech = armor_command_doc } }
 			add_to_temp_variable = { BAT_doctrine_progress = 1 }
 			if = {
-				limit = { has_completed_track = armor }
+				limit = { has_tech = armor_command_doc }
 				add_to_temp_variable = { BAT_doctrine_progress = 1 }
 			}
 		}
 		if = {
-			limit = { has_subdoctrine_in_track = operations }
+			limit = { OR = { has_tech = brigade_hq has_tech = supreme_hq } }
 			add_to_temp_variable = { BAT_doctrine_progress = 1 }
 			if = {
-				limit = { has_completed_track = operations }
+				limit = { has_tech = supreme_hq }
 				add_to_temp_variable = { BAT_doctrine_progress = 1 }
 			}
 		}
@@ -47,34 +47,34 @@ BAT_calculate_doctrine_disparity = {
 			add_to_temp_variable = { ROOT_doctrine_progress = 1 }
 		}
 		if = {
-			limit = { has_subdoctrine_in_track = infantry }
+			limit = { OR = { has_tech = infantry_training_doc has_tech = infantry_command_doc } }
 			add_to_temp_variable = { ROOT_doctrine_progress = 1 }
 			if = {
-				limit = { has_completed_track = infantry }
+				limit = { has_tech = infantry_command_doc }
 				add_to_temp_variable = { ROOT_doctrine_progress = 1 }
 			}
 		}
 		if = {
-			limit = { has_subdoctrine_in_track = combat_support }
+			limit = { OR = { has_tech = artillery_training_doc has_tech = artillery_command_doc } }
 			add_to_temp_variable = { ROOT_doctrine_progress = 1 }
 			if = {
-				limit = { has_completed_track = combat_support }
+				limit = { has_tech = artillery_command_doc }
 				add_to_temp_variable = { ROOT_doctrine_progress = 1 }
 			}
 		}
 		if = {
-			limit = { has_subdoctrine_in_track = armor }
+			limit = { OR = { has_tech = armor_training_doc has_tech = armor_command_doc } }
 			add_to_temp_variable = { ROOT_doctrine_progress = 1 }
 			if = {
-				limit = { has_completed_track = armor }
+				limit = { has_tech = armor_command_doc }
 				add_to_temp_variable = { ROOT_doctrine_progress = 1 }
 			}
 		}
 		if = {
-			limit = { has_subdoctrine_in_track = operations }
+			limit = { OR = { has_tech = brigade_hq has_tech = supreme_hq } }
 			add_to_temp_variable = { ROOT_doctrine_progress = 1 }
 			if = {
-				limit = { has_completed_track = operations }
+				limit = { has_tech = supreme_hq }
 				add_to_temp_variable = { ROOT_doctrine_progress = 1 }
 			}
 		}

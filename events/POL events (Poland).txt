@@ -8735,8 +8735,8 @@ country_event = {
 			modifier = {
 				factor = 2
 				OR = {
-					has_doctrine = superior_firepower
-					has_doctrine = grand_battleplan
+					has_tech = superior_firepower
+					OR = { has_tech = methodical_battle has_tech = assault_operations }
 				}
 			}
 		}
@@ -8759,7 +8759,7 @@ country_event = {
 			}
 			modifier = {
 				factor = 4
-				has_doctrine = new_mobile_warfare
+				has_tech = blitzkrieg
 			}
 		}
 		FROM = {
@@ -8801,7 +8801,7 @@ country_event = {
 			base = 5
 			modifier = {
 				factor = 2
-				has_doctrine = new_mobile_warfare
+				has_tech = blitzkrieg
 			}
 		}
 		set_global_flag = POL_mobility_focus
@@ -8819,7 +8819,7 @@ country_event = {
 			base = 5
 			modifier = {
 				factor = 2
-				has_doctrine = superior_firepower
+				has_tech = superior_firepower
 			}
 		}
 		set_global_flag = POL_concentration_focus

@@ -2759,17 +2759,17 @@ focus_tree = {
 			}
 			if = {
 				limit = { has_land_grand_doctrine = no }
-				set_grand_doctrine = grand_battleplan
-				set_sub_doctrine = large_unit_tactics
+				ki_grant_methodical_battle = yes
+				ki_grant_brigade_hq = yes
 			}
 			else = {
 				if = {
-					limit = { has_subdoctrine_in_track = infantry }
+					limit = { OR = { has_tech = infantry_training_doc has_tech = infantry_command_doc } }
 					army_experience = 50
 				}
 				else = {
 					army_experience = 25
-					set_sub_doctrine = large_unit_tactics
+					ki_grant_brigade_hq = yes
 				}
 			}
 			add_daily_mastery = {
@@ -3014,17 +3014,17 @@ focus_tree = {
 			}
 			if = {
 				limit = { has_land_grand_doctrine = no }
-				set_grand_doctrine = grand_battleplan
-				set_sub_doctrine = large_unit_tactics
+				ki_grant_methodical_battle = yes
+				ki_grant_brigade_hq = yes
 			}
 			else = {
 				if = {
-					limit = { has_subdoctrine_in_track = infantry }
+					limit = { OR = { has_tech = infantry_training_doc has_tech = infantry_command_doc } }
 					army_experience = 50
 				}
 				else = {
 					army_experience = 25
-					set_sub_doctrine = large_unit_tactics
+					ki_grant_brigade_hq = yes
 				}
 			}
 			add_daily_mastery = {
@@ -3083,11 +3083,11 @@ focus_tree = {
 				}
 			}
 			if = {
-				limit = { has_subdoctrine_in_track = operations }
+				limit = { has_tech = mobile_training_doc }
 				army_experience = 20
 			}
 			else = {
-				set_sub_doctrine = mission_type_tactics
+				ki_grant_mobile_training_doc = yes
 			}
 			add_daily_mastery = {
 				name = CENdem_autonomy_don_the_command_chain
@@ -3433,17 +3433,17 @@ focus_tree = {
 			}
 			if = {
 				limit = { has_land_grand_doctrine = no }
-				set_grand_doctrine = grand_battleplan
-				set_sub_doctrine = large_unit_tactics
+				ki_grant_methodical_battle = yes
+				ki_grant_brigade_hq = yes
 			}
 			else = {
 				if = {
-					limit = { has_subdoctrine_in_track = infantry }
+					limit = { OR = { has_tech = infantry_training_doc has_tech = infantry_command_doc } }
 					army_experience = 50
 				}
 				else = {
 					army_experience = 25
-					set_sub_doctrine = large_unit_tactics
+					ki_grant_brigade_hq = yes
 				}
 			}
 			add_daily_mastery = {
@@ -3535,11 +3535,11 @@ focus_tree = {
 		completion_reward = {
 			log = "[GetLogRoot]: Focus Completed CENdem_inter_republican_war_plan_simulations"
 			if = {
-				limit = { has_subdoctrine_in_track = operations }
+				limit = { has_tech = artillery_training_doc }
 				army_experience = 30
 			}
 			else = {
-				set_sub_doctrine = grand_assault
+				ki_grant_artillery_training_doc = yes
 			}
 			add_daily_mastery = {
 				name = CENdem_inter_republican_war_plan_simulations

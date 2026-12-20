@@ -24901,7 +24901,7 @@ focus_tree = {
 			}
 			custom_effect_tooltip = tooltip_white_line
 			if = {
-				limit = { has_doctrine = new_operational_integrity }
+				limit = { has_tech = force_rotation }
 				add_mastery_bonus = {
 					name = RUS_bomber_clique
 					bonus = 0.1
