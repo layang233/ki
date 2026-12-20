@@ -1,0 +1,5 @@
+﻿l_simp_chinese:
+ ki_transfer_include_doctrines_tt:0 "同时继承对方已研究的§Y军事学说§!。已掌握的科技和与现有路线互斥的学说将被跳过。"
+ ki_transfer_exclude_doctrines_tt:0 "此次科技移交§Y不包括军事学说§!。接收国保留现有学说。"
+ ki_doctrine_compatible_tt:0 "尚未研究与该学说互斥的科技"
+ assault_operations_desc:0 "集中炮兵、工兵和突击部队撕开敌军防线，再由后续梯队扩大突破口。"

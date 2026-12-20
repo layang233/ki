@@ -20,12 +20,14 @@
 # }
 
 transfer_technology = {
+	custom_effect_tooltip = ki_transfer_include_doctrines_tt
 	transfer_special_projects = yes
 	transfer_technologies = yes
 	transfer_doctrines = yes
 }
 
 transfer_technology_without_doctrines = {
+	custom_effect_tooltip = ki_transfer_exclude_doctrines_tt
 	transfer_special_projects = yes
 	transfer_technologies = yes
 }
@@ -1006,7 +1008,10 @@ ki_grant_methodical_battle = {
 	if = {
 		limit = {
 			NOT = { has_tech = methodical_battle }
-			ki_can_adopt_methodical_battle_branch = yes
+			custom_trigger_tooltip = {
+				tooltip = ki_doctrine_compatible_tt
+				ki_can_adopt_methodical_battle_branch = yes
+			}
 		}
 		set_technology = { methodical_battle = 1 popup = no }
 	}
@@ -1043,7 +1048,10 @@ ki_grant_superior_firepower = {
 	if = {
 		limit = {
 			NOT = { has_tech = superior_firepower }
-			ki_can_adopt_superior_firepower_branch = yes
+			custom_trigger_tooltip = {
+				tooltip = ki_doctrine_compatible_tt
+				ki_can_adopt_superior_firepower_branch = yes
+			}
 		}
 		set_technology = { superior_firepower = 1 popup = no }
 	}
@@ -1062,7 +1070,10 @@ ki_grant_formation_flying = {
 	if = {
 		limit = {
 			NOT = { has_tech = formation_flying }
-			ki_can_adopt_formation_flying_branch = yes
+			custom_trigger_tooltip = {
+				tooltip = ki_doctrine_compatible_tt
+				ki_can_adopt_formation_flying_branch = yes
+			}
 		}
 		set_technology = { formation_flying = 1 popup = no }
 	}
@@ -1081,7 +1092,10 @@ ki_grant_mass_assault = {
 	if = {
 		limit = {
 			NOT = { has_tech = mass_assault }
-			ki_can_adopt_mass_assault_branch = yes
+			custom_trigger_tooltip = {
+				tooltip = ki_doctrine_compatible_tt
+				ki_can_adopt_mass_assault_branch = yes
+			}
 		}
 		set_technology = { mass_assault = 1 popup = no }
 	}
@@ -1093,7 +1107,10 @@ ki_grant_nrm_trade_interdiction = {
 	if = {
 		limit = {
 			NOT = { has_tech = nrm_trade_interdiction }
-			ki_can_adopt_nrm_trade_interdiction_branch = yes
+			custom_trigger_tooltip = {
+				tooltip = ki_doctrine_compatible_tt
+				ki_can_adopt_nrm_trade_interdiction_branch = yes
+			}
 		}
 		set_technology = { nrm_trade_interdiction = 1 popup = no }
 	}

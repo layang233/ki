@@ -1,0 +1,4 @@
+﻿l_english:
+ ki_transfer_include_doctrines_tt:0 "Also inherit the other country’s §Ymilitary doctrines§!. Technologies already researched and doctrines that conflict with our current branches are skipped."
+ ki_transfer_exclude_doctrines_tt:0 "This technology transfer §Yexcludes military doctrines§!. The recipient retains its current doctrines."
+ ki_doctrine_compatible_tt:0 "No technology incompatible with this doctrine has been researched"
