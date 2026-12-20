@@ -7,9 +7,6 @@ on_actions = {
 		effect = {
 			every_country = {
 				ki_bice_start_doctrines = yes
-				# update_ww1_doctrines 只在 zz_ki_bice_research_init.txt 的 on_weekly 里调用，
-				# 而它按 ww1_doctrine_level > 66 移除 pre_ww1_doctrine。不在这里补一次，
-				# 德国开局那 67 级要等最多 7 天才把 -15% 空战、-20% 侦察这类开局惩罚摘掉。
 				if = {
 					limit = { has_tech = ww1_infantry }
 					clr_country_flag = ww1_modifier_removed
@@ -28,6 +25,15 @@ on_actions = {
 					limit = { has_tech = ww1_infantry }
 					update_ww1_doctrines = yes
 				}
+			}
+		}
+	}
+	# 开局后研发一战学说时持续削减并摘除 pre_ww1_doctrine 动态修正
+	on_weekly = {
+		effect = {
+			if = {
+				limit = { NOT = { has_country_flag = ww1_modifier_removed } }
+				update_ww1_doctrines = yes
 			}
 		}
 	}

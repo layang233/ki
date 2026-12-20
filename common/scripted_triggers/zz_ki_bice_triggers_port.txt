@@ -1812,14 +1812,19 @@ ai_can_upgrade_agency = {
 		set_temp_variable = { ic_per_upgrade = 1 }
 	}
 	
-	set_temp_variable = { needed_ic = 50 }
-	set_temp_variable = { per_upgrade = 5 }
-	add_to_temp_variable = { per_upgrade = ic_per_upgrade }
-	multiply_temp_variable = { per_upgrade = agency_upgrade_number }
-	add_to_temp_variable = { needed_ic = per_upgrade }
-	add_to_temp_variable = { needed_ic = agency_upgrade_cost }
-	
-	check_variable = { num_of_civilian_factories > needed_ic }
+	check_expr = { 
+		value = num_of_civilian_factories
+		
+		greater_than = {
+			value = 50
+			add = {
+				value = 5
+				add = ic_per_upgrade
+				multiply = agency_upgrade_number
+			}
+			add = agency_upgrade_cost
+		}
+	}
 }
 
 # from common\scripted_triggers\_ai_CONSTRUCTION_scripted_triggers.txt

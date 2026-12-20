@@ -1,0 +1,711 @@
+# ki 458: BICE TEST v12.10.1 intel upgrade table (BICE _BI_array_generation.txt:4194-4903)
+instant_effect = {
+	set_variable = { global.intel_upgrade_branch@upgrade_agency_second_upgrade = token:upgrade_expand_operations }
+	set_variable = { global.intel_upgrade_cost@upgrade_agency_second_upgrade = 15 }
+	set_variable = { global.intel_upgrade_duration@upgrade_agency_second_upgrade = 90 }
+	set_variable = { global.intel_upgrade_level@upgrade_agency_second_upgrade = 1 }
+	set_variable = { global.intel_upgrade_ai@upgrade_agency_second_upgrade = 50 }
+
+	set_variable = { global.intel_upgrade_branch@upgrade_agency_third_upgrade = token:upgrade_expand_operations }
+	set_variable = { global.intel_upgrade_cost@upgrade_agency_third_upgrade = 30 }
+	set_variable = { global.intel_upgrade_duration@upgrade_agency_third_upgrade = 90 }
+	set_variable = { global.intel_upgrade_level@upgrade_agency_third_upgrade = 1 }
+	set_variable = { global.intel_upgrade_ai@upgrade_agency_third_upgrade = 50 }
+
+	set_variable = { global.intel_upgrade_branch@upgrade_army_department = token:upgrade_army_department }
+	set_variable = { global.intel_upgrade_cost@upgrade_army_department = 4 }
+	set_variable = { global.intel_upgrade_duration@upgrade_army_department = 50 }
+	set_variable = { global.intel_upgrade_level@upgrade_army_department = 3 }
+	set_variable = { global.intel_upgrade_ai@upgrade_army_department = 1 }
+	set_variable = { global.intel_upgrade_ai_type@upgrade_army_department = token:army }
+
+	set_variable = { global.intel_upgrade_branch@upgrade_army_no_token_use = token:upgrade_army_department }
+	set_variable = { global.intel_upgrade_cost@upgrade_army_no_token_use = 5 }
+	set_variable = { global.intel_upgrade_duration@upgrade_army_no_token_use = 50 }
+	set_variable = { global.intel_upgrade_level@upgrade_army_no_token_use = 3 }
+	set_variable = { global.intel_upgrade_ai_type@upgrade_army_no_token_use = token:army }
+
+	set_variable = { global.intel_upgrade_branch@upgrade_army_stackable = token:upgrade_army_department }
+	set_variable = { global.intel_upgrade_cost@upgrade_army_stackable = 5 }
+	set_variable = { global.intel_upgrade_duration@upgrade_army_stackable = 50 }
+	set_variable = { global.intel_upgrade_level@upgrade_army_stackable = 3 }
+	set_variable = { global.intel_upgrade_ai@upgrade_army_stackable = 1 }
+	set_variable = { global.intel_upgrade_ai_type@upgrade_army_stackable = token:army }
+
+	set_variable = { global.intel_upgrade_branch@upgrade_army_enemy_intel_reduction = token:upgrade_army_department }
+	set_variable = { global.intel_upgrade_cost@upgrade_army_enemy_intel_reduction = 4 }
+	set_variable = { global.intel_upgrade_duration@upgrade_army_enemy_intel_reduction = 60 }
+	set_variable = { global.intel_upgrade_level@upgrade_army_enemy_intel_reduction = 1 }
+	set_variable = { global.intel_upgrade_ai@upgrade_army_enemy_intel_reduction = 1 }
+	set_variable = { global.intel_upgrade_ai_type@upgrade_army_enemy_intel_reduction = token:security }
+	set_variable = { global.intel_upgrade_ai_type_2@upgrade_army_enemy_intel_reduction = token:army }
+
+	set_variable = { global.intel_upgrade_branch@upgrade_army_enemy_counter_intel = token:upgrade_army_department }
+	set_variable = { global.intel_upgrade_cost@upgrade_army_enemy_counter_intel = 4 }
+	set_variable = { global.intel_upgrade_duration@upgrade_army_enemy_counter_intel = 50 }
+	set_variable = { global.intel_upgrade_level@upgrade_army_enemy_counter_intel = 3 }
+	set_variable = { global.intel_upgrade_ai@upgrade_army_enemy_counter_intel = 1 }
+	set_variable = { global.intel_upgrade_ai_type@upgrade_army_enemy_counter_intel = token:security }
+	set_variable = { global.intel_upgrade_ai_type_2@upgrade_army_enemy_counter_intel = token:army }
+
+	set_variable = { global.intel_upgrade_branch@upgrade_army_defense_sweep = token:upgrade_army_department }
+	set_variable = { global.intel_upgrade_cost@upgrade_army_defense_sweep = 4 }
+	set_variable = { global.intel_upgrade_duration@upgrade_army_defense_sweep = 50 }
+	set_variable = { global.intel_upgrade_level@upgrade_army_defense_sweep = 3 }
+	set_variable = { global.intel_upgrade_ai@upgrade_army_defense_sweep = 1 }
+	set_variable = { global.intel_upgrade_ai_type@upgrade_army_defense_sweep = token:security }
+	set_variable = { global.intel_upgrade_ai_type_2@upgrade_army_defense_sweep = token:army }
+
+	set_variable = { global.intel_upgrade_branch@upgrade_naval_department = token:upgrade_naval_department }
+	set_variable = { global.intel_upgrade_cost@upgrade_naval_department = 4 }
+	set_variable = { global.intel_upgrade_duration@upgrade_naval_department = 50 }
+	set_variable = { global.intel_upgrade_level@upgrade_naval_department = 3 }
+	set_variable = { global.intel_upgrade_ai@upgrade_naval_department = 1 }
+	set_variable = { global.intel_upgrade_ai_type@upgrade_naval_department = token:navy }
+
+	set_variable = { global.intel_upgrade_branch@upgrade_navy_no_token_use = token:upgrade_naval_department }
+	set_variable = { global.intel_upgrade_cost@upgrade_navy_no_token_use = 5 }
+	set_variable = { global.intel_upgrade_duration@upgrade_navy_no_token_use = 50 }
+	set_variable = { global.intel_upgrade_level@upgrade_navy_no_token_use = 3 }
+	set_variable = { global.intel_upgrade_ai_type@upgrade_navy_no_token_use = token:navy }
+
+	set_variable = { global.intel_upgrade_branch@upgrade_navy_stackable = token:upgrade_naval_department }
+	set_variable = { global.intel_upgrade_cost@upgrade_navy_stackable = 5 }
+	set_variable = { global.intel_upgrade_duration@upgrade_navy_stackable = 50 }
+	set_variable = { global.intel_upgrade_level@upgrade_navy_stackable = 3 }
+	set_variable = { global.intel_upgrade_ai@upgrade_navy_stackable = 1 }
+	set_variable = { global.intel_upgrade_ai_type@upgrade_navy_stackable = token:navy }
+
+	set_variable = { global.intel_upgrade_branch@upgrade_navy_enemy_intel_reduction = token:upgrade_naval_department }
+	set_variable = { global.intel_upgrade_cost@upgrade_navy_enemy_intel_reduction = 4 }
+	set_variable = { global.intel_upgrade_duration@upgrade_navy_enemy_intel_reduction = 60 }
+	set_variable = { global.intel_upgrade_level@upgrade_navy_enemy_intel_reduction = 1 }
+	set_variable = { global.intel_upgrade_ai@upgrade_navy_enemy_intel_reduction = 1 }
+	set_variable = { global.intel_upgrade_ai_type@upgrade_navy_enemy_intel_reduction = token:security }
+	set_variable = { global.intel_upgrade_ai_type_2@upgrade_navy_enemy_intel_reduction = token:navy }
+
+	set_variable = { global.intel_upgrade_branch@upgrade_navy_enemy_counter_intel = token:upgrade_naval_department }
+	set_variable = { global.intel_upgrade_cost@upgrade_navy_enemy_counter_intel = 4 }
+	set_variable = { global.intel_upgrade_duration@upgrade_navy_enemy_counter_intel = 50 }
+	set_variable = { global.intel_upgrade_level@upgrade_navy_enemy_counter_intel = 3 }
+	set_variable = { global.intel_upgrade_ai@upgrade_navy_enemy_counter_intel = 1 }
+	set_variable = { global.intel_upgrade_ai_type@upgrade_navy_enemy_counter_intel = token:security }
+	set_variable = { global.intel_upgrade_ai_type_2@upgrade_navy_enemy_counter_intel = token:navy }
+
+	set_variable = { global.intel_upgrade_branch@upgrade_navy_defense_sweep = token:upgrade_naval_department }
+	set_variable = { global.intel_upgrade_cost@upgrade_navy_defense_sweep = 4 }
+	set_variable = { global.intel_upgrade_duration@upgrade_navy_defense_sweep = 50 }
+	set_variable = { global.intel_upgrade_level@upgrade_navy_defense_sweep = 3 }
+	set_variable = { global.intel_upgrade_ai@upgrade_navy_defense_sweep = 1 }
+	set_variable = { global.intel_upgrade_ai_type@upgrade_navy_defense_sweep = token:security }
+	set_variable = { global.intel_upgrade_ai_type_2@upgrade_navy_defense_sweep = token:navy }
+
+	set_variable = { global.intel_upgrade_branch@upgrade_airforce_department = token:upgrade_airforce_department }
+	set_variable = { global.intel_upgrade_cost@upgrade_airforce_department = 4 }
+	set_variable = { global.intel_upgrade_duration@upgrade_airforce_department = 50 }
+	set_variable = { global.intel_upgrade_level@upgrade_airforce_department = 3 }
+	set_variable = { global.intel_upgrade_ai@upgrade_airforce_department = 1 }
+	set_variable = { global.intel_upgrade_ai_type@upgrade_airforce_department = token:air }
+
+	set_variable = { global.intel_upgrade_branch@upgrade_air_no_token_use = token:upgrade_airforce_department }
+	set_variable = { global.intel_upgrade_cost@upgrade_air_no_token_use = 5 }
+	set_variable = { global.intel_upgrade_duration@upgrade_air_no_token_use = 50 }
+	set_variable = { global.intel_upgrade_level@upgrade_air_no_token_use = 3 }
+	set_variable = { global.intel_upgrade_ai_type@upgrade_air_no_token_use = token:air }
+
+	set_variable = { global.intel_upgrade_branch@upgrade_air_stackable = token:upgrade_airforce_department }
+	set_variable = { global.intel_upgrade_cost@upgrade_air_stackable = 5 }
+	set_variable = { global.intel_upgrade_duration@upgrade_air_stackable = 50 }
+	set_variable = { global.intel_upgrade_level@upgrade_air_stackable = 3 }
+	set_variable = { global.intel_upgrade_ai@upgrade_air_stackable = 1 }
+	set_variable = { global.intel_upgrade_ai_type@upgrade_air_stackable = token:air }
+
+	set_variable = { global.intel_upgrade_branch@upgrade_air_enemy_intel_reduction = token:upgrade_airforce_department }
+	set_variable = { global.intel_upgrade_cost@upgrade_air_enemy_intel_reduction = 4 }
+	set_variable = { global.intel_upgrade_duration@upgrade_air_enemy_intel_reduction = 60 }
+	set_variable = { global.intel_upgrade_level@upgrade_air_enemy_intel_reduction = 1 }
+	set_variable = { global.intel_upgrade_ai@upgrade_air_enemy_intel_reduction = 1 }
+	set_variable = { global.intel_upgrade_ai_type@upgrade_air_enemy_intel_reduction = token:security }
+	set_variable = { global.intel_upgrade_ai_type_2@upgrade_air_enemy_intel_reduction = token:air }
+
+	set_variable = { global.intel_upgrade_branch@upgrade_air_enemy_counter_intel = token:upgrade_airforce_department }
+	set_variable = { global.intel_upgrade_cost@upgrade_air_enemy_counter_intel = 4 }
+	set_variable = { global.intel_upgrade_duration@upgrade_air_enemy_counter_intel = 50 }
+	set_variable = { global.intel_upgrade_level@upgrade_air_enemy_counter_intel = 3 }
+	set_variable = { global.intel_upgrade_ai@upgrade_air_enemy_counter_intel = 1 }
+	set_variable = { global.intel_upgrade_ai_type@upgrade_air_enemy_counter_intel = token:security }
+	set_variable = { global.intel_upgrade_ai_type_2@upgrade_air_enemy_counter_intel = token:air }
+
+	set_variable = { global.intel_upgrade_branch@upgrade_air_defense_sweep = token:upgrade_airforce_department }
+	set_variable = { global.intel_upgrade_cost@upgrade_air_defense_sweep = 4 }
+	set_variable = { global.intel_upgrade_duration@upgrade_air_defense_sweep = 50 }
+	set_variable = { global.intel_upgrade_level@upgrade_air_defense_sweep = 3 }
+	set_variable = { global.intel_upgrade_ai@upgrade_air_defense_sweep = 1 }
+	set_variable = { global.intel_upgrade_ai_type@upgrade_air_defense_sweep = token:security }
+	set_variable = { global.intel_upgrade_ai_type_2@upgrade_air_defense_sweep = token:air }
+
+	set_variable = { global.intel_upgrade_branch@upgrade_economy_civilian = token:upgrade_economy_civilian }
+	set_variable = { global.intel_upgrade_cost@upgrade_economy_civilian = 4 }
+	set_variable = { global.intel_upgrade_duration@upgrade_economy_civilian = 50 }
+	set_variable = { global.intel_upgrade_level@upgrade_economy_civilian = 3 }
+	set_variable = { global.intel_upgrade_ai@upgrade_economy_civilian = 1 }
+	set_variable = { global.intel_upgrade_ai_type@upgrade_economy_civilian = token:civilian }
+
+	set_variable = { global.intel_upgrade_branch@upgrade_economy_no_token_use = token:upgrade_economy_civilian }
+	set_variable = { global.intel_upgrade_cost@upgrade_economy_no_token_use = 5 }
+	set_variable = { global.intel_upgrade_duration@upgrade_economy_no_token_use = 50 }
+	set_variable = { global.intel_upgrade_level@upgrade_economy_no_token_use = 3 }
+	set_variable = { global.intel_upgrade_ai_type@upgrade_economy_no_token_use = token:civilian }
+
+	set_variable = { global.intel_upgrade_branch@upgrade_economy_stackable = token:upgrade_economy_civilian }
+	set_variable = { global.intel_upgrade_cost@upgrade_economy_stackable = 5 }
+	set_variable = { global.intel_upgrade_duration@upgrade_economy_stackable = 50 }
+	set_variable = { global.intel_upgrade_level@upgrade_economy_stackable = 3 }
+	set_variable = { global.intel_upgrade_ai@upgrade_economy_stackable = 1 }
+	set_variable = { global.intel_upgrade_ai_type@upgrade_economy_stackable = token:civilian }
+
+	set_variable = { global.intel_upgrade_branch@upgrade_economy_enemy_intel_reduction = token:upgrade_economy_civilian }
+	set_variable = { global.intel_upgrade_cost@upgrade_economy_enemy_intel_reduction = 4 }
+	set_variable = { global.intel_upgrade_duration@upgrade_economy_enemy_intel_reduction = 60 }
+	set_variable = { global.intel_upgrade_level@upgrade_economy_enemy_intel_reduction = 1 }
+	set_variable = { global.intel_upgrade_ai@upgrade_economy_enemy_intel_reduction = 1 }
+	set_variable = { global.intel_upgrade_ai_type@upgrade_economy_enemy_intel_reduction = token:security }
+	set_variable = { global.intel_upgrade_ai_type_2@upgrade_economy_enemy_intel_reduction = token:civilian }
+
+	set_variable = { global.intel_upgrade_branch@upgrade_economy_enemy_counter_intel = token:upgrade_economy_civilian }
+	set_variable = { global.intel_upgrade_cost@upgrade_economy_enemy_counter_intel = 4 }
+	set_variable = { global.intel_upgrade_duration@upgrade_economy_enemy_counter_intel = 50 }
+	set_variable = { global.intel_upgrade_level@upgrade_economy_enemy_counter_intel = 3 }
+	set_variable = { global.intel_upgrade_ai@upgrade_economy_enemy_counter_intel = 1 }
+	set_variable = { global.intel_upgrade_ai_type@upgrade_economy_enemy_counter_intel = token:security }
+	set_variable = { global.intel_upgrade_ai_type_2@upgrade_economy_enemy_counter_intel = token:civilian }
+
+	set_variable = { global.intel_upgrade_branch@upgrade_civilian_defense_sweep = token:upgrade_economy_civilian }
+	set_variable = { global.intel_upgrade_cost@upgrade_civilian_defense_sweep = 4 }
+	set_variable = { global.intel_upgrade_duration@upgrade_civilian_defense_sweep = 50 }
+	set_variable = { global.intel_upgrade_level@upgrade_civilian_defense_sweep = 3 }
+	set_variable = { global.intel_upgrade_ai@upgrade_civilian_defense_sweep = 1 }
+	set_variable = { global.intel_upgrade_ai_type@upgrade_civilian_defense_sweep = token:security }
+	set_variable = { global.intel_upgrade_ai_type_2@upgrade_civilian_defense_sweep = token:civilian }
+
+	set_variable = { global.intel_upgrade_branch@upgrade_passive_defense = token:upgrade_passive_defense }
+	set_variable = { global.intel_upgrade_cost@upgrade_passive_defense = 6 }
+	set_variable = { global.intel_upgrade_duration@upgrade_passive_defense = 70 }
+	set_variable = { global.intel_upgrade_level@upgrade_passive_defense = 1 }
+	set_variable = { global.intel_upgrade_ai@upgrade_passive_defense = 1.5 }
+	set_variable = { global.intel_upgrade_ai_type@upgrade_passive_defense = token:security }
+
+	set_variable = { global.intel_upgrade_branch@upgrade_defense_harmed = token:upgrade_passive_defense }
+	set_variable = { global.intel_upgrade_cost@upgrade_defense_harmed = 6 }
+	set_variable = { global.intel_upgrade_duration@upgrade_defense_harmed = 50 }
+	set_variable = { global.intel_upgrade_level@upgrade_defense_harmed = 3 }
+	set_variable = { global.intel_upgrade_ai@upgrade_defense_harmed = 1.0 }
+	set_variable = { global.intel_upgrade_ai_type@upgrade_defense_harmed = token:security }
+
+	set_variable = { global.intel_upgrade_branch@upgrade_defense_intel_extraction = token:upgrade_passive_defense }
+	set_variable = { global.intel_upgrade_cost@upgrade_defense_intel_extraction = 6 }
+	set_variable = { global.intel_upgrade_duration@upgrade_defense_intel_extraction = 50 }
+	set_variable = { global.intel_upgrade_level@upgrade_defense_intel_extraction = 3 }
+	set_variable = { global.intel_upgrade_ai@upgrade_defense_intel_extraction = 0.5 }
+	set_variable = { global.intel_upgrade_ai_type@upgrade_defense_intel_extraction = token:security }
+
+	set_variable = { global.intel_upgrade_branch@upgrade_defense_critical_success = token:upgrade_passive_defense }
+	set_variable = { global.intel_upgrade_cost@upgrade_defense_critical_success = 6 }
+	set_variable = { global.intel_upgrade_duration@upgrade_defense_critical_success = 50 }
+	set_variable = { global.intel_upgrade_level@upgrade_defense_critical_success = 3 }
+	set_variable = { global.intel_upgrade_ai@upgrade_defense_critical_success = 1.1 }
+	set_variable = { global.intel_upgrade_ai_type@upgrade_defense_critical_success = token:security }
+
+	set_variable = { global.intel_upgrade_branch@upgrade_security_department = token:upgrade_passive_defense }
+	set_variable = { global.intel_upgrade_cost@upgrade_security_department = 9 }
+	set_variable = { global.intel_upgrade_duration@upgrade_security_department = 70 }
+	set_variable = { global.intel_upgrade_level@upgrade_security_department = 2 }
+	set_variable = { global.intel_upgrade_ai@upgrade_security_department = 10 }
+	set_variable = { global.intel_upgrade_ai_type@upgrade_security_department = token:security }
+
+	set_variable = { global.intel_upgrade_branch@upgrade_form_operations = token:upgrade_form_operations }
+	set_variable = { global.intel_upgrade_cost@upgrade_form_operations = 9 }
+	set_variable = { global.intel_upgrade_duration@upgrade_form_operations = 70 }
+	set_variable = { global.intel_upgrade_level@upgrade_form_operations = 1 }
+	set_variable = { global.intel_upgrade_ai@upgrade_form_operations = 3 }
+	set_variable = { global.intel_upgrade_ai_type@upgrade_form_operations = token:operation }
+
+	set_variable = { global.intel_upgrade_branch@upgrade_operation_infiltrate = token:upgrade_form_operations }
+	set_variable = { global.intel_upgrade_cost@upgrade_operation_infiltrate = 5 }
+	set_variable = { global.intel_upgrade_duration@upgrade_operation_infiltrate = 50 }
+	set_variable = { global.intel_upgrade_level@upgrade_operation_infiltrate = 2 }
+	set_variable = { global.intel_upgrade_ai@upgrade_operation_infiltrate = 1 }
+	set_variable = { global.intel_upgrade_ai_type@upgrade_operation_infiltrate = token:operation }
+
+	set_variable = { global.intel_upgrade_branch@upgrade_operation_infiltrate_critical_success = token:upgrade_form_operations }
+	set_variable = { global.intel_upgrade_cost@upgrade_operation_infiltrate_critical_success = 5 }
+	set_variable = { global.intel_upgrade_duration@upgrade_operation_infiltrate_critical_success = 50 }
+	set_variable = { global.intel_upgrade_level@upgrade_operation_infiltrate_critical_success = 3 }
+	set_variable = { global.intel_upgrade_ai@upgrade_operation_infiltrate_critical_success = 1 }
+	set_variable = { global.intel_upgrade_ai_type@upgrade_operation_infiltrate_critical_success = token:operation }
+
+	set_variable = { global.intel_upgrade_branch@upgrade_operation_infiltrate_risk = token:upgrade_form_operations }
+	set_variable = { global.intel_upgrade_cost@upgrade_operation_infiltrate_risk = 5 }
+	set_variable = { global.intel_upgrade_duration@upgrade_operation_infiltrate_risk = 50 }
+	set_variable = { global.intel_upgrade_level@upgrade_operation_infiltrate_risk = 3 }
+	set_variable = { global.intel_upgrade_ai@upgrade_operation_infiltrate_risk = 1 }
+	set_variable = { global.intel_upgrade_ai_type@upgrade_operation_infiltrate_risk = token:operation }
+
+	set_variable = { global.intel_upgrade_branch@upgrade_operation_infiltrate_cost = token:upgrade_form_operations }
+	set_variable = { global.intel_upgrade_cost@upgrade_operation_infiltrate_cost = 7 }
+	set_variable = { global.intel_upgrade_duration@upgrade_operation_infiltrate_cost = 50 }
+	set_variable = { global.intel_upgrade_level@upgrade_operation_infiltrate_cost = 3 }
+	set_variable = { global.intel_upgrade_ai@upgrade_operation_infiltrate_cost = 1 }
+	set_variable = { global.intel_upgrade_ai_type@upgrade_operation_infiltrate_cost = token:operation }
+
+	set_variable = { global.intel_upgrade_branch@upgrade_operation_steal_tech = token:upgrade_form_operations }
+	set_variable = { global.intel_upgrade_cost@upgrade_operation_steal_tech = 5 }
+	set_variable = { global.intel_upgrade_duration@upgrade_operation_steal_tech = 50 }
+	set_variable = { global.intel_upgrade_level@upgrade_operation_steal_tech = 3 }
+	set_variable = { global.intel_upgrade_ai@upgrade_operation_steal_tech = 0.5 }
+	set_variable = { global.intel_upgrade_ai_type@upgrade_operation_steal_tech = token:operation }
+
+	set_variable = { global.intel_upgrade_branch@upgrade_steal_tech_effect = token:upgrade_form_operations }
+	set_variable = { global.intel_upgrade_cost@upgrade_steal_tech_effect = 6 }
+	set_variable = { global.intel_upgrade_duration@upgrade_steal_tech_effect = 50 }
+	set_variable = { global.intel_upgrade_level@upgrade_steal_tech_effect = 3 }
+	set_variable = { global.intel_upgrade_ai@upgrade_steal_tech_effect = 0.5 }
+	set_variable = { global.intel_upgrade_ai_type@upgrade_steal_tech_effect = token:operation }
+
+	set_variable = { global.intel_upgrade_branch@upgrade_steal_tech_uses = token:upgrade_form_operations }
+	set_variable = { global.intel_upgrade_cost@upgrade_steal_tech_uses = 6 }
+	set_variable = { global.intel_upgrade_duration@upgrade_steal_tech_uses = 50 }
+	set_variable = { global.intel_upgrade_level@upgrade_steal_tech_uses = 3 }
+	set_variable = { global.intel_upgrade_ai@upgrade_steal_tech_uses = 0.5 }
+	set_variable = { global.intel_upgrade_ai_type@upgrade_steal_tech_uses = token:operation }
+
+	set_variable = { global.intel_upgrade_branch@upgrade_steal_tech_aot = token:upgrade_form_operations }
+	set_variable = { global.intel_upgrade_cost@upgrade_steal_tech_aot = 6 }
+	set_variable = { global.intel_upgrade_duration@upgrade_steal_tech_aot = 50 }
+	set_variable = { global.intel_upgrade_level@upgrade_steal_tech_aot = 3 }
+	set_variable = { global.intel_upgrade_ai@upgrade_steal_tech_aot = 0.5 }
+	set_variable = { global.intel_upgrade_ai_type@upgrade_steal_tech_aot = token:operation }
+
+	set_variable = { global.intel_upgrade_branch@upgrade_operation_target_unit_leader = token:upgrade_form_operations }
+	set_variable = { global.intel_upgrade_cost@upgrade_operation_target_unit_leader = 5 }
+	set_variable = { global.intel_upgrade_duration@upgrade_operation_target_unit_leader = 50 }
+	set_variable = { global.intel_upgrade_level@upgrade_operation_target_unit_leader = 3 }
+	set_variable = { global.intel_upgrade_ai@upgrade_operation_target_unit_leader = 0.5 }
+	set_variable = { global.intel_upgrade_ai_type@upgrade_operation_target_unit_leader = token:operation }
+
+	set_variable = { global.intel_upgrade_branch@upgrade_operation_target_army_leader_sick = token:upgrade_form_operations }
+	set_variable = { global.intel_upgrade_cost@upgrade_operation_target_army_leader_sick = 6 }
+	set_variable = { global.intel_upgrade_duration@upgrade_operation_target_army_leader_sick = 50 }
+	set_variable = { global.intel_upgrade_level@upgrade_operation_target_army_leader_sick = 3 }
+	set_variable = { global.intel_upgrade_ai@upgrade_operation_target_army_leader_sick = 0.5 }
+	set_variable = { global.intel_upgrade_ai_type@upgrade_operation_target_army_leader_sick = token:operation }
+
+	set_variable = { global.intel_upgrade_branch@upgrade_operation_target_army_leader_meeting = token:upgrade_form_operations }
+	set_variable = { global.intel_upgrade_cost@upgrade_operation_target_army_leader_meeting = 6 }
+	set_variable = { global.intel_upgrade_duration@upgrade_operation_target_army_leader_meeting = 50 }
+	set_variable = { global.intel_upgrade_level@upgrade_operation_target_army_leader_meeting = 3 }
+	set_variable = { global.intel_upgrade_ai@upgrade_operation_target_army_leader_meeting = 0.5 }
+	set_variable = { global.intel_upgrade_ai_type@upgrade_operation_target_army_leader_meeting = token:operation }
+
+	set_variable = { global.intel_upgrade_branch@upgrade_operation_target_attache = token:upgrade_form_operations }
+	set_variable = { global.intel_upgrade_cost@upgrade_operation_target_attache = 6 }
+	set_variable = { global.intel_upgrade_duration@upgrade_operation_target_attache = 50 }
+	set_variable = { global.intel_upgrade_level@upgrade_operation_target_attache = 1 }
+	set_variable = { global.intel_upgrade_ai@upgrade_operation_target_attache = 0.5 }
+	set_variable = { global.intel_upgrade_ai_type@upgrade_operation_target_attache = token:operation }
+
+	set_variable = { global.intel_upgrade_branch@upgrade_operation_sabotage = token:upgrade_form_operations }
+	set_variable = { global.intel_upgrade_cost@upgrade_operation_sabotage = 5 }
+	set_variable = { global.intel_upgrade_duration@upgrade_operation_sabotage = 50 }
+	set_variable = { global.intel_upgrade_level@upgrade_operation_sabotage = 3 }
+	set_variable = { global.intel_upgrade_ai@upgrade_operation_sabotage = 1 }
+	set_variable = { global.intel_upgrade_ai_type@upgrade_operation_sabotage = token:operation }
+
+	set_variable = { global.intel_upgrade_branch@upgrade_operation_sabotage_damage = token:upgrade_form_operations }
+	set_variable = { global.intel_upgrade_cost@upgrade_operation_sabotage_damage = 6 }
+	set_variable = { global.intel_upgrade_duration@upgrade_operation_sabotage_damage = 50 }
+	set_variable = { global.intel_upgrade_level@upgrade_operation_sabotage_damage = 3 }
+	set_variable = { global.intel_upgrade_ai@upgrade_operation_sabotage_damage = 1 }
+	set_variable = { global.intel_upgrade_ai_type@upgrade_operation_sabotage_damage = token:operation }
+
+	set_variable = { global.intel_upgrade_branch@upgrade_operation_sabotage_uses = token:upgrade_form_operations }
+	set_variable = { global.intel_upgrade_cost@upgrade_operation_sabotage_uses = 6 }
+	set_variable = { global.intel_upgrade_duration@upgrade_operation_sabotage_uses = 50 }
+	set_variable = { global.intel_upgrade_level@upgrade_operation_sabotage_uses = 3 }
+	set_variable = { global.intel_upgrade_ai@upgrade_operation_sabotage_uses = 1 }
+	set_variable = { global.intel_upgrade_ai_type@upgrade_operation_sabotage_uses = token:operation }
+
+	set_variable = { global.intel_upgrade_branch@upgrade_operation_sabotage_repair = token:upgrade_form_operations }
+	set_variable = { global.intel_upgrade_cost@upgrade_operation_sabotage_repair = 6 }
+	set_variable = { global.intel_upgrade_duration@upgrade_operation_sabotage_repair = 50 }
+	set_variable = { global.intel_upgrade_level@upgrade_operation_sabotage_repair = 3 }
+	set_variable = { global.intel_upgrade_ai@upgrade_operation_sabotage_repair = 1 }
+	set_variable = { global.intel_upgrade_ai_type@upgrade_operation_sabotage_repair = token:operation }
+
+	set_variable = { global.intel_upgrade_branch@upgrade_operation_strengthen_resistance = token:upgrade_form_operations }
+	set_variable = { global.intel_upgrade_cost@upgrade_operation_strengthen_resistance = 5 }
+	set_variable = { global.intel_upgrade_duration@upgrade_operation_strengthen_resistance = 50 }
+	set_variable = { global.intel_upgrade_level@upgrade_operation_strengthen_resistance = 3 }
+	set_variable = { global.intel_upgrade_ai@upgrade_operation_strengthen_resistance = 1 }
+	set_variable = { global.intel_upgrade_ai_type@upgrade_operation_strengthen_resistance = token:operation }
+
+	set_variable = { global.intel_upgrade_branch@upgrade_operation_strengthen_resistance_effect = token:upgrade_form_operations }
+	set_variable = { global.intel_upgrade_cost@upgrade_operation_strengthen_resistance_effect = 6 }
+	set_variable = { global.intel_upgrade_duration@upgrade_operation_strengthen_resistance_effect = 50 }
+	set_variable = { global.intel_upgrade_level@upgrade_operation_strengthen_resistance_effect = 3 }
+	set_variable = { global.intel_upgrade_ai@upgrade_operation_strengthen_resistance_effect = 1 }
+	set_variable = { global.intel_upgrade_ai_type@upgrade_operation_strengthen_resistance_effect = token:operation }
+
+	set_variable = { global.intel_upgrade_branch@upgrade_operation_strengthen_resistance_uses = token:upgrade_form_operations }
+	set_variable = { global.intel_upgrade_cost@upgrade_operation_strengthen_resistance_uses = 6 }
+	set_variable = { global.intel_upgrade_duration@upgrade_operation_strengthen_resistance_uses = 50 }
+	set_variable = { global.intel_upgrade_level@upgrade_operation_strengthen_resistance_uses = 3 }
+	set_variable = { global.intel_upgrade_ai@upgrade_operation_strengthen_resistance_uses = 1 }
+	set_variable = { global.intel_upgrade_ai_type@upgrade_operation_strengthen_resistance_uses = token:operation }
+
+	set_variable = { global.intel_upgrade_branch@upgrade_operation_strengthen_society = token:upgrade_form_operations }
+	set_variable = { global.intel_upgrade_cost@upgrade_operation_strengthen_society = 5 }
+	set_variable = { global.intel_upgrade_duration@upgrade_operation_strengthen_society = 50 }
+	set_variable = { global.intel_upgrade_level@upgrade_operation_strengthen_society = 3 }
+	set_variable = { global.intel_upgrade_ai@upgrade_operation_strengthen_society = 1 }
+	set_variable = { global.intel_upgrade_ai_type@upgrade_operation_strengthen_society = token:operation }
+
+	set_variable = { global.intel_upgrade_branch@upgrade_operation_strengthen_society_effect = token:upgrade_form_operations }
+	set_variable = { global.intel_upgrade_cost@upgrade_operation_strengthen_society_effect = 6 }
+	set_variable = { global.intel_upgrade_duration@upgrade_operation_strengthen_society_effect = 50 }
+	set_variable = { global.intel_upgrade_level@upgrade_operation_strengthen_society_effect = 3 }
+	set_variable = { global.intel_upgrade_ai@upgrade_operation_strengthen_society_effect = 1 }
+	set_variable = { global.intel_upgrade_ai_type@upgrade_operation_strengthen_society_effect = token:operation }
+
+	set_variable = { global.intel_upgrade_branch@upgrade_operation_strengthen_society_uses = token:upgrade_form_operations }
+	set_variable = { global.intel_upgrade_cost@upgrade_operation_strengthen_society_uses = 6 }
+	set_variable = { global.intel_upgrade_duration@upgrade_operation_strengthen_society_uses = 50 }
+	set_variable = { global.intel_upgrade_level@upgrade_operation_strengthen_society_uses = 3 }
+	set_variable = { global.intel_upgrade_ai@upgrade_operation_strengthen_society_uses = 1 }
+	set_variable = { global.intel_upgrade_ai_type@upgrade_operation_strengthen_society_uses = token:operation }
+
+	set_variable = { global.intel_upgrade_branch@upgrade_expand_operations = token:upgrade_expand_operations }
+	set_variable = { global.intel_upgrade_cost@upgrade_expand_operations = 8 }
+	set_variable = { global.intel_upgrade_duration@upgrade_expand_operations = 70 }
+	set_variable = { global.intel_upgrade_level@upgrade_expand_operations = 1 }
+	set_variable = { global.intel_upgrade_ai@upgrade_expand_operations = 3 }
+	set_variable = { global.intel_upgrade_ai_type@upgrade_expand_operations = token:operative }
+
+	set_variable = { global.intel_upgrade_branch@upgrade_underground_contacts = token:upgrade_expand_operations }
+	set_variable = { global.intel_upgrade_cost@upgrade_underground_contacts = 7 }
+	set_variable = { global.intel_upgrade_duration@upgrade_underground_contacts = 50 }
+	set_variable = { global.intel_upgrade_level@upgrade_underground_contacts = 3 }
+	set_variable = { global.intel_upgrade_ai@upgrade_underground_contacts = 1.5 }
+	set_variable = { global.intel_upgrade_ai_type@upgrade_underground_contacts = token:operative }
+
+	set_variable = { global.intel_upgrade_branch@upgrade_training_centers = token:upgrade_expand_operations }
+	set_variable = { global.intel_upgrade_cost@upgrade_training_centers = 5 }
+	set_variable = { global.intel_upgrade_duration@upgrade_training_centers = 50 }
+	set_variable = { global.intel_upgrade_level@upgrade_training_centers = 3 }
+	set_variable = { global.intel_upgrade_ai@upgrade_training_centers = 0.3 }
+	set_variable = { global.intel_upgrade_ai_type@upgrade_training_centers = token:operative }
+
+	set_variable = { global.intel_upgrade_branch@upgrade_commando_training = token:upgrade_expand_operations }
+	set_variable = { global.intel_upgrade_cost@upgrade_commando_training = 4 }
+	set_variable = { global.intel_upgrade_duration@upgrade_commando_training = 50 }
+	set_variable = { global.intel_upgrade_level@upgrade_commando_training = 1 }
+	set_variable = { global.intel_upgrade_ai@upgrade_commando_training = 0.1 }
+	set_variable = { global.intel_upgrade_ai_type@upgrade_commando_training = token:operative }
+
+	set_variable = { global.intel_upgrade_branch@upgrade_diplo_training = token:upgrade_expand_operations }
+	set_variable = { global.intel_upgrade_cost@upgrade_diplo_training = 3 }
+	set_variable = { global.intel_upgrade_duration@upgrade_diplo_training = 50 }
+	set_variable = { global.intel_upgrade_level@upgrade_diplo_training = 3 }
+	set_variable = { global.intel_upgrade_ai_type@upgrade_diplo_training = token:operative }
+
+	set_variable = { global.intel_upgrade_branch@upgrade_psycho_warfare = token:upgrade_expand_operations }
+	set_variable = { global.intel_upgrade_cost@upgrade_psycho_warfare = 4 }
+	set_variable = { global.intel_upgrade_duration@upgrade_psycho_warfare = 50 }
+	set_variable = { global.intel_upgrade_level@upgrade_psycho_warfare = 3 }
+	set_variable = { global.intel_upgrade_ai@upgrade_psycho_warfare = 0.5 }
+	set_variable = { global.intel_upgrade_ai_type@upgrade_psycho_warfare = token:operative }
+
+	set_variable = { global.intel_upgrade_branch@upgrade_invisible_ink = token:upgrade_expand_operations }
+	set_variable = { global.intel_upgrade_cost@upgrade_invisible_ink = 4 }
+	set_variable = { global.intel_upgrade_duration@upgrade_invisible_ink = 50 }
+	set_variable = { global.intel_upgrade_level@upgrade_invisible_ink = 3 }
+	set_variable = { global.intel_upgrade_ai_type@upgrade_invisible_ink = token:operative }
+
+	set_variable = { global.intel_upgrade_branch@upgrade_suicide_pills = token:upgrade_expand_operations }
+	set_variable = { global.intel_upgrade_cost@upgrade_suicide_pills = 3 }
+	set_variable = { global.intel_upgrade_duration@upgrade_suicide_pills = 50 }
+	set_variable = { global.intel_upgrade_level@upgrade_suicide_pills = 1 }
+	set_variable = { global.intel_upgrade_ai_type@upgrade_suicide_pills = token:operative }
+
+	set_variable = { global.intel_upgrade_branch@upgrade_form_department = token:upgrade_form_department }
+	set_variable = { global.intel_upgrade_cost@upgrade_form_department = 15 }
+	set_variable = { global.intel_upgrade_duration@upgrade_form_department = 70 }
+	set_variable = { global.intel_upgrade_level@upgrade_form_department = 1 }
+	set_variable = { global.intel_upgrade_ai@upgrade_form_department = 1 }
+	set_variable = { global.intel_upgrade_ai_type@upgrade_form_department = token:cryptology }
+
+	set_variable = { global.intel_upgrade_branch@upgrade_decryption_boost = token:upgrade_form_department }
+	set_variable = { global.intel_upgrade_cost@upgrade_decryption_boost = 10 }
+	set_variable = { global.intel_upgrade_duration@upgrade_decryption_boost = 50 }
+	set_variable = { global.intel_upgrade_level@upgrade_decryption_boost = 3 }
+	set_variable = { global.intel_upgrade_ai@upgrade_decryption_boost = 1 }
+	set_variable = { global.intel_upgrade_ai_type@upgrade_decryption_boost = token:cryptology }
+
+	set_variable = { global.intel_upgrade_branch@upgrade_decryption_boost_2 = token:upgrade_form_department }
+	set_variable = { global.intel_upgrade_cost@upgrade_decryption_boost_2 = 25 }
+	set_variable = { global.intel_upgrade_duration@upgrade_decryption_boost_2 = 50 }
+	set_variable = { global.intel_upgrade_level@upgrade_decryption_boost_2 = 3 }
+	set_variable = { global.intel_upgrade_ai@upgrade_decryption_boost_2 = 1 }
+	set_variable = { global.intel_upgrade_ai_type@upgrade_decryption_boost_2 = token:cryptology }
+
+	set_variable = { global.intel_upgrade_branch@upgrade_crypto_strength = token:upgrade_form_department }
+	set_variable = { global.intel_upgrade_cost@upgrade_crypto_strength = 10 }
+	set_variable = { global.intel_upgrade_duration@upgrade_crypto_strength = 50 }
+	set_variable = { global.intel_upgrade_level@upgrade_crypto_strength = 3 }
+	set_variable = { global.intel_upgrade_ai@upgrade_crypto_strength = 1 }
+	set_variable = { global.intel_upgrade_ai_type@upgrade_crypto_strength = token:cryptology }
+
+	set_variable = { global.intel_upgrade_branch@upgrade_crypto_strength_2 = token:upgrade_form_department }
+	set_variable = { global.intel_upgrade_cost@upgrade_crypto_strength_2 = 30 }
+	set_variable = { global.intel_upgrade_duration@upgrade_crypto_strength_2 = 50 }
+	set_variable = { global.intel_upgrade_level@upgrade_crypto_strength_2 = 3 }
+	set_variable = { global.intel_upgrade_ai@upgrade_crypto_strength_2 = 1 }
+	set_variable = { global.intel_upgrade_ai_type@upgrade_crypto_strength_2 = token:cryptology }
+		
+	set_variable = { global.intel_upgrade_x@upgrade_agency_second_upgrade = -100 }
+
+	set_variable = { global.intel_upgrade_x@upgrade_agency_third_upgrade = -100 }
+	set_variable = { global.intel_upgrade_y@upgrade_agency_third_upgrade = 100 }
+
+	set_variable = { global.intel_upgrade_x@upgrade_army_department = 300 }
+	set_variable = { global.intel_upgrade_major@upgrade_army_department = 1 }
+
+	set_variable = { global.intel_upgrade_x@upgrade_army_no_token_use = 200 }
+	set_variable = { global.intel_upgrade_y@upgrade_army_no_token_use = 100 }
+
+	set_variable = { global.intel_upgrade_x@upgrade_army_stackable = 400 }
+	set_variable = { global.intel_upgrade_y@upgrade_army_stackable = 100 }
+
+	set_variable = { global.intel_upgrade_x@upgrade_army_enemy_intel_reduction = 300 }
+	set_variable = { global.intel_upgrade_y@upgrade_army_enemy_intel_reduction = 200 }
+
+	set_variable = { global.intel_upgrade_x@upgrade_army_defense_sweep = 200 }
+	set_variable = { global.intel_upgrade_y@upgrade_army_defense_sweep = 300 }
+
+	set_variable = { global.intel_upgrade_x@upgrade_army_enemy_counter_intel = 400 }
+	set_variable = { global.intel_upgrade_y@upgrade_army_enemy_counter_intel = 300 }
+
+	set_variable = { global.intel_upgrade_x@upgrade_naval_department = 800 }
+	set_variable = { global.intel_upgrade_major@upgrade_naval_department = 1 }
+
+	set_variable = { global.intel_upgrade_x@upgrade_navy_no_token_use = 700 }
+	set_variable = { global.intel_upgrade_y@upgrade_navy_no_token_use = 100 }
+
+	set_variable = { global.intel_upgrade_x@upgrade_navy_stackable = 900 }
+	set_variable = { global.intel_upgrade_y@upgrade_navy_stackable = 100 }
+
+	set_variable = { global.intel_upgrade_x@upgrade_navy_enemy_intel_reduction = 800 }
+	set_variable = { global.intel_upgrade_y@upgrade_navy_enemy_intel_reduction = 200 }
+
+	set_variable = { global.intel_upgrade_x@upgrade_navy_defense_sweep = 700 }
+	set_variable = { global.intel_upgrade_y@upgrade_navy_defense_sweep = 300 }
+
+	set_variable = { global.intel_upgrade_x@upgrade_navy_enemy_counter_intel = 900 }
+	set_variable = { global.intel_upgrade_y@upgrade_navy_enemy_counter_intel = 300 }
+
+	set_variable = { global.intel_upgrade_x@upgrade_airforce_department = 1300 }
+	set_variable = { global.intel_upgrade_major@upgrade_airforce_department = 1 }
+
+	set_variable = { global.intel_upgrade_x@upgrade_air_no_token_use = 1200 }
+	set_variable = { global.intel_upgrade_y@upgrade_air_no_token_use = 100 }
+
+	set_variable = { global.intel_upgrade_x@upgrade_air_stackable = 1400 }
+	set_variable = { global.intel_upgrade_y@upgrade_air_stackable = 100 }
+
+	set_variable = { global.intel_upgrade_x@upgrade_air_enemy_intel_reduction = 1300 }
+	set_variable = { global.intel_upgrade_y@upgrade_air_enemy_intel_reduction = 200 }
+
+	set_variable = { global.intel_upgrade_x@upgrade_air_defense_sweep = 1200 }
+	set_variable = { global.intel_upgrade_y@upgrade_air_defense_sweep = 300 }
+
+	set_variable = { global.intel_upgrade_x@upgrade_air_enemy_counter_intel = 1400 }
+	set_variable = { global.intel_upgrade_y@upgrade_air_enemy_counter_intel = 300 }
+
+	set_variable = { global.intel_upgrade_x@upgrade_economy_civilian = 1800 }
+	set_variable = { global.intel_upgrade_major@upgrade_economy_civilian = 1 }
+
+	set_variable = { global.intel_upgrade_x@upgrade_economy_no_token_use = 1700 }
+	set_variable = { global.intel_upgrade_y@upgrade_economy_no_token_use = 100 }
+
+	set_variable = { global.intel_upgrade_x@upgrade_economy_stackable = 1900 }
+	set_variable = { global.intel_upgrade_y@upgrade_economy_stackable = 100 }
+
+	set_variable = { global.intel_upgrade_x@upgrade_economy_enemy_intel_reduction = 1800 }
+	set_variable = { global.intel_upgrade_y@upgrade_economy_enemy_intel_reduction = 200 }
+
+	set_variable = { global.intel_upgrade_x@upgrade_civilian_defense_sweep = 1700 }
+	set_variable = { global.intel_upgrade_y@upgrade_civilian_defense_sweep = 300 }
+
+	set_variable = { global.intel_upgrade_x@upgrade_economy_enemy_counter_intel = 1900 }
+	set_variable = { global.intel_upgrade_y@upgrade_economy_enemy_counter_intel = 300 }
+
+	set_variable = { global.intel_upgrade_y@upgrade_passive_defense = 400 }
+	set_variable = { global.intel_upgrade_major@upgrade_passive_defense = 1 }
+
+	set_variable = { global.intel_upgrade_x@upgrade_defense_harmed = 550 }
+	set_variable = { global.intel_upgrade_y@upgrade_defense_harmed = 500 }
+
+	set_variable = { global.intel_upgrade_x@upgrade_defense_intel_extraction = 1050 }
+	set_variable = { global.intel_upgrade_y@upgrade_defense_intel_extraction = 500 }
+
+	set_variable = { global.intel_upgrade_x@upgrade_defense_critical_success = 1550 }
+	set_variable = { global.intel_upgrade_y@upgrade_defense_critical_success = 500 }
+
+	set_variable = { global.intel_upgrade_x@upgrade_security_department = 2200 }
+	set_variable = { global.intel_upgrade_y@upgrade_security_department = 400 }
+	set_variable = { global.intel_upgrade_major@upgrade_security_department = 1 }
+
+	set_variable = { global.intel_upgrade_y@upgrade_form_operations = 700 }
+	set_variable = { global.intel_upgrade_major@upgrade_form_operations = 1 }
+
+	set_variable = { global.intel_upgrade_x@upgrade_operation_infiltrate = 200 }
+	set_variable = { global.intel_upgrade_y@upgrade_operation_infiltrate = 800 }
+	set_variable = { global.intel_upgrade_major@upgrade_operation_infiltrate = 1 }
+
+	set_variable = { global.intel_upgrade_x@upgrade_operation_infiltrate_critical_success = 100 }
+	set_variable = { global.intel_upgrade_y@upgrade_operation_infiltrate_critical_success = 900 }
+
+	set_variable = { global.intel_upgrade_x@upgrade_operation_infiltrate_risk = 300 }
+	set_variable = { global.intel_upgrade_y@upgrade_operation_infiltrate_risk = 900 }
+
+	set_variable = { global.intel_upgrade_x@upgrade_operation_infiltrate_cost = 200 }
+	set_variable = { global.intel_upgrade_y@upgrade_operation_infiltrate_cost = 1000 }
+
+	set_variable = { global.intel_upgrade_x@upgrade_operation_steal_tech = 700 }
+	set_variable = { global.intel_upgrade_y@upgrade_operation_steal_tech = 800 }
+	set_variable = { global.intel_upgrade_major@upgrade_operation_steal_tech = 1 }
+
+	set_variable = { global.intel_upgrade_x@upgrade_steal_tech_effect = 600 }
+	set_variable = { global.intel_upgrade_y@upgrade_steal_tech_effect = 900 }
+
+	set_variable = { global.intel_upgrade_x@upgrade_steal_tech_uses = 800 }
+	set_variable = { global.intel_upgrade_y@upgrade_steal_tech_uses = 900 }
+
+	set_variable = { global.intel_upgrade_x@upgrade_steal_tech_aot = 700 }
+	set_variable = { global.intel_upgrade_y@upgrade_steal_tech_aot = 1000 }
+
+	set_variable = { global.intel_upgrade_x@upgrade_operation_target_unit_leader = 200 }
+	set_variable = { global.intel_upgrade_y@upgrade_operation_target_unit_leader = 1200 }
+	set_variable = { global.intel_upgrade_major@upgrade_operation_target_unit_leader = 1 }
+
+	set_variable = { global.intel_upgrade_x@upgrade_operation_target_army_leader_sick = 100 }
+	set_variable = { global.intel_upgrade_y@upgrade_operation_target_army_leader_sick = 1300 }
+
+	set_variable = { global.intel_upgrade_x@upgrade_operation_target_army_leader_meeting = 300 }
+	set_variable = { global.intel_upgrade_y@upgrade_operation_target_army_leader_meeting = 1300 }
+
+	set_variable = { global.intel_upgrade_x@upgrade_operation_target_attache = 200 }
+	set_variable = { global.intel_upgrade_y@upgrade_operation_target_attache = 1400 }
+
+	set_variable = { global.intel_upgrade_x@upgrade_operation_sabotage = 700 }
+	set_variable = { global.intel_upgrade_y@upgrade_operation_sabotage = 1200 }
+	set_variable = { global.intel_upgrade_major@upgrade_operation_sabotage = 1 }
+
+	set_variable = { global.intel_upgrade_x@upgrade_operation_sabotage_damage = 600 }
+	set_variable = { global.intel_upgrade_y@upgrade_operation_sabotage_damage = 1300 }
+
+	set_variable = { global.intel_upgrade_x@upgrade_operation_sabotage_uses = 800 }
+	set_variable = { global.intel_upgrade_y@upgrade_operation_sabotage_uses = 1300 }
+
+	set_variable = { global.intel_upgrade_x@upgrade_operation_sabotage_repair = 700 }
+	set_variable = { global.intel_upgrade_y@upgrade_operation_sabotage_repair = 1400 }
+
+	set_variable = { global.intel_upgrade_x@upgrade_operation_strengthen_resistance = 200 }
+	set_variable = { global.intel_upgrade_y@upgrade_operation_strengthen_resistance = 1600 }
+	set_variable = { global.intel_upgrade_major@upgrade_operation_strengthen_resistance = 1 }
+
+	set_variable = { global.intel_upgrade_x@upgrade_operation_strengthen_resistance_effect = 100 }
+	set_variable = { global.intel_upgrade_y@upgrade_operation_strengthen_resistance_effect = 1700 }
+
+	set_variable = { global.intel_upgrade_x@upgrade_operation_strengthen_resistance_uses = 300 }
+	set_variable = { global.intel_upgrade_y@upgrade_operation_strengthen_resistance_uses = 1700 }
+
+	set_variable = { global.intel_upgrade_x@upgrade_operation_strengthen_society = 700 }
+	set_variable = { global.intel_upgrade_y@upgrade_operation_strengthen_society = 1600 }
+	set_variable = { global.intel_upgrade_major@upgrade_operation_strengthen_society = 1 }
+
+	set_variable = { global.intel_upgrade_x@upgrade_operation_strengthen_society_effect = 600 }
+	set_variable = { global.intel_upgrade_y@upgrade_operation_strengthen_society_effect = 1700 }
+
+	set_variable = { global.intel_upgrade_x@upgrade_operation_strengthen_society_uses = 800 }
+	set_variable = { global.intel_upgrade_y@upgrade_operation_strengthen_society_uses = 1700 }
+
+	set_variable = { global.intel_upgrade_x@upgrade_expand_operations = 1400 }
+	set_variable = { global.intel_upgrade_y@upgrade_expand_operations = 700 }
+	set_variable = { global.intel_upgrade_major@upgrade_expand_operations = 1 }
+
+	set_variable = { global.intel_upgrade_x@upgrade_underground_contacts = 1300 }
+	set_variable = { global.intel_upgrade_y@upgrade_underground_contacts = 800 }
+
+	set_variable = { global.intel_upgrade_x@upgrade_training_centers = 1500 }
+	set_variable = { global.intel_upgrade_y@upgrade_training_centers = 800 }
+
+	set_variable = { global.intel_upgrade_x@upgrade_commando_training = 1200 }
+	set_variable = { global.intel_upgrade_y@upgrade_commando_training = 900 }
+
+	set_variable = { global.intel_upgrade_x@upgrade_diplo_training = 1400 }
+	set_variable = { global.intel_upgrade_y@upgrade_diplo_training = 900 }
+
+	set_variable = { global.intel_upgrade_x@upgrade_psycho_warfare = 1600 }
+	set_variable = { global.intel_upgrade_y@upgrade_psycho_warfare = 900 }
+
+	set_variable = { global.intel_upgrade_x@upgrade_invisible_ink = 1300 }
+	set_variable = { global.intel_upgrade_y@upgrade_invisible_ink = 1000 }
+
+	set_variable = { global.intel_upgrade_x@upgrade_suicide_pills = 1500 }
+	set_variable = { global.intel_upgrade_y@upgrade_suicide_pills = 1000 }
+
+	set_variable = { global.intel_upgrade_x@upgrade_form_department = 1400 }
+	set_variable = { global.intel_upgrade_y@upgrade_form_department = 1200 }
+	set_variable = { global.intel_upgrade_major@upgrade_form_department = 1 }
+
+	set_variable = { global.intel_upgrade_x@upgrade_decryption_boost = 1500 }
+	set_variable = { global.intel_upgrade_y@upgrade_decryption_boost = 1300 }
+
+	set_variable = { global.intel_upgrade_x@upgrade_decryption_boost_2 = 1500 }
+	set_variable = { global.intel_upgrade_y@upgrade_decryption_boost_2 = 1400 }
+
+	set_variable = { global.intel_upgrade_x@upgrade_crypto_strength = 1300 }
+	set_variable = { global.intel_upgrade_y@upgrade_crypto_strength = 1300 }
+
+	set_variable = { global.intel_upgrade_x@upgrade_crypto_strength_2 = 1300 }
+	set_variable = { global.intel_upgrade_y@upgrade_crypto_strength_2 = 1400 }
+
+	set_variable = { global.intel_upgrade_ai_dynamic@upgrade_army_enemy_intel_reduction = 1 }
+	set_variable = { global.intel_upgrade_ai_dynamic@upgrade_army_enemy_counter_intel = 1 }
+	set_variable = { global.intel_upgrade_ai_dynamic@upgrade_army_defense_sweep = 1 }
+	set_variable = { global.intel_upgrade_ai_dynamic@upgrade_navy_enemy_intel_reduction = 1 }
+	set_variable = { global.intel_upgrade_ai_dynamic@upgrade_navy_enemy_counter_intel = 1 }
+	set_variable = { global.intel_upgrade_ai_dynamic@upgrade_navy_defense_sweep = 1 }
+	set_variable = { global.intel_upgrade_ai_dynamic@upgrade_air_enemy_intel_reduction = 1 }
+	set_variable = { global.intel_upgrade_ai_dynamic@upgrade_air_enemy_counter_intel = 1 }
+	set_variable = { global.intel_upgrade_ai_dynamic@upgrade_air_defense_sweep = 1 }
+	set_variable = { global.intel_upgrade_ai_dynamic@upgrade_economy_civilian = 1 }
+	set_variable = { global.intel_upgrade_ai_dynamic@upgrade_economy_stackable = 1 }
+	set_variable = { global.intel_upgrade_ai_dynamic@upgrade_economy_enemy_intel_reduction = 1 }
+	set_variable = { global.intel_upgrade_ai_dynamic@upgrade_economy_enemy_counter_intel = 1 }
+	set_variable = { global.intel_upgrade_ai_dynamic@upgrade_civilian_defense_sweep = 1 }
+	set_variable = { global.intel_upgrade_ai_dynamic@upgrade_passive_defense = 1 }
+	set_variable = { global.intel_upgrade_ai_dynamic@upgrade_operation_sabotage = 1 }
+	set_variable = { global.intel_upgrade_ai_dynamic@upgrade_operation_sabotage_damage = 1 }
+	set_variable = { global.intel_upgrade_ai_dynamic@upgrade_operation_sabotage_uses = 1 }
+	set_variable = { global.intel_upgrade_ai_dynamic@upgrade_operation_sabotage_repair = 1 }
+	set_variable = { global.intel_upgrade_ai_dynamic@upgrade_operation_strengthen_resistance = 1 }
+	set_variable = { global.intel_upgrade_ai_dynamic@upgrade_operation_strengthen_resistance_effect = 1 }
+	set_variable = { global.intel_upgrade_ai_dynamic@upgrade_operation_strengthen_resistance_uses = 1 }
+	set_variable = { global.intel_upgrade_ai_dynamic@upgrade_operation_strengthen_society = 1 }
+	set_variable = { global.intel_upgrade_ai_dynamic@upgrade_operation_strengthen_society_effect = 1 }
+	set_variable = { global.intel_upgrade_ai_dynamic@upgrade_operation_strengthen_society_uses = 1 }
+	set_variable = { global.intel_upgrade_ai_dynamic@upgrade_crypto_strength = 1 }
+	set_variable = { global.intel_upgrade_ai_dynamic@upgrade_crypto_strength_2 = 1 }
+}

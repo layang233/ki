@@ -1,0 +1,2975 @@
+### operations are sorted by order of
+### 1) no. of required operatives
+### 2) required network strength
+### eg. 1/70 comes before 2/40
+
+@STEAL_TECH_BONUS = 0.25
+@STEAL_TECH_AOT = 0.15
+@STEAL_TECH_USES = 2
+
+@COLLABORATION_BASE = 0.05
+@COLLABORATION_IDEOLOGY = 0.1
+@COLLABORATION_IDEOLOGY_WEIGHT = 5
+operation_rescue_operative = { ### 0 1/35
+	icon = GFX_operations_rescue_captured_operative
+	map_icon = GFX_operations_rescue_captured_operative_map
+	name = operation_rescue_operative
+	desc = operation_rescue_operative_desc
+	priority = 0
+	prevent_captured_operative_to_die = yes
+
+	days = 35
+	network_strength = 30
+	operatives = 1
+
+	visible = {
+		FROM = {
+			has_captured_operative = ROOT
+		}
+	}
+
+	requirements = {
+		FROM = {
+			has_captured_operative = ROOT
+		}
+	}
+
+	risk_chance = 0.1
+	experience = 2
+	cost_multiplier = 0 # we dont scale in cost for rescues
+
+	outcome_execute = { # SCOPE_OPERATION
+		ROOT = {
+			free_random_operative = {
+				captured_by = FROM
+				all = yes
+			}
+			set_country_flag = just_freed_operative_flag
+		}
+	}
+
+	outcome_potential = {
+		ROOT = {
+			free_random_operative = {
+				captured_by = FROM
+				all = yes
+			}
+		}
+	}
+
+	phases = { #infiltration
+		infiltration_border = { base = 25 }
+		infiltration_submarine = { base = 25 }
+		infiltration_paradrop = {
+			base = 25
+			modifier = {
+				factor = 0
+				ROOT = { has_equipment = { transport_plane_equipment < 1 } }
+			}
+		}
+		infiltration_diplomatic = {
+			base = 25
+			modifier = {
+				factor = 0
+				FROM = { has_war_with = ROOT }
+			}
+			modifier = {
+				factor = 20
+				ROOT = { has_war = no }
+				FROM = { has_war = no }
+			}
+		}
+	}
+	phases = {
+		free_operative_free_in_transit = { base = 33 }
+		free_operative_liberate_camp = { base = 33 }
+		free_operative_smuggle_in_escape_gear = { base = 33 }
+	}
+	phases = { #exfiltration
+		exfiltration_air_pickup = {
+			base = 15
+			modifier = {
+				factor = 0
+				ROOT = { has_equipment = { transport_plane_equipment < 1 } }
+			}
+		}
+		exfiltration_border = { base = 30 }
+		exfiltration_go_to_ground = { base = 30 }
+		exfiltration_submarine_pickup = { base = 25 }
+	}
+}
+
+operation_infiltrate_civilian = { ### 1 1/35
+	icon = GFX_operations_infiltrate_civilian_govt
+	map_icon = GFX_operations_infiltrate_civilian_govt_map
+	name = operation_infiltrate_civilian
+	desc = operation_infiltrate_civilian_desc
+	priority = 1
+
+	days = 90
+	network_strength = 35
+	operatives = 2
+
+	visible = {
+		NOT = {
+			has_operation_token = {
+				tag = FROM
+				token = token_civilian
+			}
+		}
+		network_national_coverage = {
+			target = FROM
+			value > 0
+		}
+	}
+
+	awarded_tokens = {
+		token_civilian
+	}
+
+	risk_chance = 0.1
+	outcome_extra_chance = 0.25
+	risk_modifiers = { operation_infiltrate_risk operation_risk }
+	outcome_modifiers = { operation_infiltrate_outcome operation_outcome }
+	cost_modifiers = { operation_infiltrate_cost operation_cost }
+
+	outcome_execute = {
+		ROOT = {
+			add_operation_token = {
+				tag = FROM
+				token = token_civilian
+			}
+		}
+	}
+
+	outcome_extra_execute = { # SCOPE_OPERATION
+		random_list = {
+			33 = {
+				ROOT = {
+					add_operation_token = {
+						tag = FROM
+						token = token_civilian
+					}
+					add_political_power = 25
+					add_intel = {
+						target = FROM
+						civilian_intel = 10
+					}
+				}
+			}
+			67 = {
+				ROOT = {
+					add_operation_token = {
+						tag = FROM
+						token = token_civilian
+					}
+					add_political_power = 25
+				}
+			}
+		}
+	}
+
+	outcome_potential = {
+		ROOT = {
+			add_operation_token = {
+				tag = FROM
+				token = token_civilian
+			}
+		}
+	}
+
+	phases = { #infiltration
+		infiltration_border = { base = 25 }
+		infiltration_submarine = { base = 25 }
+		infiltration_paradrop = {
+			base = 25
+			modifier = {
+				factor = 0
+				ROOT = { has_equipment = { transport_plane_equipment < 1 } }
+			}
+		}
+		infiltration_diplomatic = {
+			base = 25
+			modifier = {
+				factor = 20
+				ROOT = { has_war = no }
+				FROM = { has_war = no }
+			}
+		}
+	}
+	phases = { #infiltrate military
+		infiltrate_military_bribe = { base = 25 }
+		infiltrate_military_seduction = { base = 25 }
+		infiltrate_military_ideological_supporter = {
+			base = 25
+			modifier = {
+				factor = 0
+				FROM = { has_government = ROOT }
+			}
+		}
+	}
+	phases = { #exfiltration
+		exfiltration_air_pickup = {
+			base = 15
+			modifier = {
+				factor = 0
+				ROOT = { has_equipment = { transport_plane_equipment < 1 } }
+			}
+		}
+		exfiltration_border = { base = 30 }
+		exfiltration_go_to_ground = { base = 30 }
+		exfiltration_submarine_pickup = { base = 25 }
+	}
+}
+
+operation_fake_intel = { ### 2 1/40
+	icon = GFX_operations_fake_intel
+	map_icon = GFX_operations_fake_intel_map
+	name = operation_fake_intel
+	desc = operation_fake_intel_desc
+	priority = 2
+
+	days = 60
+	network_strength = 40
+	operatives = 2
+
+	visible = {
+		FROM = { has_war_with = ROOT }
+		network_national_coverage = {
+			target = FROM
+			value > 0
+		}
+	}
+
+	scale_cost_independent_of_target = yes
+
+	available = {
+		ROOT = {
+			# check if we have at most x2.5 amount units we will generate
+			set_temp_variable = {
+				num_max_fake_intel_unit = {
+					value = num_armies
+					multiply = 0.25
+					round = yes
+					add = 1
+					clamp = { min = 24 max = 1000 }
+					multiply = 2.5
+					round = yes
+				}
+			}
+			num_fake_intel_divisions < num_max_fake_intel_unit
+		}
+		ROOT = {
+			# if enemy has high intel, don't do mission at all
+			NOT = {
+				any_enemy_country = {
+					intel_level_over = {
+						target = PREV
+						army_intel > 0.8
+					}
+				}
+			}
+		}
+	}
+
+	risk_chance = 0 #there shouldn't be any risk
+	experience = 0.5
+
+	outcome_execute = { # SCOPE_OPERATION
+		ROOT = {
+			hidden_effect = {
+				if = {
+					# create template if not exist
+					limit = { NOT = { has_template = "Fake Intel Division" } }
+					division_template = {
+						name = "Fake Intel Division"
+						is_fake_intel_division = yes
+						is_locked = yes
+						regiments = {
+							fake_intel_unit = { x = 0 y = 0 }
+						}
+					}
+				}
+
+				# give it an id and store id & current date so it can be deleted later
+				if = {
+					limit = { NOT = { has_variable = fake_intel_id } }
+					set_variable = { fake_intel_id = 1000 }
+				}
+				set_temp_variable = { id_to_set = fake_intel_id }
+				add_to_variable = { fake_intel_id = 1 }
+				add_to_array = {
+					fake_intel_ids_to_delete = id_to_set
+				}
+				set_variable = { num_days_for_fake_intel_id@var:id_to_set = global.num_days }
+
+				# minimum of 0.25 of current armies or 24
+				set_temp_variable = {
+					num_to_create = {
+						value = num_armies
+						multiply = 0.25
+						round = yes
+						add = 1
+						clamp = { min = 24 max = 1000 }
+					}
+				}
+
+				# create actual units
+				capital_scope = {
+					create_unit = {
+						division = "division_template = \"Fake Intel Division\" start_experience_factor = 0.5"
+						owner = PREV
+						count = num_to_create
+						id = id_to_set
+					}
+				}
+
+				# will delete them after 90 days
+				country_event = { id = lar_fake_intel_units.1 days = 90 }
+			}
+		}
+		custom_effect_tooltip = CUSTOM_EFFECT_CREATE_FAKE_ARMIES_RESULT
+	}
+
+	outcome_potential = {
+		custom_effect_tooltip = CUSTOM_EFFECT_CREATE_FAKE_ARMIES
+	}
+
+	#since this operation is taking place in friendly territory, no infiltration/exfiltration is necessary
+	phases = { #
+		fake_intel_decoy_tanks = { base = 33 }
+		fake_intel_radio_deception = { base = 33 }
+		fake_intel_deliberate_leaks = { base = 33 }
+	}
+	phases = { #fake intel
+		fake_intel_press_releases = { base = 50 }
+		fake_intel_utilize_double_agents = { base = 50 }
+	}
+	phases = { #
+		fake_intel_plant_evidence = { base = 50 }
+		fake_intel_release_pow = { base = 50 }
+	}
+}
+
+operation_capture_cipher = { ### 3 1/55
+	icon = GFX_operations_capture_ciphers
+	map_icon = GFX_operations_capture_ciphers_map
+	name = operation_capture_cipher
+	desc = operation_capture_cipher_desc
+	priority = 0
+
+	days = 90
+	network_strength = 50
+	operatives = 2
+
+	allowed = {
+		has_done_agency_upgrade = upgrade_form_department
+		has_done_agency_upgrade = upgrade_form_operations
+	}
+	
+	available = {
+		NOT = { is_fully_decrypted = FROM }
+	}
+
+	visible = {
+		NOT = { has_country_flag = ui_hide_operations@FROM }
+		network_strength = {
+			target = FROM
+			value > 25
+		}
+	}
+	ai_will_do = { base = 0 }
+	equipment = {
+		
+	}
+	risk_chance = 0.2
+	outcome_extra_chance = 0
+	risk_modifiers = { operation_capture_cipher_risk operation_risk }
+	outcome_modifiers = { operation_capture_cipher_outcome operation_outcome }
+	cost_modifiers = { operation_capture_cipher_cost operation_cost }
+	
+	on_start = {
+		every_operative = {
+			add_to_temp_variable = { operative_outcome = leader_modifier@operation_capture_cipher_outcome }
+		}
+		ROOT = {
+			set_temp_variable = {
+				CRITICAL_SUCCESS = {
+					value = 25
+					multiply = {
+						value = modifier@operation_capture_cipher_outcome
+						add = modifier@operation_outcome
+						add = operative_outcome
+						add = FROM.modifier@enemy_operation_critical_success_chance
+						add = 1
+					}
+					clamp = { min = 0 max = 100 }
+				}
+			}
+			clr_country_flag = operation_capture_cipher_critical@FROM
+			random = {
+				chance = CRITICAL_SUCCESS
+				
+				set_country_flag = operation_capture_cipher_critical@FROM
+			}
+		}
+	}
+	outcome_execute = {
+		ROOT = {
+			add_decryption = {
+				target = FROM
+				ratio = 0.2
+			}
+			
+			if = {
+				limit = {
+					has_country_flag = operation_capture_cipher_critical@FROM
+				}
+				custom_effect_tooltip = CRITICAL_SUCCESS
+				FROM = {
+					add_timed_idea = {
+						idea = disable_cryptology
+						days = 70
+					}
+				}
+				clr_country_flag = operation_capture_cipher_critical@FROM
+			}
+		}
+	}
+
+	outcome_potential = {
+		ROOT = {
+			set_temp_variable = {
+				CRITICAL_SUCCESS = {
+					value = 25
+					multiply = {
+						value = modifier@operation_capture_cipher_outcome
+						add = modifier@operation_outcome
+						add = FROM.modifier@enemy_operation_critical_success_chance
+						add = 1
+					}
+					clamp = { min = 0 max = 100 }
+				}
+			}
+			add_decryption = {
+				target = FROM
+				ratio = 0.2
+			}
+			custom_effect_tooltip = OPERATION_OUTCOME_CRITICAL_SUCCESS
+			FROM = {
+				add_timed_idea = {
+					idea = disable_cryptology
+					days = 70
+				}
+			}
+		}
+	}
+
+	phases = { #infiltration
+		infiltration_border = { base = 25 modifier = { factor = 0.1 ROOT = { is_neighbor_of = FROM } } }
+		infiltration_submarine = { base = 25 modifier = { factor = 0.1 ROOT = { has_navy_size = { size < 1 type = submarine } } } }
+		infiltration_paradrop = { base = 25 modifier = { factor = 0.1 ROOT = { has_equipment = { transport_plane_equipment < 1 } } } }
+		infiltration_diplomatic = {	base = 50 modifier = { factor = 0 FROM = { has_war_with = ROOT } } }
+	}
+	phases = { #capturing cyphers
+		capture_cyphers_bribe = { base = 20 }
+		capture_cyphers_raid = {
+			base = 20
+			modifier = {
+				ROOT = { has_war = no }
+				factor = 0
+			}
+		}
+		capture_cyphers_seduction = { base = 20 }
+		capture_cyphers_smuggle = { base = 20 }
+		capture_cyphers_reverse_engineer = { base = 20 }
+	}
+	phases = { #exfiltration
+		exfiltration_air_pickup = { base = 25 modifier = { factor = 0.1 ROOT = { has_equipment = { transport_plane_equipment < 1 } } } }
+		exfiltration_border = { base = 30 modifier = { factor = 0.1 ROOT = { is_neighbor_of = FROM } } }
+		exfiltration_go_to_ground = { base = 30 }
+		exfiltration_submarine_pickup = { base = 25 modifier = { factor = 0.1 ROOT = { has_navy_size = { size < 1 type = submarine } } } }
+	}
+}
+
+operation_infiltrate_armed_forces_army = { ### 4 1/55
+	icon = GFX_operations_infiltrate_armed_forces
+	map_icon = GFX_operations_infiltrate_armed_forces_map
+	name = operation_infiltrate_armed_forces_army
+	desc = operation_infiltrate_armed_forces_army_desc
+	priority = 7
+
+	days = 90
+	network_strength = 35
+	operatives = 2
+	
+	allowed = {
+		has_done_agency_upgrade = upgrade_form_operations
+	}
+
+	visible = {
+		NOT = { has_country_flag = ui_hide_army_operations@FROM }
+		network_national_coverage = {
+			target = FROM
+			value > 0
+		}
+	}
+
+	available = {
+		set_temp_variable = { 
+			t = {
+				value = modifier@operation_army_max_asset
+				add = 1
+			}
+		}
+		custom_trigger_tooltip = {
+			tooltip = operation_max_asset_trigger
+			check_variable = { intel_army_asset_level@FROM < t }
+		}
+	}
+
+	equipment = {
+		support_equipment = 75
+	}
+	
+	ai_will_do = {
+		base = 0
+		modifier = {
+			add = 1250
+			
+			is_in_array = { ai_operations = token:operation_target_attache }
+		}
+		modifier = {
+			add = num_asset
+			
+			set_temp_variable = { 
+				num_asset = {
+					value = intel_army_asset_level@FROM
+					multiply = -250
+				}
+			}
+		}
+	}
+
+	awarded_tokens = {
+		token_army
+	}
+	risk_chance = 0.1
+	outcome_extra_chance = 0
+	risk_modifiers = { operation_infiltrate_risk operation_risk }
+	outcome_modifiers = { operation_infiltrate_outcome operation_outcome }
+	cost_modifiers = { operation_infiltrate_cost operation_cost }
+	
+	on_start = {
+		every_operative = {
+			add_to_temp_variable = { operative_outcome = leader_modifier@operation_infiltrate_outcome }
+		}
+		ROOT = {
+			set_temp_variable = {
+				CRITICAL_SUCCESS = {
+					value = 25
+					multiply = {
+						value = modifier@operation_infiltrate_outcome
+						add = modifier@operation_outcome
+						add = operative_outcome
+						add = FROM.modifier@enemy_operation_critical_success_chance
+						add = 1
+					}
+					clamp = { min = 0 max = 100 }
+				}
+			}
+			clr_country_flag = operation_infiltrate_army_critical@FROM
+			random = {
+				chance = CRITICAL_SUCCESS
+				
+				set_country_flag = operation_infiltrate_army_critical@FROM
+			}
+		}
+	}
+	outcome_execute = {
+		ROOT = {
+			
+			custom_effect_tooltip = {
+				localization_key = ADD_INTEL_TOKEN
+				TOKEN = token_army
+				MODIFIER = MODIFIER_ARMY_INTEL_FACTOR
+				AMOUNT = 5
+			}
+			
+			operation_add_army_asset = yes
+			
+			if = {
+				limit = {
+					has_country_flag = operation_infiltrate_army_critical@FROM
+				}
+				custom_effect_tooltip = CRITICAL_SUCCESS
+				army_experience = 10
+				add_intel = {
+					target = FROM
+					army_intel = 10
+				}
+				clr_country_flag = operation_infiltrate_army_critical@FROM
+			}
+			
+			if = {
+				limit = {
+					has_global_flag = ai_track_operations
+				}
+				add_to_array = { ROOT.operation_completed = token:operation_infiltrate_armed_forces_army }
+				add_to_array = { ROOT.operation_completed_state = 0 }
+				add_to_array = { ROOT.operation_completed_target = FROM }
+				add_to_array = { ROOT.operation_completed_date = global.date }
+			}
+		}
+	}
+
+	### THIS IS ONLY! TOOLTIP
+	outcome_potential = { 
+		ROOT = {
+			
+			set_temp_variable = {
+				CRITICAL_SUCCESS = {
+					value = 25
+					multiply = {
+						value = modifier@operation_infiltrate_outcome
+						add = modifier@operation_outcome
+						add = FROM.modifier@enemy_operation_critical_success_chance
+						add = 1
+					}
+					clamp = { min = 0 max = 100 }
+				}
+			}
+			custom_effect_tooltip = {
+				localization_key = ADD_INTEL_TOKEN
+				TOKEN = token_army
+				MODIFIER = MODIFIER_ARMY_INTEL_FACTOR
+				AMOUNT = 5
+			}
+			
+			custom_effect_tooltip = OPERATION_OUTCOME_CRITICAL_SUCCESS
+			army_experience = 10
+			add_intel = {
+				target = FROM
+				army_intel = 10
+			}
+		}
+	}
+
+	phases = { #infiltration
+		infiltration_border = { base = 25 modifier = { factor = 0.1 ROOT = { is_neighbor_of = FROM } } }
+		infiltration_submarine = { base = 25 modifier = { factor = 0.1 ROOT = { has_navy_size = { size < 1 type = submarine } } } }
+		infiltration_paradrop = { base = 25 modifier = { factor = 0.1 ROOT = { has_equipment = { transport_plane_equipment < 1 } } } }
+		infiltration_diplomatic = {	base = 50 modifier = { factor = 0 FROM = { has_war_with = ROOT } } }
+	}
+	phases = { #infiltrate military
+		infiltrate_military_bribe = { base = 25 }
+		infiltrate_military_seduction = { base = 25 }
+		infiltrate_military_ideological_supporter = {
+			base = 25
+			modifier = {
+				FROM = { has_government = ROOT }
+				factor = 0
+			}
+		}
+	}
+	phases = { #exfiltration
+		exfiltration_air_pickup = { base = 25 modifier = { factor = 0.1 ROOT = { has_equipment = { transport_plane_equipment < 1 } } } }
+		exfiltration_border = { base = 30 modifier = { factor = 0.1 ROOT = { is_neighbor_of = FROM } } }
+		exfiltration_go_to_ground = { base = 30 }
+		exfiltration_submarine_pickup = { base = 25 modifier = { factor = 0.1 ROOT = { has_navy_size = { size < 1 type = submarine } } } }
+	}
+}
+
+operation_infiltrate_armed_forces_navy = { ### 5 1/55
+	icon = GFX_operations_infiltrate_naval_forces
+	map_icon = GFX_operations_infiltrate_naval_forces_map
+	name = operation_infiltrate_armed_forces_navy
+	desc = operation_infiltrate_armed_forces_navy_desc
+	priority = 5
+
+	days = 75
+	network_strength = 50
+	operatives = 2
+
+	visible = {
+		NOT = {
+			has_operation_token = {
+				tag = FROM
+				token = token_navy
+			}
+		}
+		FROM = { num_of_naval_factories > 0 }
+		network_national_coverage = {
+			target = FROM
+			value > 0
+		}
+	}
+
+	awarded_tokens = {
+		token_navy
+	}
+
+	risk_chance = 0.1
+	outcome_extra_chance = 0.25
+	risk_modifiers = { operation_infiltrate_risk operation_risk }
+	outcome_modifiers = { operation_infiltrate_outcome operation_outcome }
+	cost_modifiers = { operation_infiltrate_cost operation_cost }
+
+	outcome_execute = {
+		ROOT = {
+			add_operation_token = {
+				tag = FROM
+				token = token_navy
+			}
+		}
+	}
+
+	outcome_extra_execute = { # SCOPE_OPERATION
+		random_list = {
+			33 = {
+				ROOT = {
+					add_operation_token = {
+						tag = FROM
+						token = token_navy
+					}
+					navy_experience = 10
+					add_intel = {
+						target = FROM
+						navy_intel = 10
+					}
+				}
+			}
+			67 = {
+				ROOT = {
+					add_operation_token = {
+						tag = FROM
+						token = token_navy
+					}
+					navy_experience = 10
+				}
+			}
+		}
+	}
+
+	outcome_potential = {
+		ROOT = {
+			add_operation_token = {
+				tag = FROM
+				token = token_navy
+			}
+		}
+	}
+
+	phases = { #infiltration
+		infiltration_border = { base = 25 }
+		infiltration_submarine = { base = 25 }
+		infiltration_paradrop = {
+			base = 25
+			modifier = {
+				factor = 0
+				ROOT = { has_equipment = { transport_plane_equipment < 1 } }
+			}
+		}
+		infiltration_diplomatic = {
+			base = 25
+			modifier = {
+				factor = 20
+				ROOT = { has_war = no }
+				FROM = { has_war = no }
+			}
+		}
+	}
+	phases = { #infiltrate military
+		infiltrate_military_bribe = { base = 25 }
+		infiltrate_military_seduction = { base = 25 }
+		infiltrate_military_turned_pow = {
+			base = 25
+			modifier = {
+				factor = 0
+				FROM = { has_war = no }
+			}
+		}
+		infiltrate_military_ideological_supporter = {
+			base = 25
+			modifier = {
+				factor = 0
+				FROM = { has_government = ROOT }
+			}
+		}
+	}
+	phases = { #exfiltration
+		exfiltration_air_pickup = {
+			base = 15
+			modifier = {
+				factor = 0
+				ROOT = { has_equipment = { transport_plane_equipment < 1 } }
+			}
+		}
+		exfiltration_border = { base = 30 }
+		exfiltration_go_to_ground = { base = 30 }
+		exfiltration_submarine_pickup = { base = 25 }
+	}
+}
+
+operation_infiltrate_armed_forces_airforce = { ### 6 1/55
+	icon = GFX_operations_infiltrate_air_forces
+	map_icon = GFX_operations_infiltrate_air_forces_map
+	name = operation_infiltrate_armed_forces_airforce
+	desc = operation_infiltrate_armed_forces_airforce_desc
+	priority = 6
+
+	days = 75
+	network_strength = 50
+	operatives = 2
+
+	visible = {
+		NOT = {
+			has_operation_token = {
+				tag = FROM
+				token = token_airforce
+			}
+		}
+		FROM = { has_deployed_air_force_size = { size > 0 } }
+		network_national_coverage = {
+			target = FROM
+			value > 0
+		}
+	}
+
+	awarded_tokens = {
+		token_airforce
+	}
+
+	risk_chance = 0.1
+	outcome_extra_chance = 0.25
+	risk_modifiers = { operation_infiltrate_risk operation_risk }
+	outcome_modifiers = { operation_infiltrate_outcome operation_outcome }
+	cost_modifiers = { operation_infiltrate_cost operation_cost }
+
+	outcome_execute = {
+		ROOT = {
+			add_operation_token = {
+				tag = FROM
+				token = token_airforce
+			}
+		}
+	}
+
+	outcome_extra_execute = { # SCOPE_OPERATION
+		random_list = {
+			33 = {
+				ROOT = {
+					add_operation_token = {
+						tag = FROM
+						token = token_airforce
+					}
+					air_experience = 10
+					add_intel = {
+						target = FROM
+						airforce_intel = 10
+					}
+				}
+			}
+			67 = {
+				ROOT = {
+					add_operation_token = {
+						tag = FROM
+						token = token_airforce
+					}
+					air_experience = 10
+				}
+			}
+		}
+	}
+
+	outcome_potential = {
+		ROOT = {
+			add_operation_token = {
+				tag = FROM
+				token = token_airforce
+			}
+		}
+	}
+
+	phases = { #infiltration
+		infiltration_border = { base = 25 }
+		infiltration_submarine = { base = 25 }
+		infiltration_paradrop = {
+			base = 25
+			modifier = {
+				factor = 0
+				ROOT = { has_equipment = { transport_plane_equipment < 1 } }
+			}
+		}
+		infiltration_diplomatic = {
+			base = 25
+			modifier = {
+				factor = 20
+				ROOT = { has_war = no }
+				FROM = { has_war = no }
+			}
+		}
+	}
+	phases = { #infiltrate military
+		infiltrate_military_bribe = { base = 25 }
+		infiltrate_military_seduction = { base = 25 }
+		infiltrate_military_turned_pow = {
+			base = 25
+			modifier = {
+				factor = 0
+				FROM = { has_war = no }
+			}
+		}
+		infiltrate_military_ideological_supporter = {
+			base = 25
+			modifier = {
+				factor = 0
+				FROM = { has_government = ROOT }
+			}
+		}
+	}
+	phases = { #exfiltration
+		exfiltration_air_pickup = {
+			base = 15
+			modifier = {
+				factor = 0
+				ROOT = { has_equipment = { transport_plane_equipment < 1 } }
+			}
+		}
+		exfiltration_border = { base = 30 }
+		exfiltration_go_to_ground = { base = 30 }
+		exfiltration_submarine_pickup = { base = 25 }
+	}
+}
+
+## operation_coup_government removed
+
+operation_boost_resistance = { ### 8 2/40
+	icon = GFX_operations_boost_resistance
+	map_icon = GFX_operations_boost_resistance_map
+	name = operation_boost_resistance
+	desc = operation_boost_resistance_desc
+	priority = 8
+
+	cost_multiplier = 0.25
+
+	days = 50
+	network_strength = 35
+	operatives = 2
+
+	visible = {
+		has_operation_token = {
+			tag = FROM
+			token = token_resistance_contacts
+		}
+		network_national_coverage = {
+			target = FROM
+			value > 0
+		}
+	}
+
+	risk_chance = 0.2
+	experience = 1.5
+	outcome_extra_chance = 0.25
+	outcome_modifiers = { boost_resistance_factor }
+
+	outcome_execute = {
+		FROM = {
+			every_controlled_state = {
+				limit = { has_active_resistance = yes }
+				add_resistance_target = {
+					amount = 10
+					occupier = FROM
+					tooltip = intelligency_agency_resistance_boost_tt
+					days = 180
+				}
+			}
+		}
+	}
+
+	outcome_extra_execute = { # SCOPE_OPERATION
+		random_list = {
+			33 = { #critical success
+				FROM = {
+					every_controlled_state = {
+						limit = { has_active_resistance = yes }
+						add_resistance_target = {
+							amount = 20
+							occupier = FROM
+							tooltip = intelligency_agency_resistance_boost_tt
+							days = 180
+						}
+						add_compliance = -5
+					}
+				}
+			}
+			67 = { #normal success
+				FROM = {
+					every_controlled_state = {
+						limit = { has_active_resistance = yes }
+						add_resistance_target = {
+							amount = 20
+							occupier = FROM
+							tooltip = intelligency_agency_resistance_boost_tt
+							days = 180
+						}
+					}
+				}
+			}
+		}
+	}
+
+	outcome_potential = {
+		FROM = {
+			every_controlled_state = {
+				limit = { has_active_resistance = yes }
+				add_resistance_target = {
+					amount = 10
+					occupier = FROM
+					tooltip = intelligency_agency_resistance_boost_tt
+					days = 180
+				}
+			}
+		}
+	}
+
+	phases = { #infiltration
+		infiltration_border = { base = 50 }
+		infiltration_submarine = { base = 25 }
+		infiltration_paradrop = { base = 25 }
+	}
+	phases = { #resistance support
+		resistance_support_arms_depots = { base = 25 }
+		resistance_support_distribute_weapons = { base = 25 }
+		resistance_support_organize_training = { base = 25 }
+		resistance_support_coordinate_groups = { base = 25 }
+	}
+	phases = { #exfiltration
+		exfiltration_air_pickup = { base = 15 }
+		exfiltration_border = { base = 30 }
+		exfiltration_go_to_ground = { base = 30 }
+		exfiltration_submarine_pickup = { base = 25 }
+	}
+}
+
+operation_make_resistance_contacts = { ### 9 2/40
+	icon = GFX_operations_make_resistance_contacts
+	map_icon = GFX_operations_make_resistance_contacts_map
+	name = operation_make_resistance_contacts
+	desc = operation_make_resistance_contacts_desc
+	priority = 19
+
+	days = 90
+	network_strength = 40
+	operatives = 2
+
+	allowed = {
+		has_done_agency_upgrade = upgrade_form_operations
+	}
+
+	visible = {
+		NOT = { has_country_flag = ui_hide_resistance_operations@FROM }
+		network_national_coverage = {
+			target = FROM
+			value > 0
+		}
+		
+		FROM = {
+			garrison_manpower_need > 0
+		}
+	}
+
+	equipment = {
+		support_equipment = 100
+		radio_equipment = 75
+	}
+	
+	ai_will_do = {
+		base = 0
+		modifier = {
+			add = 1250
+			
+			OR = {
+				is_in_array = { ai_operations = token:operation_strengthen_resistance }
+				is_in_array = { ai_operations = token:operation_strengthen_society }
+			}
+		}
+		modifier = {
+			add = resistance_areas
+			
+			set_temp_variable = { 
+				resistance_areas = {
+					value = intel_resistance_asset_area@FROM^num
+					multiply = -350
+				}
+			}
+		}
+	}
+
+	selection_target = {
+		targets = { FROM }
+	}
+
+	selection_target_state = {
+		has_resistance = yes
+		custom_trigger_tooltip = {
+			tooltip = MAKE_RESISTANCE_CONTACT_STATE_TOOLTIP
+			NOT = { has_variable = resistance_leader }
+			NOT = {
+				any_neighbor_state = {
+					has_variable = resistance_leader
+				}
+			}
+		}
+	}
+	
+	target_weight = {
+		base = 100
+		
+		modifier = {
+			factor = 0.5
+			
+			has_active_resistance = no
+		}
+		modifier = {
+			add = score
+			
+			set_temp_variable = {
+				score = {
+					value = resistance
+					multiply = 0.25
+					add = {
+						value = resistance_target
+						multiply = 0.5
+					}
+					add = vp_value #since this affects resistance target it might be good to focus these states
+				}
+			}
+		}
+		modifier = {
+			add = t
+			
+			all_neighbor_state = {
+				if = {
+					limit = {
+						has_resistance = yes
+					}
+					add_to_temp_variable = { t = 5 }
+				}
+			}
+		}
+		
+	}
+	
+	awarded_tokens = { token_resistance_contacts }
+	risk_chance = 0.1
+	outcome_extra_chance = 0
+	risk_modifiers = { operation_infiltrate_risk operation_risk }
+	outcome_modifiers = { operation_infiltrate_outcome operation_outcome }
+	cost_modifiers = { operation_infiltrate_cost operation_cost }
+	on_start = {
+		every_operative = {
+			add_to_temp_variable = { operative_outcome = leader_modifier@operation_infiltrate_outcome }
+		}
+		ROOT = {
+			set_temp_variable = {
+				CRITICAL_SUCCESS = {
+					value = 25
+					multiply = {
+						value = modifier@operation_infiltrate_outcome
+						add = modifier@operation_outcome
+						add = operative_outcome
+						add = FROM.modifier@enemy_operation_critical_success_chance
+						add = 1
+					}
+					clamp = { min = 0 max = 100 }
+				}
+			}
+			clr_country_flag = operation_infiltrate_resistance_critical@FROM
+			random = {
+				chance = CRITICAL_SUCCESS
+				
+				set_country_flag = operation_infiltrate_resistance_critical@FROM
+			}
+		}
+	}
+	outcome_execute = {
+		ROOT = {
+			
+			add_operation_token = {
+				tag = FROM
+				token = token_resistance_contacts
+			}
+			
+			set_variable = { FROM.FROM.resistance_leader = ROOT }
+			add_to_array = { intel_resistance_asset_area@FROM = FROM.FROM }
+			
+			if = {
+				limit = {
+					NOT = { has_variable = selected_resistance_area@FROM }
+				}
+				set_variable = { selected_resistance_area@FROM = FROM.FROM }
+			}
+			
+			custom_effect_tooltip = MAKE_RESISTANCE_CONTACT_TOOLTIP
+			
+			if = {
+				limit = {
+					has_country_flag = operation_infiltrate_resistance_critical@FROM
+				}
+				custom_effect_tooltip = CRITICAL_SUCCESS
+				FROM.FROM = {
+					add_resistance_target = {
+						amount = 10
+						tooltip = intelligency_agency_resistance_boost_tt
+						days = 120
+					}
+				}
+				clr_country_flag = operation_infiltrate_resistance_critical@FROM
+			}
+			if = {
+				limit = {
+					has_global_flag = ai_track_operations
+				}
+				add_to_array = { ROOT.operation_completed = token:operation_make_resistance_contacts }
+				add_to_array = { ROOT.operation_completed_state = FROM.FROM }
+				add_to_array = { ROOT.operation_completed_target = FROM }
+				add_to_array = { ROOT.operation_completed_date = global.date }
+			}
+		}
+	}
+	outcome_potential = {
+		ROOT = {
+			set_temp_variable = {
+				CRITICAL_SUCCESS = {
+					value = 25
+					multiply = {
+						value = modifier@operation_infiltrate_outcome
+						add = modifier@operation_outcome
+						add = FROM.modifier@enemy_operation_critical_success_chance
+						add = 1
+					}
+					clamp = { min = 0 max = 100 }
+				}
+			}
+			
+			custom_effect_tooltip = MAKE_RESISTANCE_CONTACT_OUTCOME_POTENTIAL_TOOLTIP
+			
+			custom_effect_tooltip = OPERATION_OUTCOME_CRITICAL_SUCCESS
+			add_resistance_target = {
+				amount = 10
+				tooltip = intelligency_agency_resistance_boost_tt
+				days = 120
+			}
+		}
+	}
+
+	phases = { #infiltration
+		infiltration_border = { base = 25 modifier = { factor = 0.1 ROOT = { is_neighbor_of = FROM } } }
+		infiltration_submarine = { base = 25 modifier = { factor = 0.1 ROOT = { has_navy_size = { size < 1 type = submarine } } } }
+		infiltration_paradrop = { base = 25 modifier = { factor = 0.1 ROOT = { has_equipment = { transport_plane_equipment < 1 } } } }
+	}
+	phases = { #resistance contacts
+		resistance_contacts_radio_circuits = { base = 33 }
+		resistance_support_pidgeons = { base = 33 }
+		resistance_contacts_briefings = { base = 33 }
+	}
+	phases = { #exfiltration
+		exfiltration_air_pickup = { base = 25 modifier = { factor = 0.1 ROOT = { has_equipment = { transport_plane_equipment < 1 } } } }
+		exfiltration_border = { base = 30 modifier = { factor = 0.1 ROOT = { is_neighbor_of = FROM } } }
+		exfiltration_go_to_ground = { base = 30 }
+		exfiltration_submarine_pickup = { base = 25 modifier = { factor = 0.1 ROOT = { has_navy_size = { size < 1 type = submarine } } } }
+	}
+}
+
+operation_collaboration_government = { ### 10 2/55
+	icon = GFX_operations_collaboration_government
+	map_icon = GFX_operations_collaboration_government_map
+	name = operation_collaboration_government
+	desc = operation_collaboration_government_desc
+	priority = 2
+
+	days = 100
+	network_strength = 50
+	operatives = 2
+
+	allowed = {
+		has_rule = can_create_collaboration_government
+		has_done_agency_upgrade = upgrade_form_operations
+	}
+	
+	visible = {
+		NOT = { has_country_flag = ui_hide_civilian_operations@FROM }
+		network_strength = {
+			target = FROM
+			value > 25
+		}
+		
+		has_operation_token = {
+			tag = FROM
+			token = token_civilian
+		}
+	}
+
+	cost_multiplier = 0.20
+
+	equipment = {
+		infantry_equipment = 1000
+		infantry_uniforms = 500
+		support_equipment = 250
+		radio_equipment = 50
+		civilian_factories = {
+			amount = 5
+			days = 45
+		}
+	}
+
+	required_tokens = { token_civilian }
+	
+	available = {
+		custom_trigger_tooltip = {
+			tooltip = REQUIRE_CIVILIAN_ASSET
+			
+			check_variable = { intel_civilian_asset_level@FROM > 0 }
+		}
+		has_collaboration = {
+			target = FROM
+			value < 1.0
+		}
+	}
+	risk_chance = 0.1
+	outcome_extra_chance = 0
+	
+	risk_modifiers = { operation_collaboration_government_risk operation_risk }
+	outcome_modifiers = { operation_collaboration_government_outcome operation_outcome }
+	cost_modifiers = { operation_collaboration_government_cost operation_cost }
+	
+	ai_will_do = {
+		base = 0
+	}
+	
+	on_start = {
+		every_operative = {
+			add_to_temp_variable = { operative_asset = leader_modifier@operation_economy_keep_asset_chance }
+			add_to_temp_variable = { operative_outcome = leader_modifier@operation_collaboration_government_outcome }
+		}
+		ROOT = {
+			set_temp_variable = {
+				CRITICAL_SUCCESS = {
+					value = 25
+					multiply = {
+						value = modifier@operation_collaboration_government_outcome
+						add = modifier@operation_outcome
+						add = operative_outcome
+						add = FROM.modifier@enemy_operation_critical_success_chance
+						add = 1
+					}
+					clamp = { min = 0 max = 100 }
+				}
+			}
+			
+			clr_country_flag = operation_collaboration_government_critical@FROM
+			random = {
+				chance = CRITICAL_SUCCESS
+				
+				set_country_flag = operation_collaboration_government_critical@FROM
+			}
+			
+			
+			set_temp_variable = {
+				USE_ASSET_CHANCE = {
+					value = 1
+					subtract = operative_asset
+					subtract = modifier@operation_economy_keep_asset_chance
+					multiply = 100
+					clamp = { min = 0 max = 100 }
+				}
+			}
+			clr_country_flag = operation_collaboration_government_use_asset@FROM
+			random = {
+				chance = USE_ASSET_CHANCE
+				
+				set_country_flag = operation_collaboration_government_use_asset@FROM
+				operation_remove_civilian_asset = yes
+			}
+		}
+	}
+			
+	outcome_execute = { # SCOPE_OPERATION
+		ROOT = {
+			if = {
+				limit = {
+					has_country_flag = operation_collaboration_government_use_asset@FROM
+				}
+				custom_effect_tooltip = SUBTRACT_CIVILIAN_ASSET
+				clr_country_flag = operation_collaboration_government_use_asset@FROM
+			}
+			else = {
+				custom_effect_tooltip = OPERATION_KEEP_ASSET
+			}
+			set_temp_variable = { base = @COLLABORATION_BASE }
+			
+			set_temp_variable = { root_ideology = ROOT.current_party_ideology_group }
+			set_temp_variable = {
+				ideology = {
+					value = From.party_popularity@var:root_ideology
+					multiply = @COLLABORATION_IDEOLOGY_WEIGHT
+					clamp = { min = 0 max = 1 }
+					multiply = @COLLABORATION_IDEOLOGY
+				}
+			}
+			set_temp_variable = {
+				scale = {
+					value = has_collaboration@FROM
+					subtract = 1
+					multiply = -1
+				}
+			}
+			set_temp_variable = {
+				collab = {
+					value = base
+					add = ideology
+					multiply = scale
+				}
+			}
+			add_collaboration = {
+				target = FROM
+				value = collab
+			}
+			custom_effect_tooltip = COLLABORATION_OUTCOME
+			if = {
+				limit = {
+					has_country_flag = operation_collaboration_government_critical@FROM
+				}
+				custom_effect_tooltip = CRITICAL_SUCCESS
+				FROM = {
+					add_popularity = {
+						ideology = ROOT
+						popularity = 0.05
+					}
+				}
+				
+				clr_country_flag = operation_collaboration_government_critical@FROM
+			}
+		}
+	}
+	
+	outcome_potential = {
+		ROOT = {
+			custom_effect_tooltip = OPERATION_CHANCE_CIVILIAN_TOKEN
+		
+			set_temp_variable = {
+				CRITICAL_SUCCESS = {
+					value = 25
+					multiply = {
+						value = modifier@operation_collaboration_government_outcome
+						add = modifier@operation_outcome
+						add = FROM.modifier@enemy_operation_critical_success_chance
+						add = 1
+					}
+					clamp = { min = 0 max = 100 }
+				}
+			}
+				
+			set_temp_variable = { base = @COLLABORATION_BASE }
+			
+			set_temp_variable = { root_ideology = ROOT.current_party_ideology_group }
+			set_temp_variable = {
+				ideology = {
+					value = From.party_popularity@var:root_ideology
+					multiply = @COLLABORATION_IDEOLOGY_WEIGHT
+					clamp = { min = 0 max = 1 }
+					multiply = @COLLABORATION_IDEOLOGY
+				}
+			}
+			set_temp_variable = {
+				scale = {
+					value = has_collaboration@FROM
+					subtract = 1
+					multiply = -1
+				}
+			}
+			set_temp_variable = {
+				collab = {
+					value = base
+					add = ideology
+					multiply = scale
+				}
+			}
+			add_collaboration = {
+				target = FROM
+				value = collab
+			}
+			custom_effect_tooltip = COLLABORATION_POTENTIAL_OUTCOME
+			custom_effect_tooltip = OPERATION_OUTCOME_CRITICAL_SUCCESS
+			FROM = {
+				add_popularity = {
+					ideology = ROOT
+					popularity = 0.05
+				}
+			}
+		}
+	}
+
+	phases = { #infiltration
+		infiltration_border = { base = 25 modifier = { factor = 0.1 ROOT = { is_neighbor_of = FROM } } }
+		infiltration_submarine = { base = 25 modifier = { factor = 0.1 ROOT = { has_navy_size = { size < 1 type = submarine } } } }
+		infiltration_paradrop = { base = 25 modifier = { factor = 0.1 ROOT = { has_equipment = { transport_plane_equipment < 1 } } } }
+		infiltration_diplomatic = {	base = 50 modifier = { factor = 0 FROM = { has_war_with = ROOT } } }
+	}
+	phases = {
+		collaboration_government_set_up_planning_committees = { base = 33 }
+		collaboration_government_train_paramilitary_forces = { base = 33 }
+		collaboration_government_contact_military_officers = { base = 33 }
+	}
+	phases = { #exfiltration
+		exfiltration_air_pickup = { base = 25 modifier = { factor = 0.1 ROOT = { has_equipment = { transport_plane_equipment < 1 } } } }
+		exfiltration_border = { base = 30 modifier = { factor = 0.1 ROOT = { is_neighbor_of = FROM } } }
+		exfiltration_go_to_ground = { base = 30 }
+		exfiltration_submarine_pickup = { base = 25 modifier = { factor = 0.1 ROOT = { has_navy_size = { size < 1 type = submarine } } } }
+	}
+}
+
+operation_coordinated_strike = { ### 11 2/70
+	icon = GFX_operations_coordinated_strike
+	map_icon = GFX_operations_coordinated_strike_map
+	name = operation_coordinated_strike
+	desc = operation_coordinated_strike_desc
+	priority = 11
+
+	days = 3
+	network_strength = 70
+	operatives = 2
+
+	visible = {
+		can_declare_war_on = FROM
+		network_strength = {
+			target = FROM
+			value > 35
+		}
+	}
+
+	equipment = {
+		civilian_factories = {
+			amount = 15
+			days = 5
+		}
+	}
+
+	available = {
+		has_wargoal_against = FROM
+	}
+
+	target_type = strategic_region
+
+	selection_target = {
+		targets = { FROM }
+	}
+
+	# Coordinated Strike will lead to a war with the target
+	will_lead_to_war_with = yes
+	risk_chance = 0.3
+	experience = 2
+
+	outcome_execute = { # SCOPE_OPERATION
+		ROOT = {
+			declare_war_on = { target = FROM type = annex_everything }
+		}
+		execute_operation_coordinated_strike = {
+			# Amount determines how often the mission simulation is run
+			amount = 12 #1 attack per 6 hours --> 12 attacks = 3 days
+		}
+	}
+
+	outcome_potential = {
+		custom_effect_tooltip = coordinated_strike_tt
+	}
+
+	phases = { #infiltration
+		infiltration_border = { base = 25 }
+		infiltration_submarine = { base = 25 }
+		infiltration_paradrop = {
+			base = 25
+			modifier = {
+				factor = 0
+				ROOT = { has_equipment = { transport_plane_equipment < 1 } }
+			}
+		}
+		infiltration_diplomatic = {
+			base = 25
+			modifier = {
+				factor = 20
+				ROOT = { has_war = no }
+				FROM = { has_war = no }
+			}
+		}
+	}
+	phases = { #preparing
+		coordinated_strike_scout_target = { base = 50 }
+		coordinate_strike_mark_targets = { base = 50 }
+	}
+	phases = { #execution
+		coordinated_strike_sabotage_communications = { base = 34 }
+		coordinated_strike_direct_units = { base = 34 }
+		coordinated_strike_occupy_bridges = {
+			base = 34
+			modifier = {
+				factor = 0
+				NOT = { ROOT = { is_neighbor_of = FROM } } #no land connection between FROM and ROOT
+			}
+		}
+	}
+}
+
+operation_steal_tech_civilian = { ### 12 3/35
+	icon = GFX_operations_steal_blueprints
+	map_icon = GFX_operations_steal_blueprints_map
+	name = operation_steal_tech_civilian
+	desc = operation_steal_tech_civilian_desc
+	priority = 3
+
+	days = 70
+	network_strength = 40
+	operatives = 2
+
+	allowed = {
+		has_done_agency_upgrade = upgrade_form_operations
+	}
+
+	visible = {
+		NOT = { has_country_flag = ui_hide_civilian_operations@FROM }
+		network_strength = {
+			target = FROM
+			value > 15
+		}
+
+		has_operation_token = {
+			tag = FROM
+			token = token_civilian
+		}
+	}
+	
+	available = {
+		custom_trigger_tooltip = {
+			tooltip = REQUIRE_CIVILIAN_ASSET
+			
+			check_variable = { intel_civilian_asset_level@FROM > 0 }
+		}
+	}
+
+	equipment = {
+		radio_equipment = 125
+	}
+
+	ai_will_do = {
+		base = 0
+		modifier = {
+			add = 1000
+			
+			is_in_array = { ai_operations = token:operation_steal_tech_civilian }
+		}
+		modifier = {
+			add = 150
+			
+			check_variable = { ai_operations^0 = token:operation_steal_tech_civilian }
+		}
+		modifier = {
+			add = 100
+			
+			check_variable = { ai_operations^1 = token:operation_steal_tech_civilian }
+		}
+		modifier = {
+			add = 50
+			
+			check_variable = { ai_operations^2 = token:operation_steal_tech_civilian }
+		}
+	}
+	required_tokens = { token_civilian }
+	
+	risk_chance = 0.2
+	outcome_extra_chance = 0
+	risk_modifiers = { operation_steal_tech_risk operation_risk }
+	outcome_modifiers = { operation_steal_tech_outcome operation_outcome }
+	cost_modifiers = { operation_steal_tech_cost operation_cost }
+
+	outcome_potential = {
+		ROOT = {
+			custom_effect_tooltip = OPERATION_CHANCE_CIVILIAN_TOKEN
+			
+			set_temp_variable = {
+				bonus = {
+					value = @STEAL_TECH_BONUS
+					multiply = {
+						value = modifier@operation_steal_tech_bonus_factor
+						add = mtth:decryption_operation_effect
+						add = FROM.modifier@operation_economy_enemy_effect
+						add = 1
+					}
+					clamp = { min = 0 max = 999999 }
+				}
+			}
+			set_temp_variable = {
+				aot_bonus = {
+					value = @STEAL_TECH_AOT
+					multiply = {
+						value = modifier@operation_steal_tech_aot_factor
+						add = mtth:decryption_operation_effect
+						add = FROM.modifier@operation_economy_enemy_effect
+						add = 1
+					}
+					clamp = { min = 0 max = 999999 }
+				}
+			}
+			set_temp_variable = {
+				uses = {
+					value = @STEAL_TECH_USES
+					add = modifier@operation_steal_tech_uses
+					clamp = { min = 1 max = 999999 }
+				}
+			}	
+			set_temp_variable = {
+				CRITICAL_SUCCESS = {
+					value = 25
+					multiply = {
+						value = modifier@operation_steal_tech_outcome
+						add = modifier@operation_outcome
+						add = FROM.modifier@enemy_operation_critical_success_chance
+						add = 1
+					}
+					clamp = { min = 0 max = 100 }
+				}
+			}
+			
+			custom_effect_tooltip = STEAL_TECH_CIVILIAN_OUTCOME_POTENTIAL_TOOLTIP
+			FROM = {
+				add_timed_idea = {
+					idea = civilian_steal_tech_critical
+					days = 70
+				}
+			}
+		}
+	}
+	on_start = {
+		every_operative = {
+			add_to_temp_variable = { operative_outcome = leader_modifier@operation_steal_tech_outcome }
+			add_to_temp_variable = { operative_bonus = leader_modifier@operation_steal_tech_bonus_factor }
+			add_to_temp_variable = { operative_uses = leader_modifier@operation_steal_tech_uses }
+			add_to_temp_variable = { operative_asset = leader_modifier@operation_economy_keep_asset_chance }
+		}
+		ROOT = {
+			set_temp_variable = {
+				CRITICAL_SUCCESS = {
+					value = 25
+					multiply = {
+						value = modifier@operation_steal_tech_outcome
+						add = modifier@operation_outcome
+						add = operative_outcome
+						add = FROM.modifier@enemy_operation_critical_success_chance
+						add = 1
+					}
+					clamp = { min = 0 max = 100 }
+				}
+			}
+			clr_country_flag = operation_steal_tech_civilian_critical@FROM
+			random = {
+				chance = CRITICAL_SUCCESS
+				
+				set_country_flag = operation_steal_tech_civilian_critical@FROM
+			}
+			
+			set_temp_variable = {
+				USE_ASSET_CHANCE = {
+					value = 1
+					subtract = operative_asset
+					subtract = modifier@operation_economy_keep_asset_chance
+					multiply = 100
+					clamp = { min = 0 max = 100 }
+				}
+			}
+			clr_country_flag = operation_steal_tech_civilian_use_asset@FROM
+			random = {
+				chance = USE_ASSET_CHANCE
+				
+				set_country_flag = operation_steal_tech_civilian_use_asset@FROM
+				operation_remove_civilian_asset = yes
+			}
+			
+			set_variable = {
+				operation_steal_tech_civilian_bonus@FROM = {
+					value = @STEAL_TECH_BONUS
+					multiply = {
+						value = modifier@operation_steal_tech_bonus_factor
+						add = mtth:decryption_operation_effect
+						add = operative_bonus
+						add = FROM.modifier@operation_economy_enemy_effect
+						add = 1
+					}
+					clamp = { min = 0 max = 999999 }
+				}
+			}
+			set_variable = {
+				operation_steal_tech_civilian_ahead_of_time@FROM = {
+					value = @STEAL_TECH_AOT
+					multiply = {
+						value = modifier@operation_steal_tech_aot_factor
+						add = mtth:decryption_operation_effect
+						add = FROM.modifier@operation_economy_enemy_effect
+						add = 1
+					}
+					clamp = { min = 0 max = 999999 }
+				}
+			}
+			set_variable = {
+				operation_steal_tech_civilian_uses@FROM = {
+					value = @STEAL_TECH_USES
+					add = operative_uses
+					add = modifier@operation_steal_tech_uses
+					clamp = { min = 1 max = 999999 }
+				}
+			}
+		}
+	}
+	outcome_execute = {
+		ROOT = {
+			
+			if = {
+				limit = {
+					has_country_flag = operation_steal_tech_civilian_use_asset@FROM
+				}
+				custom_effect_tooltip = SUBTRACT_CIVILIAN_ASSET
+				clr_country_flag = operation_steal_tech_civilian_use_asset@FROM
+			}
+			else = {
+				custom_effect_tooltip = OPERATION_KEEP_ASSET
+			}
+		
+			custom_effect_tooltip = STEAL_TECH_CIVILIAN_TOOLTIP
+			if = {
+				limit = {
+					NOT = { is_in_array = { FROM.research_steal_civilian = ROOT } }
+				}
+				add_to_array = { FROM.research_steal_civilian = ROOT }
+			}
+			add_to_variable = { FROM.research_steal_uses_civilian@ROOT = operation_steal_tech_civilian_uses@FROM }
+			set_variable = { FROM.research_steal_bonus_civilian@ROOT = operation_steal_tech_civilian_bonus@FROM }
+			set_variable = { FROM.research_steal_ahead_of_time_civilian@ROOT = operation_steal_tech_civilian_ahead_of_time@FROM }
+			
+			clear_variable = operation_steal_tech_civilian_bonus@FROM
+			clear_variable = operation_steal_tech_civilian_ahead_of_time@FROM
+			clear_variable = operation_steal_tech_civilian_uses@FROM
+			
+			if = {
+				limit = {
+					has_country_flag = operation_steal_tech_civilian_critical@FROM
+				}
+				custom_effect_tooltip = CRITICAL_SUCCESS
+				FROM = {
+					add_timed_idea = {
+						idea = civilian_steal_tech_critical
+						days = 70
+					}
+				}
+				
+				clr_country_flag = operation_steal_tech_civilian_critical@FROM
+			}
+			if = {
+				limit = {
+					has_global_flag = ai_track_operations
+				}
+				add_to_array = { ROOT.operation_completed = token:operation_steal_tech_civilian }
+				add_to_array = { ROOT.operation_completed_state = 0 }
+				add_to_array = { ROOT.operation_completed_target = FROM }
+				add_to_array = { ROOT.operation_completed_date = global.date }
+			}
+		}
+	}
+
+	phases = { #infiltration
+		infiltration_border = { base = 25 modifier = { factor = 0.1 ROOT = { is_neighbor_of = FROM } } }
+		infiltration_submarine = { base = 25 modifier = { factor = 0.1 ROOT = { has_navy_size = { size < 1 type = submarine } } } }
+		infiltration_paradrop = { base = 25 modifier = { factor = 0.1 ROOT = { has_equipment = { transport_plane_equipment < 1 } } } }
+		infiltration_diplomatic = {	base = 50 modifier = { factor = 0 FROM = { has_war_with = ROOT } } }
+	}
+	phases = { #blueprint theft
+		steal_blueprints_bribe = { base = 33 }
+		steal_blueprints_seduction = { base = 33 }
+		steal_blueprints_middle_manager = { base = 33 }
+	}
+	phases = { #exfiltration
+		exfiltration_air_pickup = { base = 25 modifier = { factor = 0.1 ROOT = { has_equipment = { transport_plane_equipment < 1 } } } }
+		exfiltration_border = { base = 30 modifier = { factor = 0.1 ROOT = { is_neighbor_of = FROM } } }
+		exfiltration_go_to_ground = { base = 30 }
+		exfiltration_submarine_pickup = { base = 25 modifier = { factor = 0.1 ROOT = { has_navy_size = { size < 1 type = submarine } } } }
+	}
+}
+
+operation_targeted_sabotage_industry = { ### 13 3/35
+	icon = GFX_operations_targeted_sabotage
+	map_icon = GFX_operations_targeted_sabotage_map
+	name = operation_targeted_sabotage_industry
+	desc = operation_targeted_sabotage_industry_desc
+	priority = 13
+
+	days = 90
+	network_strength = 35
+	operatives = 3
+
+	visible = {
+		has_operation_token = {
+			tag = FROM
+			token = token_resistance_contacts
+		}
+		network_national_coverage = {
+			target = FROM
+			value > 0
+		}
+	}
+
+	requirements = {
+		FROM = { check_variable = { occupied_countries^num > 0 } }
+	}
+
+	required_tokens = { token_resistance_contacts }
+
+	risk_chance = 0.2
+	experience = 2
+	outcome_extra_chance = 0.25
+	outcome_modifiers = { target_sabotage_factor operation_risk }
+	risk_modifiers = { target_sabotage_risk operation_outcome }
+	cost_modifiers = { target_sabotage_cost operation_cost }
+
+	outcome_execute = {
+		FROM = {
+			every_controlled_state = {
+				limit = { has_active_resistance = yes }
+				add_to_variable = { targeted_sabotage_industry = 5 }
+				custom_effect_tooltip = targeted_sabotage_industry_2_tt
+			}
+		}
+		ROOT = {
+			remove_operation_token = {
+				tag = FROM
+				token = token_resistance_contacts
+			}
+		}
+	}
+
+	outcome_extra_execute = { # SCOPE_OPERATION
+		FROM = {
+			every_controlled_state = {
+				limit = { has_active_resistance = yes }
+				add_to_variable = { targeted_sabotage_industry = 8 }
+				custom_effect_tooltip = targeted_sabotage_industry_3_tt
+			}
+		}
+	}
+
+	outcome_potential = {
+		custom_effect_tooltip = operation_outcome_sabotage_industry_tt
+		custom_effect_tooltip = operation_outcome_consumes_token_tt
+	}
+
+	phases = { #infiltration
+		infiltration_border = { base = 25 }
+		infiltration_submarine = { base = 25 }
+		infiltration_paradrop = {
+			base = 25
+			modifier = {
+				factor = 0
+				ROOT = { has_equipment = { transport_plane_equipment < 1 } }
+			}
+		}
+		infiltration_diplomatic = {
+			base = 25
+			modifier = {
+				factor = 0
+				FROM = { has_war_with = ROOT }
+			}
+			modifier = {
+				factor = 20
+				ROOT = { has_war = no }
+				FROM = { has_war = no }
+			}
+		}
+	}
+	phases = { #exfiltration
+		targeted_sabotage_plant_explosives = { base = 90 }
+		targeted_sabotage_organize_more_meetings = { base = 10 }
+	}
+	phases = { #exfiltration
+		exfiltration_air_pickup = {
+			base = 15
+			modifier = {
+				factor = 0
+				ROOT = { has_equipment = { transport_plane_equipment < 1 } }
+			}
+		}
+		exfiltration_border = { base = 30 }
+		exfiltration_go_to_ground = { base = 30 }
+		exfiltration_submarine_pickup = { base = 25 }
+	}
+}
+
+operation_targeted_sabotage_infrastructure = { ### 14 3/35
+	icon = GFX_operations_targeted_sabotage
+	map_icon = GFX_operations_targeted_sabotage_map
+	name = operation_targeted_sabotage_infrastructure
+	desc = operation_targeted_sabotage_infrastructure_desc
+	priority = 14
+
+	days = 90
+	network_strength = 35
+	operatives = 3
+
+	visible = {
+		has_operation_token = {
+			tag = FROM
+			token = token_resistance_contacts
+		}
+		network_national_coverage = {
+			target = FROM
+			value > 0
+		}
+	}
+
+	requirements = {
+		FROM = { check_variable = { occupied_countries^num > 0 } }
+	}
+
+	required_tokens = { token_resistance_contacts }
+
+	risk_chance = 0.2
+	experience = 2
+	outcome_extra_chance = 0.25
+	outcome_modifiers = { target_sabotage_factor operation_risk }
+	risk_modifiers = { target_sabotage_risk operation_outcome }
+	cost_modifiers = { target_sabotage_cost operation_cost }
+
+	outcome_execute = {
+		FROM = {
+			every_controlled_state = {
+				limit = { has_active_resistance = yes }
+				add_to_variable = { targeted_sabotage_infrastructure = 5 }
+				custom_effect_tooltip = targeted_sabotage_infrastructure_2_tt
+			}
+		}
+		ROOT = {
+			remove_operation_token = {
+				tag = FROM
+				token = token_resistance_contacts
+			}
+		}
+	}
+
+	outcome_extra_execute = { # SCOPE_OPERATION
+		FROM = {
+			every_controlled_state = {
+				limit = { has_active_resistance = yes }
+				add_to_variable = { targeted_sabotage_infrastructure = 8 }
+				custom_effect_tooltip = targeted_sabotage_infrastructure_3_tt
+			}
+		}
+	}
+
+	outcome_potential = {
+		custom_effect_tooltip = operation_outcome_sabotage_infrastructure_tt
+		custom_effect_tooltip = operation_outcome_consumes_token_tt
+	}
+
+	phases = { #infiltration
+		infiltration_border = { base = 25 }
+		infiltration_submarine = { base = 25 }
+		infiltration_paradrop = {
+			base = 25
+			modifier = {
+				factor = 0
+				ROOT = { has_equipment = { transport_plane_equipment < 1 } }
+			}
+		}
+		infiltration_diplomatic = {
+			base = 25
+			modifier = {
+				factor = 0
+				FROM = { has_war_with = ROOT }
+			}
+			modifier = {
+				factor = 20
+				ROOT = { has_war = no }
+				FROM = { has_war = no }
+			}
+		}
+	}
+	phases = {
+		targeted_sabotage_destroy_bridge = { base = 25 }
+		targeted_sabotage_collapse_tunnel = { base = 25 }
+		targeted_sabotage_remove_roadsigns = { base = 25 }
+		targeted_sabotage_immobilize_rolling_stock = { base = 25 }
+	}
+	phases = { #exfiltration
+		exfiltration_air_pickup = {
+			base = 15
+			modifier = {
+				factor = 0
+				ROOT = { has_equipment = { transport_plane_equipment < 1 } }
+			}
+		}
+		exfiltration_border = { base = 30 }
+		exfiltration_go_to_ground = { base = 30 }
+		exfiltration_submarine_pickup = { base = 25 }
+	}
+}
+
+operation_targeted_sabotage_resources = { ### 15 3/35
+	icon = GFX_operations_targeted_sabotage
+	map_icon = GFX_operations_targeted_sabotage_map
+	name = operation_targeted_sabotage_resources
+	desc = operation_targeted_sabotage_resources_desc
+	priority = 15
+
+	days = 90
+	network_strength = 35
+	operatives = 3
+
+	visible = {
+		has_operation_token = {
+			tag = FROM
+			token = token_resistance_contacts
+		}
+		network_national_coverage = {
+			target = FROM
+			value > 0
+		}
+	}
+
+	requirements = {
+		FROM = { check_variable = { occupied_countries^num > 0 } }
+	}
+
+	required_tokens = { token_resistance_contacts }
+
+	risk_chance = 0.2
+	experience = 2
+	outcome_extra_chance = 0.25
+	outcome_modifiers = { target_sabotage_factor operation_outcome }
+	risk_modifiers = { target_sabotage_risk operation_risk }
+	cost_modifiers = { target_sabotage_cost operation_cost }
+
+	outcome_execute = {
+		FROM = {
+			every_controlled_state = {
+				limit = { has_active_resistance = yes }
+				add_to_variable = { targeted_sabotage_resources = 5 }
+				custom_effect_tooltip = targeted_sabotage_resources_2_tt
+			}
+		}
+		ROOT = {
+			remove_operation_token = {
+				tag = FROM
+				token = token_resistance_contacts
+			}
+		}
+	}
+
+	outcome_extra_execute = { # SCOPE_OPERATION
+		FROM = {
+			every_controlled_state = {
+				limit = { has_active_resistance = yes }
+				add_to_variable = { targeted_sabotage_resources = 8 }
+				custom_effect_tooltip = targeted_sabotage_resources_3_tt
+			}
+		}
+	}
+
+	outcome_potential = {
+		custom_effect_tooltip = operation_outcome_sabotage_resources_tt
+		custom_effect_tooltip = operation_outcome_consumes_token_tt
+	}
+
+	phases = { #infiltration
+		infiltration_border = { base = 25 }
+		infiltration_submarine = { base = 25 }
+		infiltration_paradrop = {
+			base = 25
+			modifier = {
+				factor = 0
+				ROOT = { has_equipment = { transport_plane_equipment < 1 } }
+			}
+		}
+		infiltration_diplomatic = {
+			base = 25
+			modifier = {
+				factor = 0
+				FROM = { has_war_with = ROOT }
+			}
+			modifier = {
+				factor = 20
+				ROOT = { has_war = no }
+				FROM = { has_war = no }
+			}
+		}
+	}
+	phases = {
+		targeted_sabotage_burn_storage = { base = 50 }
+		targeted_sabotage_destroy_mining_equipment = { base = 50 }
+	}
+	phases = { #exfiltration
+		exfiltration_air_pickup = {
+			base = 15
+			modifier = {
+				factor = 0
+				ROOT = { has_equipment = { transport_plane_equipment < 1 } }
+			}
+		}
+		exfiltration_border = { base = 30 }
+		exfiltration_go_to_ground = { base = 30 }
+		exfiltration_submarine_pickup = { base = 25 }
+	}
+}
+
+operation_steal_tech_army = { ### 16 3/55
+	icon = GFX_operations_steal_blueprints
+	map_icon = GFX_operations_steal_blueprints_map
+	name = operation_steal_tech_army
+	desc = operation_steal_tech_army_desc
+	priority = 8
+
+	days = 70
+	network_strength = 40
+	operatives = 2
+
+	allowed = {
+		has_done_agency_upgrade = upgrade_form_operations
+	}
+
+	visible = {
+		NOT = { has_country_flag = ui_hide_army_operations@FROM }
+		network_strength = {
+			target = FROM
+			value > 25
+		}
+
+		has_operation_token = {
+			tag = FROM
+			token = token_army
+		}
+	}
+	available = {
+		custom_trigger_tooltip = {
+			tooltip = REQUIRE_ARMY_ASSET
+			
+			check_variable = { intel_army_asset_level@FROM > 0 }
+		}
+	}
+	ai_will_do = { base = 0 }
+	equipment = {
+		radio_equipment = 125
+	}
+
+	required_tokens = { token_army }
+	
+	risk_chance = 0.2
+	outcome_extra_chance = 0
+	risk_modifiers = { operation_steal_tech_risk operation_risk }
+	outcome_modifiers = { operation_steal_tech_outcome operation_outcome }
+	cost_modifiers = { operation_steal_tech_cost operation_cost }
+
+	outcome_potential = {
+		ROOT = {
+			custom_effect_tooltip = OPERATION_CHANCE_ARMY_TOKEN
+			
+			set_temp_variable = {
+				bonus = {
+					value = @STEAL_TECH_BONUS
+					multiply = {
+						value = modifier@operation_steal_tech_bonus_factor
+						add = mtth:decryption_operation_effect
+						add = FROM.modifier@operation_army_enemy_effect
+						add = 1
+					}
+					clamp = { min = 0 max = 999999 }
+				}
+			}
+			set_temp_variable = {
+				aot_bonus = {
+					value = @STEAL_TECH_AOT
+					multiply = {
+						value = modifier@operation_steal_tech_aot_factor
+						add = mtth:decryption_operation_effect
+						add = FROM.modifier@operation_army_enemy_effect
+						add = 1
+					}
+					clamp = { min = 0 max = 999999 }
+				}
+			}
+			set_temp_variable = {
+				uses = {
+					value = @STEAL_TECH_USES
+					add = modifier@operation_steal_tech_uses
+					clamp = { min = 1 max = 999999 }
+				}
+			}	
+			set_temp_variable = {
+				CRITICAL_SUCCESS = {
+					value = 25
+					multiply = {
+						value = modifier@operation_steal_tech_outcome
+						add = modifier@operation_outcome
+						add = FROM.modifier@enemy_operation_critical_success_chance
+						add = 1
+					}
+					clamp = { min = 0 max = 100 }
+				}
+			}
+			
+			custom_effect_tooltip = STEAL_TECH_ARMY_OUTCOME_POTENTIAL_TOOLTIP
+			FROM = {
+				add_timed_idea = {
+					idea = army_steal_tech_critical
+					days = 70
+				}
+			}
+		}
+	}
+	on_start = {
+		every_operative = {
+			add_to_temp_variable = { operative_outcome = leader_modifier@operation_steal_tech_outcome }
+			add_to_temp_variable = { operative_bonus = leader_modifier@operation_steal_tech_bonus_factor }
+			add_to_temp_variable = { operative_uses = leader_modifier@operation_steal_tech_uses }
+			add_to_temp_variable = { operative_asset = leader_modifier@operation_army_keep_asset_chance }
+		}
+		ROOT = {
+			set_temp_variable = {
+				CRITICAL_SUCCESS = {
+					value = 25
+					multiply = {
+						value = modifier@operation_steal_tech_outcome
+						add = modifier@operation_outcome
+						add = operative_outcome
+						add = FROM.modifier@enemy_operation_critical_success_chance
+						add = 1
+					}
+					clamp = { min = 0 max = 100 }
+				}
+			}
+			clr_country_flag = operation_steal_tech_army_critical@FROM
+			random = {
+				chance = CRITICAL_SUCCESS
+				
+				set_country_flag = operation_steal_tech_army_critical@FROM
+			}
+				
+			set_temp_variable = {
+				USE_ASSET_CHANCE = {
+					value = 1
+					subtract = operative_asset
+					subtract = modifier@operation_army_keep_asset_chance
+					multiply = 100
+					clamp = { min = 0 max = 100 }
+				}
+			}
+			clr_country_flag = operation_steal_tech_army_use_asset@FROM
+			random = {
+				chance = USE_ASSET_CHANCE
+				
+				set_country_flag = operation_steal_tech_army_use_asset@FROM
+				operation_remove_army_asset = yes
+			}
+			
+			set_variable = {
+				operation_steal_tech_army_bonus@FROM = {
+					value = @STEAL_TECH_BONUS
+					multiply = {
+						value = modifier@operation_steal_tech_bonus_factor
+						add = mtth:decryption_operation_effect
+						add = operative_bonus
+						add = FROM.modifier@operation_army_enemy_effect
+						add = 1
+					}
+					clamp = { min = 0 max = 999999 }
+				}
+			}
+			set_variable = {
+				operation_steal_tech_army_ahead_of_time@FROM = {
+					value = @STEAL_TECH_AOT
+					multiply = {
+						value = modifier@operation_steal_tech_aot_factor
+						add = mtth:decryption_operation_effect
+						add = FROM.modifier@operation_army_enemy_effect
+						add = 1
+					}
+					clamp = { min = 0 max = 999999 }
+				}
+			}
+			set_variable = {
+				operation_steal_tech_army_uses@FROM = {
+					value = @STEAL_TECH_USES
+					add = operative_uses
+					add = modifier@operation_steal_tech_uses
+					clamp = { min = 1 max = 999999 }
+				}
+			}
+		}
+	}
+	outcome_execute = {
+		ROOT = {
+			
+			if = {
+				limit = {
+					has_country_flag = operation_steal_tech_army_use_asset@FROM
+				}
+				custom_effect_tooltip = SUBTRACT_ARMY_ASSET
+				clr_country_flag = operation_steal_tech_army_use_asset@FROM
+			}
+			else = {
+				custom_effect_tooltip = OPERATION_KEEP_ASSET
+			}
+			
+			custom_effect_tooltip = STEAL_TECH_ARMY_TOOLTIP
+			if = {
+				limit = {
+					NOT = { is_in_array = { FROM.research_steal_army = ROOT } }
+				}
+				add_to_array = { FROM.research_steal_army = ROOT }
+			}
+			add_to_variable = { FROM.research_steal_uses_army@ROOT = operation_steal_tech_army_uses@FROM }
+			set_variable = { FROM.research_steal_bonus_army@ROOT = operation_steal_tech_army_bonus@FROM }
+			set_variable = { FROM.research_steal_ahead_of_time_army@ROOT = operation_steal_tech_army_ahead_of_time@FROM }
+			
+			clear_variable = operation_steal_tech_army_bonus@FROM
+			clear_variable = operation_steal_tech_army_ahead_of_time@FROM
+			clear_variable = operation_steal_tech_army_uses@FROM
+			
+			if = {
+				limit = {
+					has_country_flag = operation_steal_tech_army_critical@FROM
+				}
+				custom_effect_tooltip = CRITICAL_SUCCESS
+				FROM = {
+					add_timed_idea = {
+						idea = army_steal_tech_critical
+						days = 70
+					}
+				}
+				clr_country_flag = operation_steal_tech_army_critical@FROM
+			}
+		}
+	}
+
+	phases = { #infiltration
+		infiltration_border = { base = 25 modifier = { factor = 0.1 ROOT = { is_neighbor_of = FROM } } }
+		infiltration_submarine = { base = 25 modifier = { factor = 0.1 ROOT = { has_navy_size = { size < 1 type = submarine } } } }
+		infiltration_paradrop = { base = 25 modifier = { factor = 0.1 ROOT = { has_equipment = { transport_plane_equipment < 1 } } } }
+		infiltration_diplomatic = {	base = 50 modifier = { factor = 0 FROM = { has_war_with = ROOT } } }
+	}
+	phases = { #blueprint theft
+		steal_blueprints_bribe = { base = 33 }
+		steal_blueprints_seduction = { base = 33 }
+		steal_blueprints_middle_manager = { base = 33 }
+	}
+	phases = { #exfiltration
+		exfiltration_air_pickup = { base = 25 modifier = { factor = 0.1 ROOT = { has_equipment = { transport_plane_equipment < 1 } } } }
+		exfiltration_border = { base = 30 modifier = { factor = 0.1 ROOT = { is_neighbor_of = FROM } } }
+		exfiltration_go_to_ground = { base = 30 }
+		exfiltration_submarine_pickup = { base = 25 modifier = { factor = 0.1 ROOT = { has_navy_size = { size < 1 type = submarine } } } }
+	}
+}
+
+operation_steal_tech_navy = { ### 16 3/55
+	icon = GFX_operations_steal_blueprints
+	map_icon = GFX_operations_steal_blueprints_map
+	name = operation_steal_tech_navy
+	desc = operation_steal_tech_navy_desc
+	priority = 18
+
+	days = 70
+	network_strength = 40
+	operatives = 2
+
+	allowed = {
+		has_done_agency_upgrade = upgrade_form_operations
+	}
+
+	visible = {
+		NOT = { has_country_flag = ui_hide_navy_operations@FROM }
+		network_strength = {
+			target = FROM
+			value > 25
+		}
+
+		has_operation_token = {
+			tag = FROM
+			token = token_navy
+		}
+	}
+
+	available = {
+		custom_trigger_tooltip = {
+			tooltip = REQUIRE_NAVY_ASSET
+			
+			check_variable = { intel_navy_asset_level@FROM > 0 }
+		}
+	}
+
+	equipment = {
+		radio_equipment = 50
+		support_equipment = 75
+	}
+	ai_will_do = { base = 0 }
+	required_tokens = { token_navy }
+	
+	risk_chance = 0.2
+	outcome_extra_chance = 0
+	risk_modifiers = { operation_steal_tech_risk operation_risk }
+	outcome_modifiers = { operation_steal_tech_outcome operation_outcome }
+	cost_modifiers = { operation_steal_tech_cost operation_cost }
+
+	outcome_potential = {
+		ROOT = {
+			custom_effect_tooltip = OPERATION_CHANCE_NAVY_TOKEN
+			
+			set_temp_variable = {
+				bonus = {
+					value = @STEAL_TECH_BONUS
+					multiply = {
+						value = modifier@operation_steal_tech_bonus_factor
+						add = mtth:decryption_operation_effect
+						add = FROM.modifier@operation_navy_enemy_effect
+						add = 1
+					}
+					clamp = { min = 0 max = 999999 }
+				}
+			}
+			set_temp_variable = {
+				aot_bonus = {
+					value = @STEAL_TECH_AOT
+					multiply = {
+						value = modifier@operation_steal_tech_aot_factor
+						add = mtth:decryption_operation_effect
+						add = FROM.modifier@operation_navy_enemy_effect
+						add = 1
+					}
+					clamp = { min = 0 max = 999999 }
+				}
+			}
+			set_temp_variable = {
+				uses = {
+					value = @STEAL_TECH_USES
+					add = modifier@operation_steal_tech_uses
+					clamp = { min = 1 max = 999999 }
+				}
+			}	
+			set_temp_variable = {
+				CRITICAL_SUCCESS = {
+					value = 25
+					multiply = {
+						value = modifier@operation_steal_tech_outcome
+						add = modifier@operation_outcome
+						add = FROM.modifier@enemy_operation_critical_success_chance
+						add = 1
+					}
+					clamp = { min = 0 max = 100 }
+				}
+			}
+			
+			custom_effect_tooltip = STEAL_TECH_NAVY_OUTCOME_POTENTIAL_TOOLTIP
+			FROM = {
+				add_timed_idea = {
+					idea = navy_steal_tech_critical
+					days = 70
+				}
+			}
+		}
+	}
+	on_start = {
+		every_operative = {
+			add_to_temp_variable = { operative_outcome = leader_modifier@operation_steal_tech_outcome }
+			add_to_temp_variable = { operative_bonus = leader_modifier@operation_steal_tech_bonus_factor }
+			add_to_temp_variable = { operative_uses = leader_modifier@operation_steal_tech_uses }
+			add_to_temp_variable = { operative_asset = leader_modifier@operation_navy_keep_asset_chance }
+		}
+		ROOT = {
+			set_temp_variable = {
+				CRITICAL_SUCCESS = {
+					value = 25
+					multiply = {
+						value = modifier@operation_steal_tech_outcome
+						add = modifier@operation_outcome
+						add = operative_outcome
+						add = FROM.modifier@enemy_operation_critical_success_chance
+						add = 1
+					}
+					clamp = { min = 0 max = 100 }
+				}
+			}
+			clr_country_flag = operation_steal_tech_navy_critical@FROM
+			random = {
+				chance = CRITICAL_SUCCESS
+				
+				set_country_flag = operation_steal_tech_navy_critical@FROM
+			}
+			
+			set_temp_variable = {
+				USE_ASSET_CHANCE = {
+					value = 1
+					subtract = operative_asset
+					subtract = modifier@operation_navy_keep_asset_chance
+					multiply = 100
+					clamp = { min = 0 max = 100 }
+				}
+			}
+			clr_country_flag = operation_steal_tech_navy_use_asset@FROM
+			random = {
+				chance = USE_ASSET_CHANCE
+				
+				set_country_flag = operation_steal_tech_navy_use_asset@FROM
+				operation_remove_navy_asset = yes
+			}
+			
+			set_variable = {
+				operation_steal_tech_navy_bonus@FROM = {
+					value = @STEAL_TECH_BONUS
+					multiply = {
+						value = modifier@operation_steal_tech_bonus_factor
+						add = mtth:decryption_operation_effect
+						add = operative_bonus
+						add = FROM.modifier@operation_navy_enemy_effect
+						add = 1
+					}
+					clamp = { min = 0 max = 999999 }
+				}
+			}
+			set_variable = {
+				operation_steal_tech_navy_ahead_of_time@FROM = {
+					value = @STEAL_TECH_AOT
+					multiply = {
+						value = modifier@operation_steal_tech_aot_factor
+						add = mtth:decryption_operation_effect
+						add = FROM.modifier@operation_navy_enemy_effect
+						add = 1
+					}
+					clamp = { min = 0 max = 999999 }
+				}
+			}
+			set_variable = {
+				operation_steal_tech_navy_uses@FROM = {
+					value = @STEAL_TECH_USES
+					add = operative_uses
+					add = modifier@operation_steal_tech_uses
+					clamp = { min = 1 max = 999999 }
+				}
+			}
+		}
+	}
+	outcome_execute = {
+		ROOT = {
+			
+			if = {
+				limit = {
+					has_country_flag = operation_steal_tech_navy_use_asset@FROM
+				}
+				custom_effect_tooltip = SUBTRACT_NAVY_ASSET
+				clr_country_flag = operation_steal_tech_navy_use_asset@FROM
+			}
+			else = {
+				custom_effect_tooltip = OPERATION_KEEP_ASSET
+			}
+			
+			custom_effect_tooltip = STEAL_TECH_NAVY_TOOLTIP
+			if = {
+				limit = {
+					NOT = { is_in_array = { FROM.research_steal_navy = ROOT } }
+				}
+				add_to_array = { FROM.research_steal_navy = ROOT }
+			}
+			add_to_variable = { FROM.research_steal_uses_navy@ROOT = operation_steal_tech_navy_uses@FROM }
+			set_variable = { FROM.research_steal_bonus_navy@ROOT = operation_steal_tech_navy_bonus@FROM }
+			set_variable = { FROM.research_steal_ahead_of_time_navy@ROOT = operation_steal_tech_navy_ahead_of_time@FROM }
+			
+			clear_variable = operation_steal_tech_navy_bonus@FROM
+			clear_variable = operation_steal_tech_navy_ahead_of_time@FROM
+			clear_variable = operation_steal_tech_navy_uses@FROM
+			
+			if = {
+				limit = {
+					has_country_flag = operation_steal_tech_navy_critical@FROM
+				}
+				custom_effect_tooltip = CRITICAL_SUCCESS
+				FROM = {
+					add_timed_idea = {
+						idea = navy_steal_tech_critical
+						days = 70
+					}
+				}
+				clr_country_flag = operation_steal_tech_navy_critical@FROM
+			}
+		}
+	}
+
+	phases = { #infiltration
+		infiltration_border = { base = 25 modifier = { factor = 0.1 ROOT = { is_neighbor_of = FROM } } }
+		infiltration_submarine = { base = 25 modifier = { factor = 0.1 ROOT = { has_navy_size = { size < 1 type = submarine } } } }
+		infiltration_paradrop = { base = 25 modifier = { factor = 0.1 ROOT = { has_equipment = { transport_plane_equipment < 1 } } } }
+		infiltration_diplomatic = {	base = 50 modifier = { factor = 0 FROM = { has_war_with = ROOT } } }
+	}
+	phases = { #blueprint theft
+		steal_blueprints_bribe = { base = 33 }
+		steal_blueprints_seduction = { base = 33 }
+		steal_blueprints_middle_manager = { base = 33 }
+	}
+	phases = { #exfiltration
+		exfiltration_air_pickup = { base = 25 modifier = { factor = 0.1 ROOT = { has_equipment = { transport_plane_equipment < 1 } } } }
+		exfiltration_border = { base = 30 modifier = { factor = 0.1 ROOT = { is_neighbor_of = FROM } } }
+		exfiltration_go_to_ground = { base = 30 }
+		exfiltration_submarine_pickup = { base = 25 modifier = { factor = 0.1 ROOT = { has_navy_size = { size < 1 type = submarine } } } }
+	}
+}
+
+operation_steal_tech_airforce = { ### 16 3/55
+	icon = GFX_operations_steal_blueprints
+	map_icon = GFX_operations_steal_blueprints_map
+	name = operation_steal_tech_airforce
+	desc = operation_steal_tech_airforce_desc
+	priority = 13
+
+	days = 70
+	network_strength = 40
+	operatives = 2
+
+	allowed = {
+		has_done_agency_upgrade = upgrade_form_operations
+	}
+
+	visible = {
+		NOT = { has_country_flag = ui_hide_air_operations@FROM }
+		network_strength = {
+			target = FROM
+			value > 25
+		}
+
+		has_operation_token = {
+			tag = FROM
+			token = token_airforce
+		}
+	}
+	
+	available = {
+		custom_trigger_tooltip = {
+			tooltip = REQUIRE_AIR_ASSET
+			
+			check_variable = { intel_air_asset_level@FROM > 0 }
+		}
+	}
+
+	equipment = {
+		radio_equipment = 125
+	}
+
+	required_tokens = { token_airforce }
+	ai_will_do = { base = 0 }
+	risk_chance = 0.2
+	outcome_extra_chance = 0
+	risk_modifiers = { operation_steal_tech_risk operation_risk }
+	outcome_modifiers = { operation_steal_tech_outcome operation_outcome }
+	cost_modifiers = { operation_steal_tech_cost operation_cost }
+
+	outcome_potential = {
+		ROOT = {
+			custom_effect_tooltip = OPERATION_CHANCE_AIR_TOKEN
+		
+			set_temp_variable = {
+				bonus = {
+					value = @STEAL_TECH_BONUS
+					multiply = {
+						value = modifier@operation_steal_tech_bonus_factor
+						add = mtth:decryption_operation_effect
+						add = FROM.modifier@operation_air_enemy_effect
+						add = 1
+					}
+					clamp = { min = 0 max = 999999 }
+				}
+			}
+			set_temp_variable = {
+				aot_bonus = {
+					value = @STEAL_TECH_AOT
+					multiply = {
+						value = modifier@operation_steal_tech_aot_factor
+						add = mtth:decryption_operation_effect
+						add = FROM.modifier@operation_air_enemy_effect
+						add = 1
+					}
+					clamp = { min = 0 max = 999999 }
+				}
+			}
+			set_temp_variable = {
+				uses = {
+					value = @STEAL_TECH_USES
+					add = modifier@operation_steal_tech_uses
+					clamp = { min = 1 max = 999999 }
+				}
+			}
+			set_temp_variable = {
+				CRITICAL_SUCCESS = {
+					value = 25
+					multiply = {
+						value = modifier@operation_steal_tech_outcome
+						add = modifier@operation_outcome
+						add = FROM.modifier@enemy_operation_critical_success_chance
+						add = 1
+					}
+					clamp = { min = 0 max = 100 }
+				}
+			}
+			
+			custom_effect_tooltip = STEAL_TECH_AIR_OUTCOME_POTENTIAL_TOOLTIP
+			FROM = {
+				add_timed_idea = {
+					idea = air_steal_tech_critical
+					days = 70
+				}
+			}
+		}
+	}
+	on_start = {
+		every_operative = {
+			add_to_temp_variable = { operative_outcome = leader_modifier@operation_steal_tech_outcome }
+			add_to_temp_variable = { operative_bonus = leader_modifier@operation_steal_tech_bonus_factor }
+			add_to_temp_variable = { operative_uses = leader_modifier@operation_steal_tech_uses }
+			add_to_temp_variable = { operative_asset = leader_modifier@operation_air_keep_asset_chance }
+		}
+		ROOT = {
+			set_temp_variable = {
+				CRITICAL_SUCCESS = {
+					value = 25
+					multiply = {
+						value = modifier@operation_steal_tech_outcome
+						add = modifier@operation_outcome
+						add = operative_outcome
+						add = FROM.modifier@enemy_operation_critical_success_chance
+						add = 1
+					}
+					clamp = { min = 0 max = 100 }
+				}
+			}
+			clr_country_flag = operation_steal_tech_air_critical@FROM
+			random = {
+				chance = CRITICAL_SUCCESS
+				
+				set_country_flag = operation_steal_tech_air_critical@FROM
+			}
+			
+			set_temp_variable = {
+				USE_ASSET_CHANCE = {
+					value = 1
+					subtract = operative_asset
+					subtract = modifier@operation_air_keep_asset_chance
+					multiply = 100
+					clamp = { min = 0 max = 100 }
+				}
+			}
+			clr_country_flag = operation_steal_tech_air_use_asset@FROM
+			random = {
+				chance = USE_ASSET_CHANCE
+				
+				set_country_flag = operation_steal_tech_air_use_asset@FROM
+				operation_remove_air_asset = yes
+			}
+			
+			
+			set_variable = {
+				operation_steal_tech_air_bonus@FROM = {
+					value = @STEAL_TECH_BONUS
+					multiply = {
+						value = modifier@operation_steal_tech_bonus_factor
+						add = mtth:decryption_operation_effect
+						add = operative_bonus
+						add = FROM.modifier@operation_air_enemy_effect
+						add = 1
+					}
+					clamp = { min = 0 max = 999999 }
+				}
+			}
+			set_variable = {
+				operation_steal_tech_air_ahead_of_time@FROM = {
+					value = @STEAL_TECH_AOT
+					multiply = {
+						value = modifier@operation_steal_tech_aot_factor
+						add = mtth:decryption_operation_effect
+						add = FROM.modifier@operation_air_enemy_effect
+						add = 1
+					}
+					clamp = { min = 0 max = 999999 }
+				}
+			}
+			set_variable = {
+				operation_steal_tech_air_uses@FROM = {
+					value = @STEAL_TECH_USES
+					add = operative_uses
+					add = modifier@operation_steal_tech_uses
+					clamp = { min = 1 max = 999999 }
+				}
+			}
+		}
+	}
+	outcome_execute = {
+		ROOT = {
+			
+			if = {
+				limit = {
+					has_country_flag = operation_steal_tech_air_use_asset@FROM
+				}
+				custom_effect_tooltip = SUBTRACT_AIR_ASSET
+				clr_country_flag = operation_steal_tech_air_use_asset@FROM
+			}
+			else = {
+				custom_effect_tooltip = OPERATION_KEEP_ASSET
+			}
+			
+			custom_effect_tooltip = STEAL_TECH_AIR_TOOLTIP
+			if = {
+				limit = {
+					NOT = { is_in_array = { FROM.research_steal_air = ROOT } }
+				}
+				add_to_array = { FROM.research_steal_air = ROOT }
+			}
+			add_to_variable = { FROM.research_steal_uses_air@ROOT = operation_steal_tech_air_uses@FROM }
+			set_variable = { FROM.research_steal_bonus_air@ROOT = operation_steal_tech_air_bonus@FROM }
+			set_variable = { FROM.research_steal_ahead_of_time_air@ROOT = operation_steal_tech_air_ahead_of_time@FROM }
+			
+			clear_variable = operation_steal_tech_air_bonus@FROM
+			clear_variable = operation_steal_tech_air_ahead_of_time@FROM
+			clear_variable = operation_steal_tech_air_uses@FROM
+			
+			if = {
+				limit = {
+					has_country_flag = operation_steal_tech_air_critical@FROM
+				}
+				custom_effect_tooltip = CRITICAL_SUCCESS
+				FROM = {
+					add_timed_idea = {
+						idea = air_steal_tech_critical
+						days = 70
+					}
+				}
+				clr_country_flag = operation_steal_tech_air_critical@FROM
+			}
+		}
+	}
+
+	phases = { #infiltration
+		infiltration_border = { base = 25 modifier = { factor = 0.1 ROOT = { is_neighbor_of = FROM } } }
+		infiltration_submarine = { base = 25 modifier = { factor = 0.1 ROOT = { has_navy_size = { size < 1 type = submarine } } } }
+		infiltration_paradrop = { base = 25 modifier = { factor = 0.1 ROOT = { has_equipment = { transport_plane_equipment < 1 } } } }
+		infiltration_diplomatic = {	base = 50 modifier = { factor = 0 FROM = { has_war_with = ROOT } } }
+	}
+	phases = { #blueprint theft
+		steal_blueprints_bribe = { base = 33 }
+		steal_blueprints_seduction = { base = 33 }
+		steal_blueprints_middle_manager = { base = 33 }
+	}
+	phases = { #exfiltration
+		exfiltration_air_pickup = { base = 25 modifier = { factor = 0.1 ROOT = { has_equipment = { transport_plane_equipment < 1 } } } }
+		exfiltration_border = { base = 30 modifier = { factor = 0.1 ROOT = { is_neighbor_of = FROM } } }
+		exfiltration_go_to_ground = { base = 30 }
+		exfiltration_submarine_pickup = { base = 25 modifier = { factor = 0.1 ROOT = { has_navy_size = { size < 1 type = submarine } } } }
+	}
+}

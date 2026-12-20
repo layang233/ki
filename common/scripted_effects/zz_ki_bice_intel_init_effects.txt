@@ -1,0 +1,274 @@
+# ki 458: BICE TEST v12.10.1 intel upgrade menu array supplement.
+# Source: BICE common/scripted_effects/intel_agency_scripted_effects.txt:1-9 (create_agency_array).
+# create_agency_array only fills when global.agency_upgrades^num = 0; this appends
+# missing upgrade ids on existing saves without touching existing order/progress.
+zz_ki_bice_intel_upgrade_array_topup = {
+	if = {
+		limit = { NOT = { is_in_array = { global.agency_upgrades = token:upgrade_agency_second_upgrade } } }
+		add_to_array = { global.agency_upgrades = token:upgrade_agency_second_upgrade }
+	}
+	if = {
+		limit = { NOT = { is_in_array = { global.agency_upgrades = token:upgrade_agency_third_upgrade } } }
+		add_to_array = { global.agency_upgrades = token:upgrade_agency_third_upgrade }
+	}
+	if = {
+		limit = { NOT = { is_in_array = { global.agency_upgrades = token:upgrade_army_department } } }
+		add_to_array = { global.agency_upgrades = token:upgrade_army_department }
+	}
+	if = {
+		limit = { NOT = { is_in_array = { global.agency_upgrades = token:upgrade_army_enemy_intel_reduction } } }
+		add_to_array = { global.agency_upgrades = token:upgrade_army_enemy_intel_reduction }
+	}
+	if = {
+		limit = { NOT = { is_in_array = { global.agency_upgrades = token:upgrade_army_stackable } } }
+		add_to_array = { global.agency_upgrades = token:upgrade_army_stackable }
+	}
+	if = {
+		limit = { NOT = { is_in_array = { global.agency_upgrades = token:upgrade_army_no_token_use } } }
+		add_to_array = { global.agency_upgrades = token:upgrade_army_no_token_use }
+	}
+	if = {
+		limit = { NOT = { is_in_array = { global.agency_upgrades = token:upgrade_army_enemy_counter_intel } } }
+		add_to_array = { global.agency_upgrades = token:upgrade_army_enemy_counter_intel }
+	}
+	if = {
+		limit = { NOT = { is_in_array = { global.agency_upgrades = token:upgrade_naval_department } } }
+		add_to_array = { global.agency_upgrades = token:upgrade_naval_department }
+	}
+	if = {
+		limit = { NOT = { is_in_array = { global.agency_upgrades = token:upgrade_navy_enemy_intel_reduction } } }
+		add_to_array = { global.agency_upgrades = token:upgrade_navy_enemy_intel_reduction }
+	}
+	if = {
+		limit = { NOT = { is_in_array = { global.agency_upgrades = token:upgrade_navy_stackable } } }
+		add_to_array = { global.agency_upgrades = token:upgrade_navy_stackable }
+	}
+	if = {
+		limit = { NOT = { is_in_array = { global.agency_upgrades = token:upgrade_navy_no_token_use } } }
+		add_to_array = { global.agency_upgrades = token:upgrade_navy_no_token_use }
+	}
+	if = {
+		limit = { NOT = { is_in_array = { global.agency_upgrades = token:upgrade_navy_enemy_counter_intel } } }
+		add_to_array = { global.agency_upgrades = token:upgrade_navy_enemy_counter_intel }
+	}
+	if = {
+		limit = { NOT = { is_in_array = { global.agency_upgrades = token:upgrade_airforce_department } } }
+		add_to_array = { global.agency_upgrades = token:upgrade_airforce_department }
+	}
+	if = {
+		limit = { NOT = { is_in_array = { global.agency_upgrades = token:upgrade_air_enemy_intel_reduction } } }
+		add_to_array = { global.agency_upgrades = token:upgrade_air_enemy_intel_reduction }
+	}
+	if = {
+		limit = { NOT = { is_in_array = { global.agency_upgrades = token:upgrade_air_stackable } } }
+		add_to_array = { global.agency_upgrades = token:upgrade_air_stackable }
+	}
+	if = {
+		limit = { NOT = { is_in_array = { global.agency_upgrades = token:upgrade_air_no_token_use } } }
+		add_to_array = { global.agency_upgrades = token:upgrade_air_no_token_use }
+	}
+	if = {
+		limit = { NOT = { is_in_array = { global.agency_upgrades = token:upgrade_air_enemy_counter_intel } } }
+		add_to_array = { global.agency_upgrades = token:upgrade_air_enemy_counter_intel }
+	}
+	if = {
+		limit = { NOT = { is_in_array = { global.agency_upgrades = token:upgrade_economy_civilian } } }
+		add_to_array = { global.agency_upgrades = token:upgrade_economy_civilian }
+	}
+	if = {
+		limit = { NOT = { is_in_array = { global.agency_upgrades = token:upgrade_economy_enemy_intel_reduction } } }
+		add_to_array = { global.agency_upgrades = token:upgrade_economy_enemy_intel_reduction }
+	}
+	if = {
+		limit = { NOT = { is_in_array = { global.agency_upgrades = token:upgrade_economy_stackable } } }
+		add_to_array = { global.agency_upgrades = token:upgrade_economy_stackable }
+	}
+	if = {
+		limit = { NOT = { is_in_array = { global.agency_upgrades = token:upgrade_economy_no_token_use } } }
+		add_to_array = { global.agency_upgrades = token:upgrade_economy_no_token_use }
+	}
+	if = {
+		limit = { NOT = { is_in_array = { global.agency_upgrades = token:upgrade_economy_enemy_counter_intel } } }
+		add_to_array = { global.agency_upgrades = token:upgrade_economy_enemy_counter_intel }
+	}
+	if = {
+		limit = { NOT = { is_in_array = { global.agency_upgrades = token:upgrade_passive_defense } } }
+		add_to_array = { global.agency_upgrades = token:upgrade_passive_defense }
+	}
+	if = {
+		limit = { NOT = { is_in_array = { global.agency_upgrades = token:upgrade_army_defense_sweep } } }
+		add_to_array = { global.agency_upgrades = token:upgrade_army_defense_sweep }
+	}
+	if = {
+		limit = { NOT = { is_in_array = { global.agency_upgrades = token:upgrade_air_defense_sweep } } }
+		add_to_array = { global.agency_upgrades = token:upgrade_air_defense_sweep }
+	}
+	if = {
+		limit = { NOT = { is_in_array = { global.agency_upgrades = token:upgrade_navy_defense_sweep } } }
+		add_to_array = { global.agency_upgrades = token:upgrade_navy_defense_sweep }
+	}
+	if = {
+		limit = { NOT = { is_in_array = { global.agency_upgrades = token:upgrade_civilian_defense_sweep } } }
+		add_to_array = { global.agency_upgrades = token:upgrade_civilian_defense_sweep }
+	}
+	if = {
+		limit = { NOT = { is_in_array = { global.agency_upgrades = token:upgrade_defense_harmed } } }
+		add_to_array = { global.agency_upgrades = token:upgrade_defense_harmed }
+	}
+	if = {
+		limit = { NOT = { is_in_array = { global.agency_upgrades = token:upgrade_defense_intel_extraction } } }
+		add_to_array = { global.agency_upgrades = token:upgrade_defense_intel_extraction }
+	}
+	if = {
+		limit = { NOT = { is_in_array = { global.agency_upgrades = token:upgrade_defense_critical_success } } }
+		add_to_array = { global.agency_upgrades = token:upgrade_defense_critical_success }
+	}
+	if = {
+		limit = { NOT = { is_in_array = { global.agency_upgrades = token:upgrade_security_department } } }
+		add_to_array = { global.agency_upgrades = token:upgrade_security_department }
+	}
+	if = {
+		limit = { NOT = { is_in_array = { global.agency_upgrades = token:upgrade_form_operations } } }
+		add_to_array = { global.agency_upgrades = token:upgrade_form_operations }
+	}
+	if = {
+		limit = { NOT = { is_in_array = { global.agency_upgrades = token:upgrade_operation_infiltrate } } }
+		add_to_array = { global.agency_upgrades = token:upgrade_operation_infiltrate }
+	}
+	if = {
+		limit = { NOT = { is_in_array = { global.agency_upgrades = token:upgrade_operation_infiltrate_critical_success } } }
+		add_to_array = { global.agency_upgrades = token:upgrade_operation_infiltrate_critical_success }
+	}
+	if = {
+		limit = { NOT = { is_in_array = { global.agency_upgrades = token:upgrade_operation_infiltrate_risk } } }
+		add_to_array = { global.agency_upgrades = token:upgrade_operation_infiltrate_risk }
+	}
+	if = {
+		limit = { NOT = { is_in_array = { global.agency_upgrades = token:upgrade_operation_infiltrate_cost } } }
+		add_to_array = { global.agency_upgrades = token:upgrade_operation_infiltrate_cost }
+	}
+	if = {
+		limit = { NOT = { is_in_array = { global.agency_upgrades = token:upgrade_operation_steal_tech } } }
+		add_to_array = { global.agency_upgrades = token:upgrade_operation_steal_tech }
+	}
+	if = {
+		limit = { NOT = { is_in_array = { global.agency_upgrades = token:upgrade_steal_tech_effect } } }
+		add_to_array = { global.agency_upgrades = token:upgrade_steal_tech_effect }
+	}
+	if = {
+		limit = { NOT = { is_in_array = { global.agency_upgrades = token:upgrade_steal_tech_uses } } }
+		add_to_array = { global.agency_upgrades = token:upgrade_steal_tech_uses }
+	}
+	if = {
+		limit = { NOT = { is_in_array = { global.agency_upgrades = token:upgrade_steal_tech_aot } } }
+		add_to_array = { global.agency_upgrades = token:upgrade_steal_tech_aot }
+	}
+	if = {
+		limit = { NOT = { is_in_array = { global.agency_upgrades = token:upgrade_operation_target_unit_leader } } }
+		add_to_array = { global.agency_upgrades = token:upgrade_operation_target_unit_leader }
+	}
+	if = {
+		limit = { NOT = { is_in_array = { global.agency_upgrades = token:upgrade_operation_target_army_leader_sick } } }
+		add_to_array = { global.agency_upgrades = token:upgrade_operation_target_army_leader_sick }
+	}
+	if = {
+		limit = { NOT = { is_in_array = { global.agency_upgrades = token:upgrade_operation_target_army_leader_meeting } } }
+		add_to_array = { global.agency_upgrades = token:upgrade_operation_target_army_leader_meeting }
+	}
+	if = {
+		limit = { NOT = { is_in_array = { global.agency_upgrades = token:upgrade_operation_target_attache } } }
+		add_to_array = { global.agency_upgrades = token:upgrade_operation_target_attache }
+	}
+	if = {
+		limit = { NOT = { is_in_array = { global.agency_upgrades = token:upgrade_operation_sabotage } } }
+		add_to_array = { global.agency_upgrades = token:upgrade_operation_sabotage }
+	}
+	if = {
+		limit = { NOT = { is_in_array = { global.agency_upgrades = token:upgrade_operation_sabotage_damage } } }
+		add_to_array = { global.agency_upgrades = token:upgrade_operation_sabotage_damage }
+	}
+	if = {
+		limit = { NOT = { is_in_array = { global.agency_upgrades = token:upgrade_operation_sabotage_uses } } }
+		add_to_array = { global.agency_upgrades = token:upgrade_operation_sabotage_uses }
+	}
+	if = {
+		limit = { NOT = { is_in_array = { global.agency_upgrades = token:upgrade_operation_sabotage_repair } } }
+		add_to_array = { global.agency_upgrades = token:upgrade_operation_sabotage_repair }
+	}
+	if = {
+		limit = { NOT = { is_in_array = { global.agency_upgrades = token:upgrade_operation_strengthen_resistance } } }
+		add_to_array = { global.agency_upgrades = token:upgrade_operation_strengthen_resistance }
+	}
+	if = {
+		limit = { NOT = { is_in_array = { global.agency_upgrades = token:upgrade_operation_strengthen_resistance_effect } } }
+		add_to_array = { global.agency_upgrades = token:upgrade_operation_strengthen_resistance_effect }
+	}
+	if = {
+		limit = { NOT = { is_in_array = { global.agency_upgrades = token:upgrade_operation_strengthen_resistance_uses } } }
+		add_to_array = { global.agency_upgrades = token:upgrade_operation_strengthen_resistance_uses }
+	}
+	if = {
+		limit = { NOT = { is_in_array = { global.agency_upgrades = token:upgrade_operation_strengthen_society } } }
+		add_to_array = { global.agency_upgrades = token:upgrade_operation_strengthen_society }
+	}
+	if = {
+		limit = { NOT = { is_in_array = { global.agency_upgrades = token:upgrade_operation_strengthen_society_effect } } }
+		add_to_array = { global.agency_upgrades = token:upgrade_operation_strengthen_society_effect }
+	}
+	if = {
+		limit = { NOT = { is_in_array = { global.agency_upgrades = token:upgrade_operation_strengthen_society_uses } } }
+		add_to_array = { global.agency_upgrades = token:upgrade_operation_strengthen_society_uses }
+	}
+	if = {
+		limit = { NOT = { is_in_array = { global.agency_upgrades = token:upgrade_expand_operations } } }
+		add_to_array = { global.agency_upgrades = token:upgrade_expand_operations }
+	}
+	if = {
+		limit = { NOT = { is_in_array = { global.agency_upgrades = token:upgrade_underground_contacts } } }
+		add_to_array = { global.agency_upgrades = token:upgrade_underground_contacts }
+	}
+	if = {
+		limit = { NOT = { is_in_array = { global.agency_upgrades = token:upgrade_training_centers } } }
+		add_to_array = { global.agency_upgrades = token:upgrade_training_centers }
+	}
+	if = {
+		limit = { NOT = { is_in_array = { global.agency_upgrades = token:upgrade_commando_training } } }
+		add_to_array = { global.agency_upgrades = token:upgrade_commando_training }
+	}
+	if = {
+		limit = { NOT = { is_in_array = { global.agency_upgrades = token:upgrade_diplo_training } } }
+		add_to_array = { global.agency_upgrades = token:upgrade_diplo_training }
+	}
+	if = {
+		limit = { NOT = { is_in_array = { global.agency_upgrades = token:upgrade_psycho_warfare } } }
+		add_to_array = { global.agency_upgrades = token:upgrade_psycho_warfare }
+	}
+	if = {
+		limit = { NOT = { is_in_array = { global.agency_upgrades = token:upgrade_invisible_ink } } }
+		add_to_array = { global.agency_upgrades = token:upgrade_invisible_ink }
+	}
+	if = {
+		limit = { NOT = { is_in_array = { global.agency_upgrades = token:upgrade_suicide_pills } } }
+		add_to_array = { global.agency_upgrades = token:upgrade_suicide_pills }
+	}
+	if = {
+		limit = { NOT = { is_in_array = { global.agency_upgrades = token:upgrade_form_department } } }
+		add_to_array = { global.agency_upgrades = token:upgrade_form_department }
+	}
+	if = {
+		limit = { NOT = { is_in_array = { global.agency_upgrades = token:upgrade_decryption_boost } } }
+		add_to_array = { global.agency_upgrades = token:upgrade_decryption_boost }
+	}
+	if = {
+		limit = { NOT = { is_in_array = { global.agency_upgrades = token:upgrade_decryption_boost_2 } } }
+		add_to_array = { global.agency_upgrades = token:upgrade_decryption_boost_2 }
+	}
+	if = {
+		limit = { NOT = { is_in_array = { global.agency_upgrades = token:upgrade_crypto_strength } } }
+		add_to_array = { global.agency_upgrades = token:upgrade_crypto_strength }
+	}
+	if = {
+		limit = { NOT = { is_in_array = { global.agency_upgrades = token:upgrade_crypto_strength_2 } } }
+		add_to_array = { global.agency_upgrades = token:upgrade_crypto_strength_2 }
+	}
+}

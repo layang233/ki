@@ -35,22 +35,10 @@ on_actions = {
 
 			if = {
 				limit = { is_ai = no }
+				# [ki 453] BICE _BI_on_actions.txt:13-34：征兵基线 → 科研进度/队列 → 经济
 				# BICE _BI_on_actions.txt:35-46，顺序不能变：
 				# 冶炼 → 电力 → 粮食 → 特种部队上限 → 法案 → 缺油 → 情报
 				# → 机构升级 → 经验上限 → 工业产出 → 最低消费品 → 储存
-				update_resource_conversion_daily = yes
-				update_energy_daily = yes
-				update_food_consumption = yes
-				set_special_forces_cap = yes
-				update_law_changes = yes
-				update_lack_of_fuel = yes
-				update_intel_networks = yes
-				update_current_agency_upgrades = yes
-				update_max_experience = yes
-				update_industrial_output_factor = yes
-				update_min_consumer_goods = yes
-				update_resource_storage = yes
-
 				# [ki 443] BICE _BI_on_actions.txt:13-30：征兵目标箭头基线 / manpower_gui_fix
 				if = {
 					limit = { conscription_ratio > 0.999 }
@@ -69,6 +57,24 @@ on_actions = {
 					add_manpower = 1
 					set_country_flag = { flag = manpower_gui_fix days = 90 value = 1 }
 				}
+
+				# [ki 453] BICE _BI_on_actions.txt:32-34：自定义科研进度 / 队列 tick
+				update_research_restriction = yes
+				update_technology_research = yes
+				update_focus_queue = yes
+
+				update_resource_conversion_daily = yes
+				update_energy_daily = yes
+				update_food_consumption = yes
+				set_special_forces_cap = yes
+				update_law_changes = yes
+				update_lack_of_fuel = yes
+				update_intel_networks = yes
+				update_current_agency_upgrades = yes
+				update_max_experience = yes
+				update_industrial_output_factor = yes
+				update_min_consumer_goods = yes
+				update_resource_storage = yes
 
 				# [ki 441] BICE 每日 dirty 递增（_BI_on_actions.txt:53-79），否则顶栏不重建
 				add_to_variable = { ui_topbar_update = 1 }

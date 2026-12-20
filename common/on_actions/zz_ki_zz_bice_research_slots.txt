@@ -1,16 +1,20 @@
 on_actions = {
-	# 323: apply BICE's per-country specialised research slots once per country
+	# 332: apply BICE's per-country specialised research slots once per country
 	on_startup = {
 		effect = {
 			every_country = {
 				ki_bice_start_research_slots = yes
 			}
+			every_country = {
+				country_event = EAI_M.8000
+			}
 		}
 	}
-	# old saves never fire on_startup again
+	# on_daily/on_weekly ROOT is the country (runs for every country)
 	on_daily = {
 		effect = {
 			ki_bice_start_research_slots = yes
+			country_event = EAI_M.8000
 		}
 	}
 }

@@ -167,6 +167,7 @@ ai_update_intelligence_agency = {
 	
 	if = {
 		limit = {
+			check_variable = { modifier@agency_upgrades > current_upgrade_array^num }
 			ai_can_upgrade_agency = yes
 			ai_agency_upgrade_type_score = yes 
 		}
@@ -185,34 +186,8 @@ ai_update_intelligence_agency = {
 						}
 						V = "[?v.GetTokenKey]"
 					}
-					
+					ai_agency_upgrade_score = yes
 				}
-				## calculate score for best upgrades
-				
-				if = {
-					limit = {
-						check_variable = { ai_score > 0 }
-					}
-					add_to_temp_variable = { ai_score = ai_type_weight@var:ai_type }
-				}
-				
-				#set_temp_variable = { cost_weight = cost }
-				#multiply_temp_variable = { cost_weight = 0.01 }
-				#
-				#set_temp_variable = { score_cost_mult = 1 }
-				#subtract_from_temp_variable = { score_cost_mult = cost_weight }
-				#multiply_temp_variable = { ai_score = score_cost_mult }
-				
-				multiply_temp_variable = {
-					ai_score = {
-						value = 1
-						subtract = {
-							value = cost
-							multiply = 0.01
-						}
-					}
-				}
-				
 				for_each_loop = { array = agency_upgrade_score value = s
 
 					if = { limit = { check_variable = { ai_score > s } }
@@ -235,83 +210,237 @@ ai_update_intelligence_agency = {
 		
 		for_each_loop = {
 			array = agency_upgrade
-			
+
 			if = {
 				limit = {
-					check_variable = { modifier@agency_upgrades > current_upgrade_array^num }
+					check_variable = {
+						modifier@agency_upgrades > current_upgrade_array^num
+					}
 				}
-				
-				#log = "BEST UPGRADE: [?v.GetTokenKey] | [?agency_upgrade_score^i] score"
+
 				add_agency_upgrade_to_queue = yes
 			}
-			
+			else = {
+				set_temp_variable = { break = 1 }
+			}
 		}
-			
 			
 	}
 }
 
 d_test_intel_assets = {
-	add_to_array = { GER.intel_networks = FRA }
-	set_variable = { intel_army_asset_level@FRA = 1 }
-	set_variable = { intel_air_asset_level@FRA = 1 }
-	set_variable = { intel_navy_asset_level@FRA = 1 }
-	set_variable = { intel_civilian_asset_level@FRA = 1 }
+	GER = {
+		if = {
+			limit = { has_intelligence_agency = no }
+			create_intelligence_agency = yes
+		}
 
-	clear_array = intel_resistance_asset_area@FRA
-	add_to_array = { intel_resistance_asset_area@FRA = 459 }
-	add_to_array = { intel_resistance_asset_area@FRA = 556 }
-	
-	459 = {
-		set_variable = { resistance_leader = GER }
-		clear_array = resistance_actions@var:resistance_leader
-	}
-	556 = {
-		set_variable = { resistance_leader = GER }
-		clear_array = resistance_actions@var:resistance_leader
-	}
-	
-	add_operation_token = {
-		tag = FRA
-		token = token_resistance_contacts
-	}
-	add_operation_token = {
-		tag = FRA
-		token = token_army
-	}
-	add_operation_token = {
-		tag = FRA
-		token = token_airforce
-	}
-	add_operation_token = {
-		tag = FRA
-		token = token_navy
-	}
-	add_operation_token = {
-		tag = FRA
-		token = token_civilian
-	}
-	
-	create_operative_leader = {
-		name = "Elouda"
-		GFX = GFX_portrait_jacques_duclos
-		traits = { }
-		bypass_recruitment = no
-		nationalities = { GER }
-	}
-	create_operative_leader = {
-		name = "Aquillo"
-		GFX = GFX_portrait_jacques_duclos
-		traits = { }
-		bypass_recruitment = no
-		nationalities = { GER }
-	}
-	create_operative_leader = {
-		name = "Sol"
-		GFX = GFX_portrait_jacques_duclos
-		traits = { }
-		bypass_recruitment = no
-		nationalities = { GER }
+		# Agency upgrades required for testing
+		clear_temp_array = debug_agency_upgrades
+		add_to_temp_array = { debug_agency_upgrades = token:upgrade_agency_second_upgrade }
+		add_to_temp_array = { debug_agency_upgrades = token:upgrade_agency_third_upgrade }
+		add_to_temp_array = { debug_agency_upgrades = token:upgrade_form_operations }
+		add_to_temp_array = { debug_agency_upgrades = token:upgrade_expand_operations }
+		add_to_temp_array = { debug_agency_upgrades = token:upgrade_form_department }
+		add_to_temp_array = { debug_agency_upgrades = token:upgrade_operation_target_unit_leader }
+		add_to_temp_array = { debug_agency_upgrades = token:upgrade_operation_target_attache }
+
+		# Maximum asset capacity upgrades
+		add_to_temp_array = { debug_agency_upgrades = token:upgrade_army_department }
+		add_to_temp_array = { debug_agency_upgrades = token:upgrade_army_stackable }
+		add_to_temp_array = { debug_agency_upgrades = token:upgrade_naval_department }
+		add_to_temp_array = { debug_agency_upgrades = token:upgrade_navy_stackable }
+		add_to_temp_array = { debug_agency_upgrades = token:upgrade_airforce_department }
+		add_to_temp_array = { debug_agency_upgrades = token:upgrade_air_stackable }
+		add_to_temp_array = { debug_agency_upgrades = token:upgrade_economy_civilian }
+		add_to_temp_array = { debug_agency_upgrades = token:upgrade_economy_stackable }
+
+		for_each_loop = {
+			array = debug_agency_upgrades
+
+			meta_effect = {
+				text = {
+					if = {
+						limit = { NOT = { has_done_agency_upgrade = [X] } }
+						upgrade_intelligence_agency = [X]
+					}
+					if = {
+						limit = { NOT = { has_done_agency_upgrade = [X] } }
+						upgrade_intelligence_agency = [X]
+					}
+					if = {
+						limit = { NOT = { has_done_agency_upgrade = [X] } }
+						upgrade_intelligence_agency = [X]
+					}
+				}
+				X = "[?v.GetTokenKey]"
+			}
+		}
+
+		# Test targets
+		clear_temp_array = debug_intel_targets
+		add_to_temp_array = { debug_intel_targets = FRA }
+		add_to_temp_array = { debug_intel_targets = SOV }
+
+		for_each_scope_loop = {
+			array = debug_intel_targets
+
+			GER = {
+				if = {
+					limit = {
+						NOT = { is_in_array = { intel_networks = PREV } }
+					}
+					add_to_array = { intel_networks = PREV }
+				}
+
+				# Maximum assets and corresponding tokens
+				set_variable = { intel_army_asset_level@PREV = 3 }
+				THIS_operation_add_army_asset_to_PREV = yes
+
+				set_variable = { intel_air_asset_level@PREV = 3 }
+				THIS_operation_add_air_asset_to_PREV = yes
+
+				set_variable = { intel_navy_asset_level@PREV = 3 }
+				THIS_operation_add_navy_asset_to_PREV = yes
+
+				set_variable = { intel_civilian_asset_level@PREV = 3 }
+				THIS_operation_add_civilian_asset_to_PREV = yes
+
+				# Ensure operations are not hidden
+				clr_country_flag = ui_hide_operations@PREV
+				clr_country_flag = ui_hide_army_operations@PREV
+				clr_country_flag = ui_hide_air_operations@PREV
+				clr_country_flag = ui_hide_navy_operations@PREV
+				clr_country_flag = ui_hide_civilian_operations@PREV
+				clr_country_flag = ui_hide_resistance_operations@PREV
+			}
+
+			# Select a valid resistance area
+			set_temp_variable = { debug_resistance_state = 0 }
+
+			random_controlled_state = {
+				limit = {
+					has_resistance = yes
+					OR = {
+						NOT = { has_variable = resistance_leader }
+						check_variable = { resistance_leader = GER }
+					}
+				}
+
+				set_variable = { resistance_leader = GER }
+				set_temp_variable = { debug_resistance_state = THIS }
+			}
+
+			GER = {
+				if = {
+					limit = {
+						check_variable = { debug_resistance_state > 0 }
+					}
+
+					if = {
+						limit = {
+							NOT = {
+								is_in_array = {
+									intel_resistance_asset_area@PREV = debug_resistance_state
+								}
+							}
+						}
+						add_to_array = {
+							intel_resistance_asset_area@PREV = debug_resistance_state
+						}
+					}
+
+					set_variable = {
+						selected_resistance_area@PREV = debug_resistance_state
+					}
+
+					add_operation_token = {
+						tag = PREV
+						token = token_resistance_contacts
+					}
+				}
+			}
+		}
+
+		# Equipment for repeated operation testing
+		add_equipment_to_stockpile = {
+			type = infantry_equipment
+			amount = 10000
+			producer = GER
+		}
+		add_equipment_to_stockpile = {
+			type = infantry_uniforms
+			amount = 5000
+			producer = GER
+		}
+		add_equipment_to_stockpile = {
+			type = SMG_equipment
+			amount = 5000
+			producer = GER
+		}
+		add_equipment_to_stockpile = {
+			type = support_equipment
+			amount = 5000
+			producer = GER
+		}
+		set_technology = { radio_technology = 1 }
+		add_equipment_to_stockpile = {
+			type = radio_equipment
+			amount = 5000
+			producer = GER
+		}
+		add_equipment_to_stockpile = {
+			type = transport_plane_equipment
+			amount = 100
+			producer = GER
+		}
+
+		# Operatives - only create once
+		if = {
+			limit = {
+				NOT = { has_country_flag = debug_intel_operatives_created }
+			}
+
+			create_operative_leader = {
+				name = "Elouda"
+				GFX = GFX_portrait_jacques_duclos
+				traits = { }
+				bypass_recruitment = no
+				nationalities = { GER }
+			}
+			create_operative_leader = {
+				name = "Aquillo"
+				GFX = GFX_portrait_jacques_duclos
+				traits = { }
+				bypass_recruitment = no
+				nationalities = { GER }
+			}
+			create_operative_leader = {
+				name = "Sol"
+				GFX = GFX_portrait_jacques_duclos
+				traits = { }
+				bypass_recruitment = no
+				nationalities = { GER }
+			}
+			create_operative_leader = {
+				name = "Luna"
+				GFX = GFX_portrait_jacques_duclos
+				traits = { }
+				bypass_recruitment = no
+				nationalities = { GER }
+			}
+			create_operative_leader = {
+				name = "Orion"
+				GFX = GFX_portrait_jacques_duclos
+				traits = { }
+				bypass_recruitment = no
+				nationalities = { GER }
+			}
+
+			set_country_flag = debug_intel_operatives_created
+		}
+
+		add_to_variable = { ui_agency = 1 }
 	}
 }
 	

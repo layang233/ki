@@ -12,21 +12,21 @@ ideas = {
 			allowed = { always = no }
 			modifier = {
 				army_attack_skill_chance = 0.5
-				trait_offensive_doctrine_CC_xp_gain_factor = 0.25
+				trait_offensive_doctrine_xp_gain_factor = 0.25
 			}
 		}
 		tenacious_defense_spirit = {
 			allowed = { always = no }
 			modifier = {
 				army_defense_skill_chance = 0.5
-				trait_defensive_doctrine_CC_xp_gain_factor = 0.25
+				trait_defensive_doctrine_xp_gain_factor = 0.25
 			}
 		}
 		meticulous_preparation_spirit = {
 			allowed = { always = no }
 			modifier = {
 				logistics_skill_chance = 0.5
-				trait_logistics_wizard_CC_xp_gain_factor = 0.25
+				trait_logistics_wizard_xp_gain_factor = 0.25
 			}
 		}
 		best_of_the_best_spirit = {
@@ -80,8 +80,8 @@ ideas = {
 			modifier = {
 				custom_modifier_tooltip = inventive_leadership_spirit_tt
 				trait_naval_invader_xp_gain_factor = 0.2
-				trait_commando_trait_xp_gain_factor = 0.2
-				trait_trickster_CC_xp_gain_factor = 0.2
+				trait_commando_xp_gain_factor = 0.2
+				trait_trickster_xp_gain_factor = 0.2
 			}
 		}
 		theatre_training_spirit = {
@@ -154,7 +154,7 @@ ideas = {
 		Per_academy = {
 			allowed = { always = no }
 			modifier = {
-				monarchism_drift = 0.01
+				paternal_autocrat_drift = 0.01
 				special_forces_attack_factor = 0.05
 				special_forces_defence_factor = 0.08
 				air_ace_generation_chance_factor = 0.05
@@ -191,7 +191,7 @@ ideas = {
 		arab_academy = {
 			allowed = { always = no }
 			modifier = {		
-				monarchism_drift = 0.01
+				paternal_autocrat_drift = 0.01
 				special_forces_attack_factor = 0.05
 				special_forces_defence_factor = 0.05
 				air_ace_generation_chance_factor = 0.05

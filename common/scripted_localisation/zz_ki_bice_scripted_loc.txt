@@ -5775,14 +5775,13 @@ defined_text = {
 				research_effective_speed = {
 					value = current_research_speed@ROOT
 					add = current_research_speed_factor@ROOT
-					clamp = { min = 0 max = 99999 }
+					clamp = { min = 0.01 max = 99999 }
 				}
 			}
 			set_temp_variable = {
 				research_aot_multiplier = {
 					value = global.tech_date@var:tech
-					subtract = global.year
-					subtract = global.year_ratio
+					subtract = global.year_and_ratio
 					subtract = current_research_aot@ROOT
 					clamp = { min = 0 max = 100 }
 					multiply = ROOT.ahead_of_time_penalty
@@ -5831,6 +5830,185 @@ defined_text = {
         localization_key = TECH_SLOT_TIME_LEFT_VALUE
     }
 }
+
+defined_text = {
+    name = GetResearchDaysEstimate
+    text = {
+		trigger = {
+			var:ROOT.research_slot_selected = {
+				set_temp_variable = { folder_speed = research_slot_folder_speed@ROOT^global.research_folder_index@var:folder }
+			}
+			
+			if = {
+				limit = { has_variable = research_bonus_locked@var:v }
+
+				set_temp_variable = { 
+					research_effective_speed = { 
+						value = ROOT.research_slot_selected_speed
+						add = research_sharing_bonus@var:v
+						add = license_bonus@var:v
+						add = tech_xp_bonus@var:v
+						add = folder_speed
+						add = {
+							value = global.year_and_ratio
+							subtract = global.tech_date@var:v
+							clamp = { min = 0 max = 5 }
+							multiply = ROOT.modifier@research_speed_per_year
+							clamp = { min = 0 max = 0.5 }
+						}
+						add = research_bonus_amount@var:research_locked_speed_bonus@var:v
+					} 
+				}	
+
+				if = {
+					limit = { has_variable = research_locked_aot_bonus@var:v }
+					set_temp_variable = { research_preview_aot = research_bonus_aot@var:research_locked_aot_bonus@var:v }
+				}
+				else = {
+					set_temp_variable = { research_preview_aot = 0 }
+				}
+			}
+			else = {
+				set_temp_variable = { 
+					research_effective_speed = { 
+						value = ROOT.research_slot_selected_speed
+						add = research_sharing_bonus@var:v
+						add = license_bonus@var:v
+						add = tech_xp_bonus@var:v
+						add = folder_speed
+						add = {
+							value = global.year_and_ratio
+							subtract = global.tech_date@var:v
+							clamp = { min = 0 max = 5 }
+							multiply = ROOT.modifier@research_speed_per_year
+							clamp = { min = 0 max = 0.5 }
+						}
+						add = research_bonus_amount@var:research_best_speed_bonus@var:v
+					} 
+				}
+
+				if = {
+					limit = { has_variable = research_best_aot_bonus@var:v }
+					set_temp_variable = { research_preview_aot = research_bonus_aot@var:research_best_aot_bonus@var:v }
+				}
+				else = {
+					set_temp_variable = { research_preview_aot = 0 }
+				}
+			}
+
+			all_of = {
+				array = global.tech_categories@var:v
+				value = category
+				
+				add_to_temp_variable = { research_effective_speed = ROOT.research_modifier@var:category }
+			}
+			clamp_temp_variable = { var = research_effective_speed min = 0.01 max = 99999 }
+			
+			if = {
+				limit = {
+					check_variable = { research_effective_speed > 0 }
+					check_variable = { ahead_of_time_penalty > 0 }
+				}
+
+				set_temp_variable = {
+					research_aot_multiplier = {
+						value = global.tech_date@var:v
+						subtract = global.year_and_ratio
+						subtract = research_preview_aot
+						clamp = { min = 0 max = 100 }
+						multiply = ahead_of_time_penalty
+						add = 1
+					}
+				}
+
+				set_temp_variable = {
+					research_remaining_cost = {
+						value = global.tech_cost@var:v
+						subtract = research_saved_progress@var:v
+						clamp = { min = 0 max = 999999 }
+					}
+				}
+
+				if = {
+					limit = {
+						check_variable = { research_aot_multiplier = 1 }
+					}
+
+					# No AOT penalty: exact result, no logarithm or exponential
+					set_temp_variable = {
+						research_days_remaining = {
+							value = research_remaining_cost
+							divide = research_effective_speed
+						}
+					}
+				}
+				else = {
+					set_temp_variable = {
+						research_aot_threshold = {
+							value = research_aot_multiplier
+							log = 2.718281828
+							multiply = research_aot_year_factor
+							multiply = research_effective_speed
+						}
+					}
+
+					if = {
+						limit = {
+							check_variable = { research_remaining_cost > research_aot_threshold }
+						}
+
+						# AOT expires before research finishes: no exponential
+						set_temp_variable = {
+							research_days_remaining = {
+								value = research_aot_multiplier
+								subtract = 1
+								multiply = research_aot_year_factor
+								add = {
+									value = research_remaining_cost
+									subtract = research_aot_threshold
+									divide = research_effective_speed
+								}
+							}
+						}
+					}
+					else = {
+
+						# Research finishes while AOT penalty is still active
+						set_temp_variable = {
+							research_days_remaining = {
+								value = research_aot_multiplier
+								multiply = research_aot_year_factor
+								multiply = {
+									value = 1
+									subtract = {
+										value = 2.718281828
+										pow = {
+											value = research_remaining_cost
+											multiply = -1
+											divide = {
+												value = research_effective_speed
+												multiply = research_aot_year_factor
+											}
+										}
+									}
+								}
+							}
+						}
+					}
+				}
+
+				clamp_temp_variable = { var = research_days_remaining min = 0 max = 999999 }
+			}
+			else = {
+				set_temp_variable = { research_days_remaining = 999999 }
+			}
+
+
+		}
+        localization_key = TECH_RESEARCH_ESTIMATE
+    }
+}
+
 
 defined_text = {
     name = GetResearchOverlay
@@ -7125,4 +7303,53 @@ defined_text = {
 		}
 		localization_key = TOPBAR_DECREASE
 	}
+}
+
+defined_text = {
+    name = GetTechBonusSpeed
+
+    text = {
+        trigger = {
+			check_variable = { bonus > 0 }
+        }
+        localization_key = TECH_QUEUE_BONUS_SPEED
+    }
+}
+
+defined_text = {
+    name = GetTechBonusAOT
+
+    text = {
+        trigger = {
+			check_variable = { aot > 0 }
+        }
+        localization_key = TECH_QUEUE_BONUS_AOT
+    }
+}
+
+defined_text = {
+    name = GetTechBonusBG
+
+    text = {
+        trigger = {
+			has_variable = research_bonus_locked@var:v
+        }
+        localization_key = GFX_tech_bonus_locked
+    }
+    text = {
+        localization_key = GFX_tech_bonus
+    }
+}
+
+defined_text = {
+    name = GetResearchActiveProgressNaval
+    text = {
+        trigger = {
+            check_variable = { global.tech_unlocks@var:v^num > 0 }
+        }
+        localization_key = GFX_research_active_progressbar_long_naval
+    }
+    text = {
+        localization_key = GFX_research_active_progressbar_small
+    }
 }

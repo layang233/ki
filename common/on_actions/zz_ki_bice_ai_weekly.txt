@@ -5,9 +5,49 @@
 on_actions = {
 	on_weekly = {
 		effect = {
+			# [ki 461] BICE _BI_on_actions.txt:270-312：全局周计数与 two_weekly_pulse
+			if = {
+				limit = {
+					NOT = { has_global_flag = on_weekly_set }
+				}
+				set_global_flag = { flag = on_weekly_set value = 1 days = 5 }
+				add_to_variable = { global.days_passed = 7 }
+				add_to_variable = { global.num_weeks = 1 }
+				add_to_variable = { global.two_weekly = 1 }
+				add_to_variable = { global.three_weekly = 1 }
+				if = {
+					limit = { check_variable = { global.two_weekly = 2 } }
+					clear_variable = global.two_weekly
+					set_global_flag = { flag = two_weekly_pulse value = 1 days = 2 }
+				}
+				if = {
+					limit = { check_variable = { global.three_weekly = 3 } }
+					clear_variable = global.three_weekly
+					set_global_flag = { flag = three_weekly_pulse value = 1 days = 2 }
+				}
+			}
+			# [ki 462] BICE _BI_on_actions.txt:478：每周刷新线人发现（国家效果，玩家与 AI 都跑）
+			update_asset_discovery = yes
+			# [ki 457] BICE _BI_on_actions.txt:481：每周情报网络更新
+			update_intel_networks_weekly = yes
+			# BICE _BI_on_actions.txt:529 (player branch): refresh research speed
+			# modifiers, including the -0.75 lost-state penalty.
+			if = {
+				limit = { is_ai = no }
+				update_technology_research_speed_modifiers_weekly = yes
+				# [ki 453] BICE _BI_on_actions.txt:527：玩家周更科技分享组加成
+				update_technology_sharing_group = yes
+			}
 			if = {
 				limit = { is_ai = yes }
 				ai_update_check = yes
+				# [ki 461] BICE _BI_on_actions.txt:325-344：AI 情报机构升级按双周脉冲推进
+				if = {
+					limit = { has_global_flag = two_weekly_pulse }
+					ai_update_intelligence_agency = yes
+				}
+				update_research_centre_construction = yes
+				update_research_centre_placement = yes
 				if = {
 					limit = {
 						NOT = { has_country_flag = ai_is_useless_country }

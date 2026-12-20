@@ -18,6 +18,25 @@ on_actions = {
 			GER = {
 				zz_ki_bice_law_arrays = yes
 			}
+			# [ki 453] BICE _BI_on_startup.txt:111：研发数组 OOB（科研进度/队列依赖）
+			if = {
+				limit = { NOT = { has_global_flag = ki_bice_research_arrays_loaded } }
+				set_global_flag = ki_bice_research_arrays_loaded
+				GER = {
+					load_oob = zz_ki_bice_research_array_generation
+				}
+			}
+			# [ki 458] BICE _BI_on_startup.txt:84-86、107、120 + intel_agency_scripted_effects.txt:1-9
+			# 情报升级表与升级菜单数组的一次性初始化（旧存档 ki_bice_arrays_loaded 已置位，仍会执行这里）
+			if = {
+				limit = { NOT = { has_global_flag = ki_bice_intel_arrays_loaded } }
+				set_global_flag = ki_bice_intel_arrays_loaded
+				GER = {
+					load_oob = zz_ki_bice_intel_array_generation
+				}
+				create_agency_array = yes
+				zz_ki_bice_intel_upgrade_array_topup = yes
+			}
 		}
 	}
 	# on_startup does not fire when a save is loaded, so existing saves get the
@@ -33,6 +52,25 @@ on_actions = {
 			}
 			GER = {
 				zz_ki_bice_law_arrays = yes
+			}
+			# [ki 453] BICE _BI_on_startup.txt:111：研发数组 OOB（科研进度/队列依赖）
+			if = {
+				limit = { NOT = { has_global_flag = ki_bice_research_arrays_loaded } }
+				set_global_flag = ki_bice_research_arrays_loaded
+				GER = {
+					load_oob = zz_ki_bice_research_array_generation
+				}
+			}
+			# [ki 458] BICE _BI_on_startup.txt:84-86、107、120 + intel_agency_scripted_effects.txt:1-9
+			# 情报升级表与升级菜单数组的一次性初始化（旧存档 ki_bice_arrays_loaded 已置位，仍会执行这里）
+			if = {
+				limit = { NOT = { has_global_flag = ki_bice_intel_arrays_loaded } }
+				set_global_flag = ki_bice_intel_arrays_loaded
+				GER = {
+					load_oob = zz_ki_bice_intel_array_generation
+				}
+				create_agency_array = yes
+				zz_ki_bice_intel_upgrade_array_topup = yes
 			}
 		}
 	}

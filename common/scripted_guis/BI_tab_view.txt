@@ -4845,6 +4845,11 @@ scripted_gui = {
 				change_scope = no
 				entry_container = "BI_tech_queue_select_xp"
 			}
+			tech_queue_select_list_xp_locked = {
+				array = xp_bonus_locked
+				change_scope = no
+				entry_container = "BI_tech_queue_select_xp_locked"
+			}
 			tech_queue_select_list_bonus = {
 				array = add_to_queue
 				change_scope = no
@@ -4882,7 +4887,7 @@ scripted_gui = {
 				index = slot_i
 			}
 			tech_queue_slots_in_queue = {
-				array = research_queue
+				array = research_queue@ROOT
 				change_scope = no
 				entry_container = "BI_tech_queue_slots_in_queue"
 			}
@@ -4893,10 +4898,15 @@ scripted_gui = {
 				x = global.tech_x@var:v
 				y = by
 				frame = bf
+				image = "[GetTechBonusBG]"
 			}
 			add_to_queue = {
 				x = global.tech_x@var:v
 				y = global.tech_y@var:v
+			}
+			days = {
+				x = dx
+				y = dy
 			}
 			add_to_queue_MIO_bg = {
 				x = mx
@@ -4986,9 +4996,12 @@ scripted_gui = {
 							if = {
 								limit = {
 									check_variable = { global.tech_xp_type@var:v > 0 }
-									NOT = { has_variable = ROOT.tech_xp_bonus@var:v }
 								}
-								add_to_temp_array = { xp_bonus = v }
+								if = {
+									limit = { has_variable = ROOT.tech_xp_bonus@var:v }
+									add_to_temp_array = { xp_bonus_locked = v }
+								}
+								else = { add_to_temp_array = { xp_bonus = v } }
 							}
 						}
 					}
@@ -5024,9 +5037,12 @@ scripted_gui = {
 							if = {
 								limit = {
 									check_variable = { global.tech_xp_type@var:v > 0 }
-									NOT = { has_variable = ROOT.tech_xp_bonus@var:v }
 								}
-								add_to_temp_array = { xp_bonus = v }
+								if = {
+									limit = { has_variable = ROOT.tech_xp_bonus@var:v }
+									add_to_temp_array = { xp_bonus_locked = v }
+								}
+								else = { add_to_temp_array = { xp_bonus = v } }
 							}
 						}
 					}
@@ -5065,9 +5081,12 @@ scripted_gui = {
 							if = {
 								limit = {
 									check_variable = { global.tech_xp_type@var:v > 0 }
-									NOT = { has_variable = ROOT.tech_xp_bonus@var:v }
 								}
-								add_to_temp_array = { xp_bonus = v }
+								if = {
+									limit = { has_variable = ROOT.tech_xp_bonus@var:v }
+									add_to_temp_array = { xp_bonus_locked = v }
+								}
+								else = { add_to_temp_array = { xp_bonus = v } }
 							}
 						}
 					}
@@ -5104,9 +5123,12 @@ scripted_gui = {
 							if = {
 								limit = {
 									check_variable = { global.tech_xp_type@var:v > 0 }
-									NOT = { has_variable = ROOT.tech_xp_bonus@var:v }
 								}
-								add_to_temp_array = { xp_bonus = v }
+								if = {
+									limit = { has_variable = ROOT.tech_xp_bonus@var:v }
+									add_to_temp_array = { xp_bonus_locked = v }
+								}
+								else = { add_to_temp_array = { xp_bonus = v } }
 							}
 						}
 					}
@@ -5142,9 +5164,12 @@ scripted_gui = {
 							if = {
 								limit = {
 									check_variable = { global.tech_xp_type@var:v > 0 }
-									NOT = { has_variable = ROOT.tech_xp_bonus@var:v }
 								}
-								add_to_temp_array = { xp_bonus = v }
+								if = {
+									limit = { has_variable = ROOT.tech_xp_bonus@var:v }
+									add_to_temp_array = { xp_bonus_locked = v }
+								}
+								else = { add_to_temp_array = { xp_bonus = v } }
 							}
 						}
 					}
@@ -5183,13 +5208,22 @@ scripted_gui = {
 							if = {
 								limit = {
 									check_variable = { global.tech_xp_type@var:v > 0 }
-									NOT = { has_variable = ROOT.tech_xp_bonus@var:v }
 								}
-								add_to_temp_array = { xp_bonus = v }
+								if = {
+									limit = { has_variable = ROOT.tech_xp_bonus@var:v }
+									add_to_temp_array = { xp_bonus_locked = v }
+								}
+								else = { add_to_temp_array = { xp_bonus = v } }
 							}
 						}
 					}
 				}
+			}
+			setup_folder_click_enabled = {
+				set_temp_variable = { folder = token:infantry_folder }
+			}
+			days_click_enabled = {
+				ui_research_time_estimate = yes
 			}
 			bonus_visible = {
 				ui_research_bonus = yes
@@ -5237,32 +5271,42 @@ scripted_gui = {
 		
 		effects = {
 			xp_research_click = {
-				log = "[KI-SPY] BI_tab_view.txt|BI_tech_queue_infantry_folder|xp_research_click"
 				ui_add_xp_research_bonus = yes
 			}
+			bonus_click = {
+				if = {
+					limit = { ROOT = { can_research = var:v } }
+					lock_research_bonus = yes
+				}
+			}
 			add_to_queue_click = {
-				log = "[KI-SPY] BI_tab_view.txt|BI_tech_queue_infantry_folder|add_to_queue_click"
 				set_temp_variable = { folder = token:infantry_folder }
 				ui_select_technology_click = yes
 			}
 			add_to_queue_shift_click = {
-				log = "[KI-SPY] BI_tab_view.txt|BI_tech_queue_infantry_folder|add_to_queue_shift_click"
 				set_temp_variable = { folder = token:infantry_folder }
 				ui_select_technology_shift_click = yes
 			}
+			add_to_queue_alt_click = {
+				set_temp_variable = { alt_click = 1 }
+				set_temp_variable = { folder = token:infantry_folder }
+				ui_select_technology_click = yes
+			}
 			add_to_queue_MIO_bg_click = {
-				log = "[KI-SPY] BI_tab_view.txt|BI_tech_queue_infantry_folder|add_to_queue_MIO_bg_click"
 				set_temp_variable = { folder = token:infantry_folder }
 				ui_select_technology_MIO_click = yes
 			}
 			add_to_queue_MIO_bg_shift_click = {
-				log = "[KI-SPY] BI_tab_view.txt|BI_tech_queue_infantry_folder|add_to_queue_MIO_bg_shift_click"
 				set_temp_variable = { folder = token:infantry_folder }
 				ui_select_technology_MIO_shift_click = yes
 			}
+			add_to_queue_MIO_bg_alt_click = {
+				set_temp_variable = { alt_click = 1 }
+				set_temp_variable = { folder = token:infantry_folder }
+				ui_select_technology_MIO_click = yes
+			}
 			
 			add_to_queue_overlay_click = {
-				log = "[KI-SPY] BI_tab_view.txt|BI_tech_queue_infantry_folder|add_to_queue_overlay_click"
 				set_temp_variable = { folder = token:infantry_folder }
 				ui_select_technology_click = yes
 				meta_effect = {
@@ -5273,40 +5317,42 @@ scripted_gui = {
 				}
 			}
 			add_to_queue_overlay_shift_click = {
-				log = "[KI-SPY] BI_tab_view.txt|BI_tech_queue_infantry_folder|add_to_queue_overlay_shift_click"
 				set_temp_variable = { folder = token:infantry_folder }
 				ui_select_technology_shift_click = yes
 			}
+			add_to_queue_overlay_alt_click = {
+				set_temp_variable = { alt_click = 1 }
+				set_temp_variable = { folder = token:infantry_folder }
+				ui_select_technology_click = yes
+			}
 			add_to_queue_MIO_bg_overlay_click = {
-				log = "[KI-SPY] BI_tab_view.txt|BI_tech_queue_infantry_folder|add_to_queue_MIO_bg_overlay_click"
 				set_temp_variable = { folder = token:infantry_folder }
 				ui_select_technology_MIO_click = yes
 			}
 			add_to_queue_MIO_bg_overlay_shift_click = {
-				log = "[KI-SPY] BI_tab_view.txt|BI_tech_queue_infantry_folder|add_to_queue_MIO_bg_overlay_shift_click"
 				set_temp_variable = { folder = token:infantry_folder }
 				ui_select_technology_MIO_shift_click = yes
 			}
+			add_to_queue_MIO_bg_overlay_alt_click = {
+				set_temp_variable = { alt_click = 1 }
+				set_temp_variable = { folder = token:infantry_folder }
+				ui_select_technology_MIO_click = yes
+			}
 			
 			in_queue_click = {
-				log = "[KI-SPY] BI_tab_view.txt|BI_tech_queue_infantry_folder|in_queue_click"
 				ui_in_queue_click = yes
 			}
 			in_queue_shift_click = {
-				log = "[KI-SPY] BI_tab_view.txt|BI_tech_queue_infantry_folder|in_queue_shift_click"
 				ui_in_queue_shift_click = yes
 			}
-			in_queue_right_click = {
-				log = "[KI-SPY] BI_tab_view.txt|BI_tech_queue_infantry_folder|in_queue_right_click" 
+			in_queue_right_click = { 
 				ui_in_queue_right_click = yes
 			}
 			in_queue_shift_right_click = {
-				log = "[KI-SPY] BI_tab_view.txt|BI_tech_queue_infantry_folder|in_queue_shift_right_click"
-				add_to_array = { array = research_queue value = v }
-				remove_from_array = { array = research_queue index = i }
+				add_to_array = { array = research_queue@ROOT value = v }
+				remove_from_array = { array = research_queue@ROOT index = i }
 			}
 			in_queue_control_click = {
-				log = "[KI-SPY] BI_tab_view.txt|BI_tech_queue_infantry_folder|in_queue_control_click"
 				ui_remove_technology = yes
 			}
 		}
@@ -5325,24 +5371,33 @@ scripted_gui = {
 				change_scope = yes
 				entry_container = "[GetResearchQueueEntry]"
 			}
-			research_queue_list_small = {
-				array = slots_and_queue_small
+			research_rights_list = {
+				array = research_rights@ROOT
 				change_scope = yes
-				entry_container = "[GetResearchQueueEntrySmall]"
+				entry_container = "research_rights_entry"
 			}
 		}
 		
 		properties = {
+			right = {
+				image = GFX_research_[?v.GetTokenKey]
+			}
+			select_research_slot = {
+				image = [GetResearchSlotBG]
+			}
 			progressbar = {
+				frame = progress
+			}
+			progressbar_inactive = {
 				frame = progress
 			}
 			expand_collapse = { frame = collapse }
 			
 			tech_icon = {
-				image = GFX_[?v.GetTokenKey]_medium
+				image = [GetQueuedResearchIcon]
 			}
 			current_tech_icon = {
-				image = GFX_[?current_research@ROOT.GetTokenKey]_medium
+				image = GFX_[?current_research_icon@ROOT.GetTokenKey]_medium
 			}
 			trigger_icon = {
 				frame = true
@@ -5351,7 +5406,7 @@ scripted_gui = {
 				image = GFX_mio_[?mio.GetTokenKey]
 			}
 			mio_icon_research = {
-				image = GFX_mio_[?current_research_MIO@ROOT.GetTokenKey]
+				image = GFX_mio_[?mio_research.GetTokenKey]
 			}
 		}
 		
@@ -5366,7 +5421,7 @@ scripted_gui = {
 			mtg_navaltechs_folder_visible = { NOT = { has_country_flag = naval_techs_folder } }
 			mtgnavalfolder_visible = { NOT = { has_country_flag = naval_folder } }
 			naval_doctrine_folder_visible = { NOT = { has_country_flag = naval_doctrine_folder } }
-			air_techs_folder_visible = { NOT = { has_country_flag = air_techs_folder } }
+			air_techs_folder_visible = { NOT = { has_country_flag = air_techs_folder has_country_flag = air_techs_folder_army has_country_flag = air_techs_folder_navy } }
 			air_doctrine_folder_visible = { NOT = { has_country_flag = air_doctrine_folder } }
 			electronics_folder_visible = { NOT = { has_country_flag = electronics_folder } }
 			industry_folder_visible = { NOT = { has_country_flag = industry_folder } }
@@ -5382,38 +5437,74 @@ scripted_gui = {
 							NOT = { has_state_flag = research_collapse@ROOT }
 						}
 						all_of = {
-							array = research_queue
-							
+							array = research_queue@ROOT
+
+							set_temp_variable = { research_queue_index@var:v = i }
 							add_to_temp_array = { slots_and_queue = v }
 						}
 					}
 				}
 			}
 			
-			select_research_slot_click_enabled = {
-				set_temp_variable = { entry_text_small = -1 }
-				set_temp_variable = { entry = -1 }
-			}
 			location_visible = {
 				NOT = {
 					state = 273
 					state = 514
 				}
 			}
+			lost_overlay_visible = {
+				NOT = {
+					state = 273
+					state = 514
+				}
+				NOT = { is_controlled_by_ROOT_or_ally = yes }
+			}	
+			year_visible = {
+				check_variable = { global.tech_date@var:current_research@ROOT > 0 }
+			}
+			line_short_visible = {
+				check_variable = { research_queue_index@var:v = 0 }
+			}
+			line_visible = {
+				check_variable = { research_queue_index@var:v > 0 }
+			}
 			highlight_visible = {
 				check_variable = { ROOT.research_slot_selected = THIS }
 			}
 			expand_collapse_visible = {
-				check_variable = { research_queue^num > 0 }
+				check_variable = { research_queue@ROOT^num > 0 }
 			}
 			techs_in_queue_visible = {
-				check_variable = { research_queue^num > 0 }
+				check_variable = { research_queue@ROOT^num > 0 }
+			}
+			folder_research_speed_visible = {
+				set_temp_variable = { speed = research_slot_folder_speed@ROOT^global.research_folder_index@var:v }
+				NOT = { check_variable = { speed = 0 } }
 			}
 			progressbar_click_enabled = {
 				set_temp_variable = {
 					progress = {
 						value = current_research_progress@ROOT
 						divide = global.tech_cost@var:current_research@ROOT
+						multiply = 100
+					}
+				}
+				if = {
+					limit = {
+						has_state_flag = research_collapse@ROOT
+					}
+					set_temp_variable = { collapse = 1 }
+				}
+				else = {
+					set_temp_variable = { collapse = 2 }
+				}
+				
+			}
+			progressbar_inactive_click_enabled = {
+				set_temp_variable = {
+					progress = {
+						value = research_days_saved@ROOT
+						divide = 30
 						multiply = 100
 					}
 				}
@@ -5441,7 +5532,17 @@ scripted_gui = {
 			
 			mio_icon_research_visible = {
 				has_dlc = "Arms Against Tyranny"
-				has_variable = current_research_MIO@ROOT
+				check_variable = { ROOT.research_mios@var:current_research@ROOT^num > 0 }
+				#has_variable = current_research_MIO@ROOT
+				if = {
+					limit = {
+						has_variable = current_research_MIO@ROOT
+					}
+					set_temp_variable = { mio_research = current_research_MIO@ROOT }
+				}
+				else = {
+					set_temp_variable = { mio_research = token:unknown }
+				}
 			}
 			mio_icon_visible = {
 				has_dlc = "Arms Against Tyranny"
@@ -5467,7 +5568,6 @@ scripted_gui = {
 		
 		effects = {
 			open_settings_click = {
-				log = "[KI-SPY] BI_tab_view.txt|BI_research_slots|open_settings_click"
 				if = {
 					limit = {
 						has_country_flag = ui_show_research_settings
@@ -5476,37 +5576,79 @@ scripted_gui = {
 				}
 				else = { set_country_flag = ui_show_research_settings }
 			}
+			cycle_slots_click = {
+				ui_select_next_research_slot = yes
+			}
 			select_research_slot_click = {
-				log = "[KI-SPY] BI_tab_view.txt|BI_research_slots|select_research_slot_click"
-				ROOT = {
-					clear_research_rights = yes
-					for_each_loop = {
-						array = PREV.research_rights@ROOT
-						
-						meta_effect = {
-							text = { set_country_flag = [X] }
-							X = "[?v.GetTokenKey]"
-						}
-					}
-				}
-				set_variable = { ROOT.research_slot_selected = THIS }
+				ui_select_research_slot = yes
 				if = {
 					limit = {
 						has_variable = current_research@ROOT
 					}
+					set_temp_variable = { tech = current_research@ROOT }
 					ROOT = {
 						meta_effect = {
 							text = {
 								custom_effect_tooltip = tech_effect|[X]
-								custom_effect_tooltip = [X]_desc
 							}
-							X = "[?PREV.current_research@ROOT.GetTokenKey]"
+							X = "[?tech.GetTokenKey]"
+						}
+					}
+					ui_display_research_speed = yes
+				}
+			}
+			select_research_slot_right_click = {
+				var:research_linked_slot@var:v = {
+					if = {
+						limit = {
+							has_variable = current_research@ROOT
+						}
+						set_temp_variable = { tech = current_research@ROOT }
+						
+						unlock_unused_research_bonus = yes
+						
+						set_variable = { ROOT.research_saved_progress@var:current_research@ROOT = current_research_progress@ROOT }
+						clear_variable = ROOT.research_linked_slot@var:current_research@ROOT
+							
+						set_temp_variable = { folder = ROOT.research_folder@var:current_research@ROOT }
+						remove_from_array = { ROOT.current_research@var:folder = current_research@ROOT }
+						clear_variable = ROOT.research_linked_slot@var:current_research@ROOT
+						clear_variable = ROOT.research_folder@var:current_research@ROOT
+						clear_variable = current_research@ROOT
+						clear_variable = current_research_icon@ROOT
+						clear_variable = current_research_speed@ROOT
+						clear_variable = current_research_speed_factor@ROOT
+						clear_variable = current_research_progress@ROOT
+						clear_variable = current_research_aot@ROOT
+						clear_variable = research_days_saved@ROOT
+						
+						update_research_slot_alert = yes
+								
+						if = {
+							limit = { has_variable = global.tech_xor_parent@var:tech }
+							set_temp_variable = { xor_target = global.tech_xor_parent@var:tech }
+						}
+						else = {
+							set_temp_variable = { xor_target = tech }
+						}
+
+						ROOT = {
+							meta_effect = {
+								text = {
+									for_each_loop = {
+										array = global.[X]_xor@var:xor_target
+										value = xor
+
+										subtract_from_variable = { research_xor_blocked@var:xor = 1 }
+									}
+								}
+								X = "[?folder.GetTokenKey]"
+							}
 						}
 					}
 				}
 			}
 			expand_collapse_click = {
-				log = "[KI-SPY] BI_tab_view.txt|BI_research_slots|expand_collapse_click"
 				if = {
 					limit = {
 						has_state_flag = research_collapse@ROOT
@@ -5518,7 +5660,6 @@ scripted_gui = {
 				}
 			}
 			expand_collapse_shift_click = {
-				log = "[KI-SPY] BI_tab_view.txt|BI_research_slots|expand_collapse_shift_click"
 				if = {
 					limit = {
 						has_state_flag = research_collapse@ROOT
@@ -5535,44 +5676,87 @@ scripted_gui = {
 					}
 				}
 			}
-			mio_icon_click = {
-				log = "[KI-SPY] BI_tab_view.txt|BI_research_slots|mio_icon_click"
-				if = {
-					limit = {
-						has_country_flag = ui_show_research_MIO
-					}
+			mio_icon_research_click = {
+				ROOT = {
 					if = {
-						limit = {
-							check_variable = { ROOT.research_queue_MIO@var:v = ROOT.research_selected_mio }
+						limit = { has_country_flag = ui_show_research_MIO }
+
+						if = {
+							limit = {
+								NOT = { has_variable = research_queue_MIO@var:PREV.current_research@ROOT }
+								has_variable = research_selected_mio
+								is_in_array = {
+									research_mios@var:PREV.current_research@ROOT = research_selected_mio
+								}
+							}
+
+							set_variable = { research_queue_MIO@var:PREV.current_research@ROOT = research_selected_mio }
+							set_variable = { PREV.current_research_MIO@ROOT = research_selected_mio }
+							PREV = { update_technology_research_speed_modifiers = yes }
 						}
-						clear_variable = ROOT.research_queue_MIO@var:v
 					}
 					else = {
+						set_variable = { ROOT.select_MIO_for = PREV.current_research@ROOT }
+						set_variable = { ROOT.select_MIO_for_slot = PREV }
+						clear_variable = ROOT.research_selected_mio
+
+						if = {
+							limit = { has_variable = PREV.current_research_MIO@ROOT }
+							set_variable = { ROOT.research_selected_mio = PREV.current_research_MIO@ROOT }
+						}
+
+						set_country_flag = ui_show_research_MIO
+					}
+				}
+			}
+			mio_icon_click = {
+				if = {
+					limit = { has_country_flag = ui_show_research_MIO }
+					if = {
+						limit = {
+							NOT = { has_variable = ROOT.research_MIO_locked@var:v }
+						}
+						if = {
+							limit = { check_variable = { ROOT.research_queue_MIO@var:v = ROOT.research_selected_mio } }
+							clear_variable = ROOT.research_queue_MIO@var:v
+						}
+						else_if = {
+							limit = { has_variable = ROOT.research_selected_mio }
+							set_variable = { ROOT.research_queue_MIO@var:v = ROOT.research_selected_mio }
+						}
+					}
+					else_if = {
+						limit = {
+							NOT = { has_variable = ROOT.research_queue_MIO@var:v }
+							has_variable = ROOT.research_selected_mio
+						}
 						set_variable = { ROOT.research_queue_MIO@var:v = ROOT.research_selected_mio }
 					}
 				}
 				else = {
+					clear_variable = ROOT.select_MIO_for_slot
 					set_variable = { ROOT.select_MIO_for = v }
-					set_country_flag = ui_show_research_MIO
+					clear_variable = ROOT.research_selected_mio
+
 					if = {
-						limit = {
-							has_variable = ROOT.research_queue_MIO@var:v
-						}
+						limit = { has_variable = ROOT.research_queue_MIO@var:v }
 						set_variable = { ROOT.research_selected_mio = ROOT.research_queue_MIO@var:v }
 					}
+
+					set_country_flag = ui_show_research_MIO
 				}
 			}
 			mio_icon_shift_click = {
-				log = "[KI-SPY] BI_tab_view.txt|BI_research_slots|mio_icon_shift_click"
 				if = {
 					limit = {
-						NOT = { has_variable = ROOT.research_selected_mio }
+						NOT = { has_variable = ROOT.research_MIO_locked@var:ROOT.select_MIO_for }
+						NOT = { has_variable = ROOT.research_queue_MIO@var:ROOT.select_MIO_for }
 					}
 					set_variable = { ROOT.research_queue_MIO@var:ROOT.select_MIO_for = v }
 				}
 				var:research_linked_slot@var:v = {
 					for_each_loop = {
-						array = research_queue
+						array = research_queue@ROOT
 						value = tech
 						
 						if = {
@@ -5586,7 +5770,6 @@ scripted_gui = {
 				}
 			}
 			queue_up_click = {
-				log = "[KI-SPY] BI_tab_view.txt|BI_research_slots|queue_up_click"
 				var:research_linked_slot@var:v = {
 					ui_find_research_queue_index = yes
 
@@ -5597,15 +5780,14 @@ scripted_gui = {
 
 						set_temp_variable = { index_up = queue_index }
 						add_to_temp_variable = { index_up = -1 }
-						set_temp_variable = { swap_value = research_queue^index_up }
+						set_temp_variable = { swap_value = research_queue@ROOT^index_up }
 
-						set_variable = { var = research_queue^index_up value = queue_target }
-						set_variable = { var = research_queue^queue_index value = swap_value }
+						set_variable = { var = research_queue@ROOT^index_up value = queue_target }
+						set_variable = { var = research_queue@ROOT^queue_index value = swap_value }
 					}
 				}
 			}
 			queue_up_shift_click = {
-				log = "[KI-SPY] BI_tab_view.txt|BI_research_slots|queue_up_shift_click"
 				var:research_linked_slot@var:v = {
 					ui_find_research_queue_index = yes
 
@@ -5617,13 +5799,12 @@ scripted_gui = {
 						set_temp_variable = { old_index = queue_index }
 						add_to_temp_variable = { old_index = 1 }
 
-						add_to_array = { array = research_queue value = queue_target index = 0 }
-						remove_from_array = { array = research_queue index = old_index }
+						add_to_array = { array = research_queue@ROOT value = queue_target index = 0 }
+						remove_from_array = { array = research_queue@ROOT index = old_index }
 					}
 				}
 			}
 			queue_down_click = {
-				log = "[KI-SPY] BI_tab_view.txt|BI_research_slots|queue_down_click"
 				var:research_linked_slot@var:v = {
 					ui_find_research_queue_index = yes
 
@@ -5633,34 +5814,48 @@ scripted_gui = {
 					if = {
 						limit = {
 							check_variable = { var = queue_index value = 0 compare = greater_than_or_equals }
-							check_variable = { var = index_down value = research_queue^num compare = less_than }
+							check_variable = { var = index_down value = research_queue@ROOT^num compare = less_than }
 						}
 
-						set_temp_variable = { swap_value = research_queue^index_down }
+						set_temp_variable = { swap_value = research_queue@ROOT^index_down }
 
-						set_variable = { var = research_queue^index_down value = queue_target }
-						set_variable = { var = research_queue^queue_index value = swap_value }
+						set_variable = { var = research_queue@ROOT^index_down value = queue_target }
+						set_variable = { var = research_queue@ROOT^queue_index value = swap_value }
 					}
 				}
 			}
 			queue_down_shift_click = {
-				log = "[KI-SPY] BI_tab_view.txt|BI_research_slots|queue_down_shift_click"
 				var:research_linked_slot@var:v = {
 					ui_find_research_queue_index = yes
 
 					if = {
 						limit = {
 							check_variable = { var = queue_index value = 0 compare = greater_than_or_equals }
-							check_variable = { var = queue_index value = research_queue^num compare = less_than }
+							check_variable = { var = queue_index value = research_queue@ROOT^num compare = less_than }
 						}
 
-						add_to_array = { array = research_queue value = queue_target }
-						remove_from_array = { array = research_queue index = queue_index }
+						add_to_array = { array = research_queue@ROOT value = queue_target }
+						remove_from_array = { array = research_queue@ROOT index = queue_index }
+					}
+				}
+			}
+			queue_entry_button_click = {
+				if = {
+					limit = {
+						ROOT = { can_research = var:v }
+					}
+					var:research_linked_slot@var:v = {
+						unlock_unused_research_bonus = yes
+						
+						set_variable = { ROOT.research_saved_progress@var:current_research@ROOT = current_research_progress@ROOT }
+						clear_variable = ROOT.research_linked_slot@var:current_research@ROOT
+						set_temp_variable = { folder = ROOT.research_folder@var:current_research@ROOT }
+						remove_from_array = { ROOT.current_research@var:folder = current_research@ROOT }
+						add_tech_from_queue_to_slot = yes
 					}
 				}
 			}
 			remove_from_queue_button_click = {
-				log = "[KI-SPY] BI_tab_view.txt|BI_research_slots|remove_from_queue_button_click"
 				ui_remove_technology = yes
 			}
 		}
@@ -5809,26 +6004,42 @@ scripted_gui = {
 		
 		effects = {
 			close_button_click = {
-				log = "[KI-SPY] BI_tab_view.txt|BI_research_select_MIO|close_button_click"
 				clear_variable = ROOT.research_selected_mio
 				clear_variable = ROOT.select_MIO_for
+				clear_variable = ROOT.select_MIO_for_slot
 				clr_country_flag = ui_show_research_MIO
 			}
 			select_mio_button_click = {
-				log = "[KI-SPY] BI_tab_view.txt|BI_research_select_MIO|select_mio_button_click"
 				meta_effect = {
 					text = {
 						show_mio_tooltip = [X]
 					}
 					X = "[?v.GetTokenKey]"
 				}
+
 				if = {
 					limit = {
-						NOT = { has_variable = ROOT.research_selected_mio }
+						OR = {
+							NOT = { has_variable = ROOT.research_MIO_locked@var:ROOT.select_MIO_for }
+							NOT = { has_variable = ROOT.research_queue_MIO@var:ROOT.select_MIO_for }
+						}
 					}
-					set_variable = { ROOT.research_queue_MIO@var:ROOT.select_MIO_for = v }
+
+					if = {
+						limit = { has_variable = ROOT.select_MIO_for_slot }
+
+						var:ROOT.select_MIO_for_slot = {
+							set_variable = { current_research_MIO@ROOT = v }
+							set_variable = { ROOT.research_queue_MIO@var:ROOT.select_MIO_for = v }
+							update_technology_research_speed_modifiers = yes
+						}
+					}
+					else = {
+						set_variable = { ROOT.research_queue_MIO@var:ROOT.select_MIO_for = v }
+					}
+					set_variable = { ROOT.research_selected_mio = v }
 				}
-				set_variable = { ROOT.research_selected_mio = v }
+
 			}
 		}
 	}

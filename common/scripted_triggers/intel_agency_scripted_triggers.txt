@@ -1,0 +1,499 @@
+
+ui_agency_position_adjust = {
+	set_temp_variable = { continuous_glow_x = { value = global.intel_upgrade_x@var:v add = 13 } }
+	set_temp_variable = {
+		continuous_glow_y = {
+			value = global.intel_upgrade_y@var:v
+			subtract = 36
+			subtract = { value = global.intel_upgrade_major@var:v multiply = 22 }
+		}
+	}
+
+	set_temp_variable = { upgrade_icon_frame_x = { value = global.intel_upgrade_x@var:v add = 13 } }
+	set_temp_variable = { upgrade_icon_frame_y = { value = global.intel_upgrade_y@var:v subtract = 46 } }
+
+	set_temp_variable = { upgrade_icon_x = { value = global.intel_upgrade_x@var:v add = 48 } }
+	set_temp_variable = { upgrade_icon_y = { value = global.intel_upgrade_y@var:v subtract = 42 } }
+
+	set_temp_variable = { cancel_upgrade_x = { value = global.intel_upgrade_x@var:v add = 147 } }
+	set_temp_variable = { cancel_upgrade_y = { value = global.intel_upgrade_y@var:v add = 15 } }
+
+	set_temp_variable = { upgrade_name_x = { value = global.intel_upgrade_x@var:v add = 11 } }
+	set_temp_variable = { upgrade_name_y = { value = global.intel_upgrade_y@var:v add = 11 } }
+
+	set_temp_variable = { upgrade_level_x = { value = global.intel_upgrade_x@var:v add = 57 } }
+	set_temp_variable = { upgrade_level_y = { value = global.intel_upgrade_y@var:v add = 42 } }
+
+	set_temp_variable = { num_factories_x = { value = global.intel_upgrade_x@var:v add = 157 } }
+	set_temp_variable = { num_factories_y = { value = global.intel_upgrade_y@var:v add = 26 } }
+
+	set_temp_variable = { civilian_factory_icon_x = { value = global.intel_upgrade_x@var:v add = 166 } }
+	set_temp_variable = { civilian_factory_icon_y = { value = global.intel_upgrade_y@var:v add = 11 } }
+
+	set_temp_variable = { cost_background_x = { value = global.intel_upgrade_x@var:v add = 157 } }
+	set_temp_variable = { cost_background_y = { value = global.intel_upgrade_y@var:v add = 3 } }
+
+	set_temp_variable = { ai_score_x = global.intel_upgrade_x@var:v }
+	set_temp_variable = { ai_score_y = { value = global.intel_upgrade_y@var:v add = 44 } }
+}
+
+is_running_any_army_operation_against_PREV = {
+	OR = {
+		is_running_operation = {
+			target = PREV
+			operation = operation_infiltrate_armed_forces_army
+		}
+		is_running_operation = {
+			target = PREV
+			operation = operation_steal_tech_army
+		}
+		is_running_operation = {
+			target = PREV
+			operation = operation_target_army_leader
+		}
+		is_running_operation = {
+			target = PREV
+			operation = operation_target_attache
+		}
+		is_running_operation = {
+			target = PREV
+			operation = operation_fortification_plans
+		}
+	}
+}
+
+is_running_any_air_operation_against_PREV = {
+	OR = {
+		is_running_operation = {
+			target = PREV
+			operation = operation_infiltrate_armed_forces_airforce
+		}
+		is_running_operation = {
+			target = PREV
+			operation = operation_steal_tech_airforce
+		}
+		is_running_operation = {
+			target = PREV
+			operation = operation_coordinated_strike
+		}
+		is_running_operation = {
+			target = PREV
+			operation = operation_sabotage_radar
+		}
+	}
+}
+
+is_running_any_navy_operation_against_PREV = {
+	OR = {
+		is_running_operation = {
+			target = PREV
+			operation = operation_infiltrate_armed_forces_navy
+		}
+		is_running_operation = {
+			target = PREV
+			operation = operation_steal_tech_navy
+		}
+		is_running_operation = {
+			target = PREV
+			operation = operation_sabotage_port
+		}
+	}
+}
+
+is_running_any_civilian_operation_against_PREV = {
+	OR = {
+		is_running_operation = {
+			target = PREV
+			operation = operation_infiltrate_civilian
+		}
+		is_running_operation = {
+			target = PREV
+			operation = operation_collaboration_government
+		}
+		is_running_operation = {
+			target = PREV
+			operation = operation_steal_tech_civilian
+		}
+		is_running_operation = {
+			target = PREV
+			operation = operation_sabotage_fuel
+		}
+		is_running_operation = {
+			target = PREV
+			operation = operation_sabotage_infra
+		}
+		is_running_operation = {
+			target = PREV
+			operation = operation_sabotage_oil
+		}
+	}
+}
+
+upgrade_agency_second_upgrade = {
+	agency_upgrade_number > 19
+}
+
+upgrade_agency_third_upgrade = {
+	has_done_agency_upgrade = upgrade_agency_second_upgrade
+	agency_upgrade_number > 39
+}
+
+upgrade_army_department = {
+	always = yes
+}
+
+upgrade_army_no_token_use = {
+	custom_trigger_tooltip = {
+		tooltip = {
+			localization_key = AGENCY_MUTUALLY_EXCLUSIVE
+			AGAINST = upgrade_army_stackable
+		}
+		NOT = {
+			has_country_flag = upgrade_army_stackable
+			has_done_agency_upgrade = upgrade_army_stackable
+			is_in_array = { current_upgrade_array = token:upgrade_army_stackable }
+		}
+	}
+	has_done_agency_upgrade = upgrade_army_department
+}
+
+upgrade_army_stackable = {
+	custom_trigger_tooltip = {
+		tooltip = {
+			localization_key = AGENCY_MUTUALLY_EXCLUSIVE
+			AGAINST = upgrade_army_no_token_use
+		}
+		NOT = {
+			has_country_flag = upgrade_army_no_token_use
+			has_done_agency_upgrade = upgrade_army_no_token_use
+			is_in_array = { current_upgrade_array = token:upgrade_army_no_token_use }
+		}
+	}
+	has_done_agency_upgrade = upgrade_army_department
+}
+
+upgrade_army_enemy_intel_reduction = {
+	has_done_agency_upgrade = upgrade_army_department
+}
+
+upgrade_army_enemy_counter_intel = {
+	has_done_agency_upgrade = upgrade_passive_defense
+	has_done_agency_upgrade = upgrade_army_enemy_intel_reduction
+}
+
+upgrade_army_defense_sweep = {
+	has_done_agency_upgrade = upgrade_passive_defense
+	has_done_agency_upgrade = upgrade_army_enemy_intel_reduction
+}
+
+upgrade_naval_department = {
+	always = yes
+}
+
+upgrade_navy_no_token_use = {
+	custom_trigger_tooltip = {
+		tooltip = {
+			localization_key = AGENCY_MUTUALLY_EXCLUSIVE
+			AGAINST = upgrade_navy_stackable
+		}
+		NOT = {
+			has_country_flag = upgrade_navy_stackable
+			has_done_agency_upgrade = upgrade_navy_stackable
+			is_in_array = { current_upgrade_array = token:upgrade_navy_stackable }
+		}
+	}
+	has_done_agency_upgrade = upgrade_naval_department
+}
+
+upgrade_navy_stackable = {
+	custom_trigger_tooltip = {
+		tooltip = {
+			localization_key = AGENCY_MUTUALLY_EXCLUSIVE
+			AGAINST = upgrade_navy_no_token_use
+		}
+		NOT = {
+			has_country_flag = upgrade_navy_no_token_use
+			has_done_agency_upgrade = upgrade_navy_no_token_use
+			is_in_array = { current_upgrade_array = token:upgrade_navy_no_token_use }
+		}
+	}
+	has_done_agency_upgrade = upgrade_naval_department
+}
+
+upgrade_navy_enemy_intel_reduction = {
+	has_done_agency_upgrade = upgrade_naval_department
+}
+
+upgrade_navy_enemy_counter_intel = {
+	has_done_agency_upgrade = upgrade_passive_defense
+	has_done_agency_upgrade = upgrade_navy_enemy_intel_reduction
+}
+
+upgrade_navy_defense_sweep = {
+	has_done_agency_upgrade = upgrade_passive_defense
+	has_done_agency_upgrade = upgrade_navy_enemy_intel_reduction
+}
+
+upgrade_airforce_department = {
+	always = yes
+}
+
+upgrade_air_no_token_use = {
+	custom_trigger_tooltip = {
+		tooltip = {
+			localization_key = AGENCY_MUTUALLY_EXCLUSIVE
+			AGAINST = upgrade_air_stackable
+		}
+		NOT = {
+			has_country_flag = upgrade_air_stackable
+			has_done_agency_upgrade = upgrade_air_stackable
+			is_in_array = { current_upgrade_array = token:upgrade_air_stackable }
+		}
+	}
+	has_done_agency_upgrade = upgrade_airforce_department
+}
+
+upgrade_air_stackable = {
+	custom_trigger_tooltip = {
+		tooltip = {
+			localization_key = AGENCY_MUTUALLY_EXCLUSIVE
+			AGAINST = upgrade_air_no_token_use
+		}
+		NOT = {
+			has_country_flag = upgrade_air_no_token_use
+			has_done_agency_upgrade = upgrade_air_no_token_use
+			is_in_array = { current_upgrade_array = token:upgrade_air_no_token_use }
+		}
+	}
+	has_done_agency_upgrade = upgrade_airforce_department
+}
+
+upgrade_air_enemy_intel_reduction = {
+	has_done_agency_upgrade = upgrade_airforce_department
+}
+
+upgrade_air_enemy_counter_intel = {
+	has_done_agency_upgrade = upgrade_passive_defense
+	has_done_agency_upgrade = upgrade_air_enemy_intel_reduction
+}
+
+upgrade_air_defense_sweep = {
+	has_done_agency_upgrade = upgrade_passive_defense
+	has_done_agency_upgrade = upgrade_air_enemy_intel_reduction
+}
+
+upgrade_economy_civilian = {
+	always = yes
+}
+
+upgrade_economy_no_token_use = {
+	custom_trigger_tooltip = {
+		tooltip = {
+			localization_key = AGENCY_MUTUALLY_EXCLUSIVE
+			AGAINST = upgrade_economy_stackable
+		}
+		NOT = {
+			has_country_flag = upgrade_economy_stackable
+			has_done_agency_upgrade = upgrade_economy_stackable
+			is_in_array = { current_upgrade_array = token:upgrade_economy_stackable }
+		}
+	}
+	has_done_agency_upgrade = upgrade_economy_civilian
+}
+
+upgrade_economy_stackable = {
+	custom_trigger_tooltip = {
+		tooltip = {
+			localization_key = AGENCY_MUTUALLY_EXCLUSIVE
+			AGAINST = upgrade_economy_no_token_use
+		}
+		NOT = {
+			has_country_flag = upgrade_economy_no_token_use
+			has_done_agency_upgrade = upgrade_economy_no_token_use
+			is_in_array = { current_upgrade_array = token:upgrade_economy_no_token_use }
+		}
+	}
+	has_done_agency_upgrade = upgrade_economy_civilian
+}
+
+upgrade_economy_enemy_intel_reduction = {
+	has_done_agency_upgrade = upgrade_economy_civilian
+}
+
+upgrade_economy_enemy_counter_intel = {
+	has_done_agency_upgrade = upgrade_passive_defense
+	has_done_agency_upgrade = upgrade_economy_enemy_intel_reduction
+}
+
+upgrade_civilian_defense_sweep = {
+	has_done_agency_upgrade = upgrade_passive_defense
+	has_done_agency_upgrade = upgrade_economy_enemy_intel_reduction
+}
+
+upgrade_passive_defense = {
+	always = yes
+}
+
+upgrade_defense_harmed = {
+	has_done_agency_upgrade = upgrade_passive_defense
+}
+
+upgrade_defense_intel_extraction = {
+	has_done_agency_upgrade = upgrade_passive_defense
+}
+
+upgrade_defense_critical_success = {
+	has_done_agency_upgrade = upgrade_passive_defense
+}
+
+upgrade_security_department = {
+	custom_trigger_tooltip = {
+		tooltip = "Counterintelligence Upgrades > 19 ([?modifier@production_speed_security_branch_factor])"
+
+		check_variable = { modifier@production_speed_security_branch_factor > 19 }
+	}
+}
+
+upgrade_form_operations = {
+	always = yes
+}
+
+upgrade_operation_infiltrate = {
+	has_done_agency_upgrade = upgrade_form_operations
+}
+
+upgrade_operation_infiltrate_critical_success = {
+	has_done_agency_upgrade = upgrade_operation_infiltrate
+}
+
+upgrade_operation_infiltrate_risk = {
+	has_done_agency_upgrade = upgrade_operation_infiltrate
+}
+
+upgrade_operation_infiltrate_cost = {
+	has_done_agency_upgrade = upgrade_operation_infiltrate
+}
+
+upgrade_operation_steal_tech = {
+	has_done_agency_upgrade = upgrade_form_operations
+}
+
+upgrade_steal_tech_effect = {
+	has_done_agency_upgrade = upgrade_operation_steal_tech
+}
+
+upgrade_steal_tech_uses = {
+	has_done_agency_upgrade = upgrade_operation_steal_tech
+}
+
+upgrade_steal_tech_aot = {
+	has_done_agency_upgrade = upgrade_operation_steal_tech
+}
+
+upgrade_operation_target_unit_leader = {
+	has_done_agency_upgrade = upgrade_form_operations
+}
+
+upgrade_operation_target_army_leader_sick = {
+	has_done_agency_upgrade = upgrade_operation_target_unit_leader
+}
+
+upgrade_operation_target_army_leader_meeting = {
+	has_done_agency_upgrade = upgrade_operation_target_unit_leader
+}
+
+upgrade_operation_target_attache = {
+	has_done_agency_upgrade = upgrade_operation_target_unit_leader
+}
+
+upgrade_operation_sabotage = {
+	has_done_agency_upgrade = upgrade_form_operations
+}
+
+upgrade_operation_sabotage_damage = {
+	has_done_agency_upgrade = upgrade_operation_sabotage
+}
+
+upgrade_operation_sabotage_uses = {
+	has_done_agency_upgrade = upgrade_operation_sabotage
+}
+
+upgrade_operation_sabotage_repair = {
+	has_done_agency_upgrade = upgrade_operation_sabotage
+}
+
+upgrade_operation_strengthen_resistance = {
+	has_done_agency_upgrade = upgrade_form_operations
+}
+
+upgrade_operation_strengthen_resistance_effect = {
+	has_done_agency_upgrade = upgrade_operation_strengthen_resistance
+}
+
+upgrade_operation_strengthen_resistance_uses = {
+	has_done_agency_upgrade = upgrade_operation_strengthen_resistance
+}
+
+upgrade_operation_strengthen_society = {
+	has_done_agency_upgrade = upgrade_form_operations
+}
+
+upgrade_operation_strengthen_society_effect = {
+	has_done_agency_upgrade = upgrade_operation_strengthen_society
+}
+
+upgrade_operation_strengthen_society_uses = {
+	has_done_agency_upgrade = upgrade_operation_strengthen_society
+}
+
+upgrade_expand_operations = {
+	always = yes
+}
+
+upgrade_underground_contacts = {
+	has_done_agency_upgrade = upgrade_expand_operations
+}
+
+upgrade_training_centers = {
+	has_done_agency_upgrade = upgrade_expand_operations
+}
+
+upgrade_commando_training = {
+	has_done_agency_upgrade = upgrade_expand_operations
+}
+
+upgrade_diplo_training = {
+	has_done_agency_upgrade = upgrade_expand_operations
+}
+
+upgrade_psycho_warfare = {
+	has_done_agency_upgrade = upgrade_expand_operations
+}
+
+upgrade_invisible_ink = {
+	has_done_agency_upgrade = upgrade_expand_operations
+}
+
+upgrade_suicide_pills = {
+	has_done_agency_upgrade = upgrade_expand_operations
+}
+
+upgrade_form_department = {
+	has_tech = mechanical_computing
+}
+
+upgrade_decryption_boost = {
+	has_done_agency_upgrade = upgrade_form_department
+}
+
+upgrade_decryption_boost_2 = {
+	has_done_agency_upgrade = upgrade_decryption_boost
+}
+
+upgrade_crypto_strength = {
+	has_done_agency_upgrade = upgrade_form_department
+}
+
+upgrade_crypto_strength_2 = {
+	has_done_agency_upgrade = upgrade_crypto_strength
+}

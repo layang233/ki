@@ -10766,17 +10766,30 @@ guiTypes = {
 			pdx_tooltip = FOCUS_QUEUE_REMOVE
 		}
 	}
+
+	containerWindowType = { 
+		name = "BI_tech_queue_electronics_parent_container" 
+		position = { x = 0 y = 0 }
+	}
 	
 	containerWindowType = { 
 		name = "BI_tech_queue_parent_container" 
 		position = { x = 0 y = 0 }
 			
+		buttonType = {
+			name = "setup_folder"
+			position = { x = -300 y = 0 }
+			quadTextureSprite ="GFX_closebutton"
+			clicksound = click_close
+		}
+		
 		containerWindowType = {
 			name = "BI_tech_queue_select"
 			position = {x = -87 y = 78 }
 
 			iconType = {
 				name = "generate_array"
+				position = {x = -500 y = 0 }
 				quadTextureSprite = "GFX_idea_unknown"
 			}
 		
@@ -10805,6 +10818,17 @@ guiTypes = {
 			# this grid will be dynamically populated
 			gridboxtype = {
 				name = "tech_queue_select_list_xp"
+				position = {x = -46 y = 3 }
+				size = { width = 40 height = 81 }
+			}
+		}
+		containerWindowType = {
+			name = "BI_tech_queue_select_xp_locked"
+			position = {x = -87 y = 78 }
+
+			# this grid will be dynamically populated
+			gridboxtype = {
+				name = "tech_queue_select_list_xp_locked"
 				position = {x = -46 y = 3 }
 				size = { width = 40 height = 81 }
 			}
@@ -10864,6 +10888,7 @@ guiTypes = {
 			
 		buttonType = {
 			name = "slots"
+			position = {x = -500 y = 0 }
 			quadTextureSprite = "GFX_idea_unknown"
 		}
 		
@@ -10918,6 +10943,16 @@ guiTypes = {
 				size = { width = 40 height = 81 }
 			}
 		}
+		buttonType = {
+			name = "days"
+			quadTextureSprite = "GFX_research_time_bg"
+			pdx_tooltip = V_GET_NAME
+			oversound = ui_menu_over
+			buttonfont = hoi_18b
+			buttontext = "[GetResearchDaysEstimate]"
+			pdx_tooltip = TECH_RESEARCH_ESTIMATE_TOOLTIP
+		}
+
 	}
 	containerWindowType = {
 		name = "BI_tech_queue_select_overlay"
@@ -10942,6 +10977,16 @@ guiTypes = {
 				size = { width = 40 height = 81 }
 			}
 		}
+		buttonType = {
+			name = "days"
+			quadTextureSprite = "GFX_research_time_bg"
+			pdx_tooltip = V_GET_NAME
+			oversound = ui_menu_over
+			buttonfont = hoi_18b
+			buttontext = "[GetResearchDaysEstimate]"
+			pdx_tooltip = TECH_RESEARCH_ESTIMATE_TOOLTIP
+		}
+
 	}
 	containerWindowType = {
 		name = "BI_tech_queue_select_MIO"
@@ -11002,6 +11047,22 @@ guiTypes = {
 			pdx_tooltip = SELECT_TECH_XP_BONUS_TOOLTIP
 		}
 	}
+
+	containerWindowType = {
+		name = "BI_tech_queue_select_xp_locked"
+		position = {x = 0 y = 0 }
+		size = { width = 100% height = 100% }
+			
+		buttonType = {
+			name = "xp_research"
+			quadTextureSprite = "GFX_tech_bonus_locked"
+			buttonFont = hoi_16mbs
+			buttonText = "[?global.tech_xp_bonus@var:v|%0+=]"
+			pdx_tooltip = V_GET_NAME
+			oversound = ui_menu_over
+			pdx_tooltip = SELECT_TECH_XP_BONUS_LOCKED_TOOLTIP
+		}
+	}
 	containerWindowType = {
 		name = "BI_tech_queue_select_bonus"
 		position = {x = 0 y = 0 }
@@ -11012,7 +11073,7 @@ guiTypes = {
 			spriteType = "GFX_tech_bonus"
 			frame = 3
 			buttonFont = hoi_16mbs
-			buttontext = "[?bonus|%0+=] | [?aot|0+=]"
+			buttontext = "[GetTechBonusSpeed] [GetTechBonusAOT]"
 			pdx_tooltip = V_GET_NAME
 			oversound = ui_menu_over
 			pdx_tooltip = TECH_QUEUE_BONUS
@@ -11028,7 +11089,7 @@ guiTypes = {
 			spriteType = "GFX_tech_bonus"
 			frame = 3
 			buttonFont = hoi_16mbs
-			buttontext = "[?bonus|%0+=] | [?aot|0+=]"
+			buttontext = "[GetTechBonusSpeed] [GetTechBonusAOT]"
 			pdx_tooltip = V_GET_NAME
 			oversound = ui_menu_over
 			pdx_tooltip = TECH_QUEUE_BONUS
@@ -11152,6 +11213,12 @@ guiTypes = {
 			alwaystransparent = yes
 		}
 		
+		buttonType = {
+			name = "cycle_slots"
+			position = { x = -100 y = 0 }
+			spriteType ="GFX_disabled_folder_tab"
+			shortcut = "TAB"
+		}
 		containerWindowType = {
 			name = "slot_overview" 
 			position = { x=0 y=47 }
@@ -11170,6 +11237,30 @@ guiTypes = {
 				alwaystransparent = yes
 			}
 			
+			containerWindowType = {
+				name = "research_speed_per_year"
+				position = { x=180 y=10 }
+				
+				iconType ={
+					name ="research_speed_icon"
+					spriteType = "GFX_research_old_icon"
+					position = { x=0 y=4 }
+					Orientation = "UPPER_LEFT"
+					pdx_tooltip = TECH_RESEARCH_SPEED_PER_YEAR_TOOLTIP
+				}
+
+				instantTextboxType = {
+					name = "research_speed"
+					position = { x = 30 y = 7 }
+					font = "hoi_18mbs"
+					text = TECH_RESEARCH_SPEED_PER_YEAR
+					maxWidth = 60
+					maxHeight = 20
+					format = left
+					fixedsize = yes
+					pdx_tooltip = TECH_RESEARCH_SPEED_PER_YEAR_TOOLTIP
+				}
+			}
 			containerWindowType = {
 				name = "aot"
 				position = { x=280 y=10 }
@@ -11257,14 +11348,22 @@ guiTypes = {
 	containerWindowType = { 
 		name = "research_queue_entry" 
 		position = { x = -4 y = 0 }
-		size = { width=480 height=105 }
+		size = { width=480 height=115 }
 		
 		buttonType = { 
 			name = "select_research_slot"
 			position = { x = 0 y = 0 }
-			spriteType ="GFX_research_queue_bg"
+			spriteType ="GFX_idea_unknown"
 			pdx_tooltip = TECH_SLOT_TOOLTIP
 		}
+		
+		iconType = {
+			name = "lost_overlay"
+			spriteType = "GFX_research_line_lost_bg"
+			position = { x = 5 y = 5}
+			alwaystransparent = yes
+		}
+		
 		iconType = {
 			name = "progressbar"
 			spriteType = "GFX_research_progressbar_long"
@@ -11272,19 +11371,19 @@ guiTypes = {
 			frame = 100
 			alwaystransparent = yes
 		}
-		iconType = { 
+		buttonType = { 
 			name = "mio_icon_research"
 			position = { x = 30 y = 42 }
 			spriteType ="GFX_idea_unknown"
 			scale = 0.55
 			centerposition = yes
-			alwaystransparent = yes
+			pdx_tooltip = TECH_SLOT_ASSIGN_MIO
 		}
 		iconType = { 
 			name = "current_tech_icon"
-			position = { x = 220 y = 35 }
+			position = { x = 240 y = 35 }
 			spriteType ="GFX_idea_unknown"
-			scale = 0.8
+			scale = 0.85
 			centerposition = yes
 			alwaystransparent = yes
 		}
@@ -11302,9 +11401,9 @@ guiTypes = {
 		}
 		instantTextboxType = {
 			name = "year"
-			position = { x = 318 y = 24 }
+			position = { x = 318 y = 23 }
 			font = "hoi_16mbs"
-			text = "[?global.tech_date@var:current_research@ROOT][GetAheadOfTime]"
+			text = "[GetAheadOfTime][?global.tech_date@var:current_research@ROOT]"
 			maxWidth = 150
 			maxHeight = 20
 			format = right
@@ -11342,27 +11441,6 @@ guiTypes = {
 			fixedsize = yes
 			alwaystransparent = yes
 		}
-		containerWindowType = { 
-			name = "rights" 
-			position = { x = 5 y = 56 } 
-			size = { width=473 height=85 }
-			scale = 0.65
-			instantTextBoxType = {   
-				name = "research_rights_icon_list_small"
-				position = { x = 0 y = 0 } 
-				font = "hoi_36header"     
-				text = "RESEARCH_SLOT_TEXT_SMALL_RIGHTS_ITERATION"    
-				maxWidth = 4900     #125    
-				maxHeight = 112
-				fixedsize = yes
-				format = left    
-				#scrollbartype = "standardlistbox_slider"
-				vertical_alignment = centre
-				pdx_tooltip = RESEARCH_SLOT_RIGHTS_ITERATION
-				fixedsize = yes
-				multiline = no
-			}
-		}
 		instantTextboxType = {
 			name = "current_research_progress"
 			position = { x = 65 y = 65 }
@@ -11378,7 +11456,7 @@ guiTypes = {
 			name = "techs_in_queue"
 			position = { x = 373 y = 82 }
 			font = "hoi_18mbs"
-			text = "In Queue: [?research_queue^num]"
+			text = "Queue: [?research_queue@ROOT^num]"
 			maxWidth = 100
 			maxHeight = 20
 			format = right
@@ -11396,22 +11474,78 @@ guiTypes = {
 			position = { x = 3 y = 0}
 			alwaystransparent = yes
 		}
+		containerWindowType = {
+			name = "research_rights_entry"
+			position = {x=5 y=82}
+			gridBoxType = {
+				# contains queue_to_unlock_item
+				name = "research_rights_list"
+				position = { x = 0 y = 0 }
+				slotsize = { width = 1 height = 1 }
+				#add_horizontal = yes
+				#max_slots_vertical = 1
+			}
+		}
+	}
+
+	containerWindowType = { 
+		name = "research_rights_entry" 
+		position = { x = 0 y = 0 }
+		size = { width=25 height=20 }
+		
+		iconType = {
+			name = "right"
+			spriteType = "GFX_idea_categories"
+			position = { x = 0 y = 0}
+			scale = 0.7
+			pdx_tooltip = TECH_SLOT_RIGHT_TOOLTIP
+		}
+		containerWindowType = { 
+			name = "text" 
+			position = { x = 0 y = 12 }
+			scale = 0.8
+			instantTextboxType = {
+				name = "folder_research_speed"
+				position = { x = -9 y = 0 }
+				font = "hoi_16mbs"
+				text = "[?research_slot_folder_speed@ROOT^global.research_folder_index@var:v|%0+]"
+				maxWidth = 48
+				maxHeight = 20
+				format = centre
+				alwaystransparent = yes
+			}
+		}
 	}
 	containerWindowType = { 
 		name = "research_queue_entry_inactive" 
 		position = { x = -4 y = 0 }
-		size = { width=480 height=105 }
+		size = { width=480 height=115 }
 		
 		buttonType = { 
 			name = "select_research_slot"
 			position = { x = 0 y = 0 }
-			spriteType ="GFX_research_queue_bg"
+			spriteType ="GFX_idea_unknown"
 			pdx_tooltip = TECH_SLOT_INACTIVE_TOOLTIP
+		}
+		
+		iconType = {
+			name = "lost_overlay"
+			spriteType = "GFX_research_line_lost_bg"
+			position = { x = 5 y = 5}
+			alwaystransparent = yes
+		}
+		
+		iconType = {
+			name = "progressbar_inactive"
+			spriteType = "GFX_research_progressbar_long"
+			position = { x = 14 y = 62}
+			frame = 100
+			alwaystransparent = yes
 		}
 		 
 		instantTextboxType = {
 			name = "location"
-			position = { x = 318 y = 10 }
+			position = { x = 318 y = 8 }
 			font = "hoi_16mbs"
 			text = "[This.GetName]"
 			maxWidth = 150
@@ -11430,32 +11564,11 @@ guiTypes = {
 			fixedsize = yes
 			alwaystransparent = yes
 		}
-		containerWindowType = { 
-			name = "rights" 
-			position = { x = 5 y = 56 } 
-			size = { width=473 height=85 }
-			scale = 0.65
-			instantTextBoxType = {   
-				name = "research_rights_icon_list_small"
-				position = { x = 0 y = 0 } 
-				font = "hoi_36header"     
-				text = "RESEARCH_SLOT_TEXT_SMALL_RIGHTS_ITERATION"    
-				maxWidth = 1000     #125    
-				maxHeight = 112
-				fixedsize = yes
-				format = left    
-				#scrollbartype = "standardlistbox_slider"
-				vertical_alignment = centre
-				pdx_tooltip = RESEARCH_SLOT_RIGHTS_ITERATION
-				fixedsize = yes
-				multiline = no
-			}
-		}
 		instantTextboxType = {
 			name = "techs_in_queue"
 			position = { x = 373 y = 82 }
 			font = "hoi_18mbs"
-			text = "In Queue: [?research_queue^num]"
+			text = "Queue: [?research_queue@ROOT^num]"
 			maxWidth = 100
 			maxHeight = 30
 			format = right
@@ -11473,18 +11586,53 @@ guiTypes = {
 			position = { x = 3 y = 0}
 			alwaystransparent = yes
 		}
+		containerWindowType = {
+			name = "research_rights_entry"
+			position = {x=5 y=82}
+			gridBoxType = {
+				# contains queue_to_unlock_item
+				name = "research_rights_list"
+				position = { x = 0 y = 0 }
+				slotsize = { width = 1 height = 1 }
+				#add_horizontal = yes
+				#max_slots_vertical = 1
+			}
+		}
 	}
 	containerWindowType = { 
 		name = "research_queue_list_entry" 
-		position = { x = 20 y = 0 }
+		position = { x = 20 y = -10 }
 		size = { width=425 height=50 }
 		clipping = no
 		
-		background = {
-			name = "Background"
+		iconType = { 
+			name = "line_short"
+			position = { x = -12 y = 1 }
+			spriteType ="GFX_research_queue_line"
+			alwaystransparent = yes
+		}
+		iconType = { 
+			name = "line"
+			position = { x = -12 y = -22 }
+			spriteType ="GFX_research_queue_line_long"
+			alwaystransparent = yes
+		}
+		
+		buttonType = {
+			name = "queue_entry_button"
 			spriteType ="GFX_idea_entry_bg_4"
+			pdx_tooltip = TECH_QUEUE_ENTRY_TOOLTIP
 		}
 			
+		instantTextboxType = {
+			name = "research_speed"
+			position = { x = 30 y = 10 } 
+			font = "hoi_16mbs"
+			maxWidth = 120
+			maxHeight = 20
+			format = right
+			alwaystransparent = yes
+		}
 		iconType = { 
 			name = "trigger"
 			position = { x = 50 y = 23 }
@@ -11518,16 +11666,6 @@ guiTypes = {
 			maxHeight = 40
 			vertical_alignment = centre
 			alwaystransparent = yes
-		}
-		instantTextboxType = {
-			name = "tooltip"
-			position = { x = 0 y = 0 }
-			font = "hoi_20bs"
-			text = ""
-			maxWidth = 425
-			maxHeight = 45
-			fixedsize = yes
-			pdx_tooltip = TECH_QUEUE_ENTRY_TOOLTIP
 		}
 		buttonType = { 
 			name = "mio_icon"
@@ -11818,7 +11956,7 @@ guiTypes = {
 			format = left
 			fixedsize = yes
 			alwaystransparent = no
-			pdx_tooltip = TECH_LIMITED_RESEARCH_BONUS_TOOLTIP
+			#pdx_tooltip = TECH_LIMITED_RESEARCH_BONUS_TOOLTIP
 		}
 		instantTextboxType = {
 			name = "bonus"

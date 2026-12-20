@@ -4,9 +4,21 @@
 on_actions = {
 	on_startup = {
 		effect = {
+			# BICE _BI_on_startup.txt:118：AI 模板研究权重表 global.ai_template_research@*
+			ai_template_custom_research_need = yes
 			every_country = {
 				limit = { is_ai = yes }
 				ai_startup_effect = yes
+			}
+		}
+	}
+	# 读档不重跑 on_startup：一次性补齐 AI 模板研究权重表
+	on_daily = {
+		effect = {
+			if = {
+				limit = { NOT = { has_global_flag = ki_ai_template_research_init } }
+				set_global_flag = ki_ai_template_research_init
+				ai_template_custom_research_need = yes
 			}
 		}
 	}

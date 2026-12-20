@@ -132,23 +132,13 @@ ui_agency_add_modifier_entry = {
 				#debug = yes
 			}
 		}
-		if = {
-			limit = {
-				meta_trigger = {
-					text = {
-						[V] = yes
-					}
-					V = "[?v.GetTokenKey]"
-				}
-			}
-		}
 		
 		if = {
 			limit = {
 				NOT = { is_in_array = { upgrade_overview = v } }
 			}
 			add_to_array = { upgrade_overview = v }
-			add_to_array = { upgrade_overview_branch = branch }
+			add_to_array = { upgrade_overview_branch = global.intel_upgrade_branch@var:v }
 		}
 		
 		if = {
@@ -499,7 +489,7 @@ upgrade_army_defense_sweep = {
 		}
 		ui_agency_level_check = yes
 		set_temp_variable = { modifier = token:enemy_army_asset_discover_chance }
-		set_temp_variable = { modifier_v = 0.002 }
+		set_temp_variable = { modifier_v = 0.001 }
 		ui_agency_add_modifier_entry = yes
 	}
 	custom_override_tooltip = {
@@ -523,7 +513,7 @@ upgrade_army_defense_sweep = {
 		}
 		ui_agency_level_check = yes
 		set_temp_variable = { modifier = token:enemy_army_asset_discover_chance }
-		set_temp_variable = { modifier_v = 0.003 }
+		set_temp_variable = { modifier_v = 0.002 }
 		ui_agency_add_modifier_entry = yes
 	}
 	custom_override_tooltip = {
@@ -617,7 +607,7 @@ upgrade_navy_no_token_use = {
 			STATUS = +0
 		}
 		ui_agency_level_check = yes
-		set_temp_variable = { modifier = token:operation_navy_keep_asset_chance }
+		set_temp_variable = { modifier = token:operation_navy_max_asset }
 		set_temp_variable = { modifier_v = 1 }
 		ui_agency_add_modifier_entry = yes
 	}
@@ -792,7 +782,7 @@ upgrade_navy_defense_sweep = {
 		}
 		ui_agency_level_check = yes
 		set_temp_variable = { modifier = token:enemy_navy_asset_discover_chance }
-		set_temp_variable = { modifier_v = 0.002 }
+		set_temp_variable = { modifier_v = 0.001 }
 		ui_agency_add_modifier_entry = yes
 	}
 	custom_override_tooltip = {
@@ -816,7 +806,7 @@ upgrade_navy_defense_sweep = {
 		}
 		ui_agency_level_check = yes
 		set_temp_variable = { modifier = token:enemy_navy_asset_discover_chance }
-		set_temp_variable = { modifier_v = 0.003 }
+		set_temp_variable = { modifier_v = 0.002 }
 		ui_agency_add_modifier_entry = yes
 	}
 	custom_override_tooltip = {
@@ -910,7 +900,7 @@ upgrade_air_no_token_use = {
 			STATUS = +0
 		}
 		ui_agency_level_check = yes
-		set_temp_variable = { modifier = token:operation_air_keep_asset_chance }
+		set_temp_variable = { modifier = token:operation_air_max_asset }
 		set_temp_variable = { modifier_v = 1 }
 		ui_agency_add_modifier_entry = yes
 	}
@@ -1084,7 +1074,7 @@ upgrade_air_defense_sweep = {
 		}
 		ui_agency_level_check = yes
 		set_temp_variable = { modifier = token:enemy_air_asset_discover_chance }
-		set_temp_variable = { modifier_v = 0.002 }
+		set_temp_variable = { modifier_v = 0.001 }
 		ui_agency_add_modifier_entry = yes
 	}
 	custom_override_tooltip = {
@@ -1108,7 +1098,7 @@ upgrade_air_defense_sweep = {
 		}
 		ui_agency_level_check = yes
 		set_temp_variable = { modifier = token:enemy_air_asset_discover_chance }
-		set_temp_variable = { modifier_v = 0.003 }
+		set_temp_variable = { modifier_v = 0.002 }
 		ui_agency_add_modifier_entry = yes
 	}
 	custom_override_tooltip = {
@@ -1203,7 +1193,7 @@ upgrade_economy_no_token_use = {
 			STATUS = +0
 		}
 		ui_agency_level_check = yes
-		set_temp_variable = { modifier = token:operation_economy_keep_asset_chance }
+		set_temp_variable = { modifier = token:operation_economy_max_asset }
 		set_temp_variable = { modifier_v = 1 }
 		ui_agency_add_modifier_entry = yes
 	}
@@ -1377,7 +1367,7 @@ upgrade_civilian_defense_sweep = {
 		}
 		ui_agency_level_check = yes
 		set_temp_variable = { modifier = token:enemy_economy_asset_discover_chance }
-		set_temp_variable = { modifier_v = 0.002 }
+		set_temp_variable = { modifier_v = 0.001 }
 		ui_agency_add_modifier_entry = yes
 	}
 	custom_override_tooltip = {
@@ -1401,7 +1391,7 @@ upgrade_civilian_defense_sweep = {
 		}
 		ui_agency_level_check = yes
 		set_temp_variable = { modifier = token:enemy_economy_asset_discover_chance }
-		set_temp_variable = { modifier_v = 0.003 }
+		set_temp_variable = { modifier_v = 0.002 }
 		ui_agency_add_modifier_entry = yes
 	}
 	custom_override_tooltip = {
@@ -1635,11 +1625,11 @@ upgrade_defense_critical_success = {
 		tooltip = {
 			localization_key = AGENCY_MODIFIER
 			MODIFIER = intelligence_agency_defense
-			VALUE = 0.15
+			VALUE = 0.1
 			STATUS = +
 		}
 		set_temp_variable = { modifier = token:intelligence_agency_defense }
-		set_temp_variable = { modifier_v = 0.15 }
+		set_temp_variable = { modifier_v = 0.1 }
 		ui_agency_add_modifier_entry = yes
 	}
 	custom_override_tooltip = {
@@ -1727,7 +1717,7 @@ upgrade_security_department = {
 			STATUS = +%
 		}
 		ui_agency_level_check = yes
-		set_temp_variable = { modifier = token:enemy_operative_detection_chance }
+		set_temp_variable = { modifier = token:enemy_operative_detection_chance_factor }
 		set_temp_variable = { modifier_v = 0.35 }
 		ui_agency_add_modifier_entry = yes
 	}
@@ -1756,7 +1746,7 @@ upgrade_form_operations = {
 			STATUS = +0
 		} 
 		set_temp_variable = { modifier = token:new_operative_slot_bonus }
-		set_temp_variable = { modifier_v = 3 }
+		set_temp_variable = { modifier_v = 1 }
 		ui_agency_add_modifier_entry = yes
 	}
 	custom_override_tooltip = {
@@ -1906,7 +1896,7 @@ upgrade_steal_tech_aot = {
 		}
 		ui_agency_level_check = yes
 		set_temp_variable = { modifier = token:operation_steal_tech_aot_factor }
-		set_temp_variable = { modifier_v = 0.05 }
+		set_temp_variable = { modifier_v = 0.1 }
 		ui_agency_add_modifier_entry = yes
 	}
 	custom_override_tooltip = {
@@ -1919,7 +1909,7 @@ upgrade_steal_tech_aot = {
 		}
 		ui_agency_level_check = yes
 		set_temp_variable = { modifier = token:operation_steal_tech_aot_factor }
-		set_temp_variable = { modifier_v = 0.1 }
+		set_temp_variable = { modifier_v = 0.15 }
 		ui_agency_add_modifier_entry = yes
 	}
 	custom_override_tooltip = {
@@ -1932,7 +1922,7 @@ upgrade_steal_tech_aot = {
 		}
 		ui_agency_level_check = yes
 		set_temp_variable = { modifier = token:operation_steal_tech_aot_factor }
-		set_temp_variable = { modifier_v = 0.1 }
+		set_temp_variable = { modifier_v = 0.2 }
 		ui_agency_add_modifier_entry = yes
 	}
 }
@@ -2711,7 +2701,7 @@ upgrade_underground_contacts = {
 			localization_key = AGENCY_MODIFIER_LEVEL
 			LEVEL = 3
 			MODIFIER = intel_network_gain_factor
-			VALUE = 0.15
+			VALUE = 0.1
 			STATUS = +%
 		}
 		ui_agency_level_check = yes

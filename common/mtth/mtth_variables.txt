@@ -1,0 +1,527 @@
+
+# this mtth entries can be used as variables
+# example set_variable = { a = mtth:entry_name }
+# and define entry_name here
+#
+# entry_name = {
+# 	base = 50
+# 	
+# 	modifier = {
+# 		tag = GER
+# 		add = 50
+# 	}
+# }
+
+
+#################################
+### KEEP TEMP VARIABLE NAMES VERY SHORT IN HERE
+max_stability = {
+	base = 1.0
+	
+	modifier = { 
+		add = mtth
+			
+		if = {
+			limit = {
+				has_war = yes
+			}  
+			set_temp_variable = { mtth2 = -0.3 }
+			
+			if = {
+				limit = { has_offensive_war = yes }
+				add_to_temp_variable = { mtth2 = modifier@offensive_war_stability_factor }
+			}
+			if = {
+				limit = { has_defensive_war = yes }
+				add_to_temp_variable = { mtth2 = modifier@defensive_war_stability_factor }
+			}
+			add_to_temp_variable = { mtth2 = modifier@war_stability_factor }
+			clamp_temp_variable = { var = mtth2 max = 0 }
+			
+		}
+		set_temp_variable = {
+			mtth = {
+				value = modifier@stability_factor
+				add = mtth2
+				add = {
+					value = 0.05
+					add = modifier@party_popularity_stability_factor
+					multiply = party_popularity@ruling_party
+				}
+				clamp = { min = -999 max = 0 }
+			}
+		}
+	}
+}
+
+max_war_support = {
+	base = 1.0
+	
+	modifier = { 
+		add = mtth
+		
+		set_temp_variable = {
+			mtth = {
+				value = modifier@war_support_factor
+				add = has_bombing_war_support
+				add = has_convoys_war_support
+				add = has_casualties_war_support
+			}
+		}
+
+		if = {
+			limit = {
+				has_offensive_war = yes
+			} 
+			add_to_temp_variable = { mtth = -0.2 }
+		}
+		if = {
+			limit = {
+				has_defensive_war = yes
+			}
+			add_to_temp_variable = { mtth = 0.3 }
+		}
+		
+		clamp_temp_variable = { var = mtth max = 0 }
+	}
+}
+
+max_radar_level = {
+	base = 0 
+	
+	modifier = {
+		add = mtth 
+		
+		if = { limit = { has_tech = advanced_centimetric_radar }
+			set_temp_variable = { mtth = 6 }
+		}
+		else_if = { limit = { has_tech = improved_centimetric_radar }
+			set_temp_variable = { mtth = 5 }
+		}
+		else_if = { limit = { has_tech = centimetric_radar }
+			set_temp_variable = { mtth = 4 }
+		}
+		else_if = { limit = { has_tech = improved_decimetric_radar }
+			set_temp_variable = { mtth = 3 }
+		}
+		else_if = { limit = { has_tech = decimetric_radar }
+			set_temp_variable = { mtth = 2 }
+		}
+		else_if = { limit = { has_tech = radio_detection }
+			set_temp_variable = { mtth = 1 }
+		}
+	}
+}
+
+democratic_popularity = {
+	base = 0 
+	
+	modifier = {
+		add = mtth 
+		
+		set_temp_variable = {
+			mtth = {
+				value = party_popularity@conservatism
+				add = party_popularity@liberalism
+				add = party_popularity@socialism
+				add = party_popularity@agrarianism
+			}
+		}
+	}
+}
+	
+##### CIVILIAN FACTORY STUFF 
+
+num_of_civilian_factories_for_import = {
+	base = 0 
+	
+	modifier = { 
+		add = mtth
+		
+		set_temp_variable = {
+			mtth = {
+				value = 0
+				if = {
+					limit = {
+						value = resource_imported@oil
+						greater_than = 0
+					}
+					add = {
+						value = resource_imported@oil
+						divide = global.resource_cost@oil
+					}
+				}
+				if = {
+					limit = {
+						value = resource_imported@rubber
+						greater_than = 0
+					}
+					add = {
+						value = resource_imported@rubber
+						divide = global.resource_cost@rubber
+					}
+				}
+				if = {
+					limit = {
+						value = resource_imported@tungsten
+						greater_than = 0
+					}
+					add = {
+						value = resource_imported@tungsten
+						divide = global.resource_cost@tungsten
+					}
+				}
+				if = {
+					limit = {
+						value = resource_imported@steel
+						greater_than = 0
+					}
+					add = {
+						value = resource_imported@steel
+						divide = global.resource_cost@steel
+					}
+				}
+				if = {
+					limit = {
+						value = resource_imported@aluminium
+						greater_than = 0
+					}
+					add = {
+						value = resource_imported@aluminium
+						divide = global.resource_cost@aluminium
+					}
+				}
+				if = {
+					limit = {
+						value = resource_imported@chromium
+						greater_than = 0
+					}
+					add = {
+						value = resource_imported@chromium
+						divide = global.resource_cost@chromium
+					}
+				}
+				if = {
+					limit = {
+						value = resource_imported@iron
+						greater_than = 0
+					}
+					add = {
+						value = resource_imported@iron
+						divide = global.resource_cost@iron
+					}
+				}
+				if = {
+					limit = {
+						value = resource_imported@coal
+						greater_than = 0
+					}
+					add = {
+						value = resource_imported@coal
+						divide = global.resource_cost@coal
+					}
+				}
+				if = {
+					limit = {
+						value = resource_imported@bauxite
+						greater_than = 0
+					}
+					add = {
+						value = resource_imported@bauxite
+						divide = global.resource_cost@bauxite
+					}
+				}
+				if = {
+					limit = {
+						value = resource_imported@food
+						greater_than = 0
+					}
+					add = {
+						value = resource_imported@food
+						divide = global.resource_cost@food
+					}
+				}
+				round = yes
+			}
+		}
+		
+	}
+}
+
+max_industrial_complex = {
+	base = 10
+	
+	modifier = {
+		add = 6
+		has_tech = construction1
+	}
+	modifier = {
+		add = 6
+		has_tech = construction2
+	}
+	modifier = {
+		add = 6
+		has_tech = construction3
+	}
+	modifier = {
+		add = 6
+		has_tech = construction4
+	}
+	modifier = {
+		add = 6
+		has_tech = construction5
+	}
+}
+max_arms_factory = {
+	base = 10
+	
+	modifier = {
+		add = 10
+		has_tech = military_production_i
+	}
+	modifier = {
+		add = 10
+		has_tech = military_production_ii
+	}
+	modifier = {
+		add = 10
+		has_tech = military_production_iii
+	}
+}
+max_dockyard = {
+	base = 5
+	
+	modifier = {
+		add = 1
+		has_tech = port_infra
+	}
+	modifier = {
+		add = 3
+		has_tech = port_infra2
+	}
+	modifier = {
+		add = 3
+		has_tech = port_infra3
+	}
+	modifier = {
+		add = 3
+		has_tech = port_infra4
+	}
+	modifier = {
+		add = 5
+		has_tech = port_infra5
+	}
+}
+
+continent = {
+	base = 0
+	
+	modifier = {
+		add = var:cont
+		
+		if = {
+			limit = {
+				is_on_continent = europe
+			}
+			set_temp_variable = { cont = token:europe }
+		}
+		else_if = {
+			limit = {
+				is_on_continent = asia
+			}
+			set_temp_variable = { cont = token:asia }
+		}
+		else_if = {
+			limit = {
+				is_on_continent = middle_east
+			}
+			set_temp_variable = { cont = token:middle_east }
+		}
+		else_if = {
+			limit = {
+				is_on_continent = africa
+			}
+			set_temp_variable = { cont = token:africa }
+		}
+		else_if = {
+			limit = {
+				is_on_continent = north_america
+			}
+			set_temp_variable = { cont = token:north_america }
+		}
+		else_if = {
+			limit = {
+				is_on_continent = south_america
+			}
+			set_temp_variable = { cont = token:south_america }
+		}
+	}
+}
+
+	
+operative_mission = { # OPERATIVE SCOPE
+	base = 0
+	
+	modifier = { 
+		add = var:mission
+			
+		if = {
+			limit = {
+				operative_leader_mission = build_intel_network
+			}
+			set_temp_variable = { mission = token:build_intel_network }
+		}
+		if = {
+			limit = {
+				operative_leader_mission = counter_intelligence
+			}
+			set_temp_variable = { mission = token:counter_intelligence }
+		}
+		if = {
+			limit = {
+				operative_leader_mission = root_out_resistance
+			}
+			set_temp_variable = { mission = token:root_out_resistance }
+		}
+		if = {
+			limit = {
+				operative_leader_mission = boost_ideology
+			}
+			set_temp_variable = { mission = token:boost_ideology }
+		}
+		if = {
+			limit = {
+				operative_leader_mission = control_trade
+			}
+			set_temp_variable = { mission = token:control_trade }
+		}
+		if = {
+			limit = {
+				operative_leader_mission = diplomatic_pressure
+			}
+			set_temp_variable = { mission = token:diplomatic_pressure }
+		}
+		if = {
+			limit = {
+				operative_leader_mission = propaganda
+			}
+			set_temp_variable = { mission = token:propaganda }
+		}
+		
+	}
+	
+}
+decryption_operation_effect = { # ROOT = actor, FROM = target
+	base = 0
+	
+	modifier = { 
+		add = var:decryption
+		
+		if = {
+			limit = {
+				is_fully_decrypted = FROM
+			}
+			set_temp_variable = { decryption = 0.07 }
+		}
+		if = {
+			limit = {
+				is_active_decryption_bonuses_enabled = FROM
+			}
+			add_to_temp_variable = { decryption = 0.25 }
+		}
+	}
+			
+}
+faction_total_res = {
+    base = 0 
+
+    modifier = {
+        add = mtth 
+
+		set_temp_variable = {
+			mtth = {
+				value = global.global_resource_extracted@food
+				add = global.global_resource_extracted@coal
+				add = global.global_resource_extracted@rubber
+				add = global.global_resource_extracted@oil
+			}
+		}
+    }
+}
+faction_controlled_res = {
+    base = 0 
+
+    modifier = {
+        add = mtth 
+
+		set_temp_variable = {
+			mtth = {
+				value = ROOT.faction_resource_extracted@food
+				add = ROOT.faction_resource_extracted@coal
+				add = ROOT.faction_resource_extracted@rubber
+				add = ROOT.global_resource_extracted@oil
+			}
+		}
+    }
+}
+global_industry = {
+	base = 0
+	modifier = {
+		add = industry_count
+		all_of_scopes = {
+			array = global.countries
+			
+			add_to_temp_variable = { industry_count = num_of_factories  }			
+		}
+	}
+
+}
+factions_industry = {
+	base = 0
+	modifier = {
+		add = industry_count
+		all_of_scopes = {
+			array = faction_members
+
+			add_to_temp_variable = { industry_count = num_of_factories  }			
+		}
+	}
+}
+threat_100 = {
+	base = 0
+	modifier = {
+		add = mtth
+		set_temp_variable = {
+			mtth = {
+				value = global.threat
+				multiply = 100
+			}
+		}
+	}
+}
+resistance_average = {
+	base = 0
+	modifier = {
+		add = average
+		set_temp_variable = { average = 0 }
+		set_temp_variable = { average_amount = 0 }
+		all_controlled_state = {
+			if = {
+				limit = {
+					has_resistance = yes
+				}
+				add_to_temp_variable = { average = resistance }
+				add_to_temp_variable = { average_amount = 1 }
+			}
+		}
+		if = {
+			limit = {
+				check_variable = { average_amount > 0 }
+			}
+			divide_temp_variable = { average = average_amount }
+		}
+	}
+}
+### EOF ###
+			
+		

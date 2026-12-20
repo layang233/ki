@@ -2,7 +2,19 @@
 # BICE-only spy operations that work on the vanilla intelligence system.
 # `has_done_agency_upgrade = upgrade_form_operations` was removed: that
 # upgrade belongs to BICE's own agency tree, which ki does not install.
-	operation_sabotage_fuel = { 
+@SABOTAGE_FUEL_REPAIR = -0.25
+@SABOTAGE_FUEL_DAMAGE = 0.5
+@SABOTAGE_INFRA_REPAIR = -0.25
+@LOCAL_OPERATION_EFFECT = 0.25
+@SABOTAGE_INFRA_DAMAGE = 2
+@SABOTAGE_OIL_DAMAGE = 0.25
+@SABOTAGE_OIL_REPAIR = -0.25
+@SABOTAGE_OIL_OUTPUT = -0.25
+@SABOTAGE_PORT_DAMAGE = 2
+@SABOTAGE_PORT_REPAIR = -0.25
+@SABOTAGE_RADAR_DAMAGE = 1.5
+@SABOTAGE_RADAR_REPAIR = -0.33
+operation_sabotage_fuel = { ### 18 2/35
 
 	icon = GFX_operations_targeted_sabotage
 	map_icon = GFX_operations_targeted_sabotage_map
@@ -77,30 +89,47 @@
 	cost_modifiers = { operation_sabotage_cost operation_cost }
 	
 	outcome_potential = {
-		custom_effect_tooltip = OPERATION_CHANCE_CIVILIAN_TOKEN
-		
-		set_temp_variable = { damage = @SABOTAGE_FUEL_DAMAGE }
-		set_temp_variable = { factor = modifier@operation_sabotage_damage }
-		add_to_temp_variable = { factor = 1 }
-		multiply_temp_variable = { damage = factor }
-		
-		set_temp_variable = { repair = @SABOTAGE_FUEL_REPAIR }
-		add_to_temp_variable = { repair = modifier@operation_sabotage_repair }
-		multiply_temp_variable = { repair = 100 }
-		
-		set_temp_variable = { CRITICAL_SUCCESS = 25 }
-		set_temp_variable = { factor = modifier@operation_outcome }
-		add_to_temp_variable = { factor = modifier@operation_sabotage_outcome }
-		subtract_from_temp_variable = { factor = FROM.modifier@enemy_operation_critical_success_chance }
-		add_to_temp_variable = { factor = 1 }
-		multiply_temp_variable = { CRITICAL_SUCCESS = factor }
-		
-		custom_effect_tooltip = {
-			localization_key = SABOTAGE_FUEL_OUTCOME_POTENTIAL_TOOLTIP
-			DAMAGE = [?damage]
-			REPAIR = [?repair]
+		ROOT = {
+			custom_effect_tooltip = OPERATION_CHANCE_CIVILIAN_TOKEN
+			
+			set_temp_variable = {
+				damage = {
+					value = @SABOTAGE_FUEL_DAMAGE
+					multiply = {
+						value = modifier@operation_sabotage_damage
+						add = mtth:decryption_operation_effect
+						add = FROM.modifier@operation_economy_enemy_effect
+						add = 1
+					}
+					clamp = { min = 0 max = 999999 }
+				}
+			}
+			set_temp_variable = {
+				repair = {
+					value = @SABOTAGE_FUEL_REPAIR
+					add = modifier@operation_sabotage_repair
+					multiply = 100
+				}
+			}	
+			set_temp_variable = {
+				CRITICAL_SUCCESS = {
+					value = 25
+					multiply = {
+						value = modifier@operation_sabotage_outcome
+						add = modifier@operation_outcome
+						add = FROM.modifier@enemy_operation_critical_success_chance
+						add = 1
+					}
+					clamp = { min = 0 max = 100 }
+				}
+			}
+			
+			custom_effect_tooltip = {
+				localization_key = SABOTAGE_FUEL_OUTCOME_POTENTIAL_TOOLTIP
+				DAMAGE = [?damage]
+				REPAIR = [?repair]
+			}
 		}
-	
 	}
 	on_start = {
 		every_operative = {
@@ -110,25 +139,36 @@
 			add_to_temp_variable = { operative_asset = leader_modifier@operation_economy_keep_asset_chance }
 		}
 		ROOT = {
-			set_temp_variable = { CRITICAL_SUCCESS = 25 }
-			set_temp_variable = { factor = modifier@operation_outcome }
-			add_to_temp_variable = { factor = modifier@operation_sabotage_outcome }
-			add_to_temp_variable = { factor = operative_outcome }
-			subtract_from_temp_variable = { factor = FROM.modifier@enemy_operation_critical_success_chance }
-			add_to_temp_variable = { factor = 1 }
-			multiply_temp_variable = { CRITICAL_SUCCESS = factor }
-			
+			set_temp_variable = {
+				CRITICAL_SUCCESS = {
+					value = 25
+					multiply = {
+						value = modifier@operation_sabotage_outcome
+						add = modifier@operation_outcome
+						add = operative_outcome
+						add = FROM.modifier@enemy_operation_critical_success_chance
+						add = 1
+					}
+					clamp = { min = 0 max = 100 }
+				}
+			}
+			clr_country_flag = operation_sabotage_fuel_critical@FROM
 			random = {
 				chance = CRITICAL_SUCCESS
 				
 				set_country_flag = operation_sabotage_fuel_critical@FROM
 			}
-			
-			
-			set_temp_variable = { USE_ASSET_CHANCE = 1 }
-			subtract_from_temp_variable = { USE_ASSET_CHANCE = operative_asset }
-			subtract_from_temp_variable = { USE_ASSET_CHANCE = modifier@operation_economy_keep_asset_chance }
-			multiply_temp_variable = { USE_ASSET_CHANCE = 100 }
+					
+			set_temp_variable = {
+				USE_ASSET_CHANCE = {
+					value = 1
+					subtract = operative_asset
+					subtract = modifier@operation_economy_keep_asset_chance
+					multiply = 100
+					clamp = { min = 0 max = 100 }
+				}
+			}
+			clr_country_flag = operation_sabotage_fuel_use_asset@FROM
 			random = {
 				chance = USE_ASSET_CHANCE
 				
@@ -136,25 +176,46 @@
 				operation_remove_civilian_asset = yes
 			}
 			
+			set_variable = { 
+				operation_sabotage_fuel_damage@FROM = {
+					value = @SABOTAGE_FUEL_DAMAGE
+					multiply = {
+						value = modifier@operation_sabotage_damage
+						add = mtth:decryption_operation_effect
+						add = operative_bonus
+						add = FROM.modifier@operation_economy_enemy_effect
+						add = 1
+					}
+					clamp = { min = 0 max = 999999 }
+				}
+			}
+			set_variable = { 
+				operation_sabotage_fuel_repair@FROM = {
+					value = @SABOTAGE_FUEL_REPAIR
+					add = modifier@operation_sabotage_repair
+				}
+			}
 			
-			set_variable = { operation_sabotage_fuel_damage@FROM = @SABOTAGE_FUEL_DAMAGE }
-			set_temp_variable = { factor = modifier@operation_sabotage_damage }
-			add_to_temp_variable = { factor = mtth:decryption_operation_effect }
-			add_to_temp_variable = { factor = operative_bonus }
-			subtract_from_temp_variable = { factor = FROM.modifier@operation_economy_enemy_effect }
-			add_to_temp_variable = { factor = 1 }
-			multiply_variable = { operation_sabotage_fuel_damage@FROM = factor }
-			
-			set_variable = { operation_sabotage_fuel_repair@FROM = @SABOTAGE_FUEL_REPAIR }
-			add_to_variable = { operation_sabotage_fuel_repair@FROM = modifier@operation_sabotage_repair }
-			
-			set_temp_variable = { factor = modifier@operation_sabotage_spread }
-			add_to_temp_variable = { factor = operative_spread }
-			
-			set_variable = { operation_sabotage_fuel_damage_spread@FROM = operation_sabotage_fuel_damage@FROM }
-			multiply_variable = { operation_sabotage_fuel_damage_spread@FROM = factor }
-			set_variable = { operation_sabotage_fuel_repair_spread@FROM = operation_sabotage_fuel_repair@FROM }
-			multiply_variable = { operation_sabotage_fuel_repair_spread@FROM = factor }
+			set_variable = { 
+				operation_sabotage_fuel_damage_spread@FROM = {
+					value = operation_sabotage_fuel_damage@FROM
+					multiply = {
+						value = modifier@operation_sabotage_spread
+						add = operative_spread
+						clamp = { min = 0 max = 999999 }
+					}
+				}
+			}
+			set_variable = { 
+				operation_sabotage_fuel_repair_spread@FROM = {
+					value = operation_sabotage_fuel_repair@FROM
+					multiply = {
+						value = modifier@operation_sabotage_spread
+						add = operative_spread
+						clamp = { min = 0 max = 999999 }
+					}
+				}
+			}
 		}
 	}
 	outcome_execute = {
@@ -206,7 +267,7 @@
 			
 			if = {
 				limit = {
-					check_variable = { modifier@operation_sabotage_spread > 0 }
+					check_variable = { operation_sabotage_fuel_damage_spread@FROM > 0 }
 				}
 				FROM = {
 					custom_effect_tooltip = SABOTAGE_FUEL_SPREAD_TOOLTIP
@@ -214,6 +275,7 @@
 						limit = {
 							check_variable = { non_damaged_building_level@fuel_silo > 0 }
 						}
+						set_temp_variable = { spread_target = THIS }
 						meta_effect = {
 							text = {
 								damage_building = {
@@ -229,22 +291,31 @@
 				}
 			}
 			
-			
-			
 			if = {
 				limit = {
 					has_country_flag = operation_sabotage_fuel_critical@FROM
 				}
 				custom_effect_tooltip = CRITICAL_SUCCESS
 				custom_effect_tooltip = SABOTAGE_FUEL_CRITICAL_TOOLTIP
-				
-				
 			}
 			
 			hidden_effect = {
-				FROM = {
-					set_variable = { operation_target_state = FROM.FROM }
-					country_event = { id = lar_operative_event.100 days = 3 }
+				if = {
+					limit = {
+						check_variable = { target_state > 0 }
+					}
+					FROM = {
+						set_variable = { operation_target_state = target_state }
+						set_variable = { operation_spread_target_state = spread_target }
+						country_event = { id = lar_operative_event.100 }
+					}
+				}
+				else = {
+					clear_variable = operation_sabotage_fuel_damage@FROM
+					clear_variable = operation_sabotage_fuel_repair@FROM
+					clear_variable = operation_sabotage_fuel_damage_spread@FROM
+					clear_variable = operation_sabotage_fuel_repair_spread@FROM
+					clr_country_flag = operation_sabotage_fuel_critical@FROM
 				}
 			}
 			
@@ -253,30 +324,30 @@
 					has_global_flag = ai_track_operations
 				}
 				add_to_array = { ROOT.operation_completed = token:operation_sabotage_fuel }
-				add_to_array = { ROOT.operation_completed_state = FROM.FROM }
+				add_to_array = { ROOT.operation_completed_state = target_state }
 				add_to_array = { ROOT.operation_completed_target = FROM }
 				add_to_array = { ROOT.operation_completed_date = global.date }
 			}
 		}
 	}
-	phases = { 
+	phases = { #infiltration
 		infiltration_border = { base = 25 modifier = { factor = 0.1 ROOT = { is_neighbor_of = FROM } } }
 		infiltration_submarine = { base = 25 modifier = { factor = 0.1 ROOT = { has_navy_size = { size < 1 type = submarine } } } }
 		infiltration_paradrop = { base = 25 modifier = { factor = 0.1 ROOT = { has_equipment = { transport_plane_equipment < 1 } } } }
 		infiltration_diplomatic = {	base = 50 modifier = { factor = 0 FROM = { has_war_with = ROOT } } }
 	}
-	phases = { 
+	phases = { #exfiltration
 		sabotage_fuel_explosives = { base = 50 }
 		sabotage_burn_fuel_storage = { base = 50 }
 	}
-	phases = { 
+	phases = { #exfiltration
 		exfiltration_air_pickup = { base = 25 modifier = { factor = 0.1 ROOT = { has_equipment = { transport_plane_equipment < 1 } } } }
 		exfiltration_border = { base = 30 modifier = { factor = 0.1 ROOT = { is_neighbor_of = FROM } } }
 		exfiltration_go_to_ground = { base = 30 }
 		exfiltration_submarine_pickup = { base = 25 modifier = { factor = 0.1 ROOT = { has_navy_size = { size < 1 type = submarine } } } }
 	}
 }
-	operation_sabotage_infra = { 
+operation_sabotage_infra = { ### 18 2/35
 
 	icon = GFX_operations_targeted_sabotage
 	map_icon = GFX_operations_targeted_sabotage_map
@@ -330,30 +401,38 @@
 		targets = { FROM }
 	}
 	
-	target_weight = {
-		base = 100
-		
-		modifier = {
-			add = t
-			
-			set_temp_variable = { t = non_damaged_building_level@infrastructure }
-			multiply_temp_variable = { t = 10 }
-		}
-		modifier = {
-			add = r
-			
-			set_temp_variable = { r = resource@oil }
-			add_to_temp_variable = { r = resource@rubber }
-			add_to_temp_variable = { r = resource@tungsten }
-			add_to_temp_variable = { r = resource@chromium }
-			add_to_temp_variable = { r = resource@bauxite }
-			add_to_temp_variable = { r = resource@iron }
-			add_to_temp_variable = { r = resource@coal }
-			add_to_temp_variable = { r = resource@food }
-			
-			multiply_temp_variable = { t = 0.5 }
-		}
-	}
+	ai_will_do = { base = 0 }
+	#target_weight = { # not in use 
+	#	base = 100
+	#	
+	#	modifier = {
+	#		add = t
+	#		
+	#		set_temp_variable = {
+	#			t = {
+	#				value = non_damaged_building_level@infrastructure
+	#				multiply = 10
+	#			}
+	#		}
+	#	}
+	#	modifier = {
+	#		add = t
+	#		
+	#		set_temp_variable = {
+	#			t = {
+	#				value = resource@oil
+	#				add = resource@rubber
+	#				add = resource@tungsten
+	#				add = resource@chromium
+	#				add = resource@bauxite
+	#				add = resource@iron
+	#				add = resource@coal
+	#				add = resource@food
+	#				multiply = 0.5
+	#			}
+	#		}
+	#	}
+	#}
 	
 	required_tokens = { token_civilian }
 	risk_chance = 0.2
@@ -363,29 +442,46 @@
 	cost_modifiers = { operation_sabotage_cost operation_cost }
 	
 	outcome_potential = {
-		custom_effect_tooltip = OPERATION_CHANCE_CIVILIAN_TOKEN
-		set_temp_variable = { damage = @SABOTAGE_INFRA_DAMAGE }
-		set_temp_variable = { factor = modifier@operation_sabotage_damage }
-		add_to_temp_variable = { factor = 1 }
-		multiply_temp_variable = { damage = factor }
-		
-		set_temp_variable = { repair = @SABOTAGE_INFRA_REPAIR }
-		add_to_temp_variable = { repair = modifier@operation_sabotage_repair }
-		multiply_temp_variable = { repair = 100 }
-		
-		set_temp_variable = { CRITICAL_SUCCESS = 25 }
-		set_temp_variable = { factor = modifier@operation_outcome }
-		add_to_temp_variable = { factor = modifier@operation_sabotage_outcome }
-		subtract_from_temp_variable = { factor = FROM.modifier@enemy_operation_critical_success_chance }
-		add_to_temp_variable = { factor = 1 }
-		multiply_temp_variable = { CRITICAL_SUCCESS = factor }
-		
-		custom_effect_tooltip = {
-			localization_key = SABOTAGE_INFRA_OUTCOME_POTENTIAL_TOOLTIP
-			DAMAGE = [?damage]
-			REPAIR = [?repair]
+		ROOT = {
+			custom_effect_tooltip = OPERATION_CHANCE_CIVILIAN_TOKEN
+			
+			set_temp_variable = {
+				damage = {
+					value = @SABOTAGE_INFRA_DAMAGE
+					multiply = {
+						value = modifier@operation_sabotage_damage
+						add = mtth:decryption_operation_effect
+						add = FROM.modifier@operation_economy_enemy_effect
+						add = 1
+					}
+					clamp = { min = 0 max = 999999 }
+				}
+			}
+			set_temp_variable = {
+				repair = {
+					value = @SABOTAGE_INFRA_REPAIR
+					add = modifier@operation_sabotage_repair
+					multiply = 100
+				}
+			}
+			set_temp_variable = {
+				CRITICAL_SUCCESS = {
+					value = 25
+					multiply = {
+						value = modifier@operation_sabotage_outcome
+						add = modifier@operation_outcome
+						add = FROM.modifier@enemy_operation_critical_success_chance
+						add = 1
+					}
+					clamp = { min = 0 max = 100 }
+				}
+			}
+			custom_effect_tooltip = {
+				localization_key = SABOTAGE_INFRA_OUTCOME_POTENTIAL_TOOLTIP
+				DAMAGE = [?damage]
+				REPAIR = [?repair]
+			}
 		}
-	
 	}
 	on_start = {
 		every_operative = {
@@ -395,87 +491,145 @@
 			add_to_temp_variable = { operative_asset = leader_modifier@operation_economy_keep_asset_chance }
 		}
 		ROOT = {
-			set_temp_variable = { CRITICAL_SUCCESS = 25 }
-			set_temp_variable = { factor = modifier@operation_outcome }
-			add_to_temp_variable = { factor = modifier@operation_sabotage_outcome }
-			add_to_temp_variable = { factor = operative_outcome }
-			subtract_from_temp_variable = { factor = FROM.modifier@enemy_operation_critical_success_chance }
-			add_to_temp_variable = { factor = 1 }
-			multiply_temp_variable = { CRITICAL_SUCCESS = factor }
-			
+			set_temp_variable = {
+				CRITICAL_SUCCESS = {
+					value = 25
+					multiply = {
+						value = modifier@operation_sabotage_outcome
+						add = modifier@operation_outcome
+						add = operative_outcome
+						add = FROM.modifier@enemy_operation_critical_success_chance
+						add = 1
+					}
+					clamp = { min = 0 max = 100 }
+				}
+			}
+			clr_country_flag = operation_sabotage_infra_critical@FROM
 			random = {
 				chance = CRITICAL_SUCCESS
 				
 				set_country_flag = operation_sabotage_infra_critical@FROM
 			}
 			
-			
-			set_temp_variable = { USE_ASSET_CHANCE = 1 }
-			subtract_from_temp_variable = { USE_ASSET_CHANCE = operative_asset }
-			subtract_from_temp_variable = { USE_ASSET_CHANCE = modifier@operation_economy_keep_asset_chance }
-			multiply_temp_variable = { USE_ASSET_CHANCE = 100 }
+			set_temp_variable = {
+				USE_ASSET_CHANCE = {
+					value = 1
+					subtract = operative_asset
+					subtract = modifier@operation_economy_keep_asset_chance
+					multiply = 100
+					clamp = { min = 0 max = 100 }
+				}
+			}
+			clr_country_flag = operation_sabotage_infra_use_asset@FROM
 			random = {
 				chance = USE_ASSET_CHANCE
 				
 				set_country_flag = operation_sabotage_infra_use_asset@FROM
 				operation_remove_civilian_asset = yes
 			}
+				
+			set_variable = {
+				operation_sabotage_infra_damage@FROM = {
+					value = @SABOTAGE_INFRA_DAMAGE
+					multiply = {
+						value = modifier@operation_sabotage_damage
+						add = mtth:decryption_operation_effect
+						add = operative_bonus
+						add = FROM.modifier@operation_economy_enemy_effect
+						add = 1
+					}
+					clamp = { min = 0 max = 999999 }
+				}
+			}
+			set_variable = {
+				operation_sabotage_infra_repair@FROM = {
+					value = @SABOTAGE_INFRA_REPAIR
+					add = modifier@operation_sabotage_repair
+				}
+			}
 			
-			
-			set_variable = { operation_sabotage_infra_damage@FROM = @SABOTAGE_INFRA_DAMAGE }
-			set_temp_variable = { factor = modifier@operation_sabotage_damage }
-			add_to_temp_variable = { factor = mtth:decryption_operation_effect }
-			add_to_temp_variable = { factor = operative_bonus }
-			subtract_from_temp_variable = { factor = FROM.modifier@operation_economy_enemy_effect }
-			add_to_temp_variable = { factor = 1 }
-			multiply_variable = { operation_sabotage_infra_damage@FROM = factor }
-			
-			set_variable = { operation_sabotage_infra_repair@FROM = @SABOTAGE_INFRA_REPAIR }
-			add_to_variable = { operation_sabotage_infra_repair@FROM = modifier@operation_sabotage_repair }
-			
-			set_temp_variable = { factor = modifier@operation_sabotage_spread }
-			add_to_temp_variable = { factor = operative_spread }
-			
-			set_variable = { operation_sabotage_infra_damage_spread@FROM = operation_sabotage_infra_damage@FROM }
-			multiply_variable = { operation_sabotage_infra_damage_spread@FROM = factor }
-			set_variable = { operation_sabotage_infra_repair_spread@FROM = operation_sabotage_infra_repair@FROM }
-			multiply_variable = { operation_sabotage_infra_repair_spread@FROM = factor }
+			set_variable = {
+				operation_sabotage_infra_damage_spread@FROM = {
+					value = operation_sabotage_infra_damage@FROM
+					multiply = {
+						value = modifier@operation_sabotage_spread
+						add = operative_spread
+						clamp = { min = 0 max = 999999 }
+					}
+				}
+			}
+			set_variable = {
+				operation_sabotage_infra_repair_spread@FROM = {
+					value = operation_sabotage_infra_repair@FROM
+					multiply = {
+						value = modifier@operation_sabotage_spread
+						add = operative_spread
+						clamp = { min = 0 max = 999999 }
+					}
+				}
+			}
 		}
 	}
 	outcome_execute = {
 		hidden_effect = {
 			FROM.FROM = {
 				ROOT = {
-					set_temp_variable = { local = mtth:network_strength_state }
-					divide_temp_variable = { local = 100 }
-					set_temp_variable = { network_strength_state = local }
-					multiply_temp_variable = { local = @LOCAL_OPERATION_EFFECT }
-					add_to_temp_variable = { local = PREV.modifier@local_operation_effect }
-					set_temp_variable = { local_effect = local }
+					set_temp_variable = {
+						local_effect = {
+							value = mtth:network_strength_state
+							divide = 100
+							multiply = @LOCAL_OPERATION_EFFECT
+							add = PREV.modifier@local_operation_effect
+						}
+					}
+					set_temp_variable = {
+						local = {
+							value = local_effect
+							add = 1
+						}
+					}
+					set_temp_variable = {
+						spread_local = {
+							value = local_effect
+							multiply = 0.5
+							add = 1
+						}
+					}
 					
-					set_temp_variable = { spread_local = local }
-					multiply_temp_variable = { spread_local = 0.5 }
+					## use these variables for tooltips & effects
+					set_temp_variable = { 
+						effect = {
+							value = operation_sabotage_infra_damage@FROM
+							multiply = local
+							clamp = { min = 0 max = 999999 }
+						}
+					}
+					set_temp_variable = { 
+						repair = {
+							value = operation_sabotage_infra_repair@FROM
+							multiply = local
+						}
+					}
+					set_temp_variable = { 
+						spread_effect = {
+							value = operation_sabotage_infra_damage_spread@FROM
+							multiply = spread_local
+							clamp = { min = 0 max = 999999 }
+						}
+					}
+					set_temp_variable = { 
+						spread_repair = {
+							value = operation_sabotage_infra_repair_spread@FROM
+							multiply = spread_local
+						}
+					}
 					
-					add_to_temp_variable = { local = 1 }
-					add_to_temp_variable = { spread_local = 1 }
-					
-					multiply_variable = { operation_sabotage_infra_damage@FROM = local }
-					multiply_variable = { operation_sabotage_infra_repair@FROM = local }
-					
-					multiply_variable = { operation_sabotage_infra_damage_spread@FROM = spread_local }
-					multiply_variable = { operation_sabotage_infra_repair_spread@FROM = spread_local }
-					
-					
-					set_temp_variable = { effect = operation_sabotage_infra_damage@FROM }
-					multiply_temp_variable = { effect = local }
-					set_temp_variable = { repair = operation_sabotage_infra_repair@FROM }
-					multiply_temp_variable = { repair = local }
-					
-					set_temp_variable = { spread_effect = operation_sabotage_infra_damage_spread@FROM }
-					multiply_temp_variable = { spread_effect = spread_local }
-					set_temp_variable = { spread_repair = operation_sabotage_infra_repair_spread@FROM }
-					multiply_temp_variable = { spread_repair = spread_local }
-					
+					# these variables are not updated yet when the tooltip gets created
+					set_variable = { operation_sabotage_infra_damage@FROM = effect }
+					set_variable = { operation_sabotage_infra_repair@FROM = repair }
+
+					set_variable = { operation_sabotage_infra_damage_spread@FROM = spread_effect }
+					set_variable = { operation_sabotage_infra_repair_spread@FROM = spread_repair }
 				}
 			}
 		}
@@ -503,14 +657,14 @@
 						}
 					}
 				}
-				D = "[?ROOT.operation_sabotage_infra_damage@FROM]"
-				R = "[?ROOT.operation_sabotage_infra_repair@FROM]"
+				D = "[?effect]"
+				R = "[?repair]"
 			}
 		
 			
 			if = {
 				limit = {
-					check_variable = { operation_sabotage_infra_damage_spread@FROM > 0 }
+					check_variable = { spread_effect > 0 }
 				}
 				custom_effect_tooltip = SABOTAGE_INFRA_SPREAD_TOOLTIP
 				
@@ -520,7 +674,8 @@
 							FROM.FROM = {
 								every_neighbor_state = {
 									limit = {
-										check_variable = { non_damaged_building_level@infrastructure > 0 }
+										is_controlled_by = FROM
+										infrastructure > 0
 									}
 									damage_building = {
 										type = infrastructure
@@ -530,22 +685,18 @@
 								}
 							}
 						}
-						D = "[?ROOT.operation_sabotage_infra_damage_spread@FROM]"
-						R = "[?ROOT.operation_sabotage_infra_repair_spread@FROM]"
+						D = "[?spread_effect]"
+						R = "[?spread_repair]"
 					}
 				}
-				
-				
 			}
-			
-			
 			
 			if = {
 				limit = {
 					has_country_flag = operation_sabotage_infra_critical@FROM
 				}
 				custom_effect_tooltip = CRITICAL_SUCCESS
-				
+				#custom_effect_tooltip = SABOTAGE_INFRA_CRITICAL_TOOLTIP
 				
 				FROM.FROM = {
 					remove_building = {
@@ -554,38 +705,38 @@
 					}
 				}
 				
-				
+				#clr_country_flag = operation_sabotage_infra_critical@FROM
 			}
 			
 			hidden_effect = {
 				FROM = {
 					set_variable = { operation_target_state = FROM.FROM }
-					country_event = { id = lar_operative_event.102 days = 3 }
+					country_event = { id = lar_operative_event.102 }
 				}
 			}
 			
 		}
 	}
-	phases = { 
+	phases = { #infiltration
 		infiltration_border = { base = 25 modifier = { factor = 0.1 ROOT = { is_neighbor_of = FROM } } }
 		infiltration_submarine = { base = 25 modifier = { factor = 0.1 ROOT = { has_navy_size = { size < 1 type = submarine } } } }
 		infiltration_paradrop = { base = 25 modifier = { factor = 0.1 ROOT = { has_equipment = { transport_plane_equipment < 1 } } } }
 		infiltration_diplomatic = {	base = 50 modifier = { factor = 0 FROM = { has_war_with = ROOT } } }
 	}
-	phases = { 
+	phases = { #exfiltration
 		sabotage_destroy_bridge = { base = 25 }
 		sabotage_collapse_tunnel = { base = 25 }
 		sabotage_remove_roadsigns = { base = 25 }
 		sabotage_immobilize_rolling_stock = { base = 25 }
 	}
-	phases = { 
+	phases = { #exfiltration
 		exfiltration_air_pickup = { base = 25 modifier = { factor = 0.1 ROOT = { has_equipment = { transport_plane_equipment < 1 } } } }
 		exfiltration_border = { base = 30 modifier = { factor = 0.1 ROOT = { is_neighbor_of = FROM } } }
 		exfiltration_go_to_ground = { base = 30 }
 		exfiltration_submarine_pickup = { base = 25 modifier = { factor = 0.1 ROOT = { has_navy_size = { size < 1 type = submarine } } } }
 	}
 }
-	operation_sabotage_oil = { 
+operation_sabotage_oil = { ### 18 2/35
 
 	icon = GFX_operations_targeted_sabotage
 	map_icon = GFX_operations_targeted_sabotage_map
@@ -622,10 +773,12 @@
 			
 			check_variable = { intel_civilian_asset_level@FROM > 0 }
 		}
-		has_resources_in_country  = {
-			resource = oil
-			amount > 9
-			extracted = yes
+		FROM = {
+			has_resources_in_country  = {
+				resource = oil
+				amount > 9
+				extracted = yes
+			}
 		}
 	}
 
@@ -686,35 +839,59 @@
 	cost_modifiers = { operation_sabotage_cost operation_cost }
 	
 	outcome_potential = {
-		custom_effect_tooltip = OPERATION_CHANCE_CIVILIAN_TOKEN
-		set_temp_variable = { damage = @SABOTAGE_OIL_DAMAGE }
-		set_temp_variable = { factor = modifier@operation_sabotage_damage }
-		add_to_temp_variable = { factor = 1 }
-		multiply_temp_variable = { damage = factor }
-		
-		set_temp_variable = { output = @SABOTAGE_OIL_OUTPUT }
-		set_temp_variable = { factor = modifier@operation_sabotage_damage }
-		divide_temp_variable = { factor = 3 }
-		add_to_temp_variable = { factor = 1 }
-		multiply_temp_variable = { output = factor }
-		
-		set_temp_variable = { repair = @SABOTAGE_OIL_REPAIR }
-		add_to_temp_variable = { repair = modifier@operation_sabotage_repair }
-		multiply_temp_variable = { repair = 100 }
-		
-		set_temp_variable = { CRITICAL_SUCCESS = 25 }
-		set_temp_variable = { factor = modifier@operation_outcome }
-		add_to_temp_variable = { factor = modifier@operation_sabotage_outcome }
-		subtract_from_temp_variable = { factor = FROM.modifier@enemy_operation_critical_success_chance }
-		add_to_temp_variable = { factor = 1 }
-		multiply_temp_variable = { CRITICAL_SUCCESS = factor }
-		
-		custom_effect_tooltip = {
-			localization_key = SABOTAGE_OIL_OUTCOME_POTENTIAL_TOOLTIP
-			DAMAGE = [?damage]
-			REPAIR = [?repair]
+		ROOT = {
+			custom_effect_tooltip = OPERATION_CHANCE_CIVILIAN_TOKEN			
+			set_temp_variable = {
+				damage = {
+					value = @SABOTAGE_OIL_DAMAGE
+					multiply = {
+						value = modifier@operation_sabotage_damage
+						add = mtth:decryption_operation_effect
+						add = FROM.modifier@operation_economy_enemy_effect
+						add = 1
+					}
+					clamp = { min = 0 max = 999999 }
+				}
+			}	
+			set_temp_variable = {
+				output = {
+					value = @SABOTAGE_OIL_OUTPUT
+					multiply = {
+						value = modifier@operation_sabotage_damage
+						add = mtth:decryption_operation_effect
+						add = FROM.modifier@operation_economy_enemy_effect
+						divide = 3
+						add = 1
+					}
+					clamp = { min = -1 max = 0 }
+				}
+			}
+			set_temp_variable = {
+				repair = {
+					value = @SABOTAGE_OIL_REPAIR
+					add = modifier@operation_sabotage_repair
+					multiply = 100
+				}
+			}
+			
+			set_temp_variable = {
+				CRITICAL_SUCCESS = {
+					value = 25
+					multiply = {
+						value = modifier@operation_sabotage_outcome
+						add = modifier@operation_outcome
+						add = FROM.modifier@enemy_operation_critical_success_chance
+						add = 1
+					}
+					clamp = { min = 0 max = 100 }
+				}
+			}
+			custom_effect_tooltip = {
+				localization_key = SABOTAGE_OIL_OUTCOME_POTENTIAL_TOOLTIP
+				DAMAGE = [?damage]
+				REPAIR = [?repair]
+			}
 		}
-	
 	}
 	on_start = {
 		every_operative = {
@@ -724,25 +901,36 @@
 			add_to_temp_variable = { operative_asset = leader_modifier@operation_economy_keep_asset_chance }
 		}
 		ROOT = {
-			set_temp_variable = { CRITICAL_SUCCESS = 25 }
-			set_temp_variable = { factor = modifier@operation_outcome }
-			add_to_temp_variable = { factor = modifier@operation_sabotage_outcome }
-			add_to_temp_variable = { factor = operative_outcome }
-			subtract_from_temp_variable = { factor = FROM.modifier@enemy_operation_critical_success_chance }
-			add_to_temp_variable = { factor = 1 }
-			multiply_temp_variable = { CRITICAL_SUCCESS = factor }
-			
+			set_temp_variable = {
+				CRITICAL_SUCCESS = {
+					value = 25
+					multiply = {
+						value = modifier@operation_sabotage_outcome
+						add = modifier@operation_outcome
+						add = operative_outcome
+						add = FROM.modifier@enemy_operation_critical_success_chance
+						add = 1
+					}
+					clamp = { min = 0 max = 100 }
+				}
+			}
+			clr_country_flag = operation_sabotage_oil_critical@FROM
 			random = {
 				chance = CRITICAL_SUCCESS
 				
 				set_country_flag = operation_sabotage_oil_critical@FROM
 			}
 			
-			
-			set_temp_variable = { USE_ASSET_CHANCE = 1 }
-			subtract_from_temp_variable = { USE_ASSET_CHANCE = operative_asset }
-			subtract_from_temp_variable = { USE_ASSET_CHANCE = modifier@operation_economy_keep_asset_chance }
-			multiply_temp_variable = { USE_ASSET_CHANCE = 100 }
+			set_temp_variable = {
+				USE_ASSET_CHANCE = {
+					value = 1
+					subtract = operative_asset
+					subtract = modifier@operation_economy_keep_asset_chance
+					multiply = 100
+					clamp = { min = 0 max = 100 }
+				}
+			}
+			clr_country_flag = operation_sabotage_oil_use_asset@FROM
 			random = {
 				chance = USE_ASSET_CHANCE
 				
@@ -750,66 +938,126 @@
 				operation_remove_civilian_asset = yes
 			}
 			
-			
-			set_variable = { operation_sabotage_oil_damage@FROM = @SABOTAGE_OIL_DAMAGE }
-			set_variable = { operation_sabotage_oil_output@FROM = @SABOTAGE_OIL_OUTPUT }
-			set_temp_variable = { factor = modifier@operation_sabotage_damage }
-			add_to_temp_variable = { factor = mtth:decryption_operation_effect }
-			add_to_temp_variable = { factor = operative_bonus }
-			subtract_from_temp_variable = { factor = FROM.modifier@operation_economy_enemy_effect }
-			add_to_temp_variable = { factor = 1 }
-			multiply_variable = { operation_sabotage_oil_damage@FROM = factor }
-			add_to_temp_variable = { factor = -1 }
-			divide_temp_variable = { factor = 3 }
-			add_to_temp_variable = { factor = 1 }
-			multiply_variable = { operation_sabotage_oil_output@FROM = factor }
-			
-			set_variable = { operation_sabotage_oil_repair@FROM = @SABOTAGE_OIL_REPAIR }
-			add_to_variable = { operation_sabotage_oil_repair@FROM = modifier@operation_sabotage_repair }
-			
-			set_temp_variable = { factor = modifier@operation_sabotage_spread }
-			add_to_temp_variable = { factor = operative_spread }
-			
-			set_variable = { operation_sabotage_oil_damage_spread@FROM = operation_sabotage_oil_damage@FROM }
-			multiply_variable = { operation_sabotage_oil_damage_spread@FROM = factor }
-			set_variable = { operation_sabotage_oil_repair_spread@FROM = operation_sabotage_oil_repair@FROM }
-			multiply_variable = { operation_sabotage_oil_repair_spread@FROM = factor }
-			set_variable = { operation_sabotage_oil_output_spread@FROM = operation_sabotage_oil_output@FROM }
-			multiply_variable = { operation_sabotage_oil_output_spread@FROM = factor }
+
+			set_variable = {
+				operation_sabotage_oil_damage@FROM = {
+					value = @SABOTAGE_OIL_DAMAGE
+					multiply = {
+						value = modifier@operation_sabotage_damage
+						add = mtth:decryption_operation_effect
+						add = operative_bonus
+						add = FROM.modifier@operation_economy_enemy_effect
+						add = 1
+					}
+					clamp = { min = 0 max = 999999 }
+				}
+			}	
+			set_variable = {
+				operation_sabotage_oil_output@FROM = {
+					value = @SABOTAGE_OIL_OUTPUT
+					multiply = {
+						value = modifier@operation_sabotage_damage
+						add = mtth:decryption_operation_effect
+						add = operative_bonus
+						add = FROM.modifier@operation_economy_enemy_effect
+						divide = 3
+						add = 1
+					}
+					clamp = { min = -1 max = 0 }
+				}
+			}		
+			set_variable = {
+				operation_sabotage_oil_repair@FROM = {
+					value = @SABOTAGE_OIL_REPAIR
+					add = modifier@operation_sabotage_repair
+				}
+			}
+				
+			set_variable = {
+				operation_sabotage_oil_damage_spread@FROM = {
+					value = operation_sabotage_oil_damage@FROM
+					multiply = {
+						value = modifier@operation_sabotage_spread
+						add = operative_spread
+						clamp = { min = 0 max = 999999 }
+					}
+				}
+			}
+			set_variable = {
+				operation_sabotage_oil_repair_spread@FROM = {
+					value = operation_sabotage_oil_repair@FROM
+					multiply = {
+						value = modifier@operation_sabotage_spread
+						add = operative_spread
+						clamp = { min = 0 max = 999999 }
+					}
+				}
+			}
+			set_variable = {
+				operation_sabotage_oil_output_spread@FROM = {
+					value = operation_sabotage_oil_output@FROM
+					multiply = {
+						value = modifier@operation_sabotage_spread
+						add = operative_spread
+						clamp = { min = 0 max = 999999 }
+					}
+					clamp = { min = -1 max = 0 }
+				}
+			}
 		}
 	}
 	outcome_execute = {
 		hidden_effect = {
 			FROM.FROM = {
 				ROOT = {
-					set_temp_variable = { local = mtth:network_strength_state }
-					divide_temp_variable = { local = 100 }
-					set_temp_variable = { network_strength_state = local }
-					multiply_temp_variable = { local = @LOCAL_OPERATION_EFFECT }
-					add_to_temp_variable = { local = PREV.modifier@local_operation_effect }
-					set_temp_variable = { local_effect = local }
+					set_temp_variable = {
+						local_effect = {
+							value = mtth:network_strength_state
+							divide = 100
+							multiply = @LOCAL_OPERATION_EFFECT
+							add = PREV.modifier@local_operation_effect
+						}
+					}
+					set_temp_variable = {
+						local = {
+							value = local_effect
+							add = 1
+						}
+					}
+					## use these variables for tooltips & effects
+					set_temp_variable = { 
+						effect = {
+							value = operation_sabotage_oil_damage@FROM
+							multiply = local
+							clamp = { min = 0 max = 999999 }
+						}
+					}
+					set_temp_variable = { 
+						repair = {
+							value = operation_sabotage_oil_repair@FROM
+							multiply = local
+						}
+					}
+					set_temp_variable = { 
+						output_effect = {
+							value = operation_sabotage_oil_output@FROM
+							multiply = {
+								value = local
+								add = -1
+								divide = 3
+								add = 1
+							}
+							clamp = { min = -1 max = 0 }
+						}
+					}
 					
-					add_to_temp_variable = { local = 1 }
-					
-					multiply_variable = { operation_sabotage_oil_damage@FROM = local }
-					multiply_variable = { operation_sabotage_oil_repair@FROM = local }
-					
-					
-					set_temp_variable = { effect = operation_sabotage_oil_damage@FROM }
-					multiply_temp_variable = { effect = local }
-					set_temp_variable = { repair = operation_sabotage_oil_repair@FROM }
-					multiply_temp_variable = { repair = local }
-					
-					set_temp_variable = { output_effect = operation_sabotage_oil_output@FROM }
-					add_to_temp_variable = { local = -1 }
-					divide_temp_variable = { local = 3 }
-					add_to_temp_variable = { local = 1 }
-					multiply_variable = { operation_sabotage_oil_output@FROM = local }
-					multiply_temp_variable = { output_effect = local }
-					
-					log = "[?operation_sabotage_oil_output@FROM] operation_sabotage_oil_output@FROM"
-					set_temp_variable = { output = ROOT.operation_sabotage_oil_output@FROM }
+					set_temp_variable = { output = output_effect  }
 					set_temp_variable = { spread = ROOT.operation_sabotage_oil_output_spread@FROM }
+					
+					set_variable = { operation_sabotage_oil_output@FROM = output_effect }
+					set_variable = { operation_sabotage_oil_damage@FROM = effect }
+					set_variable = { operation_sabotage_oil_repair@FROM = repair }
+					
 				}
 			}
 		}
@@ -830,6 +1078,15 @@
 			custom_effect_tooltip = SABOTAGE_OIL_TOOLTIP
 			hidden_effect = {
 				FROM.FROM = {
+					if = {
+						limit = {
+							OR = {
+								check_variable = { building_level@operation_oil_refinery = 0 }
+								check_variable = { non_damaged_building_level@operation_oil_refinery = 1 }
+							}
+						}
+						clear_variable = operation_oil_refinery
+					}
 					if = {
 						limit = {
 							check_variable = { building_level@operation_oil_refinery = 0 }
@@ -865,7 +1122,7 @@
 			
 			if = {
 				limit = {
-					check_variable = { modifier@operation_sabotage_spread > 0 }
+					check_variable = { operation_sabotage_oil_damage_spread@FROM > 0 }
 				}
 				hidden_effect = {
 					FROM = {
@@ -889,7 +1146,21 @@
 								}
 							}
 						}
-						set_variable = { operation_oil_refinery = @SABOTAGE_OIL_OUTPUT }
+						if = {
+							limit = {
+								OR = {
+									check_variable = { building_level@operation_oil_refinery = 0 }
+									check_variable = { non_damaged_building_level@operation_oil_refinery = 1 }
+								}
+							}
+							clear_variable = operation_oil_refinery
+						}
+						if = {
+							limit = {
+								check_variable = { spread < operation_oil_refinery }
+							}
+							set_variable = { operation_oil_refinery = spread }
+						}
 						if = {
 							limit = {
 								check_variable = { building_level@operation_oil_refinery = 0 }
@@ -926,10 +1197,10 @@
 				custom_effect_tooltip = SABOTAGE_OIL_SPREAD_TOOLTIP
 			}
 			
-			
-			
-			
-			
+			#clear_variable = operation_sabotage_oil_damage@FROM
+			#clear_variable = operation_sabotage_oil_repair@FROM
+			#clear_variable = operation_sabotage_oil_damage_spread@FROM
+			#clear_variable = operation_sabotage_oil_repair_spread@FROM
 			
 			if = {
 				limit = {
@@ -938,20 +1209,20 @@
 				custom_effect_tooltip = CRITICAL_SUCCESS
 				custom_effect_tooltip = SABOTAGE_OIL_CRITICAL_TOOLTIP
 				
-				hidden_effect = { 
+				hidden_effect = { #TODO this critical effect sux
 					FROM = {
 						add_fuel = -50000
 					}
 				}
 				
-				
+				#clr_country_flag = operation_sabotage_oil_critical@FROM
 			}
 			
 			hidden_effect = {
 				FROM = {
 					set_variable = { operation_target_state = FROM.FROM }
 					set_variable = { operation_spread_target_state = spread_target }
-					country_event = { id = lar_operative_event.101 days = 3 }
+					country_event = { id = lar_operative_event.101 }
 				}
 			}
 			
@@ -966,24 +1237,24 @@
 			}
 		}
 	}
-	phases = { 
+	phases = { #infiltration
 		infiltration_border = { base = 25 modifier = { factor = 0.1 ROOT = { is_neighbor_of = FROM } } }
 		infiltration_submarine = { base = 25 modifier = { factor = 0.1 ROOT = { has_navy_size = { size < 1 type = submarine } } } }
 		infiltration_paradrop = { base = 25 modifier = { factor = 0.1 ROOT = { has_equipment = { transport_plane_equipment < 1 } } } }
 		infiltration_diplomatic = {	base = 50 modifier = { factor = 0 FROM = { has_war_with = ROOT } } }
 	}
-	phases = { 
+	phases = { #exfiltration
 		sabotage_oil_explosives = { base = 50 }
 		sabotage_burn_oil_refinery = { base = 50 }
 	}
-	phases = { 
+	phases = { #exfiltration
 		exfiltration_air_pickup = { base = 25 modifier = { factor = 0.1 ROOT = { has_equipment = { transport_plane_equipment < 1 } } } }
 		exfiltration_border = { base = 30 modifier = { factor = 0.1 ROOT = { is_neighbor_of = FROM } } }
 		exfiltration_go_to_ground = { base = 30 }
 		exfiltration_submarine_pickup = { base = 25 modifier = { factor = 0.1 ROOT = { has_navy_size = { size < 1 type = submarine } } } }
 	}
 }
-	operation_sabotage_port = { 
+operation_sabotage_port = { ### 18 2/35
 
 	icon = GFX_operations_targeted_sabotage
 	map_icon = GFX_operations_targeted_sabotage_map
@@ -1065,29 +1336,46 @@
 	cost_modifiers = { operation_sabotage_cost operation_cost }
 	
 	outcome_potential = {
-		custom_effect_tooltip = OPERATION_CHANCE_NAVY_TOKEN
-		set_temp_variable = { damage = @SABOTAGE_PORT_DAMAGE }
-		set_temp_variable = { factor = modifier@operation_sabotage_damage }
-		add_to_temp_variable = { factor = 1 }
-		multiply_temp_variable = { damage = factor }
-		
-		set_temp_variable = { repair = @SABOTAGE_PORT_REPAIR }
-		add_to_temp_variable = { repair = modifier@operation_sabotage_repair }
-		multiply_temp_variable = { repair = 100 }
-		
-		set_temp_variable = { CRITICAL_SUCCESS = 25 }
-		set_temp_variable = { factor = modifier@operation_outcome }
-		add_to_temp_variable = { factor = modifier@operation_sabotage_outcome }
-		subtract_from_temp_variable = { factor = FROM.modifier@enemy_operation_critical_success_chance }
-		add_to_temp_variable = { factor = 1 }
-		multiply_temp_variable = { CRITICAL_SUCCESS = factor }
-		
-		custom_effect_tooltip = {
-			localization_key = SABOTAGE_PORT_OUTCOME_POTENTIAL_TOOLTIP
-			DAMAGE = [?damage]
-			REPAIR = [?repair]
+		ROOT = {
+			custom_effect_tooltip = OPERATION_CHANCE_NAVY_TOKEN
+			set_temp_variable = {
+				damage = {
+					value = @SABOTAGE_PORT_DAMAGE
+					multiply = {
+						value = modifier@operation_sabotage_damage
+						add = mtth:decryption_operation_effect
+						add = FROM.modifier@operation_navy_enemy_effect
+						add = 1
+					}
+					clamp = { min = 0 max = 999999 }
+				}
+			}
+			set_temp_variable = {
+				repair = {
+					value = @SABOTAGE_PORT_REPAIR
+					add = modifier@operation_sabotage_repair
+					multiply = 100
+				}
+			}
+			
+			set_temp_variable = {
+				CRITICAL_SUCCESS = {
+					value = 25
+					multiply = {
+						value = modifier@operation_sabotage_outcome
+						add = modifier@operation_outcome
+						add = FROM.modifier@enemy_operation_critical_success_chance
+						add = 1
+					}
+					clamp = { min = 0 max = 100 }
+				}
+			}
+			custom_effect_tooltip = {
+				localization_key = SABOTAGE_PORT_OUTCOME_POTENTIAL_TOOLTIP
+				DAMAGE = [?damage]
+				REPAIR = [?repair]
+			}
 		}
-	
 	}
 	on_start = {
 		every_operative = {
@@ -1097,25 +1385,36 @@
 			add_to_temp_variable = { operative_asset = leader_modifier@operation_navy_keep_asset_chance }
 		}
 		ROOT = {
-			set_temp_variable = { CRITICAL_SUCCESS = 25 }
-			set_temp_variable = { factor = modifier@operation_outcome }
-			add_to_temp_variable = { factor = modifier@operation_sabotage_outcome }
-			add_to_temp_variable = { factor = operative_outcome }
-			subtract_from_temp_variable = { factor = FROM.modifier@enemy_operation_critical_success_chance }
-			add_to_temp_variable = { factor = 1 }
-			multiply_temp_variable = { CRITICAL_SUCCESS = factor }
-			
+			set_temp_variable = {
+				CRITICAL_SUCCESS = {
+					value = 25
+					multiply = {
+						value = modifier@operation_sabotage_outcome
+						add = modifier@operation_outcome
+						add = operative_outcome
+						add = FROM.modifier@enemy_operation_critical_success_chance
+						add = 1
+					}
+					clamp = { min = 0 max = 100 }
+				}
+			}
+			clr_country_flag = operation_sabotage_port_critical@FROM
 			random = {
 				chance = CRITICAL_SUCCESS
 				
 				set_country_flag = operation_sabotage_port_critical@FROM
 			}
 			
-			
-			set_temp_variable = { USE_ASSET_CHANCE = 1 }
-			subtract_from_temp_variable = { USE_ASSET_CHANCE = operative_asset }
-			subtract_from_temp_variable = { USE_ASSET_CHANCE = modifier@operation_navy_keep_asset_chance }
-			multiply_temp_variable = { USE_ASSET_CHANCE = 100 }
+			set_temp_variable = {
+				USE_ASSET_CHANCE = {
+					value = 1
+					subtract = operative_asset
+					subtract = modifier@operation_navy_keep_asset_chance
+					multiply = 100
+					clamp = { min = 0 max = 100 }
+				}
+			}
+			clr_country_flag = operation_sabotage_port_use_asset@FROM
 			random = {
 				chance = USE_ASSET_CHANCE
 				
@@ -1123,25 +1422,46 @@
 				operation_remove_navy_asset = yes
 			}
 			
+			set_variable = {
+				operation_sabotage_port_damage@FROM = {
+					value = @SABOTAGE_PORT_DAMAGE
+					multiply = {
+						value = modifier@operation_sabotage_damage
+						add = mtth:decryption_operation_effect
+						add = operative_bonus
+						add = FROM.modifier@operation_navy_enemy_effect
+						add = 1
+					}
+					clamp = { min = 0 max = 999999 }
+				}
+			}
+			set_variable = {
+				operation_sabotage_port_repair@FROM = {
+					value = @SABOTAGE_PORT_REPAIR
+					add = modifier@operation_sabotage_repair
+				}
+			}
 			
-			set_variable = { operation_sabotage_port_damage@FROM = @SABOTAGE_PORT_DAMAGE }
-			set_temp_variable = { factor = modifier@operation_sabotage_damage }
-			add_to_temp_variable = { factor = mtth:decryption_operation_effect }
-			add_to_temp_variable = { factor = operative_bonus }
-			subtract_from_temp_variable = { factor = FROM.modifier@operation_navy_enemy_effect }
-			add_to_temp_variable = { factor = 1 }
-			multiply_variable = { operation_sabotage_port_damage@FROM = factor }
-			
-			set_variable = { operation_sabotage_port_repair@FROM = @SABOTAGE_PORT_REPAIR }
-			add_to_variable = { operation_sabotage_port_repair@FROM = modifier@operation_sabotage_repair }
-			
-			set_temp_variable = { factor = modifier@operation_sabotage_spread }
-			add_to_temp_variable = { factor = operative_spread }
-			
-			set_variable = { operation_sabotage_port_damage_spread@FROM = operation_sabotage_port_damage@FROM }
-			multiply_variable = { operation_sabotage_port_damage_spread@FROM = factor }
-			set_variable = { operation_sabotage_port_repair_spread@FROM = operation_sabotage_port_repair@FROM }
-			multiply_variable = { operation_sabotage_port_repair_spread@FROM = factor }
+			set_variable = { 
+				operation_sabotage_port_damage_spread@FROM = {
+					value = operation_sabotage_port_damage@FROM
+					multiply = {
+						value = modifier@operation_sabotage_spread
+						add = operative_spread
+						clamp = { min = 0 max = 999999 }
+					}
+				}
+			}
+			set_variable = { 
+				operation_sabotage_port_repair_spread@FROM = {
+					value = operation_sabotage_port_repair@FROM
+					multiply = {
+						value = modifier@operation_sabotage_spread
+						add = operative_spread
+						clamp = { min = 0 max = 999999 }
+					}
+				}
+			}
 			
 		}
 	}
@@ -1149,25 +1469,38 @@
 		hidden_effect = {
 			FROM.FROM = {
 				ROOT = {
-					set_temp_variable = { local = mtth:network_strength_state }
-					divide_temp_variable = { local = 100 }
-					set_temp_variable = { network_strength_state = local }
-					multiply_temp_variable = { local = @LOCAL_OPERATION_EFFECT }
-					add_to_temp_variable = { local = PREV.modifier@local_operation_effect }
-					set_temp_variable = { local_effect = local }
+					set_temp_variable = {
+						local_effect = {
+							value = mtth:network_strength_state
+							divide = 100
+							multiply = @LOCAL_OPERATION_EFFECT
+							add = PREV.modifier@local_operation_effect
+						}
+					}
+					set_temp_variable = {
+						local = {
+							value = local_effect
+							add = 1
+						}
+					}
 					
-					add_to_temp_variable = { local = 1 }
+					## use these variables for tooltips & effects
+					set_temp_variable = {
+						effect = {
+							value = operation_sabotage_port_damage@FROM
+							multiply = local
+							clamp = { min = 0 max = 999999 }
+						}
+					}
+					set_temp_variable = {
+						repair = {
+							value = operation_sabotage_port_repair@FROM
+							multiply = local
+						}
+					}
 					
-					multiply_variable = { operation_sabotage_port_damage@FROM = local }
-					multiply_variable = { operation_sabotage_port_repair@FROM = local }
-					
-					
-					
-					set_temp_variable = { effect = operation_sabotage_port_damage@FROM }
-					multiply_temp_variable = { effect = local }
-					set_temp_variable = { repair = operation_sabotage_port_repair@FROM }
-					multiply_temp_variable = { repair = local }
-					
+					set_variable = { operation_sabotage_port_damage@FROM = effect }
+					set_variable = { operation_sabotage_port_repair@FROM = repair }
 				}
 			}
 		}
@@ -1186,16 +1519,19 @@
 			}
 		
 			custom_effect_tooltip = SABOTAGE_PORT_TOOLTIP
-			if = {
-				limit = {
-					check_variable = { operation_sabotage_port_damage_spread@FROM = 0 }
+			hidden_effect = {
+				FROM.FROM = {
+					get_highest_port_provinces_coastal = yes
 				}
-				hidden_effect = {
+
+				if = {
+					limit = {
+						check_variable = { province > 0 }
+					}
+
 					meta_effect = {
 						text = {
 							FROM.FROM = {
-								get_highest_port_provinces_coastal = yes
-								
 								damage_building = {
 									type = naval_base
 									damage = [D]
@@ -1209,20 +1545,18 @@
 					}
 				}
 			}
-			else = {
+
+			if = {
+				limit = {
+					check_variable = { operation_sabotage_port_damage_spread@FROM > 0 }
+					check_variable = { second_province > 0 }
+				}
 				custom_effect_tooltip = SABOTAGE_PORT_SPREAD_TOOLTIP
+
 				hidden_effect = {
 					meta_effect = {
 						text = {
 							FROM.FROM = {
-								get_highest_port_provinces_coastal = yes
-								
-								damage_building = {
-									type = naval_base
-									damage = [D]
-									repair_speed_modifier = [R]
-									province = var:province
-								}
 								damage_building = {
 									type = naval_base
 									damage = [DS]
@@ -1231,22 +1565,20 @@
 								}
 							}
 						}
-						D = "[?ROOT.operation_sabotage_port_damage@FROM]"
-						R = "[?ROOT.operation_sabotage_port_repair@FROM]"
 						DS = "[?ROOT.operation_sabotage_port_damage_spread@FROM]"
 						RS = "[?ROOT.operation_sabotage_port_repair_spread@FROM]"
 					}
 				}
 			}
+			else = {
+				clear_variable = operation_sabotage_port_damage_spread@FROM
+				clear_variable = operation_sabotage_port_repair_spread@FROM
+			}
 		
-			
-			
-			
-			
-			
 			if = {
 				limit = {
 					has_country_flag = operation_sabotage_port_critical@FROM
+					check_variable = { province > 0 }
 				}
 				custom_effect_tooltip = CRITICAL_SUCCESS
 				custom_effect_tooltip = SABOTAGE_PORT_CRITICAL_TOOLTIP
@@ -1264,43 +1596,55 @@
 					P = "[?province]"
 				}
 				
-				
+				#clr_country_flag = operation_sabotage_port_critical@FROM
 			}
 			hidden_effect = {
-				FROM = {
-					set_variable = { operation_target_state = FROM.FROM }
-					country_event = { id = lar_operative_event.104 days = 3 }
+				if = {
+					limit = {
+						check_variable = { province > 0 }
+					}
+					FROM = {
+						set_variable = { operation_target_state = FROM.FROM }
+						country_event = { id = lar_operative_event.104 }
+					}
+				}
+				else = {
+					clear_variable = operation_sabotage_port_damage@FROM
+					clear_variable = operation_sabotage_port_repair@FROM
+					clear_variable = operation_sabotage_port_damage_spread@FROM
+					clear_variable = operation_sabotage_port_repair_spread@FROM
+					clr_country_flag = operation_sabotage_port_critical@FROM
 				}
 			}
 			if = {
 				limit = {
 					has_global_flag = ai_track_operations
 				}
-				add_to_array = { ROOT.operation_completed = token:operation_infiltrate_civilian }
+				add_to_array = { ROOT.operation_completed = token:operation_sabotage_port }
 				add_to_array = { ROOT.operation_completed_state = FROM.FROM }
 				add_to_array = { ROOT.operation_completed_target = FROM }
 				add_to_array = { ROOT.operation_completed_date = global.date }
 			}
 		}
 	}
-	phases = { 
+	phases = { #infiltration
 		infiltration_border = { base = 25 modifier = { factor = 0.1 ROOT = { is_neighbor_of = FROM } } }
 		infiltration_submarine = { base = 25 modifier = { factor = 0.1 ROOT = { has_navy_size = { size < 1 type = submarine } } } }
 		infiltration_paradrop = { base = 25 modifier = { factor = 0.1 ROOT = { has_equipment = { transport_plane_equipment < 1 } } } }
 		infiltration_diplomatic = {	base = 50 modifier = { factor = 0 FROM = { has_war_with = ROOT } } }
 	}
-	phases = { 
+	phases = { #exfiltration
 		sabotage_port_explosives = { base = 50 }
 		sabotage_burn_port = { base = 50 }
 	}
-	phases = { 
+	phases = { #exfiltration
 		exfiltration_air_pickup = { base = 25 modifier = { factor = 0.1 ROOT = { has_equipment = { transport_plane_equipment < 1 } } } }
 		exfiltration_border = { base = 30 modifier = { factor = 0.1 ROOT = { is_neighbor_of = FROM } } }
 		exfiltration_go_to_ground = { base = 30 }
 		exfiltration_submarine_pickup = { base = 25 modifier = { factor = 0.1 ROOT = { has_navy_size = { size < 1 type = submarine } } } }
 	}
 }
-	operation_sabotage_radar = { 
+operation_sabotage_radar = { ### 18 2/35
 
 	icon = GFX_operations_targeted_sabotage
 	map_icon = GFX_operations_targeted_sabotage_map
@@ -1381,7 +1725,7 @@
 			set_temp_variable = { t = non_damaged_building_level@radar_station }
 		}
 		modifier = {
-			factor = 0
+			factor = 0.1
 			
 			NOT = { is_in_array = { global.front_states = THIS } }
 		}
@@ -1402,30 +1746,48 @@
 	cost_modifiers = { operation_sabotage_cost operation_cost }
 	
 	outcome_potential = {
-		custom_effect_tooltip = OPERATION_CHANCE_AIR_TOKEN
+		ROOT = {
+			custom_effect_tooltip = OPERATION_CHANCE_AIR_TOKEN
+			
+			set_temp_variable = { 
+				damage = {
+					value = @SABOTAGE_RADAR_DAMAGE
+					multiply = {
+						value = modifier@operation_sabotage_damage
+						add = mtth:decryption_operation_effect
+						add = FROM.modifier@operation_air_enemy_effect
+						add = 1
+					}
+					clamp = { min = 0 max = 999999 }
+				}
+			}
+			set_temp_variable = { 
+				repair = {
+					value = @SABOTAGE_RADAR_REPAIR
+					add = modifier@operation_sabotage_repair
+					multiply = 100
+				}
+			}
+			set_temp_variable = {
+				CRITICAL_SUCCESS = {
+					value = 25
+					multiply = {
+						value = modifier@operation_sabotage_outcome
+						add = modifier@operation_outcome
+						add = FROM.modifier@enemy_operation_critical_success_chance
+						add = 1
+					}
+					clamp = { min = 0 max = 100 }
+				}
+			}
+			
+			custom_effect_tooltip = {
+				localization_key = SABOTAGE_RADAR_OUTCOME_POTENTIAL_TOOLTIP
+				DAMAGE = [?damage]
+				REPAIR = [?repair]
+			}
 		
-		set_temp_variable = { damage = @SABOTAGE_RADAR_DAMAGE }
-		set_temp_variable = { factor = modifier@operation_sabotage_damage }
-		add_to_temp_variable = { factor = 1 }
-		multiply_temp_variable = { damage = factor }
-		
-		set_temp_variable = { repair = @SABOTAGE_RADAR_REPAIR }
-		add_to_temp_variable = { repair = modifier@operation_sabotage_repair }
-		multiply_temp_variable = { repair = 100 }
-		
-		set_temp_variable = { CRITICAL_SUCCESS = 25 }
-		set_temp_variable = { factor = modifier@operation_outcome }
-		add_to_temp_variable = { factor = modifier@operation_sabotage_outcome }
-		subtract_from_temp_variable = { factor = FROM.modifier@enemy_operation_critical_success_chance }
-		add_to_temp_variable = { factor = 1 }
-		multiply_temp_variable = { CRITICAL_SUCCESS = factor }
-		
-		custom_effect_tooltip = {
-			localization_key = SABOTAGE_RADAR_OUTCOME_POTENTIAL_TOOLTIP
-			DAMAGE = [?damage]
-			REPAIR = [?repair]
 		}
-	
 	}
 	on_start = {
 		every_operative = {
@@ -1435,25 +1797,36 @@
 			add_to_temp_variable = { operative_asset = leader_modifier@operation_air_keep_asset_chance }
 		}
 		ROOT = {
-			set_temp_variable = { CRITICAL_SUCCESS = 25 }
-			set_temp_variable = { factor = modifier@operation_outcome }
-			add_to_temp_variable = { factor = modifier@operation_sabotage_outcome }
-			add_to_temp_variable = { factor = operative_outcome }
-			subtract_from_temp_variable = { factor = FROM.modifier@enemy_operation_critical_success_chance }
-			add_to_temp_variable = { factor = 1 }
-			multiply_temp_variable = { CRITICAL_SUCCESS = factor }
-			
+			set_temp_variable = {
+				CRITICAL_SUCCESS = {
+					value = 25
+					multiply = {
+						value = modifier@operation_sabotage_outcome
+						add = modifier@operation_outcome
+						add = operative_outcome
+						add = FROM.modifier@enemy_operation_critical_success_chance
+						add = 1
+					}
+					clamp = { min = 0 max = 100 }
+				}
+			}
+			clr_country_flag = operation_sabotage_radar_critical@FROM
 			random = {
 				chance = CRITICAL_SUCCESS
 				
 				set_country_flag = operation_sabotage_radar_critical@FROM
 			}
 			
-			
-			set_temp_variable = { USE_ASSET_CHANCE = 1 }
-			subtract_from_temp_variable = { USE_ASSET_CHANCE = operative_asset }
-			subtract_from_temp_variable = { USE_ASSET_CHANCE = modifier@operation_air_keep_asset_chance }
-			multiply_temp_variable = { USE_ASSET_CHANCE = 100 }
+			set_temp_variable = {
+				USE_ASSET_CHANCE = {
+					value = 1
+					subtract = operative_asset
+					subtract = modifier@operation_air_keep_asset_chance
+					multiply = 100
+					clamp = { min = 0 max = 100 }
+				}
+			}
+			clr_country_flag = operation_sabotage_radar_use_asset@FROM
 			random = {
 				chance = USE_ASSET_CHANCE
 				
@@ -1461,52 +1834,85 @@
 				operation_remove_air_asset = yes
 			}
 			
+			set_variable = {
+				operation_sabotage_radar_damage@FROM = {
+					value = @SABOTAGE_RADAR_DAMAGE
+					multiply = {
+						value = modifier@operation_sabotage_damage
+						add = mtth:decryption_operation_effect
+						add = operative_bonus
+						add = FROM.modifier@operation_air_enemy_effect
+						add = 1
+					}
+					clamp = { min = 0 max = 999999 }
+				}
+			}
+			set_variable = { 
+				operation_sabotage_radar_repair@FROM = {
+					value = @SABOTAGE_RADAR_REPAIR
+					add = modifier@operation_sabotage_repair
+				}
+			}
 			
-			set_variable = { operation_sabotage_radar_damage@FROM = @SABOTAGE_RADAR_DAMAGE }
-			set_temp_variable = { factor = modifier@operation_sabotage_damage }
-			add_to_temp_variable = { factor = mtth:decryption_operation_effect }
-			add_to_temp_variable = { factor = operative_bonus }
-			subtract_from_temp_variable = { factor = FROM.modifier@operation_air_enemy_effect }
-			add_to_temp_variable = { factor = 1 }
-			multiply_variable = { operation_sabotage_radar_damage@FROM = factor }
-			
-			set_variable = { operation_sabotage_radar_repair@FROM = @SABOTAGE_RADAR_REPAIR }
-			add_to_variable = { operation_sabotage_radar_repair@FROM = modifier@operation_sabotage_repair }
-			
-			set_temp_variable = { factor = modifier@operation_sabotage_spread }
-			add_to_temp_variable = { factor = operative_spread }
-			
-			set_variable = { operation_sabotage_radar_damage_spread@FROM = operation_sabotage_radar_damage@FROM }
-			multiply_variable = { operation_sabotage_radar_damage_spread@FROM = factor }
-			set_variable = { operation_sabotage_radar_repair_spread@FROM = operation_sabotage_radar_repair@FROM }
-			multiply_variable = { operation_sabotage_radar_repair_spread@FROM = factor }
-			
-			
+			set_variable = { 
+				operation_sabotage_radar_damage_spread@FROM = {
+					value = operation_sabotage_radar_damage@FROM
+					multiply = {
+						value = modifier@operation_sabotage_spread
+						add = operative_spread
+						clamp = { min = 0 max = 999999 }
+					}
+				}
+			}
+			set_variable = { 
+				operation_sabotage_radar_repair_spread@FROM = {
+					value = operation_sabotage_radar_repair@FROM
+					multiply = {
+						value = modifier@operation_sabotage_spread
+						add = operative_spread
+						clamp = { min = 0 max = 999999 }
+					}
+				}
+			}
 		}
 	}
 	outcome_execute = {
 		hidden_effect = {
 			FROM.FROM = {
 				ROOT = {
-					set_temp_variable = { local = mtth:network_strength_state }
-					divide_temp_variable = { local = 100 }
-					set_temp_variable = { network_strength_state = local }
-					multiply_temp_variable = { local = @LOCAL_OPERATION_EFFECT }
-					add_to_temp_variable = { local = PREV.modifier@local_operation_effect }
-					set_temp_variable = { local_effect = local }
+					set_temp_variable = {
+						local_effect = {
+							value = mtth:network_strength_state
+							divide = 100
+							multiply = @LOCAL_OPERATION_EFFECT
+							add = PREV.modifier@local_operation_effect
+						}
+					}
+					set_temp_variable = {
+						local = {
+							value = local_effect
+							add = 1
+						}
+					}
 					
-					add_to_temp_variable = { local = 1 }
 					
-					multiply_variable = { operation_sabotage_radar_damage@FROM = local }
-					multiply_variable = { operation_sabotage_radar_repair@FROM = local }
+					## use these variables for tooltips & effects
+					set_temp_variable = {
+						effect = {
+							value = operation_sabotage_radar_damage@FROM
+							multiply = local
+							clamp = { min = 0 max = 999999 }
+						}
+					}
+					set_temp_variable = {
+						repair = {
+							value = operation_sabotage_radar_repair@FROM
+							multiply = local
+						}
+					}
 					
-					
-					
-					set_temp_variable = { effect = operation_sabotage_radar_damage@FROM }
-					multiply_temp_variable = { effect = local }
-					set_temp_variable = { repair = operation_sabotage_radar_repair@FROM }
-					multiply_temp_variable = { repair = local }
-					
+					set_variable = { operation_sabotage_radar_damage@FROM = effect }
+					set_variable = { operation_sabotage_radar_repair@FROM = repair }
 				}
 			}
 		}
@@ -1555,13 +1961,13 @@
 			
 			if = {
 				limit = {
-					check_variable = { modifier@operation_sabotage_spread > 0 }
+					check_variable = { operation_sabotage_radar_damage_spread@FROM > 0 }
 				}
 				hidden_effect = {
 					FROM = {
 						every_controlled_state = {
 							limit = {
-								
+								NOT = { state = FROM.FROM }
 								check_variable = { non_damaged_building_level@radar_station > 0 }
 							}
 							add_to_temp_array = { radar_states = THIS }
@@ -1572,8 +1978,6 @@
 						array = radar_states
 						limit = {
 							check_variable = { distance_to@var:target_radar > 0 }
-							radar_station > 0
-							
 							NOT = {
 								any_of_scopes = {
 									array = radar_states
@@ -1609,20 +2013,16 @@
 				custom_effect_tooltip = CRITICAL_SUCCESS
 				custom_effect_tooltip = SABOTAGE_RADAR_CRITICAL_TOOLTIP
 				
-				
+				#clr_country_flag = operation_sabotage_radar_critical@FROM
 			}
 			
 			hidden_effect = {
 				FROM = {
 					set_variable = { operation_target_state = FROM.FROM }
 					set_variable = { operation_spread_target_state = spread_target }
-					country_event = { id = lar_operative_event.103 days = 3 }
+					country_event = { id = lar_operative_event.103 }
 				}
 			}
-			
-			
-			
-			
 			
 			if = {
 				limit = {
@@ -1635,17 +2035,17 @@
 			}
 		}
 	}
-	phases = { 
+	phases = { #infiltration
 		infiltration_border = { base = 25 modifier = { factor = 0.1 ROOT = { is_neighbor_of = FROM } } }
 		infiltration_submarine = { base = 25 modifier = { factor = 0.1 ROOT = { has_navy_size = { size < 1 type = submarine } } } }
 		infiltration_paradrop = { base = 25 modifier = { factor = 0.1 ROOT = { has_equipment = { transport_plane_equipment < 1 } } } }
 		infiltration_diplomatic = {	base = 50 modifier = { factor = 0 FROM = { has_war_with = ROOT } } }
 	}
-	phases = { 
+	phases = { #exfiltration
 		sabotage_radar_explosives = { base = 50 }
 		sabotage_burn_radar = { base = 50 }
 	}
-	phases = { 
+	phases = { #exfiltration
 		exfiltration_air_pickup = { base = 25 modifier = { factor = 0.1 ROOT = { has_equipment = { transport_plane_equipment < 1 } } } }
 		exfiltration_border = { base = 30 modifier = { factor = 0.1 ROOT = { is_neighbor_of = FROM } } }
 		exfiltration_go_to_ground = { base = 30 }

@@ -1,0 +1,245 @@
+
+# ROOT = country doing the operation
+# THIS = country targeted for the operation
+
+resistance_area_score = {
+	base = 1
+
+	modifier = {
+		set_temp_variable = {
+			mtth = {
+				value = resistance
+				add = compliance
+				multiply = 0.5
+			}
+		}
+
+		all_neighbor_state = {
+			if = {
+				limit = {
+					has_resistance = yes
+					is_controlled_by = var:resistance_target
+				}
+				add_to_temp_variable = { mtth = 5 }
+			}
+		}
+
+		add = mtth
+	}
+}
+
+operation_sabotage_fuel = { #civ
+	base = 1
+	
+	modifier = {
+		factor = 0
+		
+		fuel_silo < 1
+	}
+	modifier = {
+		set_temp_variable = {
+			mtth = {
+				value = resource_imported@oil
+				subtract = resource_produced@oil
+				multiply = 0.01
+			}
+		}
+		add = mtth
+	}
+	modifier = {
+		add = mtth
+		
+		set_temp_variable = { mtth = operation_sabotage_fuel@THIS }
+	}
+}
+
+operation_steal_tech_civilian = { #civ
+	base = 1.1
+	
+	modifier = {
+		factor = 0
+		
+		amount_research_slots < 5
+	}
+}
+
+operation_sabotage_oil = { #civ
+	base = 1
+	
+	modifier = {
+		factor = 0
+		
+		check_variable = { resource_produced@oil < 20 }
+	}
+	modifier = { #increase score if country has large oil production
+		add = mtth
+		
+		set_temp_variable = {
+			mtth = {
+				value = resource_produced@oil
+				multiply = 0.01
+			}
+		}
+	}
+	modifier = {
+		add = mtth
+		
+		set_temp_variable = { mtth = operation_sabotage_oil@THIS }
+	}
+}
+
+operation_target_attache = { #army
+	base = 0
+	
+	modifier = {
+		add = 1.5
+		
+		has_country_flag = sent_attache
+		any_other_country = {
+			has_attache_from = PREV
+		}
+	}
+	modifier = {
+		add = mtth
+		
+		set_temp_variable = { mtth = operation_target_attache@THIS }
+	}
+}
+
+operation_sabotage_radar = { #air
+	base = 1
+	
+	modifier = {
+		factor = 0
+		
+		radar_station < 1
+	}
+	modifier = {
+		add = 1
+		radar_station > 0
+		
+		any_controlled_state = {
+			radar_station > 0
+			is_in_array = { global.front_states = THIS }
+		}
+	}
+	modifier = {
+		add = mtth
+		
+		set_temp_variable = { mtth = operation_sabotage_radar@THIS }
+	}
+}
+
+operation_sabotage_port = { #navy
+	base = 1
+	
+	modifier = {
+		factor = 0
+
+		OR = {
+			has_war = no
+			naval_base < 1
+			has_navy_size = { size < 20 }
+		}
+	}
+	modifier = {
+		add = mtth
+		
+		set_temp_variable = {
+			mtth = {
+				value = navy_strength
+				multiply = 0.005
+			}
+		}
+	}
+	modifier = {
+		add = mtth
+		
+		set_temp_variable = { mtth = operation_sabotage_port@THIS }
+	}
+}
+
+
+operation_strengthen_resistance = { #resistance
+	base = 1
+	
+	modifier = {
+		factor = 0
+		
+		check_variable = { num_occupied_states < 5 }
+	}
+	modifier = {
+		add = mtth
+		
+		set_temp_variable = {
+			mtth = {
+				value = num_occupied_states
+				multiply = 0.01
+			}
+		}
+	}
+	modifier = {
+		add = mtth
+		
+		check_variable = { occupied_countries^num > 0 }
+		set_temp_variable = { mtth = 0 }
+		all_of = {
+			array = occupied_countries
+			
+			add_to_temp_variable = { mtth = core_resistance@var:v }
+		}
+		divide_temp_variable = { mtth = occupied_countries^num }
+		multiply_temp_variable = { mtth = 0.01 }
+	}
+	modifier = {
+		add = mtth
+		
+		set_temp_variable = { mtth = operation_strengthen_resistance@THIS }
+	}
+}
+
+operation_strengthen_society = { #resistance
+	base = 1
+	
+	modifier = {
+		factor = 0
+		
+		check_variable = { num_occupied_states < 5 }
+	}
+	modifier = {
+		add = mtth
+		
+		set_temp_variable = {
+			mtth = {
+				value = num_occupied_states
+				multiply = 0.01
+			}
+		}
+	}
+	modifier = {
+		add = mtth
+		
+		check_variable = { occupied_countries^num > 0 }
+		set_temp_variable = { mtth = 0 }
+		all_of = {
+			array = occupied_countries
+			
+			add_to_temp_variable = { mtth = core_compliance@var:v }
+		}
+		divide_temp_variable = { mtth = occupied_countries^num }
+		multiply_temp_variable = { mtth = 0.01 }
+	}
+	modifier = {
+		add = mtth
+		
+		set_temp_variable = { mtth = operation_strengthen_society@THIS }
+	}
+}
+
+
+
+
+
+
+
+

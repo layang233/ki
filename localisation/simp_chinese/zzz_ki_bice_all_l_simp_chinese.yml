@@ -64723,6 +64723,7 @@
  tech_republic_p47n_equipment_1:0 "$republic_p47n_equipment_1$"
  tech_republic_p47n_equipment_1_tooltip:0 "$tech_category_tt$$republic_air_tt$$light_air_tt$$light_fighter_tt$$air_equipment_tt$"
  TECH_RESEARCH_ESTIMATE:0 "[?research_days_remaining|0b]"
+ TECH_RESEARCH_ESTIMATE_TOOLTIP:0 "How many days it takes to research this technology."
  TECH_RESEARCH_SPEED:0 "[?modifier@research_speed_factor|+=%0]"
  TECH_RESEARCH_SPEED_TOOLTIP:0 "£research_speed_texticon §YResearch Speed§!\nAffects the time needed to research a technology."
  tech_rf:0 "Voyenno-Morskoy Flot SSSR"

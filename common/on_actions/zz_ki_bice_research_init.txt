@@ -1,26 +1,105 @@
 on_actions = {
 	# 322: BICE builds the per-country `research_slots` array in research_on_startup.
 	# Without it the research screen draws zero slots.
+	# 451: BICE TEST v12.10.1 startup chain (common/on_actions/_BI_on_startup.txt:520-529):
+	#   research_on_startup, initialize_idea_research_modifiers,
+	#   and with AAT initialize_research_mios + update_mio_research_availability.
 	on_startup = {
 		effect = {
+			if = {
+				limit = { NOT = { has_global_flag = year_ratio } }
+				set_global_flag = { flag = year_ratio value = 1 days = 1 }
+				set_variable = {
+					global.year_and_ratio = {
+						value = global.year
+						add = {
+							value = global.num_days
+							subtract = {
+								value = 365
+								multiply = global.year
+							}
+							divide = 365
+						}
+					}
+				}
+			}
 			every_country = {
 				research_on_startup = yes
+				initialize_idea_research_modifiers = yes
+				if = {
+					limit = { has_dlc = "Arms Against Tyranny" }
+					initialize_research_mios = yes
+					update_mio_research_availability = yes
+				}
+			}
+			# [ki 453] BICE _BI_on_startup.txt:90-92：country/state 组旗帜与州常数
+			if = {
+				limit = { NOT = { has_global_flag = ki_bice_groups_initialized } }
+				set_global_flag = ki_bice_groups_initialized
+				GER = {
+					create_country_state_group_flags = yes
+				}
 			}
 		}
 	}
 	# old saves never fire on_startup again -> one-shot fallback
 	on_daily = {
 		effect = {
+			# [ki 453] 读档不重跑 on_startup 时的组旗帜补齐
+			if = {
+				limit = { NOT = { has_global_flag = ki_bice_groups_initialized } }
+				set_global_flag = ki_bice_groups_initialized
+				GER = {
+					create_country_state_group_flags = yes
+				}
+			}
+			if = {
+				limit = { NOT = { has_global_flag = year_ratio } }
+				set_global_flag = { flag = year_ratio value = 1 days = 1 }
+				set_variable = {
+					global.year_and_ratio = {
+						value = global.year
+						add = {
+							value = global.num_days
+							subtract = {
+								value = 365
+								multiply = global.year
+							}
+							divide = 365
+						}
+					}
+				}
+			}
 			if = {
 				limit = { NOT = { has_country_flag = ki_research_initialized } }
 				set_country_flag = ki_research_initialized
 				research_on_startup = yes
+				initialize_idea_research_modifiers = yes
+				if = {
+					limit = { has_dlc = "Arms Against Tyranny" }
+					initialize_research_mios = yes
+					update_mio_research_availability = yes
+				}
 			}
 		}
 	}
 	on_weekly = {
 		effect = {
 			research_on_startup = yes
+			# BICE TEST on_weekly player refresh (_BI_on_actions.txt:525-529)
+			if = {
+				limit = { has_dlc = "Arms Against Tyranny" }
+				initialize_research_mios = yes
+				update_mio_research_availability = yes
+			}
+			# 448 port: BICE refreshes the ww1 doctrine modifiers for every
+			# country; ki owns the effect but never called it. Gated on the
+			# root tech so countries that never touch the ww1 tree pay nothing.
+			every_country = {
+				limit = { has_tech = ww1_infantry }
+				clr_country_flag = ww1_modifier_removed
+				update_ww1_doctrines = yes
+			}
 		}
 	}
 }
